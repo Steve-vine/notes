@@ -1,7 +1,7 @@
 ---
 id: 01M8FAT451SNMBHNVNB32AHC0P
 created: 2026-11-27T20:23:08.193833Z
-updated: 2026-11-28T00:27:29.284357Z
+updated: 2026-11-28T18:45:05.024377Z
 type: task
 title: 'Servers join with one install per company: a joining code, Windows and Linux install scripts that fetch osquery from the agent door, directory matching, and Waiting to join for anything else'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,22 @@ comments:
     For you to look at:
     - Run the Windows script on a test server (Couldn't check for me).
     - Staging needs the agent address and the test servers (COM-2208) before you can see it there.
+- id: 01M8HQK9W0A3T6BPBB3MYH0ZNC
+  author: Steve Vine
+  at: 2026-11-28T18:45:05.024097Z
+  text: |-
+    Pre-UAT (28 Nov, staging, as E2E Admin A): **Failed, then fixed forward in COM-2238 and Passed.**
+
+    What failed: the two test servers are containers on one machine, so both reported the same hardware ID. Accepting both put them on one entry: Ubuntu's facts on Rocky's entry, with Ubuntu's build. Cloned virtual machines can share an ID the same way.
+
+    After COM-2238 (deployed 18:00):
+    - Both servers waited:
+      - srv-rig-rocky: "Not found in the directory for this company";
+      - srv-rig-ubuntu: "Shares its hardware identity with srv-rig-rocky — a cloned machine? Accept it as a server of its own, or refuse it."
+    - Accept (on the Server agent card) made each its own entry, and each now reports its own operating system and build.
+    - Still working as before: the joining code (hidden until shown, changeable), the Windows and Linux install scripts, and Read now.
+
+    Couldn't check: joining by directory match, since the E2E Test Company has no directory connection. Tests cover it.
 assignee: steve
 label:
 - feature

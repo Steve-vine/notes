@@ -1,7 +1,7 @@
 ---
 id: 01M8FATKBRPVSNTVEM5E7C89ZT
 created: 2026-11-27T20:23:23.768165Z
-updated: 2026-11-28T01:16:13.648957Z
+updated: 2026-11-28T18:45:08.823498Z
 type: task
 title: 'Inventory from the agent: a reporting server''s operating system, hardware, addresses and installed software arrive every 6 hours and on Read now, on the same entry the directory found'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,19 @@ comments:
     For you to look at:
     - A Windows server's programs list once one reports (Couldn't check for me).
     - CI caught one of my own slips first: COM-2203's door test still expected a joined server to be asked nothing. That's fixed in the same PR.
+- id: 01M8HQKDJQVGK83HAVV2ZWEZH6
+  author: Steve Vine
+  at: 2026-11-28T18:45:08.823242Z
+  text: |-
+    Pre-UAT (28 Nov, staging, as E2E Admin A): **Passed for Linux**, after fix-forward COM-2244.
+
+    - Within five minutes of Read now, each test server shows on its own entry: operating system and version, last start, processor, cores, memory and IP address. Installed packages are in its software.
+    - Packages move with each read. Upgrading libxml2 on srv-rig-ubuntu (scripts/e2e/held-package.sh up) and pressing Read now moved it to the new version at the next read, and holding it back moved it back.
+    - Made into technology assets (AST-69 srv-rig-ubuntu, and srv-rig-rocky), each server's IP address is on its asset.
+
+    What failed first: Rocky Linux got no operating system entry. osquery gives its version as "Rocky Linux release 9.9 (Blue Onyx)", which the naming rules didn't accept. The same applied to RHEL, Alma, CentOS and Oracle. Fixed in COM-2244: it now reads Rocky Linux 9.
+
+    Couldn't check: a Windows server's programs list, since there's no Windows server on staging. Please look at one.
 assignee: steve
 label:
 - feature
