@@ -1,7 +1,7 @@
 ---
 id: 01M8GQ27P6XK2R4YMHKVP8BCAR
 created: 2026-11-28T09:16:31.302973Z
-updated: 2026-11-28T12:08:21.08303Z
+updated: 2026-11-28T19:29:40.695458Z
 type: task
 title: 'Action integration of the Web/API family: a web service scripts can change things in, signed in the ways a Collection integration can be'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,12 @@ comments:
   author: Steve Vine
   at: 2026-11-28T12:08:20.031351Z
   text: 'Done in PR #2235 (merged). Admin ▸ Integrations ▸ Action ▸ Add now asks Web/API or Server. Web/API gives the same address-and-sign-in form a Collection integration uses (API key in a header or in several headers, bearer token, basic, OAuth client credentials, app sign-in; fixed headers; a test request), with the key below it. The key is entered once, never shown again, and goes in the Secrets register. One small thing: the register still describes the secret as a "password" even when it''s an API key. It reads "Can change things", with "Compass can do whatever this key is allowed to do. Grant it only what your scripts need." Test connection makes the test request from the worker and says what answered ("Signed in to api.example.com: 200"). Private addresses still need approving under Internal addresses. A SQL script can''t use it. Compass now has a single place that sends an API call with the integration''s key, so a script never sees the key. That send is never retried and never follows a redirect, and the call can''t override the sign-in headers. PowerShell and Python (COM-2231/2232) will use it, so the "generator''s call sent and answered" part of Done-when can only be checked once those land.'
+- id: 01M8HT4YTQEA1H1PR3Q9BCPZQ1
+  author: Steve Vine
+  at: 2026-11-28T19:29:40.695251Z
+  text: |-
+    Pre-UAT on staging (E2E Test Company): **Failed, now fixed forward.** I added a Web/API action integration for a public echo service (httpbin.org) with a made-up token. Test connection reported "Signed in to httpbin.org: 200". The token can't be read back: the page shows only its last four characters, and Polaris's listing omits it. A Python generator's API call to it was sent and answered (200), and the output was read from the answer.
+    **Defect:** the echo service returned the request headers, and the run kept the token in its stored answer. Raised as COM-2240, fixed in #2248, and re-checked on staging: a new run shows "Authorization: (hidden)" and the token appears nowhere on it. The page's database wording went to COM-2243 and now reads "token set" and "makes the test request". Screenshots: ~/compass-uat/132/COM-2227/, COM-2240/.
 assignee: steve
 label:
 - feature

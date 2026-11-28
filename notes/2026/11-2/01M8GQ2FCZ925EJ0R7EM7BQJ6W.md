@@ -1,7 +1,7 @@
 ---
 id: 01M8GQ2FCZ925EJ0R7EM7BQJ6W
 created: 2026-11-28T09:16:39.199926Z
-updated: 2026-11-28T12:44:41.714126Z
+updated: 2026-11-28T19:29:44.396193Z
 type: task
 title: 'Collection integration of the Server family: a SQL Server database read with a login Compass proves can''t write; a check is a SELECT'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,6 +18,13 @@ comments:
     Polaris's design job and chat tools know how to write such a check; its first pass, which samples a web service's endpoints, skips databases.
     One login is never used for both: an action integration can't use a Collection login on the same database, and the other way round.
     Tested against a real SQL Server: a read-only login passes, a writer is refused, rows come back as items, and the period values work. Still to see on staging: a workflow judging those items. Workflows read captured items the same way whatever their source.
+- id: 01M8HT52EC1D96H177QEAJPX3T
+  author: Steve Vine
+  at: 2026-11-28T19:29:44.396003Z
+  text: |-
+    Pre-UAT on staging (E2E Test Company): **Partly passed; the rest couldn't be checked and needs Steve.**
+    Passed: an admin adds a Server ▸ SQL Server Collection integration, and a login that can write (compass_svc) is refused with its reason: "compass_svc is the login of E2E test CRM database, an action integration that can change things. Give Collection a login of its own that can only read."
+    Couldn't check: a read-only login connecting, a check capturing one item per row, and a workflow judging them. The staging test database has no read-only login, and I wasn't permitted to create one. Steve: add a login there with SELECT on dbo.Users only, then add it as this integration's account ("E2E test CRM database (read, UAT 132)"). Screenshot: ~/compass-uat/132/COM-2228/.
 assignee: steve
 label:
 - feature

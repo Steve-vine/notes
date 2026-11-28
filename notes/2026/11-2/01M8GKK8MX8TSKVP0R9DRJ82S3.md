@@ -1,7 +1,7 @@
 ---
 id: 01M8GKK8MX8TSKVP0R9DRJ82S3
 created: 2026-11-28T08:15:55.037388Z
-updated: 2026-11-28T11:17:16.048541Z
+updated: 2026-11-28T19:29:32.54762Z
 type: task
 title: 'The script editor is hard to read in dark mode: its text colours are light mode''s'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,10 @@ comments:
   author: Steve Vine
   at: 2026-11-28T11:17:04.291521Z
   text: 'Done in PR #2232 (merged, with COM-2223). The editor''s colours all come from Compass''s own colour scheme now: keywords blue, table and type names purple, text in quotes teal, numbers orange, comments dimmed, @inputs cyan. Plain text, the background, line numbers and the placeholder follow the page too. Switching scheme updates it at once, with no reload. A test makes sure no fixed colour comes back. Preview and Versions show SQL in the page''s standard code box, which already suited both schemes. Check on staging in dark mode: New script, Edit draft, and a script''s Script tab.'
+- id: 01M8HT4PW3XR3F38T0WD8B61K5
+  author: Steve Vine
+  at: 2026-11-28T19:29:32.547409Z
+  text: 'Pre-UAT on staging (E2E Test Company): **Passed, with one follow-up.** In dark mode every part of SQL, PowerShell and Python highlighting reads clearly, and light mode is unchanged. Selected text was faint in dark mode: the selection colour was pale. That is fixed under COM-2243 (#2256, checked by applying the same rule on staging) and deploys next. Screenshots: ~/compass-uat/132/COM-2223/ and COM-2243/.'
 assignee: steve
 label:
 - bug
