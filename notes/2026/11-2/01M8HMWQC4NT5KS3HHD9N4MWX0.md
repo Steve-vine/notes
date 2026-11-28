@@ -1,7 +1,7 @@
 ---
 id: 01M8HMWQC4NT5KS3HHD9N4MWX0
 created: 2026-11-28T17:57:48.036516Z
-updated: 2026-11-28T18:49:04.569329Z
+updated: 2026-11-28T20:01:25.903358Z
 type: task
 title: 'Scripting polish from pre-UAT: wording written for SQL on Web/API and generator screens, New script opening scrolled past its heading, selected text in dark mode, and two Event log details'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,17 @@ comments:
     6. In the Event log, a script run's entry links to that run on the script's Runs tab, and a retry's Info entry names whoever pressed Retry.
 
     **4 (New script opening scrolled): not changed.** It isn't caused by the script editor. Compass's scroll restoration puts back a saved scroll position for up to two seconds after a page opens. On a full page load in a tab that already has one saved, it put back the position from an earlier page. A link opened in a new tab (such as Polaris's draft link from Copilot) starts with nothing saved and opens at the top. It shows in the test browser because every page there is opened as a full load in the same tab.
+- id: 01M8HVZ3CFFCQZ0JA8ZFZCXA2F
+  author: Steve Vine
+  at: 2026-11-28T20:01:25.903171Z
+  text: |-
+    Pre-UAT re-check on staging (f70567b15, E2E Test Company, as E2E Admin B): **Passed.**
+    - Item 1: the Web/API page reads "token set", "makes the test request" and "and its token".
+    - Item 2: the PowerShell script shows $DisplayName.
+    - Item 3: the SQL Server account form reads "Password expires on" and "Use a login that can only read…".
+    - Item 5: the first fix didn't apply, because CodeMirror's own selection rule out-ranked it. A follow-up (#2256) fixed that, and the selected line now reads clearly in dark mode.
+    - Item 6: new script-run entries link to the run, and the retry line names the person.
+    Screenshots: ~/compass-uat/132/COM-2243/.
 assignee: steve
 label:
 - bug
