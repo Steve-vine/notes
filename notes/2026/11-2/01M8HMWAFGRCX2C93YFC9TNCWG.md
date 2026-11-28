@@ -1,17 +1,22 @@
 ---
 id: 01M8HMWAFGRCX2C93YFC9TNCWG
 created: 2026-11-28T17:57:34.832222Z
-updated: 2026-11-28T17:57:54.724403Z
+updated: 2026-11-28T18:34:37.718751Z
 type: task
 title: 'Log Event''s type is lost when the step is saved, so no workflow with Log Event can be enabled: its setting gets a name of its own'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2241
 sprint: s09wwd3
+comments:
+- id: 01M8HQ0434SEYYTHH1HYQ8NRMS
+  author: Steve Vine
+  at: 2026-11-28T18:34:36.516597Z
+  text: 'Done in PR #2249 (merged). Log Event''s setting is now kept under its own name, so a saved step keeps it. On screen it''s still "Type: Info, Warning or Alert". Polaris''s workflow format uses the new name, and the sentences read "Would log a Warning event: …" and "Logged an Alert event: …". A new test saves a workflow with a Log Event (Warning) step through the API, reads it back with its type kept, and enables it. I''ll check on staging after the redeploy: an After a joiner workflow with Log Event (Alert), tested against a past person.'
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Defect from the sprint 132 pre-UAT pass (COM-2233).** Independent: no migration, no API change.
 

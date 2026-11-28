@@ -1,17 +1,22 @@
 ---
 id: 01M8HMVPCAYJ0MMJD8XD1Y0GBF
 created: 2026-11-28T17:57:14.25053Z
-updated: 2026-11-28T17:57:20.608426Z
+updated: 2026-11-28T18:34:29.419842Z
 type: task
 title: 'A PowerShell or Python script can reach the network in its first second or two, before the seal takes hold: the runner waits until it''s sealed, and won''t run the script if it isn''t'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2239
 sprint: s09wwd3
+comments:
+- id: 01M8HPZW31KE588BFV9678KFQK
+  author: Steve Vine
+  at: 2026-11-28T18:34:28.321593Z
+  text: 'Done in PR #2247 (merged). Before a PowerShell or Python script runs, the runner now checks that it can reach nothing: it tries the cluster''s own address and an internet address, every quarter of a second. The script runs only once neither connects. If either still connects after 20 seconds, the script never runs, and the run fails with "The script runner couldn''t confirm it was sealed off, so the script didn''t run" (an Alert; it can be retried). The local runner used for development is unchanged. Tested: with an address that answers, the script doesn''t run and the reason is given; with none, it runs as before. I''ll re-run the staging probe after the redeploy and report it here.'
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Defect from the sprint 132 pre-UAT pass (COM-2230).** Independent: **no migration, no API change.**
 
