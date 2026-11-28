@@ -1,17 +1,36 @@
 ---
 id: 01M8HQVJ3F5CH4BRDGGCV3BCW7
 created: 2026-11-28T18:49:35.599127Z
-updated: 2026-11-28T18:54:43.183994Z
+updated: 2026-11-28T19:41:37.952883Z
 type: task
 title: A Linux fix's "released" date is when the distribution published the fix, not when the CVE was first published, so the 14-day clock starts when there's something to install
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2247
 sprint: s51yxk5
+comments:
+- id: 01M8HTTS8N995ZGAXX9DZ126BH
+  author: Steve Vine
+  at: 2026-11-28T19:41:35.89329Z
+  text: |-
+    Done: PR #2255, merged and on staging 11ad0bf4c (19:38).
+
+    Checked on staging (missing-fixes read, as your account through the connector):
+    - **Ubuntu:**
+      - CVE-2026-84243 (glibc) now reads released 12 Nov (USN-9065-1), not 30 Oct;
+      - the oldest libxml2 fix (…ubuntu3.6, CVE-2025-7425) reads 30 Oct 2025, not April 2024.
+      - srv-rig-ubuntu is still Behind, rightly: most libxml2 fixes have been out for months.
+    - **Rocky:** every fix now carries its advisory's date. For all three advisories (RLSA-2026:100686 curl, 100679 expat, 100487 vim), OSV's own record says Rocky published them on 21 Nov at 06:05. So srv-rig-rocky reads "Missing 19 security fixes, none yet past the company's days" (Up to date) until 5 Dec, when the 14 days run out.
+
+    In CI:
+    - a fix shipped by a notice 5 days ago, under a CVE published 40 days ago, reads 5 days;
+    - a fix with only the distribution's own CVE page reads the CVE's date.
+
+    Worth knowing: Rocky publishes its errata in batches, so several advisories can share one time. Compass takes the distribution's date as given.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Independent** (no migration or API change). Found in the pre-UAT pass (28 Nov). Fix forward for COM-2215 / COM-2217 (ADR 0188 call 5: "due within 14 days of release").
 

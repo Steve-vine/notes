@@ -1,7 +1,7 @@
 ---
 id: 01M8HNN08HT2V6E3KQJ3XF1H4T
 created: 2026-11-28T18:11:03.569092Z
-updated: 2026-11-28T18:47:38.78551Z
+updated: 2026-11-28T19:41:43.342551Z
 type: task
 title: 'Red Hat family servers reporting through the agent get their operating system: "Rocky Linux release 9.9 (Blue Onyx)" is read as Rocky Linux 9, so they''re judged exactly like Ubuntu'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,10 @@ comments:
     Still to come: Rocky's Version match vulnerabilities, at the next hourly raise (19:41). I'll add a line when they appear.
 
     Found while checking: each fix appears twice for Rocky (once per binary package). Logged as COM-2246 in sprint 131.
+- id: 01M8HTV0HEYS0ATTZNRZK0XDYY
+  author: Steve Vine
+  at: 2026-11-28T19:41:43.342331Z
+  text: 'Follow-up (19:41): srv-rig-rocky''s Version match vulnerabilities were raised at the hourly run, 19 of them, one per missing fix. Rocky is now judged end to end: operating system, missing fixes, vulnerabilities and the exposure read.'
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01M8HQJDXCCGKCYJAFRCNWM14X
 created: 2026-11-28T18:44:36.396473Z
-updated: 2026-11-28T19:08:38.63655Z
+updated: 2026-11-28T19:41:38.936872Z
 type: task
 title: A Red Hat family server's missing fixes list each fix once, with every package it covers ("curl-minimal, libcurl-minimal → 7.76.1-44.el9_9.1")
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,10 @@ comments:
     - different installed versions stay apart.
 
     I'll confirm srv-rig-rocky's count on staging after the deploy.
+- id: 01M8HTTW7R6KE81DA3KJQDYZMX
+  author: Steve Vine
+  at: 2026-11-28T19:41:38.936678Z
+  text: 'Checked on staging 11ad0bf4c: srv-rig-rocky now lists 19 missing fixes, each CVE once. The curl ones read "curl-minimal, libcurl-minimal 7.76.1-43.el9 → 0:7.76.1-44.el9_9.1 · RLSA-2026:100686". CHB-24 counts 19, where it said 33 before.'
 assignee: steve
 label:
 - improvement
