@@ -1,7 +1,7 @@
 ---
 id: 01M8FASC8E9JHHQ9AZ8726MBSF
 created: 2026-11-27T20:22:43.726808Z
-updated: 2026-11-27T23:59:25.0656Z
+updated: 2026-11-28T18:45:01.475786Z
 type: task
 title: 'The agent door: a separate public address that serves only osquery''s requests, from allowed IP addresses only, with Admin ▸ Integrations ▸ Server agent showing its health'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,20 @@ comments:
     For you to look at:
     - Nothing is visible on staging until COM-2208 switches the agent address on there.
     - The certificate authority to trust and the company's joining code arrive with COM-2204.
+- id: 01M8HQK6D3Q0Z52VSB7NQJG9QZ
+  author: Steve Vine
+  at: 2026-11-28T18:45:01.47555Z
+  text: |-
+    Pre-UAT (28 Nov, staging 193ce3633, as E2E Admin A): **Passed**.
+
+    - Admin ▸ Integrations ▸ Server agent shows:
+      - the agent address https://agent.citops.net with "osquery 5.24.1 · the version this release of Compass supports";
+      - Allowed addresses, with 10.42.0.0/24 (the staging test servers' pod network) added and named;
+      - the Certificate authority panel;
+      - Health: last request a minute ago, and refusals in the last 24 hours by reason (wrong address, wrong code, unknown server, too many requests), all 0.
+    - Two test servers have checked in through the door every five minutes since 09:40. Screenshot: ~/compass-uat/130/COM-2203/.
+
+    One thing for production: the address's certificate took 30 minutes to issue on staging. This network intercepts outbound DNS and cached the challenge record's first "doesn't exist" answer for the zone's 30 minutes. Behind Cloudflare in production that doesn't apply.
 assignee: steve
 label:
 - feature

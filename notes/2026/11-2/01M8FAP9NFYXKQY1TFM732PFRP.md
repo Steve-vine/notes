@@ -1,12 +1,20 @@
 ---
 id: 01M8FAP9NFYXKQY1TFM732PFRP
 created: 2026-11-27T20:21:02.767705Z
-updated: 2026-11-27T22:14:58.307143Z
+updated: 2026-11-28T18:44:57.920361Z
 type: task
 title: 'ADR 0187: the server agent — on-premises servers report through osquery to a narrow public door; Compass reads, never acts'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2202
 sprint: smfrbak
+comments:
+- id: 01M8HQK2Y0212V8DM2KTNTE528
+  author: Steve Vine
+  at: 2026-11-28T18:44:57.920181Z
+  text: |-
+    Pre-UAT (28 Nov, staging 193ce3633): **Passed**. ADR 0187 is on main as Proposed, with your calls listed, and staging behaves as it describes. The agent has its own address (agent.citops.net) that serves only the agent. Servers join with the company's script and report read-only. Configuration checks are built in.
+
+    Your calls are still open for you to overturn (no Fleet, matching by DNS name, check-in timings, patch level, built-in checks only, no Linux disk encryption check).
 assignee: steve
 label:
 - brief
