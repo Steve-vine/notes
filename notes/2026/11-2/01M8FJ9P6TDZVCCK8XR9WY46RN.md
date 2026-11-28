@@ -1,7 +1,7 @@
 ---
 id: 01M8FJ9P6TDZVCCK8XR9WY46RN
 created: 2026-11-27T22:33:58.234473Z
-updated: 2026-11-28T08:40:23.623227Z
+updated: 2026-11-28T18:48:50.347111Z
 type: task
 title: 'Staging test data for software matching: a test-rig server pinned to a package with a published fix, so exact matching, automatic raising and closing can be seen end to end in the E2E Test Company'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,16 @@ comments:
     Differences: Ubuntu 24.04 rather than 22.04, because the test servers from COM-2208 run 24.04. I tested the hold-back in a throwaway Ubuntu 24.04 container: it holds at ubuntu3, and "up" moves it to ubuntu3.10.
 
     I'll set the test servers up on staging after the deploy.
+- id: 01M8HQT5XBDN5NSXANZXWJ9CGG
+  author: Steve Vine
+  at: 2026-11-28T18:48:50.346922Z
+  text: |-
+    Pre-UAT (28 Nov, staging): **Passed**.
+
+    - The rig holds srv-rig-ubuntu's libxml2 at noble's release version (2.9.14+dfsg-1.3ubuntu3), which has published fixes.
+    - `scripts/e2e/held-package.sh up` upgrades it to …ubuntu3.10, `down` holds it back again, and `show` prints what's installed. Each is followed by Read now on the server agent card.
+    - Used end to end above: a real exact match, Version match vulnerabilities raised, 25 closed as Fixed on `up`, and the same 25 reopened on `down`, with a false positive left alone throughout.
+    - srv-rig-rocky (Rocky 9.9) gives a Red Hat-family server with its own missing fixes, after COM-2244.
 assignee: steve
 label:
 - chore
