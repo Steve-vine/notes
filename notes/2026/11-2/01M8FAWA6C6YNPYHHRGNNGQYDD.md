@@ -1,7 +1,7 @@
 ---
 id: 01M8FAWA6C6YNPYHHRGNNGQYDD
 created: 2026-11-27T20:24:19.916627Z
-updated: 2026-11-28T01:37:56.301466Z
+updated: 2026-11-28T18:47:08.531241Z
 type: task
 title: 'Staging test rig and the production setup guide: an osquery agent in a container reporting to staging for the E2E Test Company, and the steps to publish the agent door in production'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,18 @@ comments:
     - The production guide (scripts/infra/production/README.md): the setting for the agent address, the Cloudflare Tunnel route and a rule that blocks everything but your servers' fixed addresses, the allowed addresses in Compass, and an Automox worklet (paste the company's script as the fix; the check looks for osquery 5.24.1 running).
 
     For you to do in production: the four steps in that guide. Staging I set up myself at the sprint's deploy (allow the pod network, switch the agent on for the E2E Test Company, load its script, start the two servers).
+- id: 01M8HQQ2FKAAQBK2R6C515K5H0
+  author: Steve Vine
+  at: 2026-11-28T18:47:08.531029Z
+  text: |-
+    Pre-UAT (28 Nov, staging, as E2E Admin A): **Passed**.
+
+    - The rig (scripts/infra/server-agent-test.yaml) runs two osquery 5.24.1 servers, srv-rig-ubuntu (Ubuntu 24.04) and srv-rig-rocky (Rocky Linux 9.9). They joined with the E2E Test Company's Linux install script and have reported through https://agent.citops.net since 09:40.
+    - The agent address has its own certificate, and 10.42.0.0/24 is on the allowed list.
+    - Both are technology assets: AST-69, and AST-70 srv-rig-rocky.
+    - The rig found two real defects, both fixed forward: COM-2238 (two servers sharing a hardware ID were merged) and COM-2244 (Rocky's release line wasn't read).
+
+    The production setup guide is in the PR (#2218): DNS, Cloudflare, allowed addresses, and pushing the script with Automox. It was read, not run.
 assignee: steve
 label:
 - chore

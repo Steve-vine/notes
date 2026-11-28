@@ -1,7 +1,7 @@
 ---
 id: 01M8FATYW6WHD4TY9MEYW1K252
 created: 2026-11-27T20:23:35.558518Z
-updated: 2026-11-28T01:37:48.532912Z
+updated: 2026-11-28T18:47:00.185232Z
 type: task
 title: 'Patch level: each reporting server shows its build and revision, its installed updates and when it was last updated, and is Behind after a company''s number of days (default 35)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,17 @@ comments:
 
     For you to look at:
     - A Windows server's KB list and last update date once one reports (Couldn't check for me).
+- id: 01M8HQPTAS7A52MQGKVGW0ZY67
+  author: Steve Vine
+  at: 2026-11-28T18:47:00.185058Z
+  text: |-
+    Pre-UAT (28 Nov, staging 193ce3633, as E2E Admin A): **Passed for Linux**, after fix-forward COM-2245. **Couldn't check Windows.**
+
+    - srv-rig-ubuntu's Patch level card (AST-69) reads "24.04.5 LTS (Noble Numbat) · last package change 28 Nov 2026" and, since sprint 131, "Behind" by missing fixes.
+    - srv-rig-rocky reads its release and last package change the same way.
+    - What failed first: Linux servers said "Build … · 0 updates installed", as though never patched. COM-2245 (deployed 18:41) removes the count and the "Build" prefix for Linux.
+
+    Couldn't check: a Windows server's build and revision, its installed updates (KB list) and last update. There's no Windows server on staging, so please look at one. Screenshot: ~/compass-uat/130/COM-2206/.
 assignee: steve
 label:
 - feature

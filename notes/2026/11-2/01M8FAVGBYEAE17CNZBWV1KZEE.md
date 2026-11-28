@@ -1,7 +1,7 @@
 ---
 id: 01M8FAVGBYEAE17CNZBWV1KZEE
 created: 2026-11-27T20:23:53.470049Z
-updated: 2026-11-28T01:57:21.114747Z
+updated: 2026-11-28T18:47:04.284472Z
 type: task
 title: 'Server configuration checks: thirteen built-in checks modelled on the CIS Windows Server benchmark, run through the agent, with per-company settings, results per server, evidence on their controls and a gap when one fails'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,6 +41,19 @@ comments:
     - Three facts have no osquery table and are read from Windows' local account database: Guest disabled, password length and lockout. Please run the agent on one real Windows server and compare those three results with what you know of it.
     - Microsoft Defender is read from its service and registry, because Windows Server has no Security Center.
     - The administrators check covers local accounts; domain membership is governed through Access Control.
+- id: 01M8HQPYAW1NRGF0KBXWR75DW4
+  author: Steve Vine
+  at: 2026-11-28T18:47:04.284249Z
+  text: |-
+    Pre-UAT (28 Nov, staging, as E2E Admin A): **Couldn't check** the Windows checks themselves, since there's no Windows server on staging. **Passed** for what a Linux server shows.
+
+    - Both test servers' Configuration section lists every Windows-only check (CHB-13, 15, 16, 19–23) as "Doesn't apply to this platform", never as a failure.
+    - The cross-platform ones run: CHB-17 (administrators hold only allowed members) passes, and CHB-24 (security fixes within the company's days) fails with "Missing 33 security fixes; 33 past the company's days…".
+    - The company's per-check settings and the fix days (14, or 7 if exploited) show on the Server agent card.
+
+    For you: run the agent on a Windows test server and check the thirteen results, Mark as print server (CHB-23), the evidence on each control, and a gap on a failure.
+
+    Couldn't check either: CHB-25 coverage. The E2E Test Company has no directory connection, so its servers can't be compared with the directory.
 assignee: steve
 label:
 - feature

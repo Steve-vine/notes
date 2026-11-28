@@ -1,7 +1,7 @@
 ---
 id: 01M8FAX37DHNCQX41V80MP0M9Q
 created: 2026-11-27T20:24:45.549715Z
-updated: 2026-11-28T02:50:42.434109Z
+updated: 2026-11-28T18:47:12.785167Z
 type: task
 title: 'Polaris knows about the server agent: "which servers aren''t reporting?", "which servers are behind on patches?", "is SRV01 compliant?" — read-only, never a joining code'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,18 @@ comments:
     For you to look at: I'll ask Polaris the questions on staging, as the test accounts, during the pre-UAT pass.
 
     CI also caught a race in my own tests: two parallel workers downloading osquery into the same file. Fixed in the same PR.
+- id: 01M8HQQ6MHKBE8TJJ157VHFAK5
+  author: Steve Vine
+  at: 2026-11-28T18:47:12.784953Z
+  text: |-
+    Pre-UAT (28 Nov, staging): **Passed**. Asked through the Compass-staging connector, which acts as your account, not a test account. Polaris's chat on screen needs its AI provider.
+
+    - **"Which servers aren't reporting?"** Both reporting, last seen 18:43, none waiting, none out of date. The answer also gave the company's fix days (14, or 7 if exploited).
+    - **"Which servers are behind on patches?"** Both: "behind_on_updates: true".
+    - **"Is srv-rig-rocky compliant?"** Its full picture: build, last package change, Behind with 33 missing fixes each with package, installed and fixed version and advisory, and all 21 configuration checks with what was seen. The checks were 6 pass, 4 fail, 4 unknown ("No service manager (systemd) to ask", since the rig's containers have no systemd), and 7 not applicable.
+    - No answer included the joining code.
+
+    For you: ask the same in Polaris's window on screen (Couldn't check: needs the AI provider).
 assignee: steve
 label:
 - feature
