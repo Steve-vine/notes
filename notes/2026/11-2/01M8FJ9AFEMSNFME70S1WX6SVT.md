@@ -1,7 +1,7 @@
 ---
 id: 01M8FJ9AFEMSNFME70S1WX6SVT
 created: 2026-11-27T22:33:46.222329Z
-updated: 2026-11-28T08:40:18.169938Z
+updated: 2026-11-28T18:49:43.786874Z
 type: task
 title: 'Patch level is judged by missing security fixes: a server is Behind when it''s missing a fix released more than the company''s days ago; the update-age check uses it, with last-update age as the fallback'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,20 @@ comments:
     One small difference: the task asked for the rename to be recorded in the check's activity. Built-in check names come from code rather than being stored, so the new name simply shows everywhere at once. A company that gave the check its own wording keeps it.
 
     For you to look at: on staging, the Ubuntu test server should read Behind once its held-back package's fixes are past 14 days.
+- id: 01M8HQVT3AZA6QD11BATQ47JPA
+  author: Steve Vine
+  at: 2026-11-28T18:49:43.786613Z
+  text: |-
+    Pre-UAT (28 Nov, staging, as E2E Admin A): **Failed on one point, fixed forward in COM-2247.** Otherwise Passed.
+
+    Passed:
+    - srv-rig-ubuntu's Patch level reads "Behind" with "Missing 33 security fixes; the oldest was released … (libxml2 2.9.14+dfsg-1.3ubuntu3.6). This company installs them within 14 days (7 if exploited)", and lists the fixes.
+    - srv-rig-rocky is judged by fixes too, after COM-2244.
+    - The days are set on the Server agent card (14 and 7).
+    - CHB-24 fails with "Missing 33 security fixes; 33 past the company's days, the oldest released 262 days ago".
+    - The 35-day rule is the fallback ("judged by last update because…" when fixes can't be told).
+
+    Failed: each fix's "released" date, and so the 14-day clock, is the CVE's publication date, not when the distribution shipped the fix. CVE-2026-84243 reads "released 30 Oct", but Ubuntu's fix came with USN-9065-1 on 12 Nov, so a fix installed the day it appears can already read overdue. Fixing forward as COM-2247 (sprint 131).
 assignee: steve
 label:
 - improvement

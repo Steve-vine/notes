@@ -1,7 +1,7 @@
 ---
 id: 01M8HQJDXCCGKCYJAFRCNWM14X
 created: 2026-11-28T18:44:36.396473Z
-updated: 2026-11-28T18:44:40.256117Z
+updated: 2026-11-28T18:49:44.953906Z
 type: task
 title: A Red Hat family server's missing fixes list each fix once, with every package it covers ("curl-minimal, libcurl-minimal → 7.76.1-44.el9_9.1")
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: todo
+task_status: active
 ---
 **Independent**. Found in the pre-UAT pass (28 Nov). Follows COM-2215 / COM-2217.
 
