@@ -1,7 +1,7 @@
 ---
 id: 01M8FH3GY56ZX1EJHRGMFC3Z32
 created: 2026-11-27T22:13:07.653442Z
-updated: 2026-11-28T02:15:05.432965Z
+updated: 2026-11-28T18:47:17.388198Z
 type: task
 title: 'Linux server configuration checks: built-in checks modelled on the CIS Linux benchmarks (SSH, accounts, firewall, services, SELinux/AppArmor, audit, time, kernel), sharing the cross-platform checks with Windows'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,6 +38,29 @@ comments:
 
     For you to look at:
     - One real Linux server's results (Couldn't check for me beyond the staging test servers).
+- id: 01M8HQQB4C1PRJGATC57Y68Y8V
+  author: Steve Vine
+  at: 2026-11-28T18:47:17.388007Z
+  text: |-
+    Pre-UAT (28 Nov, staging, as E2E Admin A): **Passed**, with what a container can show.
+
+    srv-rig-rocky's Configuration results:
+    - **Pass:**
+      - CHB-26/27 SSH ("No SSH server settings");
+      - CHB-28 only root has user ID 0;
+      - CHB-29 no empty passwords;
+      - CHB-30 no telnet/rsh/TFTP/FTP;
+      - CHB-17 administrators.
+    - **Fail:**
+      - CHB-31 "Neither SELinux nor AppArmor is enforcing";
+      - CHB-34 "IP forwarding is on (mark the server as a router if it routes)";
+      - CHB-24 missing fixes.
+    - **Unknown, saying why:**
+      - CHB-14 firewall, CHB-32 audit daemon and CHB-33 time sync: "No service manager (systemd) to ask";
+      - CHB-18 password length: "Linux password rules (pwquality) can't be read by the agent".
+    - **Windows-only checks:** "Doesn't apply to this platform".
+
+    The unknowns and two of the fails are the rig, not Compass: containers have no systemd, no SELinux and pod networking forwards IP. On a real server those read properly. Please look at one real Linux server's results.
 assignee: steve
 label:
 - feature

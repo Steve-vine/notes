@@ -1,17 +1,33 @@
 ---
 id: 01M8HNN08HT2V6E3KQJ3XF1H4T
 created: 2026-11-28T18:11:03.569092Z
-updated: 2026-11-28T18:11:05.575197Z
+updated: 2026-11-28T18:47:38.78551Z
 type: task
 title: 'Red Hat family servers reporting through the agent get their operating system: "Rocky Linux release 9.9 (Blue Onyx)" is read as Rocky Linux 9, so they''re judged exactly like Ubuntu'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2244
 sprint: smfrbak
+comments:
+- id: 01M8HQQZ65B979KQRSNJ1X3CX6
+  author: Steve Vine
+  at: 2026-11-28T18:47:37.925723Z
+  text: |-
+    Done: PR #2251, merged and on staging 193ce3633 (18:41).
+
+    Checked on staging:
+    - srv-rig-rocky (AST-70) now reports Rocky Linux, and its patch level is judged by fixes ("security_fixes: judged", Behind). Its missing fixes come from Rocky's own advisories (RLSA-2026:100686 curl, RLSA-2026:100679 expat, RLSA-2026:100487 vim).
+    - Asking "who is exposed to CVE-2026-11856?" names srv-rig-rocky: curl-minimal and libcurl-minimal 7.76.1-43.el9, fix 7.76.1-44.el9_9.1.
+
+    In CI: the release lines of Rocky, Alma, RHEL (including "Server release 7.9"), CentOS (Linux and Stream) and Oracle Linux name their distribution and major release. Ubuntu is unchanged.
+
+    Still to come: Rocky's Version match vulnerabilities, at the next hourly raise (19:41). I'll add a line when they appear.
+
+    Found while checking: each fix appears twice for Rocky (once per binary package). Logged as COM-2246 in sprint 131.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Independent** (naming rules; no migration or API). Found in the pre-UAT pass (28 Nov). Fix forward for COM-2205, and it blocks the Rocky half of COM-2215 and COM-2218.
 

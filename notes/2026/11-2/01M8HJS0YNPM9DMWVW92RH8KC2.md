@@ -1,17 +1,33 @@
 ---
 id: 01M8HJS0YNPM9DMWVW92RH8KC2
 created: 2026-11-28T17:20:49.621813Z
-updated: 2026-11-28T17:20:55.436074Z
+updated: 2026-11-28T18:47:31.600865Z
 type: task
 title: 'Two servers sharing a hardware identity are never merged: a second server whose identity matches a reporting server under another name waits to join, saying why'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2238
 sprint: smfrbak
+comments:
+- id: 01M8HQQN49F1CPWCGPF191P7XK
+  author: Steve Vine
+  at: 2026-11-28T18:47:27.625547Z
+  text: |-
+    Done: PR #2246, merged and on staging since 18:00 (now 193ce3633).
+
+    Checked on staging:
+    - After removing the merged entry, both test servers waited to join:
+      - srv-rig-rocky: "Not found in the directory for this company";
+      - srv-rig-ubuntu: "Shares its hardware identity with srv-rig-rocky — a cloned machine? Accept it as a server of its own, or refuse it."
+    - Accept made each its own entry (AST-69 srv-rig-ubuntu, AST-70 srv-rig-rocky), each with its own operating system, build and packages.
+
+    In CI:
+    - a second server with a matching identity under another name never joins by itself and never takes over the first;
+    - refusing the clone leaves the original reporting.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **On the chain** (joining logic; no migration expected). Found in the pre-UAT pass of sprint 130 (28 Nov). Fix forward for COM-2204 (ADR 0187 §4).
 
