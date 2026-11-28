@@ -1,17 +1,30 @@
 ---
 id: 01M8HMWQC4NT5KS3HHD9N4MWX0
 created: 2026-11-28T17:57:48.036516Z
-updated: 2026-11-28T17:57:57.225403Z
+updated: 2026-11-28T18:49:04.569329Z
 type: task
 title: 'Scripting polish from pre-UAT: wording written for SQL on Web/API and generator screens, New script opening scrolled past its heading, selected text in dark mode, and two Event log details'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2243
 sprint: s09wwd3
+comments:
+- id: 01M8HQTK3PWJS2ABWBYR6G00G6
+  author: Steve Vine
+  at: 2026-11-28T18:49:03.86195Z
+  text: |-
+    Done in PR #2253 (merged). Five of the six:
+    1. A Web/API action integration's page says Test connection "signs in from Compass's worker and makes the test request". What it holds is called a token or a key, depending on its sign-in, not a password: under "Signs in as" and under Delete. SQL Server ones are unchanged.
+    2. On a script's page, inputs read $DisplayName for PowerShell and inputs["DisplayName"] for Python. SQL keeps @DisplayName.
+    3. A SQL Server Collection integration's account form asks when the password expires and for a login that can only read. Its "Serves several companies" note no longer talks about repositories.
+    5. The script editor's selection is a stronger mix of the primary colour, so selected text reads in dark mode.
+    6. In the Event log, a script run's entry links to that run on the script's Runs tab, and a retry's Info entry names whoever pressed Retry.
+
+    **4 (New script opening scrolled): not changed.** It isn't caused by the script editor. Compass's scroll restoration puts back a saved scroll position for up to two seconds after a page opens. On a full page load in a tab that already has one saved, it put back the position from an earlier page. A link opened in a new tab (such as Polaris's draft link from Copilot) starts with nothing saved and opens at the top. It shows in the test browser because every page there is opened as a full load in the same tab.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **Small defects from the sprint 132 pre-UAT pass.** Independent: no migration, no API change.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8FJA3MV94HTXS43SVKN91J0
 created: 2026-11-27T22:34:11.995764Z
-updated: 2026-11-28T09:01:11.44802Z
+updated: 2026-11-28T18:48:54.801499Z
 type: task
 title: 'Polaris knows which servers are missing which fixes: "which servers are exposed to CVE-2026-1234?", "what''s SRV01 missing?", "which exploited CVEs are we missing fixes for?"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,18 @@ comments:
     The Inventory area is at 91 of its 128 tools.
 
     For you to look at: I'll ask Polaris these four questions on staging, as a test account, about the held-back package, during the pre-UAT pass.
+- id: 01M8HQTA8H0HGRANGWQPFZ5JHA
+  author: Steve Vine
+  at: 2026-11-28T18:48:54.801301Z
+  text: |-
+    Pre-UAT (28 Nov, staging): **Passed**. Asked through the Compass-staging connector, which acts as your account, not a test account.
+
+    - **"Which servers are exposed to CVE-2026-11856?"** Exact: srv-rig-rocky (AST-70), with curl-minimal and libcurl-minimal 7.76.1-43.el9 and fix 7.76.1-44.el9_9.1. Nothing under possible, can't-tell or not affected.
+    - **"What's srv-rig-rocky missing?"** Its patch level with every missing fix: CVE, severity, package, installed and fixed version, advisory and date.
+    - **"What fixes are we missing?"** Across the company, most urgent first (critical, then high, medium and low), each with when it was released, days available and the servers lacking it.
+    - **"Is CVE-2026-84243 a problem for us?"** It matches "Everything we run" on srv-rig-ubuntu: glibc fixed in 2.39-0ubuntu8.12, raised as VUL-48 automatically.
+
+    For you: ask the same in Polaris's window on screen (Couldn't check: needs the AI provider). Each missing fix's date has an issue, logged on COM-2217.
 assignee: steve
 label:
 - feature
