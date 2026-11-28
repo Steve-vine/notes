@@ -1,7 +1,7 @@
 ---
 id: 01M8FJ6FP65A48HF2SCP8MPF4K
 created: 2026-11-27T22:32:13.254289Z
-updated: 2026-11-28T03:16:08.591538Z
+updated: 2026-11-28T18:48:01.19629Z
 type: task
 title: 'ADR 0188: known vulnerabilities from discovered software — exact matches (Windows builds, Linux distribution packages) raise and close vulnerabilities by themselves; other software stays "possibly affects us"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,16 @@ comments:
     3. OSV.dev is the Linux source.
     4. A Windows server with no full build is never an exact match.
     5. Security fixes are due within 14 days of release (7 for known-exploited); the 35-day rule becomes the fallback.
+- id: 01M8HQRNXCMHA983Q3G6GGAGP8
+  author: Steve Vine
+  at: 2026-11-28T18:48:01.195998Z
+  text: |-
+    Pre-UAT (28 Nov, staging 193ce3633): **Passed**. ADR 0188 is on main as Proposed, and staging does what it says:
+    - exact matches (Linux distribution packages on both test servers) raise and close vulnerabilities by themselves, source Version match;
+    - everything else stays "Possibly affects us" for a person to confirm;
+    - a server's patch level is judged by the fixes it's missing.
+
+    Your calls in it are open for you to overturn: raising automatically by default, the minimum severity, 14/7 days, OSV.dev as the distribution source, and Windows by build.
 assignee: steve
 label:
 - brief

@@ -1,7 +1,7 @@
 ---
 id: 01M8FJ7ATFYZVSZW01YS927GWC
 created: 2026-11-27T22:32:41.039196Z
-updated: 2026-11-28T07:20:54.98199Z
+updated: 2026-11-28T18:48:07.897769Z
 type: task
 title: 'Windows exact matching: each Windows server''s full build is compared with Microsoft''s fixed build for every security update, so a server lists exactly which fixes it''s missing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,13 @@ comments:
     The match status still reads "Possibly affects us"; COM-2216 confirms exact matches by themselves.
 
     For you to look at (Couldn't check for me, no Windows server on staging): a real Windows server's Patch level and missing fixes.
+- id: 01M8HQRWESFE40XT121B18QWWG
+  author: Steve Vine
+  at: 2026-11-28T18:48:07.89757Z
+  text: |-
+    Pre-UAT (28 Nov, staging): **Couldn't check**. There's no Windows server on staging to compare its build (10.0.20348.UBR) with Microsoft's fixed build. The Microsoft source is reading normally, and CI covers it: an older revision is missing the fix, the fixed or a later revision isn't, a different release (2019 against 2022) never matches, and a missing revision reads "can't tell".
+
+    For you: once a Windows server reports, its Patch level should list the Patch Tuesday CVEs its revision lacks, each with its KB, and Version match vulnerabilities should be raised for them.
 assignee: steve
 label:
 - feature

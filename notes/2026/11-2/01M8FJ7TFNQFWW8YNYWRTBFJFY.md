@@ -1,7 +1,7 @@
 ---
 id: 01M8FJ7TFNQFWW8YNYWRTBFJFY
 created: 2026-11-27T22:32:57.077322Z
-updated: 2026-11-28T07:51:39.787056Z
+updated: 2026-11-28T18:48:12.0002Z
 type: task
 title: 'A new Security Feed source, Linux distributions (OSV.dev): Ubuntu, Debian, Red Hat, Rocky and Alma security data, with each distribution''s fixed package versions and Debian/RPM version rules'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,18 @@ comments:
     Left out: Ubuntu Pro streams, Red Hat's extended-support streams, and Red Hat's bug-fix and enhancement advisories. Only RHSA security advisories are read.
 
     For you to look at: on staging, once the test servers report, an OpenSSL CVE's item should show Ubuntu 24.04 and Rocky 9 fixes. I'll check this in the pre-UAT pass. The task said Ubuntu 22.04, but the staging test servers run Ubuntu 24.04.
+- id: 01M8HQS0F0SJ3080TV6W7W3PAJ
+  author: Steve Vine
+  at: 2026-11-28T18:48:11.99999Z
+  text: |-
+    Pre-UAT (28 Nov, staging, as E2E Admin A): **Passed**.
+
+    - Security Feed ▸ Sources shows "Linux distributions (OSV.dev)": switched on, last read 18:43 with no error.
+    - Read now finished in under a minute: it looks up only the distributions and packages the company's servers run.
+    - Items carry each distribution's own records: UBUNTU-CVE-2026-84243 and USN-9065-1 for Ubuntu 24.04, and RLSA-2026:100686 for Rocky Linux 9. Each item's Linux distributions panel shows distribution, package, fixed version, advisory and the distribution's own rating ("Ubuntu: Medium · overall: High").
+    - Version rules hold up on real data: 2.9.14+dfsg-1.3ubuntu3 sorts below 1.3ubuntu3.4, and 0:7.76.1-44.el9_9.1 is above 7.76.1-43.el9.
+
+    Not checked: Debian, RHEL and Alma, since staging has no such servers. CI covers their version rules.
 assignee: steve
 label:
 - feature

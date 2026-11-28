@@ -1,7 +1,7 @@
 ---
 id: 01M8FJ6WWYRSH35JCPA2QYF6H3
 created: 2026-11-27T22:32:26.782728Z
-updated: 2026-11-28T06:56:50.313264Z
+updated: 2026-11-28T18:48:04.653639Z
 type: task
 title: 'The Security Feed checks each server''s own version: "Everything we run" compares the exact version discovered on every server, and a match names each server with its version'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,18 @@ comments:
     Matches are still "possibly affects us" until a person confirms them.
 
     For you to look at: on staging, a feed item for software the test servers report at two versions, once they're running.
+- id: 01M8HQRS9D9XNZFF8REHQ8M9EB
+  author: Steve Vine
+  at: 2026-11-28T18:48:04.653392Z
+  text: |-
+    Pre-UAT (28 Nov, staging, as E2E Admin A): **Passed**.
+
+    - The feed item CVE-2026-84243 (glibc) matches the E2E Test Company's "Everything we run" list. It reads "Affects us: exact match — a server's build is missing the fix". Under Systems it names "AST-69 srv-rig-ubuntu — glibc 2.39-0ubuntu8.9 (affected; fixed in 2.39-0ubuntu8.12)": the server's own installed version, not one version for the product.
+    - With libxml2 upgraded on one server, the libxml2 items moved to fixed for that server alone, and back when it was held back again.
+
+    Screenshot: ~/compass-uat/131/COM-2212/.
+
+    Couldn't check: two servers with different versions of one Windows program, since staging has no Windows servers. CI covers it.
 assignee: steve
 label:
 - feature
