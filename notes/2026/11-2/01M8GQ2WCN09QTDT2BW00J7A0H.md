@@ -1,7 +1,7 @@
 ---
 id: 01M8GQ2WCN09QTDT2BW00J7A0H
 created: 2026-11-28T09:16:52.501109Z
-updated: 2026-11-28T14:03:38.615645Z
+updated: 2026-11-28T19:29:49.995089Z
 type: task
 title: 'A sealed-off runner for PowerShell and Python generators: one container per run, no network, no credentials, only the run''s input values in'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,10 @@ comments:
     In the chart it's scriptRunner.enabled: off by default, on in staging. Production needs its network plugin to enforce network policy before it's switched on (on EKS, the VPC CNI's network policy agent). CI builds, promotes and releases the new image with the others. The first release that carries it creates the GHCR package as private, so it needs the same one-off "make public" flip the converter needed.
     Before the staging deploy I'll apply an updated CI deployer role, so the deploy can create the runner's Role and RoleBinding.
     What I checked: in the built image with no network and a read-only disk, PowerShell turned inputs (including a list) into values, Python couldn't connect anywhere and saw no secrets, and a thrown error came back with its message. The rest of Done-when (a test script on staging) I'll check in pre-UAT.
+- id: 01M8HT57XBPJRAWHNN1MQTBR9E
+  author: Steve Vine
+  at: 2026-11-28T19:29:49.994881Z
+  text: 'Pre-UAT on staging (E2E Test Company, as E2E Admin B): **Failed, now fixed forward.** A probe script read its input and handed back values. It found no secret: no service-account token, and only Kubernetes'' standard address variables and the image''s public GPG key ID in its environment. Name lookups failed. It was stopped at its 15-second time limit. **But acting the moment it started, it reached the cluster API, 1.1.1.1 and the cluster DNS by IP**; after a 10-second wait everything was refused. The cluster applies the network rule a moment after a pod starts. Raised as COM-2239, fixed in #2247 (a script runs only once its pod is confirmed sealed), and re-checked on staging: the same immediate probe is now refused everywhere, and the whole Try takes 3 s. Outputs: ~/compass-uat/132/COM-2230/, COM-2239/.'
 assignee: steve
 label:
 - feature

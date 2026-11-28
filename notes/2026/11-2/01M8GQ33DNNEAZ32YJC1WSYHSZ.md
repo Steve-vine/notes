@@ -1,7 +1,7 @@
 ---
 id: 01M8GQ33DNNEAZ32YJC1WSYHSZ
 created: 2026-11-28T09:16:59.701926Z
-updated: 2026-11-28T14:04:18.324424Z
+updated: 2026-11-28T19:29:53.047677Z
 type: task
 title: 'PowerShell scripts: generators that run in Compass, turning inputs into values for later steps, or into a SQL command or API call Compass sends'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,10 @@ comments:
     Try it (on Preview, for Script Managers) runs the script alone, sealed off, and shows what it would send; nothing is sent. Preview shows the values a script would get. The editor highlights PowerShell.
     I also closed an older gap: sending now checks the outbound hold on the worker, for SQL scripts too. Before, only Run now's screen checked it.
     Tested against a real SQL Server and a stand-in web service: the command was built, checked and sent, and the new ID came back; a pasted value was refused with nothing inserted; nothing was sent while on hold; an API call went with the key and its output was read.
+- id: 01M8HT5AWQZQVW49PCEMWSR7SM
+  author: Steve Vine
+  at: 2026-11-28T19:29:53.047501Z
+  text: 'Pre-UAT on staging (E2E Test Company, as E2E Admin B): **Passed.** A PowerShell script turns "Grace Hopper UAT132" into grace.hopperuat132@crm.example and builds the INSERT. Try it showed the command and its parameters and sent nothing. Run now sent it to the test database and handed back CrmUserId 1004 (1003 + 1, so the tries wrote nothing). The run shows "Sent to E2E test CRM database: this command, exactly", with each parameter''s type and value. Running it again for the same name failed with SQL Server''s own reason, as an Alert. One wording slip (inputs shown as @DisplayName) is fixed under COM-2243 and now reads $DisplayName. Screenshots: ~/compass-uat/132/COM-2231/.'
 assignee: steve
 label:
 - feature

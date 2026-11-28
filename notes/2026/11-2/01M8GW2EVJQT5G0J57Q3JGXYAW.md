@@ -1,7 +1,7 @@
 ---
 id: 01M8GW2EVJQT5G0J57Q3JGXYAW
 created: 2026-11-28T10:44:01.522958Z
-updated: 2026-11-28T14:29:39.772254Z
+updated: 2026-11-28T19:30:10.795518Z
 type: task
 title: 'Scripts read a document''s named list: a List input for PowerShell and Python, and a single lookup from a list to fill any script''s input'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,15 @@ comments:
     - **Lookup** (any script, including SQL): a new source for a single input's value in a workflow's Run script mapping. Choose the document and list, the column to match, what to match it against (a trigger value or an earlier step's output), and the column to take. For example, find the row whose Department is the joiner's department and take its "CRM role". If nothing matches, the run fails, saying what it looked for.
     - Each run records the document, list and version it used, so it can be shown what a run read.
     Checked in tests against a real database: a list read in full, a lookup that found its row, one that didn't, and a list value allowed in the SQL a Python script generated.
+- id: 01M8HT5W7BVR7FFQRCDNPCVR8F
+  author: Steve Vine
+  at: 2026-11-28T19:30:10.795279Z
+  text: |-
+    Pre-UAT on staging (E2E Test Company): **Passed, apart from a matching row with a real person.**
+    - A Python script with a List input read the "Approved Standard Changes" list in full from its published document: 10 rows, columns Ref, Change, Requester, Approved by, Date. The run records the document, the list, version 3 and the row count.
+    - A lookup in a Run script step, matching the joiner's display name against the list's Requester column, failed with the reason "Requester 'Compass Test' isn't in the list Approved Standard Changes, Approved Standard Changes v3".
+    - **Couldn't check:** a lookup that finds its row. No past joiner's values appear in any published list on staging. Steve: a list with a department column and a joiner from that department would show it.
+    I only read the document; nothing in Content was changed. Outputs: ~/compass-uat/132/COM-2236/.
 assignee: steve
 label:
 - feature

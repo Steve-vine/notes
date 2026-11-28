@@ -1,7 +1,7 @@
 ---
 id: 01M8GW9EJYEEZ39RMPQND4QEDW
 created: 2026-11-28T10:47:50.622895Z
-updated: 2026-11-28T14:46:37.402152Z
+updated: 2026-11-28T19:30:15.510512Z
 type: task
 title: 'Polaris helps with scripting: knows it exists, reads action integrations, drafts scripts and script workflows for a person to save, previews; never publishes or runs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,18 @@ comments:
     - Tests an access workflow against someone a past request was for. Nothing runs.
     What it refuses: publishing, Run now, Retry, marking a run dealt with, carrying on without a held before-script, enabling a workflow, and adding or changing an action integration. Compass itself refuses each of these when the request comes through Polaris, so it can't be talked round. Polaris says who does it, on which page.
     Checked in a test through Polaris: the list, a draft (and a refused one), opening and saving the draft, the preview, the Event log, and every refusal.
+- id: 01M8HT60TPD10GYX1FBW9KXXTF
+  author: Steve Vine
+  at: 2026-11-28T19:30:15.510233Z
+  text: |-
+    Pre-UAT on staging (through Polaris's tools as E2E Admin B, E2E Test Company): **Failed, now fixed forward; the conversation itself couldn't be checked.**
+    - Polaris listed the action integrations, with no credential in the answer.
+    - It drafted a SQL script from a description and refused one using an undeclared @Nobody. Its link opened New script filled in, with the "Drafted by Polaris" note; Admin B saved and published it.
+    - It listed what After a joiner hands on and what an earlier step outputs.
+    - It explained a failed run: why, SQL Server's words, what was sent, and the dealt-with note.
+    - It read this week's alerts from the Event log.
+    Defects: a drafted workflow named its script in a way Compass didn't match, and the test answer showed labels instead of the person's values. Raised as COM-2242 and fixed in #2250. Re-checked on staging: a workflow naming the script in lower case resolved to it, and the test showed "Would run Set CRM display name (Polaris draft, UAT 132) (version 1) with SignInName=Compass.Test@…, DisplayName=Compass Test".
+    **Couldn't check:** Polaris refusing to publish, run or retry in a conversation, which needs Polaris's AI provider. Compass's own refusal of those through Polaris is covered by tests. Steve: ask Polaris in the app to publish or run a script.
 assignee: steve
 label:
 - feature

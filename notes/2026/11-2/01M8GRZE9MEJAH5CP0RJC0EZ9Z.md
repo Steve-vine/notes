@@ -1,7 +1,7 @@
 ---
 id: 01M8GRZE9MEJAH5CP0RJC0EZ9Z
 created: 2026-11-28T09:49:56.916459Z
-updated: 2026-11-28T14:25:52.030061Z
+updated: 2026-11-28T19:30:06.945802Z
 type: task
 title: 'Scripts and workflows write to the Event log: runs succeeded or failed, retried or dealt with, scripts published or retired, workflows enabled or disabled'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,21 @@ comments:
       - enabled or disabled, by whom (Info).
     - Action integrations: Test connection failed, or switched off (Warning).
     An event is written only once its work is saved, and writing one never fails the work. Checked by the existing script-run and workflow-run tests, which now also check the Event log, and that no hidden value ever appears in it.
+- id: 01M8HT5RF195BF54QZ8HHVDD5R
+  author: Steve Vine
+  at: 2026-11-28T19:30:06.945586Z
+  text: |-
+    Pre-UAT on staging (E2E Test Company): **Passed for scripts and workflow switches; workflow runs couldn't be checked.** The Event log recorded each of these with the right type and detail:
+    - Run now: Info, with its outputs.
+    - A failed run: Alert, with the reason.
+    - A retry: an Alert for its failure, plus an Info for the retry.
+    - Marked as dealt with: Info, with the note.
+    - Published, with its note: Info.
+    - An action integration switched off: Warning.
+    - WFL-15 enabled and disabled: Info, naming the person.
+
+    Two details went to COM-2243 and are fixed on staging: run entries now link to the run, and the retry line names the person rather than "Compass".
+    **Couldn't check:** a workflow run being met, failing, or holding a person, which needs a real joiner in E2E Test Company.
 assignee: steve
 label:
 - feature

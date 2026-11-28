@@ -1,7 +1,7 @@
 ---
 id: 01M8GRZ7GJ21N0GEESWV09P8NG
 created: 2026-11-28T09:49:49.970815Z
-updated: 2026-11-28T14:23:41.81703Z
+updated: 2026-11-28T19:30:03.145459Z
 type: task
 title: 'The Event log: a record of what happens in Compass (time, type Info/Warning/Alert, entity, detail), kept in OpenTelemetry JSON so it can be sent to Datadog later'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,10 @@ comments:
     Nothing can change or delete an event, Admin included. An event is written only once the work behind it is saved, and writing one never fails that work.
     Who can read it: whoever can see the Activity log. Compass doesn't limit people to particular companies, so they see every company's events, as with the Activity log.
     Polaris reads it with COM-2237.
+- id: 01M8HT5MR9BYSV96FS1JBWHW2A
+  author: Steve Vine
+  at: 2026-11-28T19:30:03.145263Z
+  text: 'Pre-UAT on staging (E2E Test Company, as E2E Admin B): **Passed.** Admin ▸ Event log lists events from scripts and workflows, newest first, with type pills, links to what each is about, the detail and who caused it. Filtering by Alert showed only the failed run. Opening it shows the OpenTelemetry record (ALERT, 21, script.run.failed, service.name compass, deployment.environment staging). Export downloaded application/x-ndjson with the same fields. There is no way to change or delete an event: PUT, PATCH and DELETE all return 404. The first load of the page took a few seconds. Screenshots and export: ~/compass-uat/132/COM-2234/.'
 assignee: steve
 label:
 - feature

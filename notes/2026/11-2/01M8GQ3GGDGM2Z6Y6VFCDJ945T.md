@@ -1,7 +1,7 @@
 ---
 id: 01M8GQ3GGDGM2Z6Y6VFCDJ945T
 created: 2026-11-28T09:17:13.101638Z
-updated: 2026-11-28T14:27:40.419986Z
+updated: 2026-11-28T19:30:00.196176Z
 type: task
 title: 'Workflow action Log Event: free text with values picked from the workflow, and a type the person chooses (Info, Warning, Alert), written to the Event log'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,12 @@ comments:
   author: Steve Vine
   at: 2026-11-28T14:27:40.419789Z
   text: 'Correction to my comment above: the entry is about the person and their request for an access workflow, or the piece of evidence for an evidence workflow, as the task asks. The workflow and its run are recorded as what caused it.'
+- id: 01M8HT5HW4CMGJW4FGSH9TGGAD
+  author: Steve Vine
+  at: 2026-11-28T19:30:00.195956Z
+  text: |-
+    Pre-UAT on staging (E2E Test Company): **Failed, now fixed forward.** A Log Event step's type was lost on save ("Choose the event's type…"), so no workflow with Log Event could be enabled. Raised as COM-2241 and fixed in #2249. Re-checked on staging: an After a joiner workflow (Run script, then Log Event Alert inserting the script's output, the display name and the request), tested against a past person, says "Would log an Alert event: CRM account (not known) updated for Compass Test (ACR-72)" and writes nothing. It saved as WFL-15 with the type kept, enabled, and I disabled it again. No Action or notification was raised.
+    **Couldn't check:** the entry written by a real joiner. That needs a joiner request in E2E Test Company; Steve, enable WFL-15 for one if you want to see it.
 assignee: steve
 label:
 - feature
