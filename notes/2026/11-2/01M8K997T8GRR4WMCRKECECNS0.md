@@ -1,7 +1,7 @@
 ---
 id: 01M8K997T8GRR4WMCRKECECNS0
 created: 2026-11-29T09:13:24.040135Z
-updated: 2026-11-29T09:25:10.94401Z
+updated: 2026-11-29T09:53:46.127488Z
 type: task
 title: Scripts reach Windows servers (PowerShell remoting) and Linux servers (SSH) through checked commands; evidence stays with the Server Agent
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,11 +20,21 @@ comments:
     - Linux is key-only, with the server's identity confirmed once. A changed identity is refused until someone confirms it again.
     - There are no password prompts: sudo has to be allowed without a password.
     My calls for you to overturn are in its "Calls" section. Next step: you accept it, then I break the build into tasks (Windows first, then Linux).
+- id: 01M8KBK47VPSBCFYT9MAVXJKG6
+  author: Steve Vine
+  at: 2026-11-29T09:53:45.211485Z
+  text: |-
+    ADR 0190 written (#2259) and accepted by Steve on 29 Nov 2026 (#2260, marked Accepted (2026-11-29)), which is this task's Done when. The build is broken into five tasks in this sprint:
+    - COM-2264: staging test servers (Windows remoting, Linux SSH).
+    - COM-2265: Server ▸ Windows server integration.
+    - COM-2266: scripts send checked commands to Windows.
+    - COM-2267: Server ▸ Linux server (SSH) integration, with its identity confirmed once.
+    - COM-2268: scripts send checked commands to Linux.
 assignee: steve
 label:
 - feature
 priority: low
-task_status: todo
+task_status: review
 ---
 **On the chain** (new kinds of action integration; a migration and API changes are likely). An ADR is written first, from the decisions below.
 
