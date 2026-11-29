@@ -1,7 +1,7 @@
 ---
 id: 01M8M4N5AZBSAHS1YG85BQP58J
 created: 2026-11-29T17:11:46.271195Z
-updated: 2026-11-29T19:20:14.538566Z
+updated: 2026-11-29T21:19:06.003796Z
 type: task
 title: The Compass menu opens in the centre of the screen, and each group's pages are fixed-size tiles three across (icon, name, description, pin) with no group title over them; the tile layout becomes the pattern for choosing from a list
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,25 @@ comments:
     The tile is now a shared piece (the kit's PickerTile/PickerGrid), and the IA brief has a new "Choosing from a list" convention. ADR 0152 is amended for §2, §3 and §5.
 
     Differs from the task: nothing.
+- id: 01M8MJT18KN4V8CAB5KQQDWH7G
+  author: Steve Vine
+  at: 2026-11-29T21:19:06.003646Z
+  text: |-
+    Pre-UAT: Passed (staging cca5f016d, E2E Admin A, E2E Test Company, 29 Nov). The Browser smoke line waits on COM-2293, the smoke's own walk.
+
+    Steps and what I saw:
+    1. Pressed M on the Dashboard. The menu opened in the middle of the screen, 1,010px wide.
+    2. The pinned row held 8 tiles numbered 1–8, and "Vulnerabilities" fits on its tile.
+    3. Playbook shows 5 identical 251×128 tiles (three, then two) with no heading over them.
+    4. The menu's height stayed at 581px moving between groups.
+    5. No description is cut off in any of the 10 groups.
+    6. Arrow keys: Find a page ↓ to Playbook, → Frameworks, ↓ Content, → Decisions.
+    7. Pinned Domains and Controls from their tiles. That made 10 pins: 1–8 on the first row, and the two new ones on a second row with no numbers.
+    8. Pressed 8 and Inventory opened.
+    9. Unpinned Domains and Controls again, so Admin A's pins are as they were.
+    10. At 390px wide the menu fills the screen: pinned tiles three across numbered 1–3, groups above, page tiles one across.
+
+    Screenshots: ~/compass-uat/sprint-135/COM-2286/
 assignee: steve
 label:
 - improvement

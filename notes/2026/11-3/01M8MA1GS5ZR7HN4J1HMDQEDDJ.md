@@ -1,7 +1,7 @@
 ---
 id: 01M8MA1GS5ZR7HN4J1HMDQEDDJ
 created: 2026-11-29T18:45:54.085065Z
-updated: 2026-11-29T19:20:18.093525Z
+updated: 2026-11-29T21:19:09.35242Z
 type: task
 title: 'A workflow box with a problem still shows when it''s selected: the red problem mark becomes a ring just outside the box''s own border, which keeps turning blue when selected (and green on a test''s path)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,17 @@ comments:
     What people now see: a box's own border shows selected (blue) or on a test's path (green), as for any box. A problem is a 2px red ring just outside that border, with a small gap and rounded corners to match. A selected box with a problem reads as blue inside red. The ring is drawn around the box rather than on it, so a box a test faded as "not reached" keeps its ring at full strength. The warning icon and the line saying what's missing are unchanged.
 
     Differs from the task: nothing.
+- id: 01M8MJT4H8T35M4TVV33SRSXN9
+  author: Steve Vine
+  at: 2026-11-29T21:19:09.352195Z
+  text: |-
+    Pre-UAT: Passed (staging cca5f016d, E2E Admin A, E2E Test Company, 29 Nov).
+
+    Steps and what I saw: WFL-4 ("has problems") shows its condition with a red ring just outside its border, the warning icon and "Say what the items must meet". Clicking the condition gave it a blue border inside the red ring, and its settings opened over the right of the canvas. On a new unsaved workflow, two incomplete boxes (trigger and condition) each had their ring, and the selected one also had its blue border.
+
+    Not checked: the test-path green inside the ring, and dark mode. Both are covered by the component tests.
+
+    Screenshots: ~/compass-uat/sprint-135/COM-2291/
 assignee: steve
 label:
 - bug
