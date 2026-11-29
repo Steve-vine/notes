@@ -1,17 +1,42 @@
 ---
 id: 01M8K6PWF8YP62M5Y3QCC9HG5J
 created: 2026-11-29T08:28:25.448478Z
-updated: 2026-11-29T17:13:49.53667Z
+updated: 2026-11-29T17:52:14.089659Z
 type: task
 title: 'Cloud Linux servers are judged exactly, like agent servers: each package against its own distribution''s fix, from what AWS and Azure report'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2250
 sprint: srsrrbg
+comments:
+- id: 01M8M6Z4FC3ESP06XW3XPM442S
+  author: Steve Vine
+  at: 2026-11-29T17:52:10.219767Z
+  text: |-
+    Built: PR #2289, merged to main (goes to staging with the sprint's deploy).
+
+    What people now see
+    - A Linux server whose cloud lists its packages (AWS Systems Manager Inventory, Azure Change Tracking) is judged exactly like one reporting through the agent: its missing security fixes and "No fix available yet" on its Patch level card (judged by fixes, 14/7 days), Version match vulnerabilities raised and closed, "Affects us: exact match" on the feed item naming the server and its package version, and Polaris's "who is exposed" and "what's missing". A company needs no server agent for any of this.
+    - Ubuntu and Debian: the cloud lists packages by their own name (libssl3) where the advisory names the package they're built from (openssl). Each advisory's own list of the packages it ships, with their fixed versions, now matches them. Advisories Compass had already read are read once more to pick this up, a run's worth at a time, so cloud servers fill in over the first few hours after the deploy.
+    - Rocky, Red Hat and Alma: where the cloud gives a package's epoch (Systems Manager does), it is compared first, as for agent servers.
+    - A cloud server whose list doesn't say which release it runs reads "Can't tell exactly: the cloud's software list doesn't say which release it runs" on its Patch level card, and keeps the possible route.
+    - A server reporting through both the agent and its cloud is judged once, from the agent; the cloud's list never replaces the agent's answers.
+
+    What I found about the clouds (the task's open question)
+    - Systems Manager gives each package's name, full version, release, epoch and architecture: enough.
+    - Change Tracking gives each package's name and version only, no epoch. Rather than read such a package as older than every fix that carries an epoch (which would raise false vulnerabilities), Compass compares it without the fix's epoch. A distribution doesn't change a package's epoch within a release, so this is safe in practice. Change Tracking servers are judged, not "can't tell".
+    - On staging, the AWS servers' lists look exactly as expected (Ubuntu 24.04 with full package versions). The Amazon Linux 2023 servers stay as they are: Amazon Linux isn't one of the five distributions Compass judges.
+
+    Differences from the task
+    - "Doesn't give a package's full version" can't be detected reliably (a short version is valid for some packages), so it isn't a separate message; only an unknown release is.
+    - Google Cloud (VM Manager) isn't covered: the task named AWS and Azure.
+
+    What Steve should look at
+    - After the deploy and a discovery read of the E2E company's AWS account, an Ubuntu 24.04 server's asset (e.g. bstr-staging) should show a Patch level card judged by fixes, with any missing ones listed by package. It may take a couple of hours for the Linux distributions source to re-read its advisories. No Azure Linux machine is on staging, so Change Tracking is proven in CI only.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **On the chain** (expected: package details kept from cloud reads). Follows ADR 0188 §4. Deferred from COM-2215.
 
