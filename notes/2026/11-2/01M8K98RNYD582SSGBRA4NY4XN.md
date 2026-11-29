@@ -1,17 +1,29 @@
 ---
 id: 01M8K98RNYD582SSGBRA4NY4XN
 created: 2026-11-29T09:13:08.542243Z
-updated: 2026-11-29T13:00:44.034902Z
+updated: 2026-11-29T13:21:52.850302Z
 type: task
 title: The browser used for pre-UAT can watch a script run without losing its connection
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2259
 sprint: stm49ky
+comments:
+- id: 01M8KQG68S7ZPBM85C3NSPEG0B
+  author: Steve Vine
+  at: 2026-11-29T13:21:51.897008Z
+  text: |-
+    Built and merged: PR #2270 (main 497b185df). Test tooling only.
+
+    What changes: the browser Claude drives for pre-UAT now runs in a container on g5 with a network of its own (the official Playwright MCP image at the same version as before, mcr.microsoft.com/playwright/mcp:v0.0.83), started by scripts/e2e/browser-mcp.sh. A new Pod on the host adds a network interface that never reaches the container, so Chromium no longer drops in-flight requests (ERR_NETWORK_CHANGED). Everything else is the same: headless Chromium, in-memory profile, only the three staging sites, passwords typed by name, screenshots under ~/compass-uat/browser. The staging names point at g5's ingress inside it, as /etc/hosts does on the host. .mcp.json starts it from the repo root (any worktree); scripts/e2e/README.md says how.
+
+    Checked on g5: the server starts, staging's login page loads, another site is blocked; and 25 of 25 page loads passed while three loops kept starting containers on the host (each adds a network interface, as a Pod does).
+
+    Still to see: the Done-when itself (Try it on a Python script answering on screen, a run page moving Running → Succeeded on its own) in this sprint's pre-UAT, from a session started after this change (a running session keeps its old browser).
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (test tooling only).
 
