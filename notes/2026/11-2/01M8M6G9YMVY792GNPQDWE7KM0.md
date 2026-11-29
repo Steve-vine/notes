@@ -1,7 +1,7 @@
 ---
 id: 01M8M6G9YMVY792GNPQDWE7KM0
 created: 2026-11-29T17:44:04.308222Z
-updated: 2026-11-29T18:43:04.672795Z
+updated: 2026-11-29T19:20:18.994982Z
 type: task
 title: 'A workflow''s page header is one line shorter: a version pill (V2) after the name, Canvas/Sentences and Ask Polaris up beside Save, Test and Enable, an Edit details button instead of the Name box, New workflow asks for the name first, and the Workflows list shows each one''s description in place of Starts when'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (screen only: the API already saves a name and description with each version, and the Workflows list already receives each one's description). Steve asked for it on 29 Nov. Uses COM-2286's shared tile for New workflow's starting points (moved here from COM-2287). Build before COM-2287 (the block picker and full-window canvas), which works in the same builder file.
 

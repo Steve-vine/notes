@@ -1,17 +1,29 @@
 ---
 id: 01M8M4N5AZBSAHS1YG85BQP58J
 created: 2026-11-29T17:11:46.271195Z
-updated: 2026-11-29T19:05:17.333397Z
+updated: 2026-11-29T19:20:14.538566Z
 type: task
 title: The Compass menu opens in the centre of the screen, and each group's pages are fixed-size tiles three across (icon, name, description, pin) with no group title over them; the tile layout becomes the pattern for choosing from a list
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2286
 sprint: sx39tkg
+comments:
+- id: 01M8MC0BZ58HW7P8HYJT1CGEJQ
+  author: Steve Vine
+  at: 2026-11-29T19:20:13.54157Z
+  text: |-
+    Built: PR #2294, merged to main (ad11d264f). It goes to staging with the sprint's deploy.
+
+    What people now see: the menu (Compass button or M) opens in the middle of the screen, about 1,010px wide. A group's pages are tiles of one size, three across: icon, name, the whole description, and the pin at the top right. The current page is tinted, and there's no group heading over the tiles. The menu keeps one height across groups. The pinned row holds eight tiles, and every one on the first row is numbered and answers 1–8. On a narrow screen the pinned row is three across and numbered 1–3, with page tiles two across (one on a phone).
+
+    The tile is now a shared piece (the kit's PickerTile/PickerGrid), and the IA brief has a new "Choosing from a list" convention. ADR 0152 is amended for §2, §3 and §5.
+
+    Differs from the task: nothing.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only: no migration, no API change). Steve asked for it on 29 Nov as the first task of "UI - Consistency and Improvements". Amends ADR 0152 (the floating menu, COM-1744). The first screen to follow the pattern is the workflow builder (COM-2287).
 

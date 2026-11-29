@@ -1,17 +1,27 @@
 ---
 id: 01M8MA1GS5ZR7HN4J1HMDQEDDJ
 created: 2026-11-29T18:45:54.085065Z
-updated: 2026-11-29T19:05:18.331171Z
+updated: 2026-11-29T19:20:18.093525Z
 type: task
 title: 'A workflow box with a problem still shows when it''s selected: the red problem mark becomes a ring just outside the box''s own border, which keeps turning blue when selected (and green on a test''s path)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2291
 sprint: sx39tkg
+comments:
+- id: 01M8MC0FAXFZ0VBDKY8774FJFC
+  author: Steve Vine
+  at: 2026-11-29T19:20:16.989055Z
+  text: |-
+    Built: PR #2295, merged to main (827040039). It goes to staging with the sprint's deploy.
+
+    What people now see: a box's own border shows selected (blue) or on a test's path (green), as for any box. A problem is a 2px red ring just outside that border, with a small gap and rounded corners to match. A selected box with a problem reads as blue inside red. The ring is drawn around the box rather than on it, so a box a test faded as "not reached" keeps its ring at full strength. The warning icon and the line saying what's missing are unchanged.
+
+    Differs from the task: nothing.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only, one component). Steve found it on 29 Nov. It can go in any order with COM-2287, which touches the same canvas file; the change here is small.
 
