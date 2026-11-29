@@ -1,7 +1,7 @@
 ---
 id: 01M8MJGGZ047A07Q6K1FGR1WQ6
 created: 2026-11-29T21:13:54.400879Z
-updated: 2026-11-29T21:13:59.347154Z
+updated: 2026-11-29T21:52:00.24018Z
 type: task
 title: Excluding a server closes its Misconfiguration vulnerability without saying the agent confirmed a fix
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: todo
+task_status: active
 ---
 **Independent** (the vulnerability's timeline wording). Fix forward for COM-2280. Found in the pre-UAT pass on 29 Nov.
 
