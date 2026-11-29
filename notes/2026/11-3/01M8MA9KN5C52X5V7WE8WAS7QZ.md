@@ -1,12 +1,14 @@
 ---
 id: 01M8MA9KN5C52X5V7WE8WAS7QZ
 created: 2026-11-29T18:50:19.173337Z
-updated: 2026-11-29T18:50:25.417606Z
+updated: 2026-11-29T18:50:29.086778Z
 type: task
 title: 'Choose where a new block joins: selecting a box also highlights one of its connection points (Yes or Otherwise), clicking the other moves it, and the next block added joins the highlighted one'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2292
 sprint: sx39tkg
+blocked_by:
+- 01M8M4NNYGH94ZX2VM4YNDBVMQ
 assignee: steve
 label:
 - improvement
