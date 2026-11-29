@@ -1,7 +1,7 @@
 ---
 id: 01M8KZCMTCAK4SWPYFMXA3C3YQ
 created: 2026-11-29T15:39:44.332285Z
-updated: 2026-11-29T15:39:49.555942Z
+updated: 2026-11-29T16:27:54.551657Z
 type: task
 title: 'A technology asset''s Details tab shows what its server reports through the agent: operating system and build, processor, cores, memory, make, model, serial number, last started and last read, with "Use the server''s" where the asset''s own record is empty or differs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent**, unless the asset's API needs the reported facts added, in which case it joins the end of the chain. Steve raised it on 29 Nov. Follows COM-2205. Goes with COM-2271 (a sensible proposal when the asset is made) and COM-2275 ("Seen by").
 
