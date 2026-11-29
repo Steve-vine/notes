@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-11-28T18:49:35.601761Z
+updated: 2026-11-29T08:26:56.242982Z
 type: project
 title: Compass
 identifier: COM
@@ -1109,6 +1109,9 @@ sprints:
 - id: s09wwd3
   title: Scripting - Phase 2
   description: Integrations come as Web/API or Server for Collection and Action; PowerShell and Python run in Compass to build API calls and SQL; an Event log, and a Log Event workflow action.
+- id: srsrrbg
+  title: Server Agent - Phase 2
+  description: 'Follows sprints 130 (Server Agent, ADR 0187) and 131 (Software matching, ADR 0188), both accepted 29 Nov. SQL Server and Exchange matched exactly by their own update line; cloud Linux servers judged exactly like agent servers; Linux disk encryption; and custom agent checks (design under discussion with Steve). The Windows test server on staging is parked: Steve is adding a real one.'
 assignee: steve
 priority: medium
 project_status: active
