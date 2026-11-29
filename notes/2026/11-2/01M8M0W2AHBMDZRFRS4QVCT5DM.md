@@ -1,17 +1,40 @@
 ---
 id: 01M8M0W2AHBMDZRFRS4QVCT5DM
 created: 2026-11-29T16:05:38.257852Z
-updated: 2026-11-29T17:50:30.874726Z
+updated: 2026-11-29T18:16:20.995168Z
 type: task
 title: 'A failing configuration check raises a Misconfiguration vulnerability per server ("mpwxautomate: TLS 1.0 and 1.1 are on"), closed when the next read passes; the gap on the control stays as the company-wide picture'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2280
 sprint: srsrrbg
+comments:
+- id: 01M8M8B8ZMWNVZA1ZYARCR3AT3
+  author: Steve Vine
+  at: 2026-11-29T18:16:16.627979Z
+  text: |-
+    Built: PR #2290, merged to main (goes to staging with the sprint's deploy).
+
+    What people now see:
+    - Each server failing a configuration check gets one vulnerability for that check, kind Misconfiguration, source Server agent, on the server's asset. Its title names the server and what was seen ("mpwxautomate: TLS 1.0 and TLS 1.1 are on for the server's own services"); its details give the check and what was seen, its recommendation what the check expects; owner and fix-by date follow the register's usual rules by severity.
+    - It closes as Fixed, confirmed by the server agent, when the server's next read passes the check, and only where the check actually judged that server. Couldn't tell leaves it as it was and never raises anything. Failing again reopens the same vulnerability. Accepted and False positive decisions stand.
+    - A server excluded from the check raises nothing; excluding a server whose vulnerability is open closes it, saying "Excluded: <reason>".
+    - Severities as you listed (High / Medium / Low). A company changes a check's severity on the check's Edit in Evidence Collection, and the check's page shows it. CHB-24 and CHB-25 never raise.
+    - Vulnerabilities ▸ Settings has "Raise vulnerabilities from failing configuration checks", on by default; off raises nothing new and leaves what's already raised.
+    - It runs after each server read and in the hourly check run, and straight after an exclusion or a change of severity.
+    - The gap on the control stays as before, and now says that each failing server also has a Misconfiguration vulnerability in Vulnerabilities.
+
+    Differs from the task:
+    - The gap says the vulnerabilities exist rather than listing each one: the gap is written when the check first fails, before the vulnerabilities are raised, so a list in it would be empty or out of date.
+    - A server that isn't under a technology asset has nowhere to put the vulnerability, so it raises nothing (as with Version match).
+    - A check switched off for the company isn't judged, so it raises and closes nothing.
+    - Custom server checks (COM-2253) don't exist yet; they can carry their own severity when they arrive.
+
+    What Steve should look at on staging: mpwxautomate should get "TLS 1.0 and TLS 1.1 are on…" (Medium) and the system drive one (Medium); excluding CHB-13 for it with a reason should close the second, saying "Excluded: <your reason>". Also try changing a check's severity on its Edit and see the open vulnerability follow.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **On the chain** (expected: a default severity per check, a vulnerability source, and settings). Steve decided on 29 Nov. Follows ADR 0188 §6 (Version match raising) and COM-2207 / COM-2210 / COM-2278. After COM-2278 (exclusions).
 
