@@ -1,7 +1,7 @@
 ---
 id: 01M8K98KZWMDKVZAWRT4RBVYJ1
 created: 2026-11-29T09:13:03.740636Z
-updated: 2026-11-29T15:16:44.784872Z
+updated: 2026-11-29T18:13:44.261292Z
 type: task
 title: The staging deploy's Browser smoke finishes within its time limit
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,10 @@ comments:
   author: Steve Vine
   at: 2026-11-29T15:16:44.784671Z
   text: 'Deploy 2 (aa4b0abf0, 29 Nov 15:00): **green inside the deploy**, every test run — journeys 13/13 in 2.1 min, checks 28/28 in 7.6 min (≈10 min against the 15-min step). That''s 1 green in a row (deploy 1 was red only on the journey 6 flake, now fixed by COM-2273); two more to go, on the next deploys.'
+- id: 01M8M86M65SJTH7FCD71SB5TAE
+  author: Steve Vine
+  at: 2026-11-29T18:13:44.261104Z
+  text: 'Deploy 3 (5d9439397, 29 Nov 17:45): **red, nothing broken.** Journeys 13/13 (2.1 min); checks 27/28: "every screen opens for admin a" passed its own 6-minute per-test limit as screens are added (sprint 133''s this week). The step itself still had time. Fixed forward as COM-2289: each account''s walk is split into three tests (Admin A''s now 2.5, 1.4 and 2.0 min; checks 42/42 in 8.2 min on a standalone run of the branch). The green-in-a-row count restarts with the next deploy.'
 assignee: steve
 label:
 - bug
