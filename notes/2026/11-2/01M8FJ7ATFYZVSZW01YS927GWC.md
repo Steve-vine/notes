@@ -1,7 +1,7 @@
 ---
 id: 01M8FJ7ATFYZVSZW01YS927GWC
 created: 2026-11-27T22:32:41.039196Z
-updated: 2026-11-29T08:45:02.473422Z
+updated: 2026-11-29T11:29:03.613897Z
 type: task
 title: 'Windows exact matching: each Windows server''s full build is compared with Microsoft''s fixed build for every security update, so a server lists exactly which fixes it''s missing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,6 +38,16 @@ comments:
     Pre-UAT (28 Nov, staging): **Couldn't check**. There's no Windows server on staging to compare its build (10.0.20348.UBR) with Microsoft's fixed build. The Microsoft source is reading normally, and CI covers it: an older revision is missing the fix, the fixed or a later revision isn't, a different release (2019 against 2022) never matches, and a missing revision reads "can't tell".
 
     For you: once a Windows server reports, its Patch level should list the Patch Tuesday CVEs its revision lacks, each with its KB, and Version match vulnerabilities should be raised for them.
+- id: 01M8KH1MKXEJKWQETJ8BWBS1G5
+  author: Steve Vine
+  at: 2026-11-29T11:29:03.613673Z
+  text: |-
+    Follow-up (29 Nov): **Passed**, on Steve's real Windows test server mpwxautomate (Windows Server 2019, build 10.0.17763.9487, AST-71).
+    - **Exact match against Microsoft's fixed build:** for November's CVE-2026-97006 (Windows DNS), "who is exposed" reads mpwxautomate as **not affected, exact match**, installed 10.0.17763.9487, fix KB5131085 (10.0.17763.9487). That KB is in the server's own update list, installed 14 Nov. Its patch level, judged by fixes, has nothing missing.
+    - **Only servers in Inventory are matched:** the company-wide matching (exposure, feed items, Version match vulnerabilities) only took the server in once it was a technology asset. Before that, only its own patch level judged it. That's consistent with the rest of matching, but worth knowing: an accepted agent server should be made into an asset (COM-2271 makes the proposal right).
+    - **Not shown:** an affected verdict, because the server is fully patched.
+
+    Found while checking: Windows matching loaded years of whole Microsoft records into memory and got staging's API OOM-killed. Fixed forward in COM-2269.
 assignee: steve
 label:
 - feature

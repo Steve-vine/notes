@@ -1,7 +1,7 @@
 ---
 id: 01M8FAVGBYEAE17CNZBWV1KZEE
 created: 2026-11-27T20:23:53.470049Z
-updated: 2026-11-29T08:44:41.366123Z
+updated: 2026-11-29T11:28:59.054848Z
 type: task
 title: 'Server configuration checks: thirteen built-in checks modelled on the CIS Windows Server benchmark, run through the agent, with per-company settings, results per server, evidence on their controls and a gap when one fails'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -54,6 +54,30 @@ comments:
     For you: run the agent on a Windows test server and check the thirteen results, Mark as print server (CHB-23), the evidence on each control, and a gap on a failure.
 
     Couldn't check either: CHB-25 coverage. The E2E Test Company has no directory connection, so its servers can't be compared with the directory.
+- id: 01M8KH1G5E0HZNJHGEJS6FMYER
+  author: Steve Vine
+  at: 2026-11-29T11:28:59.05454Z
+  text: |-
+    Follow-up (29 Nov, Windows): **all 13 Windows checks give a result** on Steve's real test server mpwxautomate (AST-71). **Steve to confirm** the three read from the account database against what he knows of the server.
+    - **Pass:**
+      - CHB-14 firewall: on for every profile;
+      - CHB-15: SMBv1 off;
+      - CHB-16: Guest disabled;
+      - CHB-17: only allowed local administrators;
+      - CHB-18: minimum password length 14;
+      - CHB-19: accounts lock after 5 failed attempts;
+      - CHB-20: Remote Desktop requires NLA;
+      - CHB-21: Defender on, signatures 0 days old;
+      - CHB-23: Print Spooler off;
+      - CHB-24: no security fix missing.
+    - **Fail:**
+      - CHB-13 "The system drive (C:) isn't encrypted" (a VM, so COM-2251's "Encrypted by its platform" mark will cover it where that's true);
+      - CHB-22 "TLS 1.0 and TLS 1.1 are on for the server's own services": Server 2019 leaves them on unless switched off in the registry.
+    - The nine Linux-only checks read "Doesn't apply to this platform".
+
+    **Steve to confirm:** CHB-16, CHB-18 and CHB-19 are read from the local account database. Do Guest disabled, minimum length 14 and lockout after 5 attempts match the server's policy? Domain policy may set these differently from the local database; say if the figures don't match.
+
+    Not checked yet: Mark as print server (the Spooler is already off here), and the gap a failing check raises. I'll look at those once the checks have run for the E2E company.
 assignee: steve
 label:
 - feature
