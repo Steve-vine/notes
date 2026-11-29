@@ -1,7 +1,7 @@
 ---
 id: 01M8K7EJ85JPFVKG7ZZDA8E1GR
 created: 2026-11-29T08:41:21.413815Z
-updated: 2026-11-29T08:41:25.204619Z
+updated: 2026-11-29T19:21:17.15394Z
 type: task
 title: 'Switching a custom server check on for a company: which servers it applies to, its threshold, and each server''s result as evidence on the control, with a gap when one fails'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: todo
+task_status: active
 ---
 **On the chain** (per-company settings and results). ADR 0190 (COM-2252), decisions 2–4 and the timing call. After COM-2253.
 

@@ -1,17 +1,37 @@
 ---
 id: 01M8K7E2VCJMZJRBNPDB74DZKY
 created: 2026-11-29T08:41:05.644366Z
-updated: 2026-11-29T18:17:46.185588Z
+updated: 2026-11-29T19:21:16.250783Z
 type: task
 title: 'Writing a custom server check by hand: a question, a simple pass rule and a control, saved to the shared check library and tried on real servers before it can be switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2253
 sprint: srsrrbg
+comments:
+- id: 01M8MC2863X9ACYFDZF509MVQQ
+  author: Steve Vine
+  at: 2026-11-29T19:21:15.203704Z
+  text: |-
+    Built: PR #2293, merged to main (goes to staging with the sprint's deploy).
+
+    What people now see:
+    - Automation ▸ Evidence Collection has a new Server agent tab listing the custom server checks, each marked Custom with its CHC number and Draft or Saved. Whoever manages Evidence Collection gets New custom check.
+    - The form: name, what it checks, Windows or Linux, the osquery question (with the tables it may read listed beside it, searchable), when it passes (nothing back / something back / every answer's column is, isn't, is at least, is at most), up to three "what was seen" columns, the control from the library, and the severity of the vulnerability a failing server will raise (used by COM-2254).
+    - The question is checked as you type, and refused with the reason: anything but one SELECT; network, file-sending and content-scanning tables; tables that can bring back secrets (environment variables, shell history, key rings); event tables the agent doesn't collect; a table from the other platform. The registry and augeas can be read only by naming the keys or files, and never the SAM, LSA secrets, a stored sign-in password, shadow passwords or private keys.
+    - Try it: pick up to five reporting servers in the current company. They're asked at their next check-in alongside their own questions. Each answer is shown exactly as it would be kept, with Pass / Fail / Couldn't tell / Didn't answer. Nothing from a trial becomes evidence.
+    - A check is a Draft until a trial of its current version has come back and someone presses Save. Changing its question, rule or shown columns takes it back to Draft (the edit form warns first); its name, wording, control and severity don't. Every change is in the check's History and Activity.
+
+    Differences from the task:
+    - CHC numbering (not CHB), as asked. Because the check is shared, its number comes after every company's own CHC numbers, and later company checks number after it, so one CHC never names two checks.
+    - "The SQL parser Compass uses" is SQLite itself (osquery's own dialect): the question is prepared against an empty copy of osquery 5.24.1's tables, taken from osquery's published schema.
+    - A rule about "every answer" fails when nothing comes back (otherwise a missing service would pass).
+
+    For Steve on staging: write "The cron service is running" for Linux (SELECT id, active_state FROM systemd_units WHERE id = 'cron.service', passes when active_state is 'active'), try it on srv-rig-ubuntu, and within five minutes see its answer and Pass; then Save. Also try a refused one, e.g. SELECT * FROM curl.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **On the chain** (new tables and API). ADR 0190 (COM-2252), decisions 1–2 and the read-only and secrets calls. After COM-2252.
 
