@@ -1,17 +1,37 @@
 ---
 id: 01M8MJB2HVFEZRYZC8M2YSB86G
 created: 2026-11-29T21:10:55.803007Z
-updated: 2026-11-29T21:11:02.697107Z
+updated: 2026-11-29T22:14:06.870254Z
 type: task
 title: 'Workflow builder polish from pre-UAT: the canvas keeps to the window when the title wraps, a new block is brought into view, Blank''s tile says it starts empty, and a workflow opened by its ID no longer flashes "Workflow not found"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2294
 sprint: sx39tkg
+comments:
+- id: 01M8MNYQXZNHRZ90WH90JZYEZB
+  author: Steve Vine
+  at: 2026-11-29T22:14:06.015833Z
+  text: |-
+    Built: PR #2303 (d38326347), and follow-up PR #2307 (6a4d47c8c) after the first fix didn't hold on staging. Both are merged, and staging runs 6a4d47c8c.
+
+    What people now see:
+    1. The canvas keeps to the window when the title wraps. The first fix watched the whole page, which never changes size in this app because its content scrolls inside it. The follow-up watches every box from the canvas up to the page; on staging, the page's content box grows 814 → 849px when the title wraps.
+    2. A selected block, clicked or just added, is moved just into view on every side, clear of the floating settings, and again if the canvas shrinks under it. A block already in view doesn't move, and dragging never pans the canvas.
+    3. Blank reads "Nothing on the canvas yet: start with + Add (or A)."
+    4. Opening a workflow by its ID shows loading until the company is known: no more "Workflow not found" flash.
+
+    Pre-UAT: Passed (staging 6a4d47c8c, E2E Admin A, E2E Test Company):
+    - On WFL-3, adding a block brought up the Unsaved changes pill and wrapped the title onto two lines (70px). The canvas then ran from 247px to 884px in a 900px window, zoom controls visible.
+    - The new Log Event block, added with nothing selected, appeared on screen (809–875px), selected, inside its red ring. I discarded the change afterwards.
+    - Blank's tile shows the new wording.
+    - Opening /automation/workflows/WFL-2 went Workflows → loading → the workflow, never "Workflow not found".
+
+    Screenshot: ~/compass-uat/sprint-135/COM-2294/
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only). A fix-forward found in Claude's pre-UAT of sprint 135 on staging cca5f016d (29 Nov), against COM-2287 and COM-2288.
 
