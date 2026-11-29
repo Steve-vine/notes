@@ -1,17 +1,44 @@
 ---
 id: 01M8KYTST9Q95R9WAGWASV3PCH
 created: 2026-11-29T15:29:59.625198Z
-updated: 2026-11-29T16:12:26.438797Z
+updated: 2026-11-29T17:03:19.829725Z
 type: task
 title: 'The server agent is a Core integration with its own tile: Overview, Configure, Status and the company''s part, like AWS, Azure and Active Directory, instead of a link at the top of the Core tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2276
 sprint: srsrrbg
+comments:
+- id: 01M8M45JNT7ZAQ7WZMKJXCHDHG
+  author: Steve Vine
+  at: 2026-11-29T17:03:15.642585Z
+  text: |-
+    Built: PR #2280, merged to main (79c5ae459). It goes to staging with the sprint's deploy. It turned out to need a small API change (each tile now carries its one-line summary), so it joined the chain. There's no database change.
+
+    What people now see:
+    - **The tile:** a Server agent tile on Admin ▸ Integrations ▸ Core, under Read only, between Google Cloud and the email tiles, with a plain server icon.
+      - It reads Not set up until an agent address is configured, then Connected.
+      - It reads **Needs attention** when no server has reached the agent address for 24 hours while servers are joined, or when 50 or more requests were refused in a day.
+      - Its line reads e.g. "3 servers reporting · 1 waiting to join", plus "· N not reporting" when a server has been quiet for a day.
+    - **The page:**
+      - **Overview:** what the agent reads and never does, the supported osquery version, and five setup steps in order, including the production Cloudflare route, the account IP list and no challenges.
+      - **Configure:** agent address, Allowed addresses, certificate authority.
+      - **Status:** last request, server counts, and refusals by reason.
+      - **For a company:** today's company card, unchanged.
+    - **The old link** at the top right is gone, and the old address still opens the tile's page.
+
+    Different from the task:
+    - **Inventory admins** can now read the install-wide setup (Configure, read-only), where before they couldn't see it at all. Every change still needs the right to manage integrations.
+    - **No Features tab:** there's nothing to switch install-wide, since each company switches its own agent on.
+    - The tiles' word is "Connected", where the task said "Set up".
+
+    For you to look at on staging: whether 50 refusals a day is the right point for Needs attention.
+
+    Tests: the tile's state, line, counts and both problems; an Inventory admin reading the setup but refused on changes; the old address opening the tile; the Browser smoke now walks the tile.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent**, unless the Core tile list needs an API change, in which case it joins the end of the chain. Steve asked on 29 Nov. Follows COM-2203 / COM-2204.
 
