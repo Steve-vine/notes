@@ -1,17 +1,39 @@
 ---
 id: 01M8KY65VAP6Y1RCSG0B3XJQ52
 created: 2026-11-29T15:18:43.818603Z
-updated: 2026-11-29T16:17:37.935117Z
+updated: 2026-11-29T16:40:58.130176Z
 type: task
 title: 'Discovered items read as sightings: "In Inventory as AST-71" instead of "Attached" and "Beneath", "Seen by" on the asset, and "Add to Inventory"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2275
 sprint: srsrrbg
+comments:
+- id: 01M8M2WQJRK5AKRAERMC9YVRVE
+  author: Steve Vine
+  at: 2026-11-29T16:40:57.176014Z
+  text: |-
+    Built: PR #2279, merged to main (cea3b70a; goes to staging with the sprint's deploy).
+
+    What people now see:
+    - Discovered tab: the state chip reads "In Inventory", its column "In Inventory as" (AST-71 …, a list where there are several), and an entry's details window says "In Inventory as AST-71 …".
+    - An entry awaiting a decision offers "Add to Inventory" ("Add to Inventory as one asset" for several), and the window that opens is titled "Add to Inventory".
+    - A technology asset's page: the old Resources card is now "Seen by", with one line per source, e.g. "Server agent · mpwxautomate.moneypenny.local · last seen …", "Active Directory · MPWXAUTOMATE", "AWS · billing". What it is, where and its summary sit beneath each line.
+    - The button on each line is "Take out of Inventory". It asks first, saying the asset stays in Inventory as it is and only stops being updated from that source, which goes back to awaiting a decision.
+    - Polaris says "In Inventory" for the state (in its Discovered answers and on an asset's resources), takes "in_inventory" for the list, and calls the actions "Add to Inventory" and "Take out of Inventory". It is told to say "in Inventory as AST-71" and "seen by", never "attached" or "beneath".
+    - "Awaiting a decision", "Discarded" and "Gone since …" are unchanged. Behind the scenes the stored state is still "attached"; only the words people read changed.
+
+    Small additions beyond the table:
+    - The asset card's "Add resource" button now reads "Add a source".
+    - On the AWS, Azure, Google Cloud and directory connection cards, the removal text now says "Resources already in Inventory stay".
+    - Vulnerabilities > Unmatched's "Attach in Inventory" now reads "Add to Inventory".
+    - Taking a source out of Inventory used to happen at once; it now asks first.
+
+    For Steve to look at: on staging, the Discovered tab's In Inventory view and mpwxautomate's details; AST-71's page "Seen by" card; Take out of Inventory's confirmation (Cancel it). COM-2277 makes the agent line read "last read <day>": a server known only through the agent never updates "last seen" after it joins.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent**: wording and layout only. Discovery, attaching and matching don't change. If the state's name is part of the API's text rather than only the screen, keep the API value and change only what people read. Steve chose this on 29 Nov.
 
