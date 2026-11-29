@@ -1,7 +1,7 @@
 ---
 id: 01M8HMWAFGRCX2C93YFC9TNCWG
 created: 2026-11-28T17:57:34.832222Z
-updated: 2026-11-28T18:34:37.718751Z
+updated: 2026-11-29T09:14:19.279662Z
 type: task
 title: 'Log Event''s type is lost when the step is saved, so no workflow with Log Event can be enabled: its setting gets a name of its own'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Defect from the sprint 132 pre-UAT pass (COM-2233).** Independent: no migration, no API change.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8HMW4M0F14VPJ0C7JWV5EGQ
 created: 2026-11-28T17:57:28.832199Z
-updated: 2026-11-28T18:34:33.718325Z
+updated: 2026-11-29T09:14:19.266391Z
 type: task
 title: 'A web service that echoes its request back puts the integration''s key into the run''s stored answer: Compass hides its own credential in every answer it keeps or shows'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Defect from the sprint 132 pre-UAT pass (COM-2227).** Independent: no migration, no API change.
 

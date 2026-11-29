@@ -1,7 +1,7 @@
 ---
 id: 01M8GQ33DNNEAZ32YJC1WSYHSZ
 created: 2026-11-28T09:16:59.701926Z
-updated: 2026-11-28T19:29:53.047677Z
+updated: 2026-11-29T09:14:19.146836Z
 type: task
 title: 'PowerShell scripts: generators that run in Compass, turning inputs into values for later steps, or into a SQL command or API call Compass sends'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,7 +32,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain.** After the sealed-off runner (COM-2230) and the Web/API action integration (COM-2227). ADR COM-2225.
 

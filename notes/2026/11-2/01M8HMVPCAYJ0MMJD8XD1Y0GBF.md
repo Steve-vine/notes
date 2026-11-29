@@ -1,7 +1,7 @@
 ---
 id: 01M8HMVPCAYJ0MMJD8XD1Y0GBF
 created: 2026-11-28T17:57:14.25053Z
-updated: 2026-11-28T18:34:29.419842Z
+updated: 2026-11-29T09:14:19.253007Z
 type: task
 title: 'A PowerShell or Python script can reach the network in its first second or two, before the seal takes hold: the runner waits until it''s sealed, and won''t run the script if it isn''t'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Defect from the sprint 132 pre-UAT pass (COM-2230).** Independent: **no migration, no API change.**
 

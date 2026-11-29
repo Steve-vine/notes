@@ -1,7 +1,7 @@
 ---
 id: 01M8HMWGE5EGVX2SMP34DZGMZM
 created: 2026-11-28T17:57:40.933074Z
-updated: 2026-11-28T18:34:41.827159Z
+updated: 2026-11-29T09:14:19.29286Z
 type: task
 title: Polaris names a workflow's Run script step by the script's name, which Compass doesn't recognise; and its workflow test shows labels instead of the person's values
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Defect from the sprint 132 pre-UAT pass (COM-2237).** Independent: no migration, no API change.
 

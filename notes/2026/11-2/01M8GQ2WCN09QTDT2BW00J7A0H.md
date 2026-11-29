@@ -1,7 +1,7 @@
 ---
 id: 01M8GQ2WCN09QTDT2BW00J7A0H
 created: 2026-11-28T09:16:52.501109Z
-updated: 2026-11-28T19:29:49.995089Z
+updated: 2026-11-29T09:14:19.134256Z
 type: task
 title: 'A sealed-off runner for PowerShell and Python generators: one container per run, no network, no credentials, only the run''s input values in'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,7 +30,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain.** After the Scripting phase 2 ADR (COM-2225). **A condition of adding either language** (ADR 0185 §9).
 
