@@ -1,7 +1,7 @@
 ---
 id: 01M8M6G9YMVY792GNPQDWE7KM0
 created: 2026-11-29T17:44:04.308222Z
-updated: 2026-11-29T19:20:18.994982Z
+updated: 2026-11-29T19:40:34.323235Z
 type: task
 title: 'A workflow''s page header is one line shorter: a version pill (V2) after the name, Canvas/Sentences and Ask Polaris up beside Save, Test and Enable, an Edit details button instead of the Name box, New workflow asks for the name first, and the Workflows list shows each one''s description in place of Starts when'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,28 @@ number: 2288
 sprint: sx39tkg
 blocked_by:
 - 01M8M4N5AZBSAHS1YG85BQP58J
+comments:
+- id: 01M8MD5KCX29NWCW5M4KK9NCEF
+  author: Steve Vine
+  at: 2026-11-29T19:40:33.565604Z
+  text: |-
+    Built: PR #2296, merged to main (a01758fc0). It goes to staging with the sprint's deploy.
+
+    What people now see:
+    - A workflow's title reads "name V2". An orange "Unsaved changes" pill sits beside it while there are some.
+    - The "Version … changed by … on …" line is gone. "Enabled by …" is now on the hover over the Enabled dot.
+    - Top right: Canvas | Sentences, Ask Polaris, Edit details, Discard changes, Save, Test and Enable. The first two show on the Workflow tab only.
+    - The row over the canvas, the description and the red "things to put right" banner are gone. A greyed-out Enable's hover names the problems ("Before enabling it: …").
+    - Edit details has Name and What it's for. Saving it saves at once as a new version and leaves canvas changes unsaved. An empty name gets "Give it a name".
+    - New workflow asks for Name and What it's for first, then shows the three starting points as tiles with icons. Choosing a tile without a name says "Name it to start". The workflow then has the same header, and Edit details changes the draft.
+    - The Workflows list has a Description column where Starts when was, and the filter is renamed Trigger.
+
+    Differs from the task: the Description column can be sorted. Every other column in the list sorts, and the screen conventions say every list sorts.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only: the API already saves a name and description with each version, and the Workflows list already receives each one's description). Steve asked for it on 29 Nov. Uses COM-2286's shared tile for New workflow's starting points (moved here from COM-2287). Build before COM-2287 (the block picker and full-window canvas), which works in the same builder file.
 
