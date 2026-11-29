@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJ1XDH73NSDWXQE0GPX6K
 created: 2026-11-29T09:53:10.061633Z
-updated: 2026-11-29T13:34:44.075684Z
+updated: 2026-11-29T14:41:37.80411Z
 type: task
 title: Staging has a Windows test server Compass can reach by PowerShell remoting, and a Linux test server it can reach by SSH
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,13 @@ comments:
     **Windows — for Steve.** On the Windows test server added for the server agent, run scripts/e2e/windows-remoting-test.ps1 once as an administrator. It opens PowerShell remoting over HTTPS (5986) with a self-signed certificate (written to C:\CompassTest\remoting-cert.pem, for the integration's "Trust this certificate"), makes a compass-scripts account (password shown once — add it to ~/.config/compass-e2e/browser-secrets.env as E2E_WINRM_PASSWORD) and an IIS application pool, CompassTest. Nothing the agent reads changes. Then approve its address and port 5986 under Internal addresses. (No separate test service: the app pool covers COM-2266's Done-when.)
 
     scripts/e2e/README.md lists every test server.
+- id: 01M8KW280CMX2EWVK3R36FVD8N
+  author: Steve Vine
+  at: 2026-11-29T14:41:37.803864Z
+  text: |-
+    Pre-UAT (staging e7116a0b9): **Linux Passed; Windows Couldn't check.**
+    - Linux: from staging's worker (Compass's own Test connection on "E2E Linux test server (UAT 134)", address approved under Internal addresses), an SSH session signed in by key and ran the harmless command: "Connected as compass on app01-test: Ubuntu 24.04.5 LTS". The server was later "rebuilt" (--new-host-key) to test refusal; its identity is now SHA256:266QfiuhDxG1yj2czRqZDbOs/Vnx51GPREw17XEOfak.
+    - Windows: waits for Steve to run scripts/e2e/windows-remoting-test.ps1 on the sprint 133 server (see the earlier comment).
 assignee: steve
 label:
 - feature

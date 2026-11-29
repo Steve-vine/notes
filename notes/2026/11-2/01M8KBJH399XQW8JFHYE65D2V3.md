@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJH399XQW8JFHYE65D2V3
 created: 2026-11-29T09:53:25.609459Z
-updated: 2026-11-29T13:11:49.900784Z
+updated: 2026-11-29T14:41:44.305652Z
 type: task
 title: Scripts send checked commands to a Windows server, and read what comes back
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,10 @@ comments:
     Technical: core/scripting/command_text.py (tokenizer for PowerShell and POSIX shell), generated.command_request/check_command, the runner's "command" kind, windows.run_command (begin/poll with a deadline, stop on overrun). No migration, no API change. Tests: test_windows_commands.py (rule, script block, runner through the local sealed runner with the remoting send faked).
 
     Not yet checkable on staging: needs the Windows test server (COM-2264, Steve adding the sprint 133 server).
+- id: 01M8KW2EBHCN1BBNZ447EAP89V
+  author: Steve Vine
+  at: 2026-11-29T14:41:44.305431Z
+  text: 'Pre-UAT (staging e7116a0b9): **Couldn''t check** (no Windows test server yet — COM-2264). The shared parts are proven on Linux: the same command rule (a word not in the script refused before sending), the run record, Try it sending nothing, Event log entries. Steve, once the server is ready: a PowerShell script returning {''command'': ''Import-Module WebAdministration; Restart-WebAppPool -Name $Pool'', ''arguments'': {''Pool'': ...}} on the CompassTest pool; Try it, Run now, and a value containing "; Stop-Computer".'
 assignee: steve
 label:
 - feature

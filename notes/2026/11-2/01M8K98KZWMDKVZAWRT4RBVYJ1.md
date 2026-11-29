@@ -1,7 +1,7 @@
 ---
 id: 01M8K98KZWMDKVZAWRT4RBVYJ1
 created: 2026-11-29T09:13:03.740636Z
-updated: 2026-11-29T12:31:12.909033Z
+updated: 2026-11-29T14:41:17.203521Z
 type: task
 title: The staging deploy's Browser smoke finishes within its time limit
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,10 @@ comments:
     Technical: E2E_PHASE=journeys|checks drives playwright.config.ts (which files, workers 2 for checks, separate result/report dirs); summary.mjs merges both parts; the browser-smoke composite action runs both and fails if either did; mail catcher on for journeys, off at the end of checks. scripts/e2e/README.md updated.
 
     Done when (three staging deploys in a row green inside the deploy) is checked on this sprint's deploys; I'll add each result here.
+- id: 01M8KW1KWKRSQ0TEC1EFDGSTE3
+  author: Steve Vine
+  at: 2026-11-29T14:41:17.203242Z
+  text: 'Pre-UAT, deploy 1 (e7116a0b9, 29 Nov 13:55): **the time limit is fixed, but the deploy was red for another reason.** All 41 tests ran inside the step: journeys 2.2 min, then the checks 7.6 min (two browsers), about 10 min against 15. One journey failed: journey 6''s tidy-up clicked Delete and navigated before the delete was sent, leaving its draft (seven such leftovers since 18 Nov). Fixed forward as COM-2273 (#2273, merged) and the leftovers deleted. The "three green deploys in a row" still to come: I''ll note each one here.'
 assignee: steve
 label:
 - bug

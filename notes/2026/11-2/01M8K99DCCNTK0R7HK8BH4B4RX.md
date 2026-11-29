@@ -1,7 +1,7 @@
 ---
 id: 01M8K99DCCNTK0R7HK8BH4B4RX
 created: 2026-11-29T09:13:29.740743Z
-updated: 2026-11-29T12:51:18.646999Z
+updated: 2026-11-29T14:41:34.05472Z
 type: task
 title: Polaris sets up and samples database sources, as it does web services
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,14 @@ comments:
     Calls I made (Steve may overturn): which column names hide values (leans to hiding too much); any mention of password/pwd/passphrase/secret in the description is refused, even a harmless one. Not changed: the chat assistant's add-integration tool still sets up Web/API only.
 
     Staging check needs Polaris's real AI provider and the read-only login (COM-2260) — part of pre-UAT.
+- id: 01M8KW24B67Q99BPC71XXDTX52
+  author: Steve Vine
+  at: 2026-11-29T14:41:34.054495Z
+  text: |-
+    Pre-UAT (staging e7116a0b9, Polaris on Anthropic), as E2E Admin B: **Passed.**
+    - Add with Polaris ▸ Server from "our CRM database at sqlserver-test, CRM_TEST": drafted "CRM database (test)", host sqlserver-test.compass.svc.cluster.local:1433 with the note "You said 'sqlserver-test'. I used the approved internal address … Please confirm", database CRM_TEST with a note that it looks like a test database, encrypt on, and DBA steps for a read-only login (db_datareader only). No login or password asked for. Saved it (with Polaris, no account), then removed it as a duplicate of the existing read integration.
+    - First pass with the read-only login: Polaris proposed ACC.23 and CRD.1, each "why" naming dbo.Users and its columns.
+    - Designing ACC.23's check: proposed a SELECT on dbo.Users through the read-only source (became CHC-16; see COM-2260), and said plainly what it can't cover.
 assignee: steve
 label:
 - feature
