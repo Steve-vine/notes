@@ -1,17 +1,36 @@
 ---
 id: 01M8K7EJ85JPFVKG7ZZDA8E1GR
 created: 2026-11-29T08:41:21.413815Z
-updated: 2026-11-29T19:21:17.15394Z
+updated: 2026-11-29T19:54:45.499221Z
 type: task
 title: 'Switching a custom server check on for a company: which servers it applies to, its threshold, and each server''s result as evidence on the control, with a gap when one fails'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2254
 sprint: srsrrbg
+comments:
+- id: 01M8MDZJE5QYT5NVKJH2EEPZBK
+  author: Steve Vine
+  at: 2026-11-29T19:54:44.549639Z
+  text: |-
+    Built: PR #2297, merged to main (goes to staging with the sprint's deploy).
+
+    What people now see:
+    - A saved custom server check now appears in each company's All checks on Evidence Collection (Custom, with its CHC number), Off until a person switches it on. A Draft can't be switched on.
+    - On the check's page (Server agent tab ▸ the check) a "For <company>" panel: On/Off, Applies to — every Windows/Linux server (default), the servers behind chosen business services (worked out through Inventory each time it's asked), or servers picked by name — with how many that is now ("1 Linux server picked by name"), and the company's own number where the rule compares with one. Save there runs it at once.
+    - Switched on, it's asked with each in-scope server's six-hourly read and on Read now, never on its own schedule. Each answer is judged straight away and kept as the check says.
+    - Each server's result is on its asset's Configuration card beside the built-in checks (Pass / Fail / Couldn't tell plus what was seen, e.g. "active_state: failed, id: cron.service") and on the check's page server by server. A server that hasn't answered reads Couldn't tell; an answer to an earlier version is marked so; a server moved out of scope drops out.
+    - Like built-in checks: its result is evidence on its control, it fails if any server fails (naming them), a failure raises a gap, and workflows can override the evidence. The Checked / Excluded switch works for it, with a reason, and a failing server raises a Misconfiguration vulnerability at the severity the check's author gave.
+    - Editing the check back to Draft pauses it for every company ("Paused" until saved again). Switching off stops asking; results and evidence stay.
+    - Polaris has no way to switch one on.
+
+    Differences from the task: the per-company settings live on the check's own page rather than inside the Evidence Collection Settings tab (the All checks Enabled switch also works, applying it to every server). The answer is judged when the server answers, with the company's number at that moment; changing the number takes effect at each server's next read.
+
+    For Steve on staging: open the cron check from COM-2253, in E2E Test Company switch it on, Applies to "Servers picked by name" = srv-rig-ubuntu, Save; press Read now on the server agent; within a few minutes srv-rig-ubuntu's Configuration card shows the cron check as Pass, and the check's evidence shows on its control.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **On the chain** (per-company settings and results). ADR 0190 (COM-2252), decisions 2–4 and the timing call. After COM-2253.
 

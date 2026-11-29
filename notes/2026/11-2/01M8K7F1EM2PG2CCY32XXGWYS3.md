@@ -1,7 +1,7 @@
 ---
 id: 01M8K7F1EM2PG2CCY32XXGWYS3
 created: 2026-11-29T08:41:36.980548Z
-updated: 2026-11-29T08:41:41.404587Z
+updated: 2026-11-29T19:54:46.458691Z
 type: task
 title: Polaris drafts custom server checks from plain words ("check the Veeam agent service is running on our Windows servers"), tries them on servers and explains the answers; a person saves and switches them on
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: todo
+task_status: active
 ---
 **On the chain** (assistant tools and API). ADR 0190 (COM-2252), decision 1: Polaris is the main route for creating a check. After COM-2254.
 
