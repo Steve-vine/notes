@@ -1,9 +1,9 @@
 ---
 id: 01M8M4NNYGH94ZX2VM4YNDBVMQ
 created: 2026-11-29T17:12:03.28039Z
-updated: 2026-11-29T17:44:23.007322Z
+updated: 2026-11-29T18:03:59.047711Z
 type: task
-title: 'Workflows follow the menu''s pattern: "Add a block" opens a picker in the centre of the screen with Starts when / Check that / Then down the left and every block as a fixed-size tile three across'
+title: The workflow canvas fills the window below the tabs; + Add at its top left opens a block picker like the menu (Triggers / Conditions / Actions down the left, tiles three across); a block's settings float over the canvas; a blank workflow starts with nothing on it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2287
 sprint: sx39tkg
@@ -15,25 +15,51 @@ label:
 priority: medium
 task_status: todo
 ---
-**Independent** (screen only). Build after **COM-2286**, which makes the shared tile and writes the *Choosing from a list* convention. COM-2288 (the workflow page's header) touches the same builder file, so whichever merges second rebases. Steve, 29 Nov: the menu "will become the blueprint for other areas where items can be selected from a list such as the workflows screen".
+**Independent** (screen only: the server already keeps a workflow with nothing to start it, as a problem that blocks enabling but not saving). Build after **COM-2286** (the shared tile and the *Choosing from a list* convention). COM-2288 (the page's header) touches the same builder file; build this after it, since 2288 moves Canvas/Sentences and Ask Polaris out of the row this task removes. Pinned blocks along the top of the picker are **COM-2289** (on the chain: they're saved with the person).
 
-**Awaiting Steve's call:** does the block list leave the side of the canvas for a centred picker (written below, my recommendation), or stay beside the canvas restyled as tiles one across?
-
-## Why
-Today the builder's **Blocks to add** sits in a narrow column beside the canvas: three headed lists (*Starts when*, *Check that*, *Then*) of bordered rows with a name and hint. It's a choice from a list, so it should look and behave like the menu. (New workflow's *Start from* tiles are now part of COM-2288.)
+Steve, 29 Nov: with the space freed up, the column of blocks down the left goes in favour of a picker like the menu; the canvas takes the whole window; an add button on the canvas opens the picker; a block's settings float rather than squeezing the canvas; and Blank starts blank.
 
 ## What people see
-- **On the workflow canvas** (a new workflow, or editing one), an **Add a block** button replaces the column beside the canvas. The canvas gets that width back. With COM-2288 the button sits at the top left of the canvas, because the header's top right is already full.
-- **Add a block** opens a picker **in the centre of the screen**, like the menu:
-  - *Starts when*, *Check that* and *Then* down the left, each with its count. It opens on *Then*, or on *Starts when* for a workflow with no trigger yet.
-  - The blocks in that group as **fixed-size tiles, three across**: icon, name and the full plain-words description. A block that can't be added right now (e.g. a second trigger) says why on its tile rather than being hidden.
-  - A **Find a block** box where the list is long.
-- **Choosing a tile adds the block** as pressing one does today: after the selected block, joined to its first free path (a trigger replaces what starts it). The picker closes and the new block is selected. Esc or a click outside closes it without adding anything.
-- **Dragging onto the canvas goes**; pressing a tile is the way to add. *(If Steve wants drag kept, the tiles can be dragged out of the picker onto the canvas.)*
-- Only people who can manage workflows see Add a block, as today.
+**The canvas fills the window**
+- On the Workflow tab, the canvas (or the Sentences view) runs **from under the tabs to the bottom of the window, edge to edge** of the page's content area. The column of blocks on the left goes, and nothing sits beside it.
+- The page itself doesn't scroll on the Workflow tab; the canvas pans and zooms as today. In a very short window the canvas keeps a sensible minimum height and the page scrolls.
+
+**+ Add, at the canvas's top left**
+- A **+ Add** button floats in the canvas's top-left corner, over the canvas, for anyone who can manage workflows. Viewers don't see it.
+- It opens the **block picker** in the centre of the screen, like the menu (COM-2286):
+  - **Triggers**, **Conditions** and **Actions** down the left (renamed from *Starts when*, *Check that* and *Then*), each with its count. It opens on **Triggers** when the workflow has no trigger yet, otherwise on **Actions**.
+  - That group's blocks as **fixed-size tiles, three across**: icon, name and the full plain-words description. A block that can't go with this workflow's trigger says why on its tile rather than being hidden.
+  - **Find a block** above the groups searches every block by name and description.
+  - The pinned blocks along the top come with COM-2289.
+- **Choosing a tile adds the block**, as pressing one in the column does today: after the selected block, joined to its first free path. A trigger replaces what starts it, or becomes the first box on a blank canvas. The picker closes and the new block is selected, with its settings open.
+- **Esc**, a click outside or **+ Add** again closes it without adding anything. Arrow keys move through groups and tiles and Enter adds, as in the menu.
+- Dragging blocks from a column onto the canvas goes with the column. Blocks already on the canvas are still dragged around it as today.
+
+**Settings float over the canvas**
+- Clicking a box opens its settings in a **panel floating over the right of the canvas**, with a shadow and a ✕. The canvas **doesn't shrink or move** when it opens or closes.
+- If the box you clicked would sit under the panel, the canvas pans just enough to keep it in view.
+- **Ask Polaris** opens the same way, floating over the right of the canvas. If both are open, the box's settings sit above Polaris and each scrolls on its own. **(My call:** they behave alike.)
+- Clicking empty canvas or ✕ closes the settings; Esc does too.
+
+**A blank workflow is blank**
+- **Start from ▸ Blank** opens an **empty canvas**, with no trigger box. The **+ Add** button is the way in, opening on Triggers.
+- Until it has a trigger it reads "1 thing to put right before it can be enabled: choose what starts it". It **can still be saved** (it's kept as "nothing starts it yet", as the Workflows list already says), but not enabled.
+- *Judge a check's evidence* and *A gap of its own* start with their blocks drawn, as today.
+
+**Wording**: the picker's groups and a block's labels say **Trigger**, **Condition** and **Action** ("Add action: Raise a gap"). The sentences view still reads as sentences ("When evidence is collected… check that… then…").
+
+**Phone**: unchanged: sentences only, blocks added on a wider screen.
 
 ## Notes (technical)
-- `workflows/builder/Palette.tsx` → a picker dialog built on COM-2286's `PickerTile` / `PickerGrid`. `WorkflowBuilder` gets the Add a block button and drops the palette column. `blocks.ts` gains an icon per entry.
-- Check the builder tests, `AskPolarisPanel` (it may sit where the palette was), and e2e reaching blocks through `data-palette-entry` (keep it on the tiles).
+- `WorkflowBuilder.tsx`: drop the `220px` palette column and the `360px` side column from the grid. The canvas `Paper` becomes `position: relative`, height `calc(100dvh - <top of canvas>)` (measure with a ref / ResizeObserver rather than the fixed `100vh - 330px`), min ~480px.
+- `StepPanel` / `AskPolarisPanel`: absolutely positioned over the canvas (right 12px, top 12px, width 360, max-height 100% − 24px, own ScrollArea, `shadow="md"`). Canvas pan-into-view: offset by the panel's width when the selected node's rect intersects it.
+- `Palette.tsx` → `BlockPicker` (Modal, centred) on `PickerTile` / `PickerGrid`; `GROUP_WORDS` → `{ trigger: 'Triggers', condition: 'Conditions', action: 'Actions' }` for the picker, with singulars for aria labels. `blocks.ts` gains an icon per entry (and the catalogue's entries a fallback icon per group).
+- `model.ts` `blankDefinition()` → `trigger: { kind: null, next: null }`, with no `trigger` in `layout`. `Canvas` draws no trigger node while `kind === null`; adding a trigger entry sets the kind and places the node top-centre. The definition problems already flag a missing trigger (`definition.py` reads a null trigger), so check the wording. `WorkflowTestDrawer` gets `triggerKind` null, so Test says "Choose what starts it first".
+- Keep `data-palette-entry` on the tiles for e2e. Builder tests, canvas tests, new-workflow tests, `screen-conventions.test.ts`.
 
-**Done when:** on staging, as E2E Admin A in E2E Test Company, Add a block on the canvas opens the picker in the middle of the screen with the three groups on the left and tiles three across. Choosing *Then ▸ Raise a gap* (or any action) adds it after the selected block, joined up, and the picker closes. Find a block narrows the tiles. The Browser smoke is green.
+**Done when:** on staging, as E2E Admin A in E2E Test Company:
+- New workflow ▸ Blank opens an empty canvas filling the window below the tabs, with + Add at its top left.
+- + Add opens the picker in the middle of the screen on Triggers, with Triggers / Conditions / Actions down the left and tiles three across. Choosing *Evidence collected* puts the trigger on the canvas with its settings floating on the right, and the canvas doesn't resize.
+- + Add ▸ Actions ▸ *Raise a gap* adds it joined below. Find a block narrows the tiles.
+- Saving with no trigger is allowed and Enable says why not.
+- The Browser smoke is green.

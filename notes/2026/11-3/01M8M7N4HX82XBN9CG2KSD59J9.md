@@ -1,0 +1,34 @@
+---
+id: 01M8M7N4HX82XBN9CG2KSD59J9
+created: 2026-11-29T18:04:11.19743Z
+updated: 2026-11-29T18:04:11.19743Z
+type: task
+title: 'Pinned blocks in the workflow block picker: pin the triggers, conditions and actions you use most, shown along the top of the picker numbered 1–8, saved with you so they follow you to any browser'
+priority: medium
+label: improvement
+assignee: steve
+task_status: todo
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2290
+---
+**On the chain** (migration + API: a new saved list on the person). Build after **COM-2287** (the block picker). Steve, 29 Nov: the block picker comes "complete with pinned icons along the top", like the menu.
+
+## Why
+The menu's pinned pages put the pages you use most one click or key away (ADR 0152 §3). The workflow block picker (COM-2287) should do the same for the blocks you add most often.
+
+## What people see
+- **Pinning**: every block tile in the picker has a pin at its top right, as the menu's page tiles do (COM-2286). **P** pins the highlighted tile. A pinned tile shows its pin filled.
+- **Pinned blocks along the top of the picker**, above Find a block, as small tiles (icon and name), the same as the menu's pinned row: **eight to a row**, wrapping onto more rows, **dragged to reorder**, and an **✕** to unpin.
+- **The first row is numbered 1–8**: pressing the number (while not typing in Find a block) adds that block to the workflow, as choosing its tile does.
+- **They follow you**: saved with your own preferences, not in the browser, so they're the same on any computer and for every company. They're yours: pinning changes nobody else's picker.
+- **Someone who has never pinned** sees no pinned row; the picker starts with Find a block. **(My call:** no default pins.) Unpinning everything is kept as no pins.
+- **A pinned block that isn't on offer** (it doesn't go with this workflow's trigger, or isn't available in this company) shows greyed with why on hover, and can't be added. If the block no longer exists at all, its pin is kept but not shown, as menu pins are.
+- At most 40 pinned blocks, as menu pins.
+
+## Notes (technical)
+- Migration: `users.pinned_workflow_blocks` JSONB, nullable (`null` = never pinned). Mirror `pinned_pages` (`models/user.py` ~277, `effective_pinned_pages`).
+- API: `GET`/`PUT /api/v1/auth/me/pinned-blocks` (`{ blocks: string[] }`, palette keys like `action:raise_gap`, `condition:lookup:document_list`), mirroring the pinned-pages routes in `api/v1/auth.py` ~180–210. Max 40, keys ≤ 120 chars, de-duplicated. Regenerate OpenAPI / `schema.d.ts`.
+- Frontend: `usePinnedBlocks` / `useSavePinnedBlocks` next to the pinned-pages hooks. The picker reuses the menu's pinned-row (`PinTiles`) once COM-2286 has made it shareable; if it hasn't, lift it into `components/kit` here.
+- Tests: an API integration test (save, reorder, cap, a non-existent key kept), picker tests (pin, unpin, drag, keys 1–8).
+
+**Done when:** on staging, as E2E Admin A in E2E Test Company, pinning *Raise a gap* and *Set the evidence's status* in the block picker shows them along its top as 1 and 2. Pressing 2 on another workflow's canvas adds *Set the evidence's status*. Signing in as E2E Admin A in another browser shows the same pins, and E2E Admin B's picker has none. The Browser smoke is green.
