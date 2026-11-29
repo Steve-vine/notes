@@ -1,15 +1,17 @@
 ---
 id: 01M8M7FCJ1C1VNEP0RJWD78VJP
 created: 2026-11-29T18:01:02.785021Z
-updated: 2026-11-29T18:01:02.785021Z
+updated: 2026-11-29T18:01:05.808986Z
 type: task
 title: The Browser smoke's "every screen opens" walk is split by menu group, so a big account's walk can't outgrow its time limit
-priority: medium
-task_status: active
-assignee: steve
-label: bug
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2289
+sprint: stm49ky
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: active
 ---
 **Independent** (test suite only). Follows COM-2258. Found by the staging deploy of 5d9439397 (29 Nov 2026).
 
