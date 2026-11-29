@@ -1,7 +1,7 @@
 ---
 id: 01M8FATKBRPVSNTVEM5E7C89ZT
 created: 2026-11-27T20:23:23.768165Z
-updated: 2026-11-29T08:44:41.342548Z
+updated: 2026-11-29T11:28:46.669937Z
 type: task
 title: 'Inventory from the agent: a reporting server''s operating system, hardware, addresses and installed software arrive every 6 hours and on Read now, on the same entry the directory found'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,6 +41,17 @@ comments:
     What failed first: Rocky Linux got no operating system entry. osquery gives its version as "Rocky Linux release 9.9 (Blue Onyx)", which the naming rules didn't accept. The same applied to RHEL, Alma, CentOS and Oracle. Fixed in COM-2244: it now reads Rocky Linux 9.
 
     Couldn't check: a Windows server's programs list, since there's no Windows server on staging. Please look at one.
+- id: 01M8KH142D0TGBCSK8DRTCBCTS
+  author: Steve Vine
+  at: 2026-11-29T11:28:46.669666Z
+  text: |-
+    Follow-up (29 Nov, Windows): **Passed for Windows**, on Steve's real test server mpwxautomate, now AST-71 in the E2E Test Company.
+    - **Facts:** its entry shows the operating system (Microsoft Windows Server 2019 Datacenter, 10.0.17763, build 17763, revision 9487), when it was installed (25 Jan 2022) and last started (14 Nov), make and model (Microsoft Corporation, Virtual Machine), serial number, processor (Xeon Gold 5416S, 4 cores), and IP addresses, which are also on AST-71.
+    - **Programs:** 81 programs plus the operating system are stored as the server's discovered software. As with the cloud and the Linux test servers, they wait in Discovered ▸ Software to be added to the Software register, so the asset's support reads Not recorded until then (ADR 0150).
+
+    Two defects found, fixed forward in sprint 130:
+    - **COM-2270:** memory reads "0.0 GB". Steve: how much memory does the VM have?
+    - **COM-2271:** making an asset from an agent server proposes Application, hosted in the Cloud, with no form, make, model or serial. It should propose a server, on-premises, Virtual or Physical.
 assignee: steve
 label:
 - feature

@@ -1,7 +1,7 @@
 ---
 id: 01M8FATYW6WHD4TY9MEYW1K252
 created: 2026-11-27T20:23:35.558518Z
-updated: 2026-11-29T08:44:41.355786Z
+updated: 2026-11-29T11:28:50.124732Z
 type: task
 title: 'Patch level: each reporting server shows its build and revision, its installed updates and when it was last updated, and is Behind after a company''s number of days (default 35)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,6 +37,16 @@ comments:
     - What failed first: Linux servers said "Build … · 0 updates installed", as though never patched. COM-2245 (deployed 18:41) removes the count and the "Build" prefix for Linux.
 
     Couldn't check: a Windows server's build and revision, its installed updates (KB list) and last update. There's no Windows server on staging, so please look at one. Screenshot: ~/compass-uat/130/COM-2206/.
+- id: 01M8KH17EC9BW3Y0JMM7X0N35J
+  author: Steve Vine
+  at: 2026-11-29T11:28:50.124524Z
+  text: |-
+    Follow-up (29 Nov, Windows): **Passed for Windows**, on Steve's real test server mpwxautomate (AST-71).
+    - **Card:** the Patch level reads build 17763.9487, last update installed 14 Nov 2026, and 44 updates installed.
+    - **Updates:** listed newest first with their kind and date, from KB5131084 and KB5131085 (Security Update, 14 Nov) back to KB4470788 (12 Mar 2019). Windows writes those dates in the server's locale; all 44 read correctly.
+    - **Judgement:** Up to date, judged by fixes (sprint 131), with nothing missing.
+
+    Watch-out found while checking: reading a Windows server's patch level cost the API about 265 MB a time and got staging's API OOM-killed. Fixed forward in COM-2269, now on staging.
 assignee: steve
 label:
 - feature

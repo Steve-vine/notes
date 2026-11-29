@@ -1,7 +1,7 @@
 ---
 id: 01M8FAWA6C6YNPYHHRGNNGQYDD
 created: 2026-11-27T20:24:19.916627Z
-updated: 2026-11-29T08:44:41.378955Z
+updated: 2026-11-29T11:28:38.216805Z
 type: task
 title: 'Staging test rig and the production setup guide: an osquery agent in a container reporting to staging for the E2E Test Company, and the steps to publish the agent door in production'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,27 @@ comments:
     - The rig found two real defects, both fixed forward: COM-2238 (two servers sharing a hardware ID were merged) and COM-2244 (Rocky's release line wasn't read).
 
     The production setup guide is in the PR (#2218): DNS, Cloudflare, allowed addresses, and pushing the script with Automox. It was read, not run.
+- id: 01M8KH0VT8YSAAR8DS808SBA65
+  author: Steve Vine
+  at: 2026-11-29T11:28:38.216602Z
+  text: |-
+    Follow-up (29 Nov): **the production route is proven on staging with a real server.**
+
+    Steve's Windows test server, mpwxautomate (Windows Server 2019, outside the cluster), reports through:
+    - a Cloudflare Tunnel public hostname, agent.citops.net, on the staging host's existing tunnel;
+    - a WAF custom rule: block where `ip.src` is not in an account IP list.
+
+    What I saw:
+    - From an address not on the list, Cloudflare answers "Sorry, you have been blocked" (403) and nothing reaches the cluster.
+    - The server's address was added to both the Cloudflare list and Compass's Allowed addresses. It then downloaded osquery from the door, joined, waited ("Not found in the directory") and was accepted, and has checked in every five minutes since 10:47.
+    - Compass judges it by its real public address through the tunnel, as the guide says.
+
+    Lessons for the guide, which only says "block where the client IP is not in the list":
+    - The IP list must be the account's own list (account Settings ▸ Configurations ▸ Lists, type IP), not a Zero Trust list. WAF rules can't use Zero Trust lists.
+    - The rule lives on the zone's **Security rules** page.
+    - A challenge page would stop osquery checking in. This one wasn't challenged, but the guide should say to keep bot challenges off that hostname.
+
+    I'll put those three points into the production guide when sprint 133 starts.
 assignee: steve
 label:
 - chore
