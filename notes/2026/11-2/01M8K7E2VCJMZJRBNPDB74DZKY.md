@@ -1,7 +1,7 @@
 ---
 id: 01M8K7E2VCJMZJRBNPDB74DZKY
 created: 2026-11-29T08:41:05.644366Z
-updated: 2026-11-29T19:21:16.250783Z
+updated: 2026-11-29T21:16:22.607845Z
 type: task
 title: 'Writing a custom server check by hand: a question, a simple pass rule and a control, saved to the shared check library and tried on real servers before it can be switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,27 @@ comments:
     - A rule about "every answer" fails when nothing comes back (otherwise a missing service would pass).
 
     For Steve on staging: write "The cron service is running" for Linux (SELECT id, active_state FROM systemd_units WHERE id = 'cron.service', passes when active_state is 'active'), try it on srv-rig-ubuntu, and within five minutes see its answer and Pass; then Save. Also try a refused one, e.g. SELECT * FROM curl.
+- id: 01M8MJN1PFES4NP3D5AY7PP0ZH
+  author: Steve Vine
+  at: 2026-11-29T21:16:22.607598Z
+  text: |-
+    **Failed**: one defect logged, COM-2295 (pre-UAT, 29 Nov, as E2E Admin A in E2E Test Company)
+
+    What I did and saw:
+    - Automation ▸ Evidence Collection has a **Server agent** tab ("0 custom server checks" at first) with **New custom check**. The form opens with "Describe it to Polaris" first and "Write it yourself" second.
+    - **Refused as you type:**
+      - `SELECT * FROM curl …` → "curl fetches from the network: a check only reads what's on the server".
+      - `SELECT pid, key, value FROM process_envs` → "process_envs can bring back secrets: programs keep passwords and keys in their environment".
+      - Save as draft stays greyed out while a question is refused or a required field is empty.
+    - **Wrote the cron check by hand:** name "E2E pre-UAT 133: the cron service is running", Linux, `SELECT id, active_state FROM systemd_units WHERE id = 'cron.service'`, passes when every answer's active_state is 'active', what was seen: id, control END.2, severity Low. The tables list sits beside the question and is searchable. The column pickers offered the question's own columns.
+    - **Save as draft** made **CHC-28**, marked Custom and Draft: "Try it on a server, then save it…".
+    - **Try it** on srv-rig-ubuntu and srv-rig-rocky: both read "Waiting for its next check-in", then within a minute **Fail · Nothing came back · 0 rows**. That's expected: the test containers have no systemd, so there's no cron unit to find.
+    - **Save** after the trial: Draft → Saved, recorded in the check's History with who and when.
+    - **Edit:** changing the question shows "Changing its question, its rule or what was seen takes it back to Draft for every company until it's tried and saved again…". I cancelled, to keep it switched on for COM-2254.
+
+    Defect: **COM-2295**. `SELECT name, env_variables FROM docker_containers` is **accepted** ("Its answers have the columns name, env_variables"). That column carries each container's environment, where passwords and keys usually live. process_envs is refused for exactly that reason. A check saved with it would collect secrets from every Docker host.
+
+    Screenshots: ~/compass-uat/133/COM-2253/ (refused-curl, env-variables-accepted, form-filled, draft-saved, trial-answers, edit-warns-draft).
 assignee: steve
 label:
 - feature

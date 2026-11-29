@@ -1,7 +1,7 @@
 ---
 id: 01M8M0W2AHBMDZRFRS4QVCT5DM
 created: 2026-11-29T16:05:38.257852Z
-updated: 2026-11-29T18:16:20.995168Z
+updated: 2026-11-29T21:15:55.952448Z
 type: task
 title: 'A failing configuration check raises a Misconfiguration vulnerability per server ("mpwxautomate: TLS 1.0 and 1.1 are on"), closed when the next read passes; the gap on the control stays as the company-wide picture'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,24 @@ comments:
     - Custom server checks (COM-2253) don't exist yet; they can carry their own severity when they arrive.
 
     What Steve should look at on staging: mpwxautomate should get "TLS 1.0 and TLS 1.1 are on…" (Medium) and the system drive one (Medium); excluding CHB-13 for it with a reason should close the second, saying "Excluded: <your reason>". Also try changing a check's severity on its Edit and see the open vulnerability follow.
+- id: 01M8MJM7NGD6VNVTQ5JPSBKQSC
+  author: Steve Vine
+  at: 2026-11-29T21:15:55.952242Z
+  text: |-
+    **Passed**, with one small defect logged: COM-2299 (pre-UAT, 29 Nov, as E2E Admin A in E2E Test Company)
+
+    What I did and saw:
+    - **Raised per failing server:** AST-71 (mpwxautomate) lists **VUL-82 "mpwxautomate.moneypenny.local: TLS 1.0 and TLS 1.1 are on for the server's own services"** (Medium) and **VUL-81 "…: The system drive (C:) isn't encrypted"** (Medium), plus VUL-88 for the extra administrator (High). Each is kind Misconfiguration, source Server agent. The details name the check (CHB-22) and what was seen; the recommendation says what the check expects; owner E2E Admin A; fix-by 27 Feb 2027 (High ones 30 days). The Linux servers have theirs too (SELinux/AppArmor, IP forwarding, extra administrator). CHB-24 raised nothing.
+    - **Excluding closes it:** I excluded CHB-22 for mpwxautomate with a reason (rather than CHB-13, which works the same way). VUL-82 closed at once, reason "**Excluded: <my reason>**". The same happened to srv-rig-ubuntu's IP-forwarding one (VUL-87) when I excluded CHB-34 there.
+    - **Checked again reopens it:** setting CHB-22 back to Checked reopened the same VUL-82 ("Reopened: seen again by Server agent"). No new vulnerability was made.
+    - **Setting:** Vulnerabilities ▸ Settings has "Raise vulnerabilities from failing configuration checks", on, with the right wording. I didn't switch it off.
+    - The check's page shows its "Vulnerability severity: Medium".
+
+    Defect: **COM-2299**. When excluding closed VUL-82, its timeline also says "Fixed — confirmed by Server agent: it no longer sees it". That isn't true (the agent still sees TLS 1.0/1.1 on; a person excluded it), and an auditor would read it as proof of a fix.
+
+    Not tried: changing a check's severity and seeing the open vulnerability follow.
+
+    Screenshots: ~/compass-uat/133/COM-2280/ (ast71-vulnerabilities, vul82-closed-excluded, settings).
 assignee: steve
 label:
 - feature

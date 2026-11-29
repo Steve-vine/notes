@@ -1,7 +1,7 @@
 ---
 id: 01M8M10E8HEDED9CW958STMZF4
 created: 2026-11-29T16:08:01.553346Z
-updated: 2026-11-29T18:39:06.94723Z
+updated: 2026-11-29T21:16:07.374849Z
 type: task
 title: 'A failing check that raised no gap says why: "No gap raised: NES.14 isn''t assessed for this company", with a link to assess it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,23 @@ comments:
 
     What Steve should look at
     - On staging, E2E Test Company: CHB-22 (TLS 1.0 and 1.1 are off), Non-compliant against NES.14, should say "No gap raised: NES.14 isn't assessed for this company…" with the link, and the list should show "No gap: control not assessed" beside it. Assessing NES.14 and running the check should then raise the gap.
+- id: 01M8MJMBVXGDP0BR6K6479B5DR
+  author: Steve Vine
+  at: 2026-11-29T21:16:00.253381Z
+  text: |-
+    **Passed**, with one small wording defect logged: COM-2300 (pre-UAT, 29 Nov, as E2E Admin A in E2E Test Company)
+
+    What I did and saw:
+    - CHB-31 "SELinux or AppArmor is enforcing" fails on both Linux test servers, against END.2, which isn't assessed for E2E Test Company. Its page says, where the gap would be: "No gap raised: END.2 isn't assessed for this company. Assess it, and the next run raises the gap." **Assess it** links to END.2's assessment.
+    - The All checks list shows "**No gap: control not assessed**" under the Non-compliant pill for every check in that state: CHB-1, 3, 4, 10, 11, 24, 31 and 34. CHB-13 and CHB-22, whose controls are assessed, show their gaps (GAP-248, GAP-247) instead.
+    - The new custom check CHC-28 (COM-2254), failing against END.2, says the same on its page.
+    - Polaris (through the staging connector, as your account) gives the same sentence when reading CHB-31 and CHC-28.
+
+    Defect: **COM-2300**. On the check's page the line reads "No gap: No gap raised: END.2 isn't assessed…", because the label and the sentence both start with "No gap".
+
+    I didn't assess END.2 to watch the gap appear.
+
+    Screenshots: ~/compass-uat/133/COM-2281/ (chb31-no-gap, list-no-gap-note).
 assignee: steve
 label:
 - improvement
