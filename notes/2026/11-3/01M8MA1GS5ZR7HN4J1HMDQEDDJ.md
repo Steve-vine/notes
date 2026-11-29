@@ -1,7 +1,7 @@
 ---
 id: 01M8MA1GS5ZR7HN4J1HMDQEDDJ
 created: 2026-11-29T18:45:54.085065Z
-updated: 2026-11-29T18:45:57.778673Z
+updated: 2026-11-29T19:05:18.331171Z
 type: task
 title: 'A workflow box with a problem still shows when it''s selected: the red problem mark becomes a ring just outside the box''s own border, which keeps turning blue when selected (and green on a test''s path)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (screen only, one component). Steve found it on 29 Nov. It can go in any order with COM-2287, which touches the same canvas file; the change here is small.
 
