@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-11-29T16:55:47.415283Z
+updated: 2026-11-29T17:00:50.980124Z
 type: project
 title: Compass
 identifier: COM
@@ -1115,6 +1115,9 @@ sprints:
 - id: stm49ky
   title: Scripting - Phase 3
   description: Follows sprint 132 (Scripting - Phase 2, ADR 0189 accepted 29 Nov). Scripts ready for production (network policy on EKS, the generator image public, the runner switched on); the Secrets register's wording for action keys; the staging deploy's Browser smoke within its limit; a test browser that can watch scripts run; a read-only login on the staging test database; more of Compass writing to the Event log; Windows server and SSH as Server kinds; and Polaris setting up and sampling database sources.
+- id: sx39tkg
+  title: UI - Consistency and Improvements
+  description: 'Improvements to the UI and more consistency across screens: the same thing looks and behaves the same way wherever it appears. Tasks to be added with Steve.'
 assignee: steve
 priority: medium
 project_status: active
