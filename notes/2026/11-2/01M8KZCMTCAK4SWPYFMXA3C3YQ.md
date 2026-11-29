@@ -1,7 +1,7 @@
 ---
 id: 01M8KZCMTCAK4SWPYFMXA3C3YQ
 created: 2026-11-29T15:39:44.332285Z
-updated: 2026-11-29T17:04:53.881035Z
+updated: 2026-11-29T21:12:19.343028Z
 type: task
 title: 'A technology asset''s Details tab shows what its server reports through the agent: operating system and build, processor, cores, memory, make, model, serial number, last started and last read, with "Use the server''s" where the asset''s own record is empty or differs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,22 @@ comments:
     - Placement: the asset page has no separate Details tab. The card sits right after "Seen by".
 
     For Steve to look at: AST-71 on staging. Check the card's values (OS line, Xeon Gold 5416S × 4, serial number, last started 14 Nov), and that "Use the server's" sits beside its empty make, model, serial number and form. Using one should fill the asset's record.
+- id: 01M8MJDM4FDDQGM6GA7FZRQHYK
+  author: Steve Vine
+  at: 2026-11-29T21:12:19.342814Z
+  text: |-
+    **Passed** (pre-UAT, 29 Nov, as E2E Admin A in E2E Test Company)
+
+    What I did and saw on AST-71 (mpwxautomate.moneypenny.local), after pressing Read now so every server had answered this build's questions:
+    - A **Reported by the server** card sits right after "Seen by", labelled "Server agent · mpwxautomate.moneypenny.local · read 29 Nov 2026", with the note that the asset's own make, model, serial number and form stay as recorded.
+    - It shows: Operating system "Microsoft Windows Server 2019 Datacenter 10.0.17763.9487"; Build "17763, update build revision 9487"; Installed on 25 Jan 2022; Last started 14 Nov 2026; Make Microsoft Corporation; Model Virtual Machine; the serial number (2039-3317-…); Form Virtual; Processor "Intel(R) Xeon(R) Gold 5416S × 4"; IP addresses 10.0.0.62, 172.17.80.1.
+    - Memory is left out, as the Built comment says (the server reports none it can use, see COM-2270).
+    - **Use the server's** sat beside make, model, serial number and form, all four empty on the asset. I used it on Make only: the button went and the asset's record took "Microsoft Corporation" (the history line is under COM-2285). Model, serial number and form still offer it.
+    - The Linux test server AST-69 shows the same card with what a container reports (OS line, last started, processor; make, model and serial "—").
+
+    One small thing, not a defect: straight after using the button, the page's Audit trail didn't show the new line until I reloaded the page.
+
+    Screenshots: ~/compass-uat/133/COM-2277/ (ast71-full-before, ast71-after).
 assignee: steve
 label:
 - improvement

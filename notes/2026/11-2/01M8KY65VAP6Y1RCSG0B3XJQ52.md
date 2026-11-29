@@ -1,7 +1,7 @@
 ---
 id: 01M8KY65VAP6Y1RCSG0B3XJQ52
 created: 2026-11-29T15:18:43.818603Z
-updated: 2026-11-29T21:11:43.228613Z
+updated: 2026-11-29T21:12:10.758411Z
 type: task
 title: 'Discovered items read as sightings: "In Inventory as AST-71" instead of "Attached" and "Beneath", "Seen by" on the asset, and "Add to Inventory"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,11 +40,10 @@ comments:
     - mpwxautomate's details window ends "**In Inventory as** AST-71 mpwxautomate.moneypenny.local" (a link to the asset), then "Add to another asset".
     - AST-71's page has a **Seen by** card: "Server agent · mpwxautomate.moneypenny.local · last read 29 Nov 2026", with "Add a source" at the top and **Take out of Inventory** on the line.
     - Take out of Inventory asks first: "Take mpwxautomate.moneypenny.local out of Inventory? AST-71 … stays in Inventory, as it is. It just stops being updated from Server agent · mpwxautomate.moneypenny.local, which goes back to awaiting a decision on the Discovered tab." I pressed Cancel.
+    - An entry awaiting a decision (a CRM account, ada.lovelace@e2e.example; there's no agent server awaiting one) offers **Add to Inventory**, "Add to an existing asset" and Discard.
     - Polaris (through the staging connector, which acts as **your** account, not a test account): listing E2E Test Company's discovered servers "in Inventory" returns each with state "In Inventory" and "attached_to: AST-71 …".
 
-    Couldn't try on staging: "Add to Inventory" on an agent server awaiting a decision. The two entries awaiting a decision in E2E Test Company are CRM accounts (not servers); the wording on them wasn't the subject here.
-
-    Screenshots: ~/compass-uat/133/COM-2275/ (in-inventory-view, details-window, take-out-confirm, ast71-full).
+    Screenshots: ~/compass-uat/133/COM-2275/ (in-inventory-view, details-window, take-out-confirm, add-to-inventory-awaiting, ast71-full).
 assignee: steve
 label:
 - improvement
