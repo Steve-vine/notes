@@ -1,15 +1,17 @@
 ---
 id: 01M8K98BCVQBF465J83T68FFBP
 created: 2026-11-29T09:12:54.939917Z
-updated: 2026-11-29T09:12:54.939917Z
+updated: 2026-11-29T09:13:37.816811Z
 type: task
 title: 'PowerShell and Python scripts in production: production''s cluster enforces network rules, the script-runner image is public, and the runner is switched on'
-task_status: todo
-label: feature
-assignee: steve
-priority: high
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2256
+sprint: stm49ky
+assignee: steve
+label:
+- feature
+priority: high
+task_status: todo
 ---
 **Independent** (no migration, no API change). From sprint 132 (COM-2230, ADR 0189). Production follows a release; nothing here is released or deployed until Steve says so.
 

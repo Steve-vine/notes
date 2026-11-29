@@ -1,15 +1,17 @@
 ---
 id: 01M8K997T8GRR4WMCRKECECNS0
 created: 2026-11-29T09:13:24.040135Z
-updated: 2026-11-29T09:13:24.040135Z
+updated: 2026-11-29T09:13:43.51389Z
 type: task
 title: Server integrations reach Windows servers (PowerShell remoting) and Linux servers (SSH), for scripts and evidence
-priority: low
-label: feature
-task_status: todo
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2262
+sprint: stm49ky
+assignee: steve
+label:
+- feature
+priority: low
+task_status: todo
 ---
 **On the chain** (new kinds of integration; likely a migration and API changes). Needs an ADR first: ADR 0189 left Windows server and SSH to be added when built.
 
