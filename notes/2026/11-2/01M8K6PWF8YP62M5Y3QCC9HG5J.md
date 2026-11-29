@@ -1,15 +1,17 @@
 ---
 id: 01M8K6PWF8YP62M5Y3QCC9HG5J
 created: 2026-11-29T08:28:25.448478Z
-updated: 2026-11-29T08:28:25.448478Z
+updated: 2026-11-29T08:28:30.142943Z
 type: task
 title: 'Cloud Linux servers are judged exactly, like agent servers: each package against its own distribution''s fix, from what AWS and Azure report'
-task_status: todo
-assignee: steve
-priority: high
-label: feature
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2250
+sprint: srsrrbg
+assignee: steve
+label:
+- feature
+priority: high
+task_status: todo
 ---
 **On the chain** (expected: package details kept from cloud reads). Follows ADR 0188 §4. Deferred from COM-2215.
 
