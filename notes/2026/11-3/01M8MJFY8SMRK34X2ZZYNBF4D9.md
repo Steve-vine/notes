@@ -1,7 +1,7 @@
 ---
 id: 01M8MJFY8SMRK34X2ZZYNBF4D9
 created: 2026-11-29T21:13:35.257768Z
-updated: 2026-11-29T21:13:38.874667Z
+updated: 2026-11-29T21:28:27.144805Z
 type: task
 title: A custom server check reads "Custom" on a control's Evidence tab, not "Built-in"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: todo
+task_status: active
 ---
 **Independent** (screen only). Fix forward for COM-2254. Found in the pre-UAT pass on 29 Nov.
 
