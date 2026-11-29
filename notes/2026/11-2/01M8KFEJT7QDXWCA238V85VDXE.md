@@ -1,7 +1,7 @@
 ---
 id: 01M8KFEJT7QDXWCA238V85VDXE
 created: 2026-11-29T11:01:10.599021Z
-updated: 2026-11-29T16:38:18.580791Z
+updated: 2026-11-29T21:16:55.690384Z
 type: task
 title: A Windows server reporting through the agent shows its real memory, not "0.0 GB"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,20 @@ comments:
     - **What changed:** each read now also asks the server for its installed memory modules. When osquery's own memory figure is implausibly small (under 256 MB), Compass shows the modules' total instead. If neither is usable, memory is left empty rather than showing a wrong "0.0 GB".
     - **The likely cause:** 12 GB counted in kilobytes matches what your VM sent. When it happens, Compass logs the raw figures so we can confirm that on staging.
     - **For you to check after the deploy:** mpwxautomate should read 12 GB.
+- id: 01M8MJP20AGQR8S5YCZEWCRFYA
+  author: Steve Vine
+  at: 2026-11-29T21:16:55.69017Z
+  text: |-
+    **Failed**: no longer wrong, but not 12 GB (pre-UAT, 29 Nov, as E2E Admin A in E2E Test Company). No new task logged: the main session is asking Steve how to proceed.
+
+    What I saw, after Read now (mpwxautomate answered at 20:53 and again at 21:08):
+    - mpwxautomate's details window on Inventory ▸ Discovered lists its processor, cores, make, model, serial number, build, IP addresses and so on, and **no Memory line at all**. It no longer shows "0.0 GB".
+    - AST-71's "Reported by the server" card has no memory line either. Polaris (through the staging connector, as your account) reports no memory for it.
+    - The Linux test servers still show memory (91.8 GB, the host's).
+
+    Why (from the earlier investigation of the API log after the deploy): osquery on this Hyper-V VM reports its physical memory as -1 and lists **no memory modules**, so the new fallback has nothing to add up. Compass now leaves memory empty rather than show a wrong figure, which is half of the task. The other half, showing 12 GB, needs a different source on this VM (e.g. Windows' own total physical memory figure), which is for you to decide.
+
+    Screenshots: ~/compass-uat/133/COM-2270/ (mpwxautomate-details-no-memory, ast71-reported-by-server).
 assignee: steve
 label:
 - bug

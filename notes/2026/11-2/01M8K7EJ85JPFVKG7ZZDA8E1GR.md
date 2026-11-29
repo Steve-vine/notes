@@ -1,7 +1,7 @@
 ---
 id: 01M8K7EJ85JPFVKG7ZZDA8E1GR
 created: 2026-11-29T08:41:21.413815Z
-updated: 2026-11-29T19:54:45.499221Z
+updated: 2026-11-29T21:16:41.015313Z
 type: task
 title: 'Switching a custom server check on for a company: which servers it applies to, its threshold, and each server''s result as evidence on the control, with a gap when one fails'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,33 @@ comments:
     Differences from the task: the per-company settings live on the check's own page rather than inside the Evidence Collection Settings tab (the All checks Enabled switch also works, applying it to every server). The answer is judged when the server answers, with the company's number at that moment; changing the number takes effect at each server's next read.
 
     For Steve on staging: open the cron check from COM-2253, in E2E Test Company switch it on, Applies to "Servers picked by name" = srv-rig-ubuntu, Save; press Read now on the server agent; within a few minutes srv-rig-ubuntu's Configuration card shows the cron check as Pass, and the check's evidence shows on its control.
+- id: 01M8MJNA3ARF03Y8GGSX0A838N
+  author: Steve Vine
+  at: 2026-11-29T21:16:31.210011Z
+  text: |-
+    **Passed**, with three smaller defects logged: COM-2296, COM-2297, COM-2298 (pre-UAT, 29 Nov, as E2E Admin A in E2E Test Company)
+
+    What I did and saw, with CHC-28 "the cron service is running" from COM-2253:
+    - The check's page has a **For E2E Test Company** panel: On/Off, Applies to (Every Linux server / Behind business services / Servers picked by name), and how many servers that is.
+    - Switched it **On**, chose **Servers picked by name** = srv-rig-ubuntu, and pressed Save. The panel then read "Applies now to 1 Linux server picked by name". Its results table dropped srv-rig-rocky and showed srv-rig-ubuntu as "Couldn't tell · It hasn't answered yet".
+    - Pressed **Read now** on the server agent. After the read (21:08):
+      - srv-rig-ubuntu's Configuration card (AST-69) has a row "**CHC-28 · E2E pre-UAT 133: the cron service is running · Fail · Nothing came back · Checked**", beside the built-in checks.
+      - The check's evidence page reads Non-compliant, "1 of 1 servers fail", listing srv-rig-ubuntu. srv-rig-rocky wasn't asked. It says "No gap raised: END.2 isn't assessed for this company" (COM-2281's message), so no gap was raised. That's right, since END.2 isn't assessed.
+      - END.2's Evidence tab shows CHC-28's evidence as Non-compliant, "1 of 1 servers fail".
+      - A Low **Misconfiguration vulnerability VUL-89** was raised for srv-rig-ubuntu.
+    - Fail rather than the Done when's Pass is expected here: the container has no systemd, so there's no cron service to report.
+    - Couldn't confirm from Polaris's side that it can't switch a check on: my connector session doesn't list the new custom-check tools at all (see COM-2255).
+
+    Defects:
+    - **COM-2296** (medium): VUL-89's title is "**srv-rig-ubuntu: Nothing came back**". It doesn't say which check or what's wrong. It should name the check.
+    - **COM-2297** (low): on END.2's Evidence tab, CHC-28's card carries a **Built-in** pill; everywhere else it's Custom.
+    - **COM-2298** (low): after pressing Save on the Draft (COM-2253), the company panel still said "A Draft can't be switched on" with the switch greyed out, until I reloaded the page.
+
+    Also noticed, not logged: switching it on for the company didn't appear in the check's own History (only "created" and "Draft → Saved").
+
+    Left as it is: CHC-28 is On for E2E Test Company, scoped to srv-rig-ubuntu.
+
+    Screenshots: ~/compass-uat/133/COM-2254/ (draft-saved, switch-on-before-save, ubuntu-config-card-custom, chc28-evidence-page, end2-evidence-chc28-built-in-label).
 assignee: steve
 label:
 - feature

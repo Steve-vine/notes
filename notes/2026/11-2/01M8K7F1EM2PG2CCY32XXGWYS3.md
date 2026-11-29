@@ -1,7 +1,7 @@
 ---
 id: 01M8K7F1EM2PG2CCY32XXGWYS3
 created: 2026-11-29T08:41:36.980548Z
-updated: 2026-11-29T20:17:26.86413Z
+updated: 2026-11-29T21:16:49.476261Z
 type: task
 title: Polaris drafts custom server checks from plain words ("check the Veeam agent service is running on our Windows servers"), tries them on servers and explains the answers; a person saves and switches them on
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,30 @@ comments:
     For Steve on staging:
     - Through the connector, ask "check the cron service is running on our Linux servers". Polaris should draft the check and give you a link. Ask it to try the draft on srv-rig-ubuntu and srv-rig-rocky, and it should explain the answers once they come back. Open the link and save it; the trial comes with it.
     - On screen, "Describe it to Polaris" needs Polaris's AI provider switched on in Admin; without it, use Write it yourself.
+- id: 01M8MJNVY4RQKJBHG0FG3M3FD2
+  author: Steve Vine
+  at: 2026-11-29T21:16:49.475539Z
+  text: |-
+    **Passed** on screen; the connector part **Couldn't check** (pre-UAT, 29 Nov, as E2E Admin A in E2E Test Company)
+
+    What I did and saw on screen (Polaris's AI provider is switched on, on staging):
+    - Evidence Collection ▸ Server agent ▸ New custom check opens on **Describe it to Polaris** (Write it yourself second), with Let Polaris choose / Windows / Linux and "Ask Polaris to draft it".
+    - I asked "check the cron service is running on our Linux servers". After about 40 seconds of "Polaris is thinking…" the form opened, filled in, with the note "Drafted by Polaris. Read it, change what you need and save it: nothing is saved until you do, and nobody switches it on but a person."
+      - Name "Cron service is running"; what it checks "Every Linux server reporting through the agent has its cron daemon (cron or crond) running."; Linux.
+      - `SELECT name, pid, path FROM processes WHERE name IN ('cron', 'crond')`, passes when something comes back, what was seen name, pid, path; severity Low.
+      - It explained its choices: processes rather than systemd so it works on Debian/Ubuntu and RHEL-family names; fcron/systemd timers would fail.
+      - **Control left empty**: "Polaris found no control in the library that fits: choose one", with why (BCR.18 only if cron runs backups). Nothing invented.
+      - "None of the built-in checks already covers this."
+    - Nothing was saved until I pressed Save as draft (after renaming it "E2E pre-UAT 133 (Polaris draft): …" and choosing END.2). That made **CHC-29**, a Draft.
+    - **Try it** on srv-rig-ubuntu and srv-rig-rocky: both answered within five minutes, **Fail · Nothing came back · 0 rows**. That's a clean trial: the test containers run no cron process.
+
+    Couldn't check, through the connector (as your account): my session's Compass-staging connector doesn't list the new custom-check tools (list, read, draft, try). It was loaded before this deploy. So I couldn't ask Polaris in chat to draft, try or explain a check, or confirm it has no way to save or switch one on.
+
+    What Steve should look at: reconnect the Compass-staging connector (or start a new chat), ask "check the cron service is running on our Linux servers", then "try it on srv-rig-ubuntu and srv-rig-rocky", and see it explain the answers and give a link that opens the draft unsaved.
+
+    Left as it is: CHC-29 is a Draft, not switched on anywhere.
+
+    Screenshots: ~/compass-uat/133/COM-2255/ (new-check-polaris-first, polaris-draft-on-screen, polaris-draft-trial).
 assignee: steve
 label:
 - feature
