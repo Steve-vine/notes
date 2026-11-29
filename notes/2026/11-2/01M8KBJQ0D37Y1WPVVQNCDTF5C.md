@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJQ0D37Y1WPVVQNCDTF5C
 created: 2026-11-29T09:53:31.661753Z
-updated: 2026-11-29T09:53:42.019266Z
+updated: 2026-11-29T12:32:15.107747Z
 type: task
 title: 'Server ▸ Linux server (SSH): an action integration Compass reaches by SSH with a key, its identity confirmed once'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **On the chain** (a new kind of action integration; the confirmed identity is new data). ADR 0190 §1, §5. After the Windows tasks.
 
