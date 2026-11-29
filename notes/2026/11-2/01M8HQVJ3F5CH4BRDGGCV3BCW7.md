@@ -1,7 +1,7 @@
 ---
 id: 01M8HQVJ3F5CH4BRDGGCV3BCW7
 created: 2026-11-28T18:49:35.599127Z
-updated: 2026-11-28T19:41:37.952883Z
+updated: 2026-11-29T08:45:02.574737Z
 type: task
 title: A Linux fix's "released" date is when the distribution published the fix, not when the CVE was first published, so the 14-day clock starts when there's something to install
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,7 +30,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (no migration or API change). Found in the pre-UAT pass (28 Nov). Fix forward for COM-2215 / COM-2217 (ADR 0188 call 5: "due within 14 days of release").
 
