@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJQ0D37Y1WPVVQNCDTF5C
 created: 2026-11-29T09:53:31.661753Z
-updated: 2026-11-29T13:34:35.446358Z
+updated: 2026-11-29T14:41:48.66174Z
 type: task
 title: 'Server ▸ Linux server (SSH): an action integration Compass reaches by SSH with a key, its identity confirmed once'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,14 @@ comments:
     Technical: core/scripting/ssh.py on paramiko — Compass opens the socket to the vetted address, checks the host key before auth_publickey, no terminal, input closed. The identity lives in the integration's settings (no migration); new POST /integrations/action/{id}/identity confirms the fingerprint the person saw (409 if none offered, or it differs). Tests against a real in-process SSH server (tests/ssh_support.py), plus the API identity flow end to end and the form.
 
     Staging: the Linux test server is up (COM-2264); checked in this sprint's pre-UAT after the deploy.
+- id: 01M8KW2JKN9TY99KKKFYM5EE5C
+  author: Steve Vine
+  at: 2026-11-29T14:41:48.661533Z
+  text: |-
+    Pre-UAT (staging e7116a0b9), as E2E Admin B: **Passed.**
+    - Added "E2E Linux test server (UAT 134)" (ssh-test.compass.svc.cluster.local:22, user compass, key pasted from file). The first Test showed "…presents this identity: SHA256:xb8ZQ… (ssh-ed25519). If that's the server you expect, confirm it…", health left blank, nothing run. Confirmed; Test: "Connected as compass on app01-test: Ubuntu 24.04.5 LTS". Key never read back (hint …BuLM only).
+    - Rebuilt the server with a new host key: Test refused ("…identity has changed since it was confirmed…"), health Failed, Warning in the Event log, the new fingerprint offered on the page. A script run was refused too ("…Nothing was sent"). Confirming the new identity let both through again.
+    - Screenshot: ~/compass-uat/134/COM-2267/. Found: "Signs in as" read "User name and private key compass" → fixed forward in COM-2274.
 assignee: steve
 label:
 - feature

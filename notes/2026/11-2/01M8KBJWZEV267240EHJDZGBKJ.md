@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJWZEV267240EHJDZGBKJ
 created: 2026-11-29T09:53:37.774492Z
-updated: 2026-11-29T13:50:58.132971Z
+updated: 2026-11-29T14:41:52.769542Z
 type: task
 title: Scripts send checked commands to a Linux server over SSH, and read what comes back
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,16 @@ comments:
     Technical: ssh.with_arguments (quote-aware substitution of $Name/${Name} outside quotes and comments, shlex.quote), ssh.run_command, ssh.note_offered (shared with Test connection); the runner dispatches by kind and records "as_sent" for the shell. No migration, no API change. Tests: test_linux_commands.py (13, a real in-process SSH server and real /bin/sh).
 
     Staging check (restart the Linux test server's compass-test unit by name; a value with "; rm -rf /tmp/x"; a failing command) is part of this sprint's pre-UAT.
+- id: 01M8KW2PM1XVT6W269YWWGZ7HP
+  author: Steve Vine
+  at: 2026-11-29T14:41:52.769335Z
+  text: |-
+    Pre-UAT (staging e7116a0b9), as E2E Admin B: **Passed.**
+    - "Restart a service on the Linux test server (UAT 134)" (Python, sudo systemctl restart $Unit). Try it showed the command, $Unit = compass-test, and "The server's shell would receive: sudo systemctl restart compass-test"; nothing sent. Run now restarted it: "compass-test restarted at 14:15:37Z", the run showing the command exactly and the line received.
+    - Another unit ("web"): the run failed at once with sudo's own error output, exit 1 ("a terminal is required… a password is required"): no hanging prompt.
+    - "Append a note…" with the value "compass-test; rm -rf /tmp/x": the shell received printf '%s\n' 'compass-test; rm -rf /tmp/x' >> …, and the note read back exactly that text: one plain argument, nothing run.
+    - A script building "re"+"boot": Try it refused "The command has words that aren't in the script: reboot. Nothing was sent".
+    - Screenshots: ~/compass-uat/134/COM-2268/ and COM-2259/.
 assignee: steve
 label:
 - feature
