@@ -1,7 +1,7 @@
 ---
 id: 01M8KYTST9Q95R9WAGWASV3PCH
 created: 2026-11-29T15:29:59.625198Z
-updated: 2026-11-29T17:03:19.829725Z
+updated: 2026-11-29T21:11:37.027801Z
 type: task
 title: 'The server agent is a Core integration with its own tile: Overview, Configure, Status and the company''s part, like AWS, Azure and Active Directory, instead of a link at the top of the Core tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,25 @@ comments:
     For you to look at on staging: whether 50 refusals a day is the right point for Needs attention.
 
     Tests: the tile's state, line, counts and both problems; an Inventory admin reading the setup but refused on changes; the old address opening the tile; the Browser smoke now walks the tile.
+- id: 01M8MJCAT3TMGTPE1F2HGK7YF0
+  author: Steve Vine
+  at: 2026-11-29T21:11:37.027519Z
+  text: |-
+    **Passed** (pre-UAT, 29 Nov, as E2E Admin A in E2E Test Company)
+
+    What I did and saw:
+    - Admin ▸ Integrations ▸ Core: a **Server agent** tile under "Read only", between Azure and endoflife.date, with a server icon. It reads **Connected** and "3 servers reporting" (no one waiting, none quiet, so no extra parts on the line). The task said "Set up"; the tiles' word is Connected, as the Built comment says.
+    - The top-right "Server agent" link is gone from the Integrations page (Collection and Core tabs both checked).
+    - Clicking the tile opens the server agent's page with four tabs:
+      - **Overview:** what Compass reads, "Nothing. Compass only reads.", osquery 5.24.1, and the setup steps in order, including the Cloudflare route, the account IP list (not a Zero Trust list) and no challenges.
+      - **Configure:** the agent address (https://agent.citops.net), the Allowed addresses list (three entries) with Allow, and the certificate authority.
+      - **Status:** "Nothing needs attention", last request 20:53, 3 reporting, 0 waiting, 0 not reporting, 0 out of date, and refusals in the last 24 hours by reason (1 from an address that isn't allowed).
+      - **For a company:** E2E Test Company's joining code, install scripts, fix days, allowed administrators, and the Reporting servers list with Read now.
+    - The old address /admin/integrations/server-agent opens the same page (it lands on the Overview tab).
+
+    For you: whether 50 refusals a day is the right point for "Needs attention" (the Built comment's question). Today there was 1.
+
+    Screenshots: ~/compass-uat/133/COM-2276/ (core-tile, old-address-overview, configure, status, for-a-company).
 assignee: steve
 label:
 - improvement
