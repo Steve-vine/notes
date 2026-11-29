@@ -1,7 +1,7 @@
 ---
 id: 01M8KYTST9Q95R9WAGWASV3PCH
 created: 2026-11-29T15:29:59.625198Z
-updated: 2026-11-29T15:30:03.815233Z
+updated: 2026-11-29T16:12:26.438797Z
 type: task
 title: 'The server agent is a Core integration with its own tile: Overview, Configure, Status and the company''s part, like AWS, Azure and Active Directory, instead of a link at the top of the Core tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent**, unless the Core tile list needs an API change, in which case it joins the end of the chain. Steve asked on 29 Nov. Follows COM-2203 / COM-2204.
 
