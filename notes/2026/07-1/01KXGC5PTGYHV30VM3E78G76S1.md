@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-11-29T08:41:36.983045Z
+updated: 2026-11-29T09:12:36.342556Z
 type: project
 title: Compass
 identifier: COM
@@ -1112,6 +1112,9 @@ sprints:
 - id: srsrrbg
   title: Server Agent - Phase 2
   description: 'Follows sprints 130 (Server Agent, ADR 0187) and 131 (Software matching, ADR 0188), both accepted 29 Nov. SQL Server and Exchange matched exactly by their own update line; cloud Linux servers judged exactly like agent servers; Linux disk encryption; and custom agent checks (design under discussion with Steve). The Windows test server on staging is parked: Steve is adding a real one.'
+- id: stm49ky
+  title: Scripting - Phase 3
+  description: Follows sprint 132 (Scripting - Phase 2, ADR 0189 accepted 29 Nov). Scripts ready for production (network policy on EKS, the generator image public, the runner switched on); the Secrets register's wording for action keys; the staging deploy's Browser smoke within its limit; a test browser that can watch scripts run; a read-only login on the staging test database; more of Compass writing to the Event log; Windows server and SSH as Server kinds; and Polaris setting up and sampling database sources.
 assignee: steve
 priority: medium
 project_status: active
