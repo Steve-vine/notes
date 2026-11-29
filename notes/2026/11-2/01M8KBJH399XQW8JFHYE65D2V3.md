@@ -1,17 +1,36 @@
 ---
 id: 01M8KBJH399XQW8JFHYE65D2V3
 created: 2026-11-29T09:53:25.609459Z
-updated: 2026-11-29T12:19:04.296567Z
+updated: 2026-11-29T13:11:49.900784Z
 type: task
 title: Scripts send checked commands to a Windows server, and read what comes back
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2266
 sprint: stm49ky
+comments:
+- id: 01M8KPXSKC3YS1J7V3YA1D074P
+  author: Steve Vine
+  at: 2026-11-29T13:11:49.100266Z
+  text: |-
+    Built and merged: PR #2265 (main 0f9487a6e).
+
+    What people see:
+    - A PowerShell or Python script can send to a Windows server. It hands back a command and its values: {"command": "Restart-WebAppPool -Name $Pool", "arguments": {"Pool": pool}}.
+    - Before anything is sent, Compass checks it under ADR 0189's rule: every word in the published script (quoted text word for word), numbers anywhere, a declared list's values count as script text; every $Name is a given argument (PowerShell's own $_, $true… and variables the command sets itself are fine); every argument is used. A command that breaks it is refused with the reason, and nothing is sent.
+    - Values are values: each argument is a parameter of one script block (param($Pool) …), so "Intranet; Stop-Computer" arrives as plain text.
+    - Sent once from the worker with the integration's account, within the script's time limit; past it, Compass stops it and the run says it may have done part of its work.
+    - What comes back: JSON output read by path into the outputs, otherwise the whole text is the first output; anything written to the error stream fails the run (first part shown, rest kept); Compass's own password is hidden wherever it appears.
+    - The run shows "Sent to WEB01: this command, exactly", each argument ("(hidden)" for hidden ones) and what it wrote. Try it shows the command and sends nothing. The outbound hold stops it. Polaris's draft tool knows the shape.
+    - The script form offers Windows servers under "Sends to", with an outputs hint (end with | ConvertTo-Json for several outputs).
+
+    Technical: core/scripting/command_text.py (tokenizer for PowerShell and POSIX shell), generated.command_request/check_command, the runner's "command" kind, windows.run_command (begin/poll with a deadline, stop on overrun). No migration, no API change. Tests: test_windows_commands.py (rule, script block, runner through the local sealed runner with the remoting send faked).
+
+    Not yet checkable on staging: needs the Windows test server (COM-2264, Steve adding the sprint 133 server).
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain.** ADR 0190 §2, §3, §6. After Server ▸ Windows server.
 
