@@ -1,7 +1,7 @@
 ---
 id: 01M8HNN08HT2V6E3KQJ3XF1H4T
 created: 2026-11-28T18:11:03.569092Z
-updated: 2026-11-28T19:41:43.342551Z
+updated: 2026-11-29T08:44:41.428861Z
 type: task
 title: 'Red Hat family servers reporting through the agent get their operating system: "Rocky Linux release 9.9 (Blue Onyx)" is read as Rocky Linux 9, so they''re judged exactly like Ubuntu'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (naming rules; no migration or API). Found in the pre-UAT pass (28 Nov). Fix forward for COM-2205, and it blocks the Rocky half of COM-2215 and COM-2218.
 

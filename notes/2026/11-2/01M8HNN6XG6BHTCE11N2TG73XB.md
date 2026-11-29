@@ -1,7 +1,7 @@
 ---
 id: 01M8HNN6XG6BHTCE11N2TG73XB
 created: 2026-11-28T18:11:10.384248Z
-updated: 2026-11-28T18:47:41.978387Z
+updated: 2026-11-29T08:44:41.436765Z
 type: task
 title: 'A Linux server''s patch level doesn''t claim "0 updates installed": the updates count is for Windows, and a Linux server says its last package change instead'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (screen wording only). Found in the pre-UAT pass (28 Nov). Fix forward for COM-2206.
 

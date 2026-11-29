@@ -1,7 +1,7 @@
 ---
 id: 01M8FAP9NFYXKQY1TFM732PFRP
 created: 2026-11-27T20:21:02.767705Z
-updated: 2026-11-28T18:44:57.920361Z
+updated: 2026-11-29T08:44:41.295188Z
 type: task
 title: 'ADR 0187: the server agent — on-premises servers report through osquery to a narrow public door; Compass reads, never acts'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,7 +19,7 @@ assignee: steve
 label:
 - brief
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (decision record only).
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8HJS0YNPM9DMWVW92RH8KC2
 created: 2026-11-28T17:20:49.621813Z
-updated: 2026-11-28T18:47:31.600865Z
+updated: 2026-11-29T08:44:41.415005Z
 type: task
 title: 'Two servers sharing a hardware identity are never merged: a second server whose identity matches a reporting server under another name waits to join, saying why'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,7 +27,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain** (joining logic; no migration expected). Found in the pre-UAT pass of sprint 130 (28 Nov). Fix forward for COM-2204 (ADR 0187 §4).
 

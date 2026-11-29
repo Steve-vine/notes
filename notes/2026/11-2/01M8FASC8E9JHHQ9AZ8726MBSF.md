@@ -1,7 +1,7 @@
 ---
 id: 01M8FASC8E9JHHQ9AZ8726MBSF
 created: 2026-11-27T20:22:43.726808Z
-updated: 2026-11-28T18:45:01.475786Z
+updated: 2026-11-29T08:44:41.315221Z
 type: task
 title: 'The agent door: a separate public address that serves only osquery''s requests, from allowed IP addresses only, with Admin ▸ Integrations ▸ Server agent showing its health'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain** (new tables and API). ADR 0187 §1–§3 (COM-2202). First build task of the sprint.
 
