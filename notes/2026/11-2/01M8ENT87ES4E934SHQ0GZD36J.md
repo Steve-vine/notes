@@ -1,7 +1,7 @@
 ---
 id: 01M8ENT87ES4E934SHQ0GZD36J
 created: 2026-11-27T14:16:12.270567Z
-updated: 2026-11-28T00:24:05.02813Z
+updated: 2026-11-29T08:45:17.835267Z
 type: task
 title: 'The joiner form only accepts what the directory can create: every field held to its limit and allowed characters as it''s typed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **On the chain** (the joiner form's limits come from the API; the request API takes on new refusals).
 

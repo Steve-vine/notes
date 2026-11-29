@@ -1,7 +1,7 @@
 ---
 id: 01M8EPGK1MKZBV9GEW7PSYQ2TV
 created: 2026-11-27T14:28:24.24447Z
-updated: 2026-11-28T00:24:06.5067Z
+updated: 2026-11-29T08:45:17.852603Z
 type: task
 title: 'A new starter can''t share a logon name, email address or display name with anyone already in AD or Entra ID: checked before the request can be submitted, and Compass never changes what was typed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -61,7 +61,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain** (a new logon name field on the joiner request; new refusals in the request API). Build after **COM-2190** (same form).
 

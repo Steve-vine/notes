@@ -1,7 +1,7 @@
 ---
 id: 01M8EVXTA39JAEF3Q3Z2VAT1GG
 created: 2026-11-27T16:03:00.54741Z
-updated: 2026-11-28T00:24:17.440244Z
+updated: 2026-11-29T08:45:17.935332Z
 type: task
 title: Workflow triggers before and after a joiner, a mover and a leaver, per person, each publishing the values it provides; plus Outcome and Business role conditions
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -49,7 +49,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain** (workflow definitions and run records widen beyond evidence; API change). ADR 0185. Can be built alongside COM-2194–2196; COM-2198 needs both.
 

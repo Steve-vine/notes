@@ -1,7 +1,7 @@
 ---
 id: 01M8FRM6KSJP1E524RDMPQ466J
 created: 2026-11-28T00:24:34.169406Z
-updated: 2026-11-28T00:56:21.924993Z
+updated: 2026-11-29T08:45:17.97336Z
 type: task
 title: 'Scripting polish from pre-UAT: outputs without "@", the workflow test''s values by their labels, Run now''s confirmation in Compass''s own dialog, no stale clash message, a quiet SQL driver'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,7 +26,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (no migration; the workflow test's answer gains each value's label). Found in the Scripting sprint's pre-UAT on staging 20261127-2345 (28 Nov 2026).
 

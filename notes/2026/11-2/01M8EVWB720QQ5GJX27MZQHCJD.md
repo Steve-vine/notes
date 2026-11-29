@@ -1,7 +1,7 @@
 ---
 id: 01M8EVWB720QQ5GJX27MZQHCJD
 created: 2026-11-27T16:02:12.322671Z
-updated: 2026-11-28T00:23:59.244453Z
+updated: 2026-11-29T08:45:17.907789Z
 type: task
 title: 'Automation ▸ Scripts: a script with declared inputs and outputs, written in SQL against an action integration, versioned (draft, then publish), with Preview of exactly what would be sent'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -50,7 +50,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain** (new tables and API). After COM-2193 (role) and COM-2194 (integrations). ADR 0185.
 
