@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJ1XDH73NSDWXQE0GPX6K
 created: 2026-11-29T09:53:10.061633Z
-updated: 2026-11-29T13:17:32.684219Z
+updated: 2026-11-29T13:34:44.075684Z
 type: task
 title: Staging has a Windows test server Compass can reach by PowerShell remoting, and a Linux test server it can reach by SSH
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,28 @@ comments:
   author: Steve Vine
   at: 2026-11-29T09:56:57.761509Z
   text: 'Decided (Steve, 29 Nov 2026): the Windows server being added for the Server Agent in sprint 133 is also the Windows test server for scripts, so no separate one. This task only adds what scripts need on it: PowerShell remoting over HTTPS (5986) with a certificate Compass can check, a test account for remoting, a test IIS application pool and a test service. Whatever the Server Agent''s checks rely on is left alone. A script restarting the test pool or service shouldn''t affect what the agent reads, but if it ever does, that will be noted here.'
+- id: 01M8KR7PWP9NNEZWD9ZB646R1A
+  author: Steve Vine
+  at: 2026-11-29T13:34:42.582281Z
+  text: |-
+    Built and merged: PR #2272 (main 5d7f63826). Linux part applied on staging; the Windows part needs Steve (the sprint 133 server).
+
+    **Linux — done.** scripts/infra/ssh-test.yaml runs an Ubuntu 24.04 twin of the server agent's rig (kept apart so scripts never touch what the agent reads) at ssh-test.compass.svc.cluster.local:22:
+    - user compass, by key only (no passwords, no root); its private key is kept at ~/.config/compass-e2e/ssh-test-key, never in the repo;
+    - a stable identity (host key in the ssh-test Secret): SHA256:xb8ZQVab1U2kU4EC01Zl2PkWEjU9xtZvJAsw6NsD9Qs;
+    - compass may run exactly `sudo systemctl restart compass-test` without a password (a stand-in unit; any other unit is "not found", exit 5);
+    - /srv/compass-test/notes.txt is writable.
+    scripts/e2e/ssh-test-setup.sh makes the keys and Secret; `--new-host-key` "rebuilds" the server to test a refused identity.
+    Checked on staging: signs in as compass on app01-test (Ubuntu 24.04.5 LTS); the sudo restart works; the file is writable; any other sudo fails with "a password is required" (no prompt); root is refused; the fingerprint matches. The check from staging's worker (Compass's own Test connection) follows the deploy, in pre-UAT.
+
+    **Windows — for Steve.** On the Windows test server added for the server agent, run scripts/e2e/windows-remoting-test.ps1 once as an administrator. It opens PowerShell remoting over HTTPS (5986) with a self-signed certificate (written to C:\CompassTest\remoting-cert.pem, for the integration's "Trust this certificate"), makes a compass-scripts account (password shown once — add it to ~/.config/compass-e2e/browser-secrets.env as E2E_WINRM_PASSWORD) and an IIS application pool, CompassTest. Nothing the agent reads changes. Then approve its address and port 5986 under Internal addresses. (No separate test service: the app pool covers COM-2266's Done-when.)
+
+    scripts/e2e/README.md lists every test server.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (test infrastructure only). ADR 0190, Consequences. Needed before the Windows and Linux script tasks can be checked on staging.
 
