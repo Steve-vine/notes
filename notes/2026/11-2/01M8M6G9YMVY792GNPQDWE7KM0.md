@@ -1,7 +1,7 @@
 ---
 id: 01M8M6G9YMVY792GNPQDWE7KM0
 created: 2026-11-29T17:44:04.308222Z
-updated: 2026-11-29T17:52:03.38272Z
+updated: 2026-11-29T18:05:03.746232Z
 type: task
 title: 'A workflow''s page header is one line shorter: a version pill (V2) after the name, Canvas/Sentences and Ask Polaris up beside Save, Test and Enable, an Edit details button instead of the Name box, New workflow asks for the name first, and the Workflows list shows each one''s description in place of Starts when'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,7 +15,7 @@ label:
 priority: medium
 task_status: todo
 ---
-**Independent** (screen only: the API already saves a name and description with each version, and the Workflows list already receives each one's description). Steve asked for it on 29 Nov. Uses COM-2286's shared tile for New workflow's starting points (moved here from COM-2287). COM-2287 (the block picker) touches the same builder file, so whichever merges second rebases.
+**Independent** (screen only: the API already saves a name and description with each version, and the Workflows list already receives each one's description). Steve asked for it on 29 Nov. Uses COM-2286's shared tile for New workflow's starting points (moved here from COM-2287). Build before COM-2287 (the block picker and full-window canvas), which works in the same builder file.
 
 ## Why
 A workflow's page spends a line under its name on "Version 2 · changed by … on …", which the Versions tab already says. The Canvas/Sentences switch, Ask Polaris and the Name box sit in a row of their own over the canvas. WFL-2 shows a description ("E2E test: no more than ten directory-role assignments grant Global Administrator.") that nobody can set on screen: only Polaris and the API can write one. Steve, 29 Nov: the description belongs on the Workflows list, not on the workflow's page.
@@ -35,7 +35,7 @@ A workflow's page spends a line under its name on "Version 2 · changed by … o
 
 **Where the description shows**
 - **On Automation ▸ Workflows, a Description column replaces Starts when**, between Workflow and Status. It shows each workflow's "What it's for" in up to two lines, with the rest on hover, and "—" when there isn't one. It isn't sortable.
-- The **Starts when filter stays** above the list, so you can still find workflows by what starts them. **(My call:** only the column goes.)
+- The filter above the list stays, **renamed Trigger** to match the block picker's groups (Triggers / Conditions / Actions, COM-2287). You can still find workflows by what starts them, including "Nothing yet". **(My call.)**
 - **Not on the workflow's own page.** It's in the Edit details window, and in a version's window on the Versions tab, because that's the record of what that version said. **(My call:** say if you want it off the version window too.)
 
 **New workflow asks for the name first**
@@ -52,7 +52,12 @@ A workflow's page spends a line under its name on "Version 2 · changed by … o
 - Move `SegmentedControl` + Ask Polaris out of `WorkflowBuilder` into header actions: lift `view` and `askOpen` to the page (props or a small context), shown when `tab === 'workflow'`. The same goes for `NewWorkflowPage`.
 - Edit details modal: `save.mutateAsync({ name, description, definition: saved.definition })` (the saved definition, not the draft), then patch `edit` so its name and description follow. `useNameToSave` / `NameNeeded` and the builder's `nameRef`/`nameError` go once the name is always set; keep the server's empty-name refusal.
 - `NewWorkflowPage`: name + description fields above a `PickerGrid` of `START_OPTIONS`.
-- `pages/WorkflowsPage.tsx`: the `trigger` `SortableTh` + `trigger_words` cell → a plain `Table.Th` "Description" + `w.description` (`lineClamp={2}`, `title` for the full text, "—" if null). `WorkflowRowOut.description` is already there. Keep the `trigger` filter. Drop the `trigger` sort option if it is client-side; if it is a server sort key, leave the API alone.
+- `pages/WorkflowsPage.tsx`: the `trigger` `SortableTh` + `trigger_words` cell → a plain `Table.Th` "Description" + `w.description` (`lineClamp={2}`, `title` for the full text, "—" if null). `WorkflowRowOut.description` is already there. The `FilterButton` label "Starts when" → "Trigger", with the same options and URL key. Drop the `trigger` sort option if it is client-side; if it is a server sort key, leave the API alone.
 - Tests: `WorkflowPage`, `WorkflowsPage`, `NewWorkflowPage`, builder tests, the e2e workflow journeys (they fill the Name box today), `screen-conventions.test.ts`.
 
-**Done when:** on staging, as E2E Admin A in E2E Test Company, Automation ▸ Workflows has a Description column where Starts when was, with WFL-2's "E2E test: …" in it, and the Starts when filter still narrows the list. WFL-2's page shows *its name* **V2** with no line under the title and no description, and Canvas/Sentences, Ask Polaris, Edit details, Save, Test and Disable along the top right. Changing a block shows the Unsaved changes pill. Edit details with a new name and a "What it's for" sentence saves at once as V3 with the new title, the list shows the new description, and the canvas change is still unsaved. New workflow refuses a starting tile until it has a name, then opens the canvas titled with that name, and Save makes version 1. The Browser smoke is green.
+**Done when:** on staging, as E2E Admin A in E2E Test Company:
+- Automation ▸ Workflows has a Description column where Starts when was, with WFL-2's "E2E test: …" in it, and the Trigger filter still narrows the list.
+- WFL-2's page shows *its name* **V2** with no line under the title and no description, and Canvas/Sentences, Ask Polaris, Edit details, Save, Test and Disable along the top right. Changing a block shows the Unsaved changes pill.
+- Edit details with a new name and a "What it's for" sentence saves at once as V3 with the new title. The list shows the new description, and the canvas change is still unsaved.
+- New workflow refuses a starting tile until it has a name, then opens the canvas titled with that name, and Save makes version 1.
+- The Browser smoke is green.
