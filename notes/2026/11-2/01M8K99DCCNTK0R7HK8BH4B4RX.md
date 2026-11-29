@@ -1,7 +1,7 @@
 ---
 id: 01M8K99DCCNTK0R7HK8BH4B4RX
 created: 2026-11-29T09:13:29.740743Z
-updated: 2026-11-29T09:13:45.187319Z
+updated: 2026-11-29T11:59:06.946592Z
 type: task
 title: Polaris sets up and samples database sources, as it does web services
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: low
-task_status: todo
+task_status: active
 ---
 **On the chain if it changes the API**, otherwise independent. From sprint 132 (COM-2226, COM-2228).
 
