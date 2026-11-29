@@ -1,7 +1,7 @@
 ---
 id: 01M8MA9KN5C52X5V7WE8WAS7QZ
 created: 2026-11-29T18:50:19.173337Z
-updated: 2026-11-29T19:53:31.704764Z
+updated: 2026-11-29T20:07:47.911293Z
 type: task
 title: 'Choose where a new block joins: selecting a box also highlights one of its connection points (Yes or Otherwise), clicking the other moves it, and the next block added joins the highlighted one'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,26 @@ number: 2292
 sprint: sx39tkg
 blocked_by:
 - 01M8M4NNYGH94ZX2VM4YNDBVMQ
+comments:
+- id: 01M8MEQF2YYV2AQ84WZNP02DCW
+  author: Steve Vine
+  at: 2026-11-29T20:07:47.550081Z
+  text: |-
+    Built: PR #2299, merged to main (d8f512f68). It goes to staging with the sprint's deploy.
+
+    What people now see:
+    - Selecting a box fills one of its connection points in the selection colour and bolds its label (Yes or Otherwise). It starts on the first free one. A trigger or an action has only one point.
+    - Clicking another free point moves the highlight there. Clicking a point on an unselected box selects that box with that point. Dragging from a point still draws a line.
+    - The next block added (from + Add or A) joins the highlighted point. The new block is then selected with its own first free point highlighted, so a path builds downward.
+    - A point that already has a line can't be chosen; its hover says "Yes: already joined to …". A box with no free point takes the next block just below it, unjoined.
+    - The picker's top line says where the block goes: "Joins after <box> ▸ Otherwise", or "Not joined to anything".
+
+    Differs from the task: there are no ←/→ keys for moving the highlight. On the canvas the arrow keys already move the selected box, so the highlight moves with a click only.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only: the builder can already join a new block to a named connection point; it just always picks the first free one). Build after **COM-2287** (the + Add picker), which works in the same files. Steve, 29 Nov.
 

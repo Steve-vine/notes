@@ -1,7 +1,7 @@
 ---
 id: 01M8M7N4HX82XBN9CG2KSD59J9
 created: 2026-11-29T18:04:11.19743Z
-updated: 2026-11-29T18:04:37.700245Z
+updated: 2026-11-29T20:07:47.998373Z
 type: task
 title: 'Pinned blocks in the workflow block picker: pin the triggers, conditions and actions you use most, shown along the top of the picker numbered 1–8, saved with you so they follow you to any browser'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **On the chain** (migration + API: a new saved list on the person). Build after **COM-2287** (the block picker). Steve, 29 Nov: the block picker comes "complete with pinned icons along the top", like the menu.
 
