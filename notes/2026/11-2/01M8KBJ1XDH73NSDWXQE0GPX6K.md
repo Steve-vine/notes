@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJ1XDH73NSDWXQE0GPX6K
 created: 2026-11-29T09:53:10.061633Z
-updated: 2026-11-29T14:41:37.80411Z
+updated: 2026-11-29T16:58:36.853565Z
 type: task
 title: Staging has a Windows test server Compass can reach by PowerShell remoting, and a Linux test server it can reach by SSH
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,6 +36,16 @@ comments:
     Pre-UAT (staging e7116a0b9): **Linux Passed; Windows Couldn't check.**
     - Linux: from staging's worker (Compass's own Test connection on "E2E Linux test server (UAT 134)", address approved under Internal addresses), an SSH session signed in by key and ran the harmless command: "Connected as compass on app01-test: Ubuntu 24.04.5 LTS". The server was later "rebuilt" (--new-host-key) to test refusal; its identity is now SHA256:266QfiuhDxG1yj2czRqZDbOs/Vnx51GPREw17XEOfak.
     - Windows: waits for Steve to run scripts/e2e/windows-remoting-test.ps1 on the sprint 133 server (see the earlier comment).
+- id: 01M8M3X2DNRRPX4P0XP7BER1QB
+  author: Steve Vine
+  at: 2026-11-29T16:58:36.853369Z
+  text: |-
+    Fix from Steve's run on mpwxautomate: PR #2283 (main 1a9750467).
+    - New-LocalUser refused the account description (68 characters; Windows allows 48): now "Compass pre-UAT scripts (test server only)".
+    - The script used to remove any HTTPS remoting listener the server already had and make its own. It now keeps an existing one and uses its certificate; only a server with none gets a self-signed one (made once, friendly name "Compass remoting test"). The last lines say which certificate to trust: the written C:\CompassTest\remoting-cert.pem if self-signed, otherwise the issuing CA's.
+    - Safe to run again; parse-checked with PowerShell.
+
+    **Check on mpwxautomate:** the first run got past the listener step before it stopped, so if mpwxautomate had an HTTPS remoting listener before (used by other automation), it was replaced by a self-signed one. If so, put the original back (Get-ChildItem WSMan:\localhost\Listener shows the current one) before re-running; the new script then keeps it.
 assignee: steve
 label:
 - feature
