@@ -1,17 +1,45 @@
 ---
 id: 01M8KZCMTCAK4SWPYFMXA3C3YQ
 created: 2026-11-29T15:39:44.332285Z
-updated: 2026-11-29T16:27:54.551657Z
+updated: 2026-11-29T17:04:53.881035Z
 type: task
 title: 'A technology asset''s Details tab shows what its server reports through the agent: operating system and build, processor, cores, memory, make, model, serial number, last started and last read, with "Use the server''s" where the asset''s own record is empty or differs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2277
 sprint: srsrrbg
+comments:
+- id: 01M8M48HQB225X00TGJHP8424C
+  author: Steve Vine
+  at: 2026-11-29T17:04:52.970822Z
+  text: |-
+    Built: PR #2281, merged to main (5a36aedf; goes to staging with the sprint's deploy).
+
+    What people now see: a technology asset's page has a "Reported by the server" card for each server beneath it that reports through the agent. It is read-only and labelled "Server agent · mpwxautomate.moneypenny.local · read 29 Nov 2026". It shows:
+    - operating system with version and revision (e.g. "Microsoft Windows Server 2019 Datacenter 10.0.17763.9487"), and build;
+    - installed on and last started;
+    - make, model, serial number, and form (Virtual or Physical, by the same rule as COM-2271);
+    - processor × cores, memory and IP addresses.
+
+    Each read updates the card.
+
+    The asset's own make, model, serial number and form are never changed by a read. Where the asset's value is empty or differs, "Use the server's" sits beside the server's value; where they differ, "This asset records …" shows next to it. One click copies the server's value into the asset's record. Form is offered only while the asset's is Not recorded. Only people who manage the register get the button. Owners see the card read-only in the portal.
+
+    Polaris includes what each server reports when it reads an asset, labelled as the server's own words.
+
+    The "Seen by" line for a server known only through the agent now reads "last read <day>". Before, its "last seen" was the day it joined.
+
+    Differs from the task:
+    - History: using the server's value shows in the asset's history as an ordinary change by the person, not "from the server agent". Recording that it came from the server needs a change to what the asset's update accepts, which is an API change, so I left it out. It's worth a small follow-up task on the chain if you want it.
+    - "Read" shows the day, not the time: the agent keeps only the day of its last read in what the page receives.
+    - Memory: it is left out below 0.25 GB. COM-2270 has since landed, so a new read shows real memory, and an old 0.0 GB reading never shows.
+    - Placement: the asset page has no separate Details tab. The card sits right after "Seen by".
+
+    For Steve to look at: AST-71 on staging. Check the card's values (OS line, Xeon Gold 5416S × 4, serial number, last started 14 Nov), and that "Use the server's" sits beside its empty make, model, serial number and form. Using one should fill the asset's record.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent**, unless the asset's API needs the reported facts added, in which case it joins the end of the chain. Steve raised it on 29 Nov. Follows COM-2205. Goes with COM-2271 (a sensible proposal when the asset is made) and COM-2275 ("Seen by").
 
