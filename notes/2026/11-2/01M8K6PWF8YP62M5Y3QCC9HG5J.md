@@ -1,7 +1,7 @@
 ---
 id: 01M8K6PWF8YP62M5Y3QCC9HG5J
 created: 2026-11-29T08:28:25.448478Z
-updated: 2026-11-29T17:52:14.089659Z
+updated: 2026-11-29T21:15:19.981244Z
 type: task
 title: 'Cloud Linux servers are judged exactly, like agent servers: each package against its own distribution''s fix, from what AWS and Azure report'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,19 @@ comments:
 
     What Steve should look at
     - After the deploy and a discovery read of the E2E company's AWS account, an Ubuntu 24.04 server's asset (e.g. bstr-staging) should show a Patch level card judged by fixes, with any missing ones listed by package. It may take a couple of hours for the Linux distributions source to re-read its advisories. No Azure Linux machine is on staging, so Change Tracking is proven in CI only.
+- id: 01M8MJK4HDYJ3CQ7FZ190B868T
+  author: Steve Vine
+  at: 2026-11-29T21:15:19.981011Z
+  text: |-
+    **Couldn't check** (pre-UAT, 29 Nov)
+
+    What I looked for: any Linux server in E2E Test Company found through AWS or Azure.
+    - E2E Test Company has no cloud connection (by design: the test company must never have one), and its Discovered tab has only the three agent servers in Inventory and two CRM accounts awaiting a decision. So there's no cloud Linux server there to judge.
+    - The Ubuntu 24.04 server named in the Built comment (bstr-staging) is in another company's AWS account, which is outside what the pre-UAT pass may open.
+
+    What Steve should look at: bstr-staging's Patch level card in its own company, after a discovery read of that AWS account. It should be judged by fixes (missing ones listed by package), or say "Can't tell exactly: the cloud's software list doesn't say which release it runs". The Built comment says the advisories may take a couple of hours to be read again.
+
+    No screenshots.
 assignee: steve
 label:
 - feature

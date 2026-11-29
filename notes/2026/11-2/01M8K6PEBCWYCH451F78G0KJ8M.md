@@ -1,7 +1,7 @@
 ---
 id: 01M8K6PEBCWYCH451F78G0KJ8M
 created: 2026-11-29T08:28:10.988142Z
-updated: 2026-11-29T17:13:48.16989Z
+updated: 2026-11-29T21:15:16.083781Z
 type: task
 title: 'SQL Server and Exchange are matched exactly: each server''s build against Microsoft''s fix for its own update line (GDR or CU for SQL Server, its CU for Exchange)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,25 @@ comments:
 
     What Steve should look at
     - No real SQL Server or Exchange server reports to staging, so CI is the proof; the two new agent questions haven't been tried on a real server. When the Windows test server reports: if SQL Server is installed, its Patch level card should list SQL Server fixes with its line and build (or none missing), and its facts should show the instance's build. An Exchange server would be worth one look too, if one can be pointed at staging.
+- id: 01M8MJK0QK8Z2TJGFTCGFQBQJA
+  author: Steve Vine
+  at: 2026-11-29T21:15:16.083548Z
+  text: |-
+    **Couldn't check** (pre-UAT, 29 Nov, as E2E Admin A in E2E Test Company)
+
+    What I did and saw:
+    - Pressed Read now on the server agent so every server answered this build's questions (including the two new ones about SQL Server and Exchange). All three answered by 20:54.
+    - mpwxautomate's (AST-71) Patch level card still reads correctly: **Up to date**, "Build 17763.9487 · last update installed 14 Nov 2026 · 44 updates installed", "Security fixes: none missing", and the full list of installed updates.
+    - It now also says: "**SQL Server 2019: build not known, can't tell exactly.**" Polaris (through the staging connector, as your account) says the same under "can't tell exactly".
+    - Why: the server's software list includes "SQL Server 2019" at 15.0.4153.1, alongside SQL Server Management Studio 18.12.1, its Analysis and Reporting Services parts, the SQL Server 2012 Native Client and the OLE DB Driver 19. The new question about each SQL Server instance's own build brought nothing back.
+
+    What Steve should look at:
+    - Does mpwxautomate have a SQL Server **database engine** installed (a SQL Server service), or only Management Studio and its tools?
+      - Only the tools: then the "build not known" line is the honest answer, though it might be better not to judge a server with no instance at all. Say if you want that as a task.
+      - A real instance: then the new question didn't find it, and that's a defect to log.
+    - No Exchange server reports to staging, so the Exchange side can't be tried. CI is the proof for the GDR/CU lines and Exchange.
+
+    Screenshot: ~/compass-uat/133/COM-2249/ast71-patch-level.png
 assignee: steve
 label:
 - feature
