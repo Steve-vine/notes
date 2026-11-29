@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJH399XQW8JFHYE65D2V3
 created: 2026-11-29T09:53:25.609459Z
-updated: 2026-11-29T09:53:41.370592Z
+updated: 2026-11-29T12:19:04.296567Z
 type: task
 title: Scripts send checked commands to a Windows server, and read what comes back
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **On the chain.** ADR 0190 §2, §3, §6. After Server ▸ Windows server.
 
