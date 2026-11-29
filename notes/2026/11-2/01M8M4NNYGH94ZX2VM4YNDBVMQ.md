@@ -1,7 +1,7 @@
 ---
 id: 01M8M4NNYGH94ZX2VM4YNDBVMQ
 created: 2026-11-29T17:12:03.28039Z
-updated: 2026-11-29T18:03:59.047711Z
+updated: 2026-11-29T18:04:38.921877Z
 type: task
 title: The workflow canvas fills the window below the tabs; + Add at its top left opens a block picker like the menu (Triggers / Conditions / Actions down the left, tiles three across); a block's settings float over the canvas; a blank workflow starts with nothing on it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,13 +9,14 @@ number: 2287
 sprint: sx39tkg
 blocked_by:
 - 01M8M4N5AZBSAHS1YG85BQP58J
+- 01M8M6G9YMVY792GNPQDWE7KM0
 assignee: steve
 label:
 - improvement
 priority: medium
 task_status: todo
 ---
-**Independent** (screen only: the server already keeps a workflow with nothing to start it, as a problem that blocks enabling but not saving). Build after **COM-2286** (the shared tile and the *Choosing from a list* convention). COM-2288 (the page's header) touches the same builder file; build this after it, since 2288 moves Canvas/Sentences and Ask Polaris out of the row this task removes. Pinned blocks along the top of the picker are **COM-2289** (on the chain: they're saved with the person).
+**Independent** (screen only: the server already keeps a workflow with nothing to start it, as a problem that blocks enabling but not saving). Build after **COM-2286** (the shared tile and the *Choosing from a list* convention). COM-2288 (the page's header) touches the same builder file; build this after it, since 2288 moves Canvas/Sentences and Ask Polaris out of the row this task removes. Pinned blocks along the top of the picker are **COM-2290** (on the chain: they're saved with the person).
 
 Steve, 29 Nov: with the space freed up, the column of blocks down the left goes in favour of a picker like the menu; the canvas takes the whole window; an add button on the canvas opens the picker; a block's settings float rather than squeezing the canvas; and Blank starts blank.
 
@@ -30,7 +31,7 @@ Steve, 29 Nov: with the space freed up, the column of blocks down the left goes 
   - **Triggers**, **Conditions** and **Actions** down the left (renamed from *Starts when*, *Check that* and *Then*), each with its count. It opens on **Triggers** when the workflow has no trigger yet, otherwise on **Actions**.
   - That group's blocks as **fixed-size tiles, three across**: icon, name and the full plain-words description. A block that can't go with this workflow's trigger says why on its tile rather than being hidden.
   - **Find a block** above the groups searches every block by name and description.
-  - The pinned blocks along the top come with COM-2289.
+  - The pinned blocks along the top come with COM-2290.
 - **Choosing a tile adds the block**, as pressing one in the column does today: after the selected block, joined to its first free path. A trigger replaces what starts it, or becomes the first box on a blank canvas. The picker closes and the new block is selected, with its settings open.
 - **Esc**, a click outside or **+ Add** again closes it without adding anything. Arrow keys move through groups and tiles and Enter adds, as in the menu.
 - Dragging blocks from a column onto the canvas goes with the column. Blocks already on the canvas are still dragged around it as today.
