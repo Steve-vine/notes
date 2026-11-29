@@ -1,17 +1,38 @@
 ---
 id: 01M8K6PEBCWYCH451F78G0KJ8M
 created: 2026-11-29T08:28:10.988142Z
-updated: 2026-11-29T16:20:52.886396Z
+updated: 2026-11-29T17:13:48.16989Z
 type: task
 title: 'SQL Server and Exchange are matched exactly: each server''s build against Microsoft''s fix for its own update line (GDR or CU for SQL Server, its CU for Exchange)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2249
 sprint: srsrrbg
+comments:
+- id: 01M8M4RRERRQ19X31FC39E0P8V
+  author: Steve Vine
+  at: 2026-11-29T17:13:44.152608Z
+  text: |-
+    Built: PR #2282, merged to main (goes to staging with the sprint's deploy).
+
+    What people now see
+    - A Windows server running SQL Server or Exchange lists the security fixes their builds lack on its Patch level card, next to its Windows ones: "CVE-2026-21522 · High · SQL Server 2019 (CU line) 15.0.4375.4 → 15.0.4385.2 · KB5046860". They count towards Behind like Windows fixes (14 days, 7 if exploited).
+    - Each is judged on its own line only: a SQL Server on the GDR line against the GDR fix, one on the CU line against the CU fix; an update that only fixes the other line doesn't concern it. Exchange is judged against the security update for its own cumulative update; a later CU already has it.
+    - The feed item says "Affects us: exact match" naming each server's line and build, or that a server has the fix. Version match vulnerabilities are raised and closed for these fixes, one per CVE per server.
+    - An Exchange CU Microsoft no longer fixes reads "Exchange Server 2019 CU12 gets no security updates: can't tell exactly; it's out of support" on the Patch level card, on the feed item and in Polaris's "who is exposed". A server whose SQL Server is listed but whose build wasn't read says "build not known" and stays on the possible route.
+    - The agent now asks each Windows server two more things: each SQL Server instance's own build, and Exchange's setup program's version.
+
+    Differences from the task
+    - The programs list isn't used for SQL Server's build: Windows keeps the version each component was first installed at, so it would read a patched server as unpatched. So only the agent's new reading counts. Cloud SQL Server VMs therefore read "build not known" and stay on the possible route (the cloud lists come from the same programs list).
+    - "Out of support" is shown as that note (card, feed item, Polaris); it doesn't change the server's support status in Inventory, because Exchange doesn't appear in the software list at all (Windows files it as an update).
+    - Exchange is found where its setup says it's installed; a management-tools-only install would be judged too (Microsoft's updates apply to those as well).
+
+    What Steve should look at
+    - No real SQL Server or Exchange server reports to staging, so CI is the proof; the two new agent questions haven't been tried on a real server. When the Windows test server reports: if SQL Server is installed, its Patch level card should list SQL Server fixes with its line and build (or none missing), and its facts should show the instance's build. An Exchange server would be worth one look too, if one can be pointed at staging.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **On the chain** (expected: matching data and the patch level read). Follows ADR 0188 §3. Deferred from COM-2213.
 
