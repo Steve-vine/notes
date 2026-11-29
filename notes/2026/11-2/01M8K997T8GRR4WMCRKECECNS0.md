@@ -1,12 +1,25 @@
 ---
 id: 01M8K997T8GRR4WMCRKECECNS0
 created: 2026-11-29T09:13:24.040135Z
-updated: 2026-11-29T09:22:57.290912Z
+updated: 2026-11-29T09:25:10.94401Z
 type: task
 title: Scripts reach Windows servers (PowerShell remoting) and Linux servers (SSH) through checked commands; evidence stays with the Server Agent
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2262
 sprint: stm49ky
+comments:
+- id: 01M8K9YT50SMYH741S3TV8EBS5
+  author: Steve Vine
+  at: 2026-11-29T09:25:10.943877Z
+  text: |-
+    ADR 0190 written, status Proposed, in PR #2259 (auto-merge): decisions/0190-scripts-reach-windows-and-linux-servers.md. It holds your decisions (action only; checked commands) and spells out:
+    - Arguments always reach the server as values, never code: on Windows as the command's own parameters, on Linux as one quoted word each.
+    - What comes back is read as JSON when it is JSON, otherwise as text.
+    - A run fails on an error, a non-zero exit, or its time limit, and is never resent by Compass.
+    - Windows is HTTPS only, with the certificate checked. An optional restricted remoting endpoint lets a server limit the account itself.
+    - Linux is key-only, with the server's identity confirmed once. A changed identity is refused until someone confirms it again.
+    - There are no password prompts: sudo has to be allowed without a password.
+    My calls for you to overturn are in its "Calls" section. Next step: you accept it, then I break the build into tasks (Windows first, then Linux).
 assignee: steve
 label:
 - feature
