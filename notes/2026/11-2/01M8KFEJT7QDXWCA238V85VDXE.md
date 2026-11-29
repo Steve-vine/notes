@@ -1,7 +1,7 @@
 ---
 id: 01M8KFEJT7QDXWCA238V85VDXE
 created: 2026-11-29T11:01:10.599021Z
-updated: 2026-11-29T16:14:00.973022Z
+updated: 2026-11-29T16:38:14.769618Z
 type: task
 title: A Windows server reporting through the agent shows its real memory, not "0.0 GB"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,14 @@ comments:
   author: Steve Vine
   at: 2026-11-29T13:48:22.480637Z
   text: 'Steve (29 Nov): mpwxautomate has **12 GB** of RAM installed. Compass shows 0.0 GB, so osquery''s figure on this VM is either far too small or in other units. The fix should read 12 GB on staging. Moved to sprint 133 at Steve''s request.'
+- id: 01M8M2QRZHADJCFJQNK8J4JWVS
+  author: Steve Vine
+  at: 2026-11-29T16:38:14.767344Z
+  text: |-
+    Built: PR #2278, merged to main (1905877a7). It goes to staging with the sprint's deploy.
+    - **What changed:** each read now also asks the server for its installed memory modules. When osquery's own memory figure is implausibly small (under 256 MB), Compass shows the modules' total instead. If neither is usable, memory is left empty rather than showing a wrong "0.0 GB".
+    - **The likely cause:** 12 GB counted in kilobytes matches what your VM sent. When it happens, Compass logs the raw figures so we can confirm that on staging.
+    - **For you to check after the deploy:** mpwxautomate should read 12 GB.
 assignee: steve
 label:
 - bug

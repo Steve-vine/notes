@@ -1,17 +1,29 @@
 ---
 id: 01M8KH20G3GMHQF3RT82CX50ZR
 created: 2026-11-29T11:29:15.779744Z
-updated: 2026-11-29T16:13:27.043666Z
+updated: 2026-11-29T16:38:11.834848Z
 type: task
 title: 'The production setup guide spells out the Cloudflare side for the agent address: the account IP list (not a Zero Trust list), the block rule on Security rules, and no challenges on that hostname'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2272
 sprint: srsrrbg
+comments:
+- id: 01M8M2QH1VKXYSW44S1HEKXW2N
+  author: Steve Vine
+  at: 2026-11-29T16:38:06.65158Z
+  text: |-
+    Built: PR #2276, merged to main (ea0cb922f). The production guide's Cloudflare step now matches what we did on staging with your Windows server:
+    - **The route:** where to add the public hostname on the tunnel.
+    - **The address list:** the account's IP list (Settings ▸ Configurations ▸ Lists, type IP, the servers' public addresses), with a warning that a Zero Trust list won't work.
+    - **The block rule:** on the zone's Security rules page, with the exact expression and the builder's wording.
+    - **No challenges:** keep them off the hostname, including what to do on a Free plan.
+    - **Proving it:** how to check it works.
+    - **Two new paragraphs:** add each accepted server to Inventory so company-wide matching includes it; and adding a server later means adding its address in both places, Cloudflare and Compass.
 assignee: steve
 label:
 - chore
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (documentation only). Follows COM-2208. Learnt on 29 Nov, putting Steve's real Windows test server on staging through a Cloudflare Tunnel.
 
