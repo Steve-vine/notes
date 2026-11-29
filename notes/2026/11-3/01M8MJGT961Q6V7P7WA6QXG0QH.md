@@ -1,7 +1,7 @@
 ---
 id: 01M8MJGT961Q6V7P7WA6QXG0QH
 created: 2026-11-29T21:14:03.942383Z
-updated: 2026-11-29T21:14:07.919254Z
+updated: 2026-11-29T21:38:40.837446Z
 type: task
 title: 'A check''s page says "No gap raised: …" once, not "No gap: No gap raised: …"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: todo
+task_status: active
 ---
 **Independent** (screen only). Fix forward for COM-2281. Found in the pre-UAT pass on 29 Nov.
 
