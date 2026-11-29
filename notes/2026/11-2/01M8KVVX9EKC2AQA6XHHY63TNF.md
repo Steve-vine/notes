@@ -1,17 +1,27 @@
 ---
 id: 01M8KVVX9EKC2AQA6XHHY63TNF
 created: 2026-11-29T14:38:10.2229Z
-updated: 2026-11-29T14:38:14.079952Z
+updated: 2026-11-29T15:16:43.246972Z
 type: task
 title: 'Scripting phase 3 polish from pre-UAT: a SQL check says what it selects, and a server''s "Signs in as" reads naturally'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2274
 sprint: stm49ky
+comments:
+- id: 01M8KY2EJPV08R97TFVA7PTGF7
+  author: Steve Vine
+  at: 2026-11-29T15:16:41.686495Z
+  text: |-
+    Built and merged: PR #2274 (main aa4b0abf0).
+    1. A collected check reading a SQL Server database now says what it selects: CHC-16's read reads "E2E test CRM database (read, UAT 132): SELECT Id AS UserId, SignInName AS SignInName, DisplayName AS DisplayName, CreatedAt AS CreatedAt FROM dbo.Users" (was "…: GET None"), on the check and in Polaris's tools. Web service reads are unchanged.
+    2. The server sign-ins are labelled "Windows account" and "SSH key for": the Linux test server's page reads "Signs in as: SSH key for compass · private key set …".
+
+    Checked on staging (aa4b0abf0): **Passed** — both as above.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **Independent.** Found in sprint 134's pre-UAT on staging (e7116a0b9), 29 Nov 2026.
 

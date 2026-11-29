@@ -1,7 +1,7 @@
 ---
 id: 01M8K98KZWMDKVZAWRT4RBVYJ1
 created: 2026-11-29T09:13:03.740636Z
-updated: 2026-11-29T14:41:17.203521Z
+updated: 2026-11-29T15:16:44.784872Z
 type: task
 title: The staging deploy's Browser smoke finishes within its time limit
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,10 @@ comments:
   author: Steve Vine
   at: 2026-11-29T14:41:17.203242Z
   text: 'Pre-UAT, deploy 1 (e7116a0b9, 29 Nov 13:55): **the time limit is fixed, but the deploy was red for another reason.** All 41 tests ran inside the step: journeys 2.2 min, then the checks 7.6 min (two browsers), about 10 min against 15. One journey failed: journey 6''s tidy-up clicked Delete and navigated before the delete was sent, leaving its draft (seven such leftovers since 18 Nov). Fixed forward as COM-2273 (#2273, merged) and the leftovers deleted. The "three green deploys in a row" still to come: I''ll note each one here.'
+- id: 01M8KY2HKGDS2YP19DCQSM0QY2
+  author: Steve Vine
+  at: 2026-11-29T15:16:44.784671Z
+  text: 'Deploy 2 (aa4b0abf0, 29 Nov 15:00): **green inside the deploy**, every test run — journeys 13/13 in 2.1 min, checks 28/28 in 7.6 min (≈10 min against the 15-min step). That''s 1 green in a row (deploy 1 was red only on the journey 6 flake, now fixed by COM-2273); two more to go, on the next deploys.'
 assignee: steve
 label:
 - bug
