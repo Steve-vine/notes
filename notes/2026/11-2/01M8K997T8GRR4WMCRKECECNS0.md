@@ -1,9 +1,9 @@
 ---
 id: 01M8K997T8GRR4WMCRKECECNS0
 created: 2026-11-29T09:13:24.040135Z
-updated: 2026-11-29T09:13:43.51389Z
+updated: 2026-11-29T09:22:57.290912Z
 type: task
-title: Server integrations reach Windows servers (PowerShell remoting) and Linux servers (SSH), for scripts and evidence
+title: Scripts reach Windows servers (PowerShell remoting) and Linux servers (SSH) through checked commands; evidence stays with the Server Agent
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2262
 sprint: stm49ky
@@ -13,16 +13,24 @@ label:
 priority: low
 task_status: todo
 ---
-**On the chain** (new kinds of integration; likely a migration and API changes). Needs an ADR first: ADR 0189 left Windows server and SSH to be added when built.
+**On the chain** (new kinds of action integration; a migration and API changes are likely). An ADR is written first, from the decisions below.
 
-## The idea (Steve, 28 Nov: Server stays generic, grouped by how Compass reaches it)
-- **Server ▸ Windows server**: Compass connects by PowerShell remoting (WinRM over HTTPS) with a credential held like any other. Examples: IIS on a web server, a service on an app server.
-- **Server ▸ Linux server (SSH)**: Compass connects by SSH with a key.
-- Each kind can be an **action** integration (scripts change things) and a **Collection** integration (evidence reads that can only read, proved as SQL Server's are).
+## Decided (Steve, 29 Nov 2026)
+1. **Scripts only.** Windows and Linux servers become kinds of **action** integration, for scripts that change things. They are **not** Collection (evidence) sources: evidence from servers stays with the Server Agent (ADR 0187), which reads them from the inside. That avoids two ways of reading the same server, and avoids proving a Windows or Linux login read-only, which isn't reliable.
+2. **Checked commands.** A PowerShell or Python script builds a command for the server, and Compass checks it before sending, as it does SQL today (ADR 0189 §3):
+   - every word of the command must be in the published script;
+   - quoted text must appear in the script word for word;
+   - numbers may appear anywhere;
+   - values worked out at run time go as **arguments**, never pasted into the command;
+   - a value from a document's list counts as script text, as it does for SQL.
 
-## To decide in the ADR
-- What a script sends to such a server: a command Compass runs remotely, built and checked like a generated SQL command (only the script's own words, values as parameters), or something narrower.
-- How a Collection login is proved read-only on Windows and on Linux.
-- How it relates to the Server Agent (ADR 0187), which already reads servers from the inside.
+   A script can't send anything it doesn't already contain. Compass runs the command with the integration's own account. The script never sees the credential, and the run shows exactly what was sent and what came back.
 
-**Done when:** the ADR is accepted and the kinds are built to it. The build is separate tasks.
+## Settled with it (engineering)
+- **Server ▸ Windows server:** reached by PowerShell remoting over HTTPS (WinRM, port 5986) with a domain or local account. Values go as real parameters to the command, never as text.
+- **Server ▸ Linux server (SSH):** reached by SSH with a key. Compass quotes each value as a single argument. Test connection shows the server's host key fingerprint, which the person adding it confirms once; after that, Compass refuses to connect if it changes.
+- **Test connection:** says which account, which server and what operating system it reached, and changes nothing.
+- **Unchanged rules:** an internal address needs approving under Internal addresses; the outbound hold applies; the run, the Event log and Polaris treat these runs as they treat SQL and web-service runs. Polaris drafts and previews but never runs or publishes.
+- The account can do whatever it's allowed to on the server, so the page warns, as for SQL: "Grant it only what your scripts need."
+
+**Done when:** the ADR is accepted. The build is then broken into tasks (Windows first, then SSH), each ending on staging with a script that changes something on a test server, its command shown exactly as sent.
