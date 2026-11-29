@@ -1,12 +1,12 @@
 ---
 id: 01M8KFF0EWC9K9E7WFYPTC3Q49
 created: 2026-11-29T11:01:24.572972Z
-updated: 2026-11-29T11:01:27.741065Z
+updated: 2026-11-29T13:48:16.89917Z
 type: task
 title: Making a technology asset from a server reporting through the agent starts it as a server, on-premises, Virtual or Physical from what it reports, with its make, model and serial number
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2271
-sprint: smfrbak
+sprint: srsrrbg
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01M8FAVGBYEAE17CNZBWV1KZEE
 created: 2026-11-27T20:23:53.470049Z
-updated: 2026-11-29T11:28:59.054848Z
+updated: 2026-11-29T13:48:24.227409Z
 type: task
 title: 'Server configuration checks: thirteen built-in checks modelled on the CIS Windows Server benchmark, run through the agent, with per-company settings, results per server, evidence on their controls and a gap when one fails'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -78,6 +78,10 @@ comments:
     **Steve to confirm:** CHB-16, CHB-18 and CHB-19 are read from the local account database. Do Guest disabled, minimum length 14 and lockout after 5 attempts match the server's policy? Domain policy may set these differently from the local database; say if the figures don't match.
 
     Not checked yet: Mark as print server (the Spooler is already off here), and the gap a failing check raises. I'll look at those once the checks have run for the E2E company.
+- id: 01M8KS0S930FYTMXTQ4858WRTW
+  author: Steve Vine
+  at: 2026-11-29T13:48:24.227148Z
+  text: 'Steve confirmed (29 Nov): the policy matches. Guest disabled, minimum password length 14 and lockout after 5 attempts are the server''s real settings, so the three checks read from the local account database are right on a real Windows Server 2019. **Passed for Windows.**'
 assignee: steve
 label:
 - feature

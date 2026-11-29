@@ -1,12 +1,17 @@
 ---
 id: 01M8KFEJT7QDXWCA238V85VDXE
 created: 2026-11-29T11:01:10.599021Z
-updated: 2026-11-29T11:01:17.837845Z
+updated: 2026-11-29T13:48:22.480805Z
 type: task
 title: A Windows server reporting through the agent shows its real memory, not "0.0 GB"
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2270
-sprint: smfrbak
+sprint: srsrrbg
+comments:
+- id: 01M8KS0QJG1821K9YRQYT8498K
+  author: Steve Vine
+  at: 2026-11-29T13:48:22.480637Z
+  text: 'Steve (29 Nov): mpwxautomate has **12 GB** of RAM installed. Compass shows 0.0 GB, so osquery''s figure on this VM is either far too small or in other units. The fix should read 12 GB on staging. Moved to sprint 133 at Steve''s request.'
 assignee: steve
 label:
 - bug
