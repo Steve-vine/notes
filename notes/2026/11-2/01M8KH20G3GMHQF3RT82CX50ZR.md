@@ -1,7 +1,7 @@
 ---
 id: 01M8KH20G3GMHQF3RT82CX50ZR
 created: 2026-11-29T11:29:15.779744Z
-updated: 2026-11-29T11:29:19.058623Z
+updated: 2026-11-29T16:13:27.043666Z
 type: task
 title: 'The production setup guide spells out the Cloudflare side for the agent address: the account IP list (not a Zero Trust list), the block rule on Security rules, and no challenges on that hostname'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - chore
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (documentation only). Follows COM-2208. Learnt on 29 Nov, putting Steve's real Windows test server on staging through a Cloudflare Tunnel.
 
