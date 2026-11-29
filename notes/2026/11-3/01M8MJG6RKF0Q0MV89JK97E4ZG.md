@@ -1,15 +1,17 @@
 ---
 id: 01M8MJG6RKF0Q0MV89JK97E4ZG
 created: 2026-11-29T21:13:43.955085Z
-updated: 2026-11-29T21:13:43.955085Z
+updated: 2026-11-29T21:13:47.276259Z
 type: task
 title: 'Saving a custom server check updates its company panel at once: no "A Draft can''t be switched on" after it''s Saved'
-priority: low
-assignee: steve
-task_status: todo
-label: bug
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2298
+sprint: srsrrbg
+assignee: steve
+label:
+- bug
+priority: low
+task_status: todo
 ---
 **Independent** (screen only). Fix forward for COM-2254. Found in the pre-UAT pass on 29 Nov.
 
