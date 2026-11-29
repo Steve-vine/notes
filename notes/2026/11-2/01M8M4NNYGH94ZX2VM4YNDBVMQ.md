@@ -1,7 +1,7 @@
 ---
 id: 01M8M4NNYGH94ZX2VM4YNDBVMQ
 created: 2026-11-29T17:12:03.28039Z
-updated: 2026-11-29T19:40:34.377059Z
+updated: 2026-11-29T19:53:31.484452Z
 type: task
 title: The workflow canvas fills the window below the tabs; + Add at its top left opens a block picker like the menu (Triggers / Conditions / Actions down the left, tiles three across); a block's settings float over the canvas; a blank workflow starts with nothing on it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,11 +10,31 @@ sprint: sx39tkg
 blocked_by:
 - 01M8M4N5AZBSAHS1YG85BQP58J
 - 01M8M6G9YMVY792GNPQDWE7KM0
+comments:
+- id: 01M8MDXAZPNCWAVRPFFG8Q6F0G
+  author: Steve Vine
+  at: 2026-11-29T19:53:31.382004Z
+  text: |-
+    Built: PR #2298, merged to main (7cb318250). It goes to staging with the sprint's deploy.
+
+    What people now see:
+    - On the Workflow tab, the canvas (or the sentences) runs from under the tabs to the bottom of the window. The column of blocks beside it is gone.
+    - "+ Add" floats at the canvas's top left, with the hover "Add a block (A)". It and the A key open the block picker in the middle of the screen, laid out like the menu:
+      - Find a block along the top;
+      - Triggers, Conditions and Actions down the left (renamed from Starts when, Check that and Then), each with its count;
+      - the group's blocks as tiles three across, with icon, name and full description.
+    - The picker opens on Triggers while nothing starts the workflow, otherwise on Actions. A block that doesn't go with the trigger says why on its tile.
+    - Choosing a tile adds the block after the selected one, closes the picker and opens the new block's settings. Pressing A again (while Find is empty), Esc or a click outside closes it. A does nothing while typing in a field or under another window.
+    - A block's settings and Ask Polaris float over the right of the canvas. The canvas never resizes; it pans a selected block out from under the panel. Esc closes the settings.
+    - Blank starts with an empty canvas and no trigger box. It can be saved before a trigger is chosen, but not enabled (Enable's hover says why).
+    - Boxes and their settings say Trigger / Condition / Action. The sentences still read as sentences.
+
+    Differs from the task: A closes the picker only while Find a block is empty, the same as M with the menu. With text in Find, "a" types a letter.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only: the server already keeps a workflow with nothing to start it, as a problem that blocks enabling but not saving). Build after **COM-2286** (the shared tile and the *Choosing from a list* convention). COM-2288 (the page's header) touches the same builder file; build this after it, since 2288 moves Canvas/Sentences and Ask Polaris out of the row this task removes, and takes away the "things to put right" banner. Pinned blocks along the top of the picker are **COM-2290** (on the chain: they're saved with the person).
 
