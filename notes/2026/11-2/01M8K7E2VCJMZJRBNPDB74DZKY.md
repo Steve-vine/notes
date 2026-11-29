@@ -1,7 +1,7 @@
 ---
 id: 01M8K7E2VCJMZJRBNPDB74DZKY
 created: 2026-11-29T08:41:05.644366Z
-updated: 2026-11-29T08:41:10.939215Z
+updated: 2026-11-29T18:17:46.185588Z
 type: task
 title: 'Writing a custom server check by hand: a question, a simple pass rule and a control, saved to the shared check library and tried on real servers before it can be switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: todo
+task_status: active
 ---
 **On the chain** (new tables and API). ADR 0190 (COM-2252), decisions 1–2 and the read-only and secrets calls. After COM-2252.
 
