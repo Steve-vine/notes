@@ -1,17 +1,40 @@
 ---
 id: 01M8M10E8HEDED9CW958STMZF4
 created: 2026-11-29T16:08:01.553346Z
-updated: 2026-11-29T17:52:14.973294Z
+updated: 2026-11-29T18:39:06.94723Z
 type: task
 title: 'A failing check that raised no gap says why: "No gap raised: NES.14 isn''t assessed for this company", with a link to assess it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2281
 sprint: srsrrbg
+comments:
+- id: 01M8M9MYB8GPKSP2WXFDQPH8BW
+  author: Steve Vine
+  at: 2026-11-29T18:39:01.992476Z
+  text: |-
+    Built: PR #2291, merged to main (goes to staging with the sprint's deploy).
+
+    What people now see
+    - On a check's page in Automation ▸ Evidence Collection (built-in and custom checks), a Non-compliant check with Raise a gap on lists, where its gap would be, each control it holds no gap on and why:
+      - "No gap raised: NES.14 isn't assessed for this company. Assess it, and the next run raises the gap." "Assess it" opens the control's assessment.
+      - "No gap raised: NES.14 is out of scope for this company (the reason given)."
+      - "No gap raised: NES.14 has an approved exception until 31 Jan 2027 (RSK-7)."
+      A check on several controls shows the gaps it raised on some and the reason for each of the others.
+    - In the Evidence Collection list, such a check shows "No gap: control not assessed" (or out of scope, or excepted) under its Non-compliant pill.
+    - Polaris gives the same sentences when asked about the check ("why is there no gap for CHB-22?", "what gaps did CHB-22 raise?").
+    - When gaps are raised hasn't changed: the reasons come from the same tests that decide whether to raise one.
+
+    Differences from the task
+    - The sentence says "for this company" rather than the company's name: the page is already for one company.
+    - The task was planned as independent, but the check's read gained these reasons, so it changed the API and went on the chain (no migration).
+
+    What Steve should look at
+    - On staging, E2E Test Company: CHB-22 (TLS 1.0 and 1.1 are off), Non-compliant against NES.14, should say "No gap raised: NES.14 isn't assessed for this company…" with the link, and the list should show "No gap: control not assessed" beside it. Assessing NES.14 and running the check should then raise the gap.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen and assistant wording; no change to when gaps are raised). Steve asked on 29 Nov.
 
