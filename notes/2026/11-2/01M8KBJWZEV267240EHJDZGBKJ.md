@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJWZEV267240EHJDZGBKJ
 created: 2026-11-29T09:53:37.774492Z
-updated: 2026-11-29T09:53:43.492364Z
+updated: 2026-11-29T12:51:33.214377Z
 type: task
 title: Scripts send checked commands to a Linux server over SSH, and read what comes back
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **On the chain.** ADR 0190 §2, §3, §5, §6. After Server ▸ Linux server (SSH).
 
