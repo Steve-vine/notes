@@ -1,7 +1,7 @@
 ---
 id: 01M8M4NNYGH94ZX2VM4YNDBVMQ
 created: 2026-11-29T17:12:03.28039Z
-updated: 2026-11-29T18:04:38.921877Z
+updated: 2026-11-29T18:43:23.964309Z
 type: task
 title: The workflow canvas fills the window below the tabs; + Add at its top left opens a block picker like the menu (Triggers / Conditions / Actions down the left, tiles three across); a block's settings float over the canvas; a blank workflow starts with nothing on it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ label:
 priority: medium
 task_status: todo
 ---
-**Independent** (screen only: the server already keeps a workflow with nothing to start it, as a problem that blocks enabling but not saving). Build after **COM-2286** (the shared tile and the *Choosing from a list* convention). COM-2288 (the page's header) touches the same builder file; build this after it, since 2288 moves Canvas/Sentences and Ask Polaris out of the row this task removes. Pinned blocks along the top of the picker are **COM-2290** (on the chain: they're saved with the person).
+**Independent** (screen only: the server already keeps a workflow with nothing to start it, as a problem that blocks enabling but not saving). Build after **COM-2286** (the shared tile and the *Choosing from a list* convention). COM-2288 (the page's header) touches the same builder file; build this after it, since 2288 moves Canvas/Sentences and Ask Polaris out of the row this task removes, and takes away the "things to put right" banner. Pinned blocks along the top of the picker are **COM-2290** (on the chain: they're saved with the person).
 
 Steve, 29 Nov: with the space freed up, the column of blocks down the left goes in favour of a picker like the menu; the canvas takes the whole window; an add button on the canvas opens the picker; a block's settings float rather than squeezing the canvas; and Blank starts blank.
 
@@ -44,7 +44,7 @@ Steve, 29 Nov: with the space freed up, the column of blocks down the left goes 
 
 **A blank workflow is blank**
 - **Start from ▸ Blank** opens an **empty canvas**, with no trigger box. The **+ Add** button is the way in, opening on Triggers.
-- Until it has a trigger it reads "1 thing to put right before it can be enabled: choose what starts it". It **can still be saved** (it's kept as "nothing starts it yet", as the Workflows list already says), but not enabled.
+- Until it has a trigger, **Enable is greyed out** and its hover says "Before enabling it: choose what starts it" (COM-2288 lists problems there; there's no banner). It **can still be saved**, kept as "nothing starts it yet" as the Workflows list already says, but not enabled.
 - *Judge a check's evidence* and *A gap of its own* start with their blocks drawn, as today.
 
 **Wording**: the picker's groups and a block's labels say **Trigger**, **Condition** and **Action** ("Add action: Raise a gap"). The sentences view still reads as sentences ("When evidence is collected… check that… then…").
@@ -55,12 +55,12 @@ Steve, 29 Nov: with the space freed up, the column of blocks down the left goes 
 - `WorkflowBuilder.tsx`: drop the `220px` palette column and the `360px` side column from the grid. The canvas `Paper` becomes `position: relative`, height `calc(100dvh - <top of canvas>)` (measure with a ref / ResizeObserver rather than the fixed `100vh - 330px`), min ~480px.
 - `StepPanel` / `AskPolarisPanel`: absolutely positioned over the canvas (right 12px, top 12px, width 360, max-height 100% − 24px, own ScrollArea, `shadow="md"`). Canvas pan-into-view: offset by the panel's width when the selected node's rect intersects it.
 - `Palette.tsx` → `BlockPicker` (Modal, centred) on `PickerTile` / `PickerGrid`; `GROUP_WORDS` → `{ trigger: 'Triggers', condition: 'Conditions', action: 'Actions' }` for the picker, with singulars for aria labels. `blocks.ts` gains an icon per entry (and the catalogue's entries a fallback icon per group).
-- `model.ts` `blankDefinition()` → `trigger: { kind: null, next: null }`, with no `trigger` in `layout`. `Canvas` draws no trigger node while `kind === null`; adding a trigger entry sets the kind and places the node top-centre. The definition problems already flag a missing trigger (`definition.py` reads a null trigger), so check the wording. `WorkflowTestDrawer` gets `triggerKind` null, so Test says "Choose what starts it first".
+- `model.ts` `blankDefinition()` → `trigger: { kind: null, next: null }`, with no `trigger` in `layout`. `Canvas` draws no trigger node while `kind === null`; adding a trigger entry sets the kind and places the node top-centre. The definition problems already flag a missing trigger (`definition.py` reads a null trigger), so check its wording reads well in Enable's hover. `WorkflowTestDrawer` gets `triggerKind` null, so Test says "Choose what starts it first".
 - Keep `data-palette-entry` on the tiles for e2e. Builder tests, canvas tests, new-workflow tests, `screen-conventions.test.ts`.
 
 **Done when:** on staging, as E2E Admin A in E2E Test Company:
 - New workflow ▸ Blank opens an empty canvas filling the window below the tabs, with + Add at its top left.
 - + Add opens the picker in the middle of the screen on Triggers, with Triggers / Conditions / Actions down the left and tiles three across. Choosing *Evidence collected* puts the trigger on the canvas with its settings floating on the right, and the canvas doesn't resize.
 - + Add ▸ Actions ▸ *Raise a gap* adds it joined below. Find a block narrows the tiles.
-- Saving with no trigger is allowed and Enable says why not.
+- Saving with no trigger is allowed, and Enable's hover says to choose what starts it.
 - The Browser smoke is green.
