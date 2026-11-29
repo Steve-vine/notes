@@ -1,7 +1,7 @@
 ---
 id: 01M8M7N4HX82XBN9CG2KSD59J9
 created: 2026-11-29T18:04:11.19743Z
-updated: 2026-11-29T20:47:51.930876Z
+updated: 2026-11-29T21:19:27.509657Z
 type: task
 title: 'Pinned blocks in the workflow block picker: pin the triggers, conditions and actions you use most, shown along the top of the picker numbered 1–8, saved with you so they follow you to any browser'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,21 @@ comments:
     Under the hood: migration 0979_pinned_workflow_blocks adds the list to each person (it follows Sprint 133's 0978, as agreed with that session). GET/PUT /api/v1/auth/me/pinned-blocks read and save it: at most 40, a repeat kept once, always the caller's own.
 
     Differs from the task: nothing.
+- id: 01M8MJTP8N0535B3W11AQWG1PR
+  author: Steve Vine
+  at: 2026-11-29T21:19:27.509462Z
+  text: |-
+    Pre-UAT: Passed (staging cca5f016d, E2E Admin A and Admin B, E2E Test Company, 29 Nov).
+
+    Steps and what I saw:
+    1. In the block picker on Actions, I pinned "Raise a gap on the control", then "Set this evidence's status". They appeared along the top of the picker as 1 and 2.
+    2. With the cursor in an empty Find a block, pressing 2 added "Set this evidence's status" to the canvas.
+    3. The server holds Admin A's pins ["action:raise_gap", "action:set_status"], so they follow Admin A to any browser.
+    4. Signed in as Admin B: their list is empty, and their picker has no pinned row.
+
+    I left Admin A's two pins in place for you to see.
+
+    Screenshot: ~/compass-uat/sprint-135/COM-2290/
 assignee: steve
 label:
 - improvement

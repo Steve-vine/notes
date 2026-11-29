@@ -1,7 +1,7 @@
 ---
 id: 01M8M6G9YMVY792GNPQDWE7KM0
 created: 2026-11-29T17:44:04.308222Z
-updated: 2026-11-29T19:40:34.323235Z
+updated: 2026-11-29T21:19:16.150041Z
 type: task
 title: 'A workflow''s page header is one line shorter: a version pill (V2) after the name, Canvas/Sentences and Ask Polaris up beside Save, Test and Enable, an Edit details button instead of the Name box, New workflow asks for the name first, and the Workflows list shows each one''s description in place of Starts when'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,26 @@ comments:
     - The Workflows list has a Description column where Starts when was, and the filter is renamed Trigger.
 
     Differs from the task: the Description column can be sorted. Every other column in the list sorts, and the screen conventions say every list sorts.
+- id: 01M8MJTB5P15V6YNZ57WRNMPD7
+  author: Steve Vine
+  at: 2026-11-29T21:19:16.149803Z
+  text: |-
+    Pre-UAT: Passed (staging cca5f016d, E2E Admin A, Admin B and Viewer, E2E Test Company, 29 Nov). Two follow-ups from this pass are in COM-2294.
+
+    Steps and what I saw:
+    1. Workflows list: a Description column where Starts when was, with WFL-2's "E2E test: …" in it, "—" where there's none, and long text clipped to two lines with "…". The filter is called Trigger, and ?trigger=evidence_status_changed narrows the list to 1 workflow.
+    2. WFL-2's title reads "CHC-2 · … V1" (it is at version 1, not V2) with no line under it. Along the top right: Canvas | Sentences, Ask Polaris, Edit details, Save, Test and Disable.
+    3. WFL-4 (has problems) shows no banner. Hovering the greyed Enable reads "Before enabling it: Say what the items must meet".
+    4. WFL-3: I added a block (the Unsaved changes pill appeared), then used Edit details to rename it "… (pre-UAT 135)" and give it a "What it's for". It saved at once as V3, the canvas change stayed unsaved, and the list now shows the new description. I then discarded the canvas change.
+    5. New workflow: choosing Blank without a name shows "Name it to start". With a name it opened the canvas, titled with that name, under the same header with Edit details and Cancel. Cancel ▸ Discard changes threw it away.
+    6. As Viewer, WFL-4 shows only Test (and Canvas | Sentences): no Edit details and no Save.
+
+    Found and logged as COM-2294:
+    - Blank's tile still said "A trigger, and nothing joined to it yet."
+    - After a rename wrapped the title, the canvas ran 19px past the window.
+    - Opening by ID briefly flashed "Workflow not found" (this predates the sprint).
+
+    Screenshots: ~/compass-uat/sprint-135/COM-2288/
 assignee: steve
 label:
 - improvement

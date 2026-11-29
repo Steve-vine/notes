@@ -1,7 +1,7 @@
 ---
 id: 01M8MA9KN5C52X5V7WE8WAS7QZ
 created: 2026-11-29T18:50:19.173337Z
-updated: 2026-11-29T20:07:47.911293Z
+updated: 2026-11-29T21:19:24.405064Z
 type: task
 title: 'Choose where a new block joins: selecting a box also highlights one of its connection points (Yes or Otherwise), clicking the other moves it, and the next block added joins the highlighted one'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,20 @@ comments:
     - The picker's top line says where the block goes: "Joins after <box> ▸ Otherwise", or "Not joined to anything".
 
     Differs from the task: there are no ←/→ keys for moving the highlight. On the canvas the arrow keys already move the selected box, so the highlight moves with a click only.
+- id: 01M8MJTK7NED5648KP5QQE0TNX
+  author: Steve Vine
+  at: 2026-11-29T21:19:24.404844Z
+  text: |-
+    Pre-UAT: Passed (staging cca5f016d, E2E Admin A, E2E Test Company, 29 Nov).
+
+    Steps and what I saw:
+    1. On a new unsaved workflow, adding The evidence's status selected the condition with Yes highlighted.
+    2. Clicking Otherwise's point moved the highlight to Otherwise.
+    3. The picker's top line read "Joins after If the evidence's status is ▸ Otherwise".
+    4. Adding a block (pinned 2, Set this evidence's status) joined it under Otherwise, selected, with its own point highlighted. Yes stayed free.
+    5. On WFL-4, whose condition has both points joined, selecting it highlights neither.
+
+    Screenshot: ~/compass-uat/sprint-135/COM-2292/
 assignee: steve
 label:
 - improvement

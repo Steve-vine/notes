@@ -1,7 +1,7 @@
 ---
 id: 01M8M4NNYGH94ZX2VM4YNDBVMQ
 created: 2026-11-29T17:12:03.28039Z
-updated: 2026-11-29T19:53:31.484452Z
+updated: 2026-11-29T21:19:21.303815Z
 type: task
 title: The workflow canvas fills the window below the tabs; + Add at its top left opens a block picker like the menu (Triggers / Conditions / Actions down the left, tiles three across); a block's settings float over the canvas; a blank workflow starts with nothing on it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,23 @@ comments:
     - Boxes and their settings say Trigger / Condition / Action. The sentences still read as sentences.
 
     Differs from the task: A closes the picker only while Find a block is empty, the same as M with the menu. With text in Find, "a" types a letter.
+- id: 01M8MJTG6QFW4V3XXTGMZSF2CH
+  author: Steve Vine
+  at: 2026-11-29T21:19:21.303603Z
+  text: |-
+    Pre-UAT: Passed, with one follow-up fixed in COM-2294 (staging cca5f016d, E2E Admin A and Viewer, E2E Test Company, 29 Nov).
+
+    Steps and what I saw:
+    1. New workflow ▸ Blank (named) opened an empty canvas with no boxes. The canvas fills the window below the tabs (to 16px from the bottom) with + Add at its top left.
+    2. A opened the picker in the middle of the screen on Triggers: Triggers 8 / Conditions 11 / Actions 5 down the left, tiles three across with icons and full descriptions, and the cursor in Find a block. Pressing A again closed it.
+    3. + Add ▸ Evidence collected put the trigger on the canvas.
+    4. + Add ▸ Conditions ▸ The evidence's status joined the condition below the trigger. Its settings floated over the right of the canvas, and the canvas didn't resize.
+    5. With an Evidence collected trigger, Run script is greyed: "Doesn't go with 'Evidence collected'".
+    6. As Viewer: no + Add, and A does nothing.
+
+    Found and logged as COM-2294: on WFL-3, with nothing selected and the trigger's point already joined, an added block was placed below everything and partly off the canvas. COM-2294 now brings a new block into view.
+
+    Screenshots: ~/compass-uat/sprint-135/COM-2287/
 assignee: steve
 label:
 - improvement
