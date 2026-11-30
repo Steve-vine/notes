@@ -1,12 +1,35 @@
 ---
 id: 01M8PAGZ5QSCTQPVHSNDPJ8C1Y
 created: 2026-11-30T13:32:49.207835Z
-updated: 2026-11-30T16:15:24.89693Z
+updated: 2026-11-30T16:55:45.595378Z
 type: task
 title: New request in Access Control opens the picker (JML, Groups, Exceptions), the same as Workflows' picker, and R opens it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2315
 sprint: sx39tkg
+comments:
+- id: 01M8PP4J5V4C4SQPWE277MZKNK
+  author: Steve Vine
+  at: 2026-11-30T16:55:45.595126Z
+  text: |-
+    Built: PR #2333 (migration 0982_pinned_request_kinds), on the chain after COM-2319.
+
+    What people now see:
+    - New request (no arrow) opens a picker in the middle of the screen, with the cursor in "Find a request".
+    - JML, Groups and Exceptions run down the left; each request is a tile with a one-line description. Choosing one opens the same form as before. A review's removals never appear.
+    - Requests can be pinned along the top (numbered 1–8, the number keys open them), dragged into order and unpinned, with the line between the pins and Find. Pins are saved for the person and follow them to any browser.
+    - R opens the picker on the Requests tab, but not while typing in a field. In Find, R is a letter. R closes it from the pins, groups or tiles; Esc or a click outside closes it from anywhere. The button's tooltip says "Raise a request (R)", as the builder's says "Add a block (A)".
+    - Without the right to raise a request: no button, and R does nothing.
+
+    The tile descriptions are new wording, so please check them:
+    - Joiner: "Set up a new starter's account and access"
+    - Mover: "Change someone's role, details and access when they move"
+    - Leaver: "Disable a leaver's account and take away their access"
+    - Group create: "Ask for a new security group, with an owner"
+    - Group delete: "Ask for a security group to be deleted"
+    - Membership change: "Add or remove someone's groups, mailboxes or roles outside their role"
+
+    The workflow builder's Add picker and New request now share one picker, so both have the dark-mode glow (COM-2317) and the pins line (COM-2316). ADR 0152 amended.
 assignee: steve
 label:
 - improvement
