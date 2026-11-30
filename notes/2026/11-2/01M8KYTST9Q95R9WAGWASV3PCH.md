@@ -1,7 +1,7 @@
 ---
 id: 01M8KYTST9Q95R9WAGWASV3PCH
 created: 2026-11-29T15:29:59.625198Z
-updated: 2026-11-29T21:11:37.027801Z
+updated: 2026-11-30T12:54:27.577179Z
 type: task
 title: 'The server agent is a Core integration with its own tile: Overview, Configure, Status and the company''s part, like AWS, Azure and Active Directory, instead of a link at the top of the Core tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -53,6 +53,10 @@ comments:
     For you: whether 50 refusals a day is the right point for "Needs attention" (the Built comment's question). Today there was 1.
 
     Screenshots: ~/compass-uat/133/COM-2276/ (core-tile, old-address-overview, configure, status, for-a-company).
+- id: 01M8P8AQFS61KYC4HC8MHCE59R
+  author: Steve Vine
+  at: 2026-11-30T12:54:27.576931Z
+  text: 'Steve (30 Nov): 50 refused requests a day is the right point for "Needs attention". No change.'
 assignee: steve
 label:
 - improvement
