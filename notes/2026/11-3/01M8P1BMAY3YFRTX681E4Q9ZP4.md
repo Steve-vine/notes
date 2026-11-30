@@ -1,7 +1,7 @@
 ---
 id: 01M8P1BMAY3YFRTX681E4Q9ZP4
 created: 2026-11-30T10:52:37.086391Z
-updated: 2026-11-30T11:19:32.367706Z
+updated: 2026-11-30T11:19:45.621589Z
 type: memo
 title: CRM - Single Points of Failure
 company:
@@ -15,7 +15,7 @@ Proprietry mail service
 SMS Via Marketplace
 Logon via Entra
 
-* Use marketplace 
+* Use marketplace integrations for SMS
 * If possible ensure that the CRM is not hosted in key regions
 
 They host their own mail relays so that mitigates against an email failure affecting both Moneypenny internal email services and the CRM simultaneously.
