@@ -1,7 +1,7 @@
 ---
 id: 01M8P8AKAC0WZQ7EJN1JVTCTSM
 created: 2026-11-30T12:54:23.308865Z
-updated: 2026-11-30T13:00:06.063831Z
+updated: 2026-11-30T13:22:58.200718Z
 type: task
 title: SQL Server LocalDB, client drivers and Management Studio aren't mistaken for a SQL Server database server; the drivers are judged against Microsoft's fixes for them by their own version
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,7 +22,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (matching rules; no migration or API change expected). Follows COM-2249, whose pre-UAT couldn't be checked. Found 30 Nov.
 
