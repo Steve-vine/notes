@@ -1,7 +1,7 @@
 ---
 id: 01M8PKGZFHE8KS1BH0P33TGDRS
 created: 2026-11-30T16:10:06.705347Z
-updated: 2026-11-30T16:10:12.355454Z
+updated: 2026-11-30T16:15:30.699368Z
 type: task
 title: The custom server checks list shows whether each check is On or Off for the company, not just Saved
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **On the chain** (the list needs each check's on/off for the company: an API change). Steve, 30 Nov: switching a custom check off for a company (its **For *company*** panel) changes nothing in the Evidence Collection ▸ Server agent list. It still just says **Saved**, so you can't tell from the list which checks are actually being asked.
 

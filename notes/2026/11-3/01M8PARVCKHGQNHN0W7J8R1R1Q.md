@@ -1,7 +1,7 @@
 ---
 id: 01M8PARVCKHGQNHN0W7J8R1R1Q
 created: 2026-11-30T13:37:07.4751Z
-updated: 2026-11-30T13:37:21.761456Z
+updated: 2026-11-30T16:15:26.767245Z
 type: task
 title: The workflow Add picker has a line between the pinned blocks and Find a block, as the Compass menu does; the New request picker the same
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (screen only). Steve, 30 Nov: in the workflow builder's Add picker (+ Add / A), the pinned blocks run straight into **Find a block**, with no line between them. The Compass menu has a thin line there.
 

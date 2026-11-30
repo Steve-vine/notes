@@ -1,7 +1,7 @@
 ---
 id: 01M8PKGRBAZ4EHT2WMBB7T223K
 created: 2026-11-30T16:09:59.402638Z
-updated: 2026-11-30T16:10:09.576938Z
+updated: 2026-11-30T16:15:29.909116Z
 type: task
 title: A custom server check can be deleted if it has never been switched on, or archived (with a reason) if it has, keeping its evidence
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **On the chain** (archiving needs a migration and new API actions). Steve, 30 Nov: there's no way to get rid of a custom server check (Evidence Collection ▸ Server agent). Today it can only be switched off company by company, and it stays in the list for good.
 

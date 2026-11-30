@@ -1,7 +1,7 @@
 ---
 id: 01M8PAGZ5QSCTQPVHSNDPJ8C1Y
 created: 2026-11-30T13:32:49.207835Z
-updated: 2026-11-30T13:37:27.721497Z
+updated: 2026-11-30T16:15:24.89693Z
 type: task
 title: New request in Access Control opens the picker (JML, Groups, Exceptions), the same as Workflows' picker, and R opens it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **On the chain** (pinned requests are saved per person, as pinned blocks are: a migration and an API change). Steve, 30 Nov: use the new picker for Requests in Access Control, the same as Workflows (ADR 0152 amendment, IA brief *Choosing from a list*; kit `PickerTile`/`PickerGrid`, as the workflow builder's block picker uses, pinned blocks COM-2290).
 

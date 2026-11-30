@@ -1,7 +1,7 @@
 ---
 id: 01M8PCBV8XCAN4GXJ0559QHVAE
 created: 2026-11-30T14:04:58.525382Z
-updated: 2026-11-30T14:05:00.49306Z
+updated: 2026-11-30T16:15:28.45279Z
 type: task
 title: 'Each Polaris chat belongs to the screen it was started on: coming back to a screen brings its chat back, and the chat is named after the screen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **On the chain** (a chat records the screen it started on: a migration and an API change). Steve, 30 Nov.
 
