@@ -1,7 +1,7 @@
 ---
 id: 01M8K98BCVQBF465J83T68FFBP
 created: 2026-11-29T09:12:54.939917Z
-updated: 2026-11-30T17:35:15.925535Z
+updated: 2026-11-30T17:48:23.243829Z
 type: task
 title: 'PowerShell and Python scripts in production: production''s cluster enforces network rules, the script-runner image is public, and the runner is switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,16 @@ comments:
     1. devops.library.crossplane apis/eks/ekscluster-comp-v2.yaml: an opt-in `enableNetworkPolicy` per cluster that adds "enableNetworkPolicy":"true" to the vpc-cni addon's configurationValues (prefix-delegation env unchanged); changelog entry. Repo flow: feature branch from staging → staging → main; sandbox → staging → production.
     2. devops.infrastructure.aws env/production/build-pri/env-production-xr.yaml: `enableNetworkPolicy: true` under cluster-envproductionukpri only (not the US cluster). Staged for Steve to commit (that clone already has his staged COM-2157 + 0.26.0 edits; keep separate).
     Effect: only the converter's rule starts being enforced (worker → converter only, converter reaches nothing), as on staging. Kubelet probes: in standard mode a pod accepts traffic from its own node, so the converter's /healthz probes should pass; watch its restart count after enabling. Then the deny-all test pod (Done when).
+- id: 01M8PS4XTB449ZM0DEH5ZNWFAX
+  author: Steve Vine
+  at: 2026-11-30T17:48:23.243636Z
+  text: |-
+    Step 1 progress (30 Nov):
+    - devops.library.crossplane PR #73 merged to staging (9ba1a5cb0): ekscluster-comp-v2 gains opt-in `enableNetworkPolicy`; off renders the same vpc-cni config as before (all three templates parsed; block rendered both ways). Changelog under Unreleased.
+    - devops.infrastructure.aws 066bc8c (Steve): `enableNetworkPolicy: true` on cluster-envstaginguk only. Argo env-staging synced → XR/XEksCluster flag true on composition revision 5 → Addon configurationValues gained "enableNetworkPolicy":"true" → AWS ACTIVE 17:45. aws-node 7/7 rolled (node agent --enable-network-policy=true), no restarts, no unhealthy pods anywhere in the cluster. US staging cluster unchanged.
+    - Test on staging UK (namespace np-test-com2256, deleted after): no rule → client reached server, internet, DNS. Deny-all rule → all three blocked. The server's HTTP readiness/liveness probes kept passing under the rule (ready, 0 restarts, no Unhealthy events) — the converter's case. Rule removed → all reachable again.
+
+    Production: edit ready, uncommitted, in ~/code/devops.infrastructure.aws-np on branch com-2256-network-policy-production (`enableNetworkPolicy: true` under cluster-envproductionukpri only). Needs the template's staging → main release in devops.library.crossplane first (a CAB step; main..staging holds only #73), then Steve commits the edit; then watch the converter (restarts) and run the deny-all test there.
 assignee: steve
 label:
 - feature
