@@ -1,0 +1,22 @@
+---
+id: 01M8Q63MYJTV81HAVRXY4MQMKA
+created: 2026-11-30T21:34:52.882503Z
+updated: 2026-11-30T21:34:52.882503Z
+type: task
+title: With the New request picker open, Polaris's status bar names the screen once, not "Requests · Requests · Requests"
+task_status: todo
+label: bug
+priority: low
+assignee: steve
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2326
+---
+**Independent** (screen only). Noticed in the pre-UAT pass of COM-2315, 30 Nov.
+
+## What's wrong
+On Access Control ▸ Requests with the New request picker open, Polaris's status bar (where it says what it can see) reads "Access Control ▸ Requests · Requests · Requests · New request". "Requests" appears three times.
+
+## What people see
+The status bar says where you are once, then what's open: e.g. "Access Control ▸ Requests · New request". The same holds for any other screen whose tab and picker or window would repeat a name.
+
+**Done when:** on staging, as E2E Admin A in E2E Test Company, opening the New request picker on Access Control ▸ Requests shows "Requests" once in Polaris's status bar, and the workflow builder's Add picker reads just as sensibly.
