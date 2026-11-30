@@ -1,7 +1,7 @@
 ---
 id: 01M8PKGRBAZ4EHT2WMBB7T223K
 created: 2026-11-30T16:09:59.402638Z
-updated: 2026-11-30T16:57:45.509707Z
+updated: 2026-11-30T20:14:46.836988Z
 type: task
 title: A custom server check can be deleted if it has never been switched on, or archived (with a reason) if it has, keeping its evidence
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,11 +29,22 @@ comments:
     - A check archived while still a Draft comes back as a Draft when restored (its current version was never tried). One archived while Saved comes back Saved.
 
     ADR 0191 amended.
+- id: 01M8Q1GMV2E35VKAJ0C3GM8EP9
+  author: Steve Vine
+  at: 2026-11-30T20:14:35.874392Z
+  text: |-
+    Pre-UAT: Passed, with one display defect logged as COM-2325 (staging ed8bc253f, E2E Admin A, E2E Test Company).
+    - "E2E pre-UAT 30 Nov delete me" (CHC-31), left a Draft: its page offered Delete, not Archive; Delete asked once ("Delete CHC-31 for good? It's never been used…") and it was gone from the list.
+    - "E2E pre-UAT 30 Nov archive me" (CHC-32): tried on srv-rig-ubuntu, saved, switched on for E2E Test Company. After reopening, its page offered Archive, not Delete.
+    - Archive asks for a reason (button disabled until given) and says "It's switched on for E2E Test Company: archiving switches it off for that company too."
+    - After archiving it's off the list; Show archived lists it with "Archived 30 Nov 2026 by E2E Admin A: <reason>". Restore brought it back as Saved and OFF. Archived again ("pre-UAT clean-up"), and that window rightly left out the switched-on sentence.
+    Defect (COM-2325): right after switching a never-used check on and saving, its page still said Delete until reopened. Fixed in PR #2336.
+    Screenshots: ~/compass-uat/sprint-135/COM-2323/
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (archiving needs a migration and new API actions). Steve, 30 Nov: there's no way to get rid of a custom server check (Evidence Collection ▸ Server agent). Today it can only be switched off company by company, and it stays in the list for good.
 

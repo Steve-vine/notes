@@ -1,7 +1,7 @@
 ---
 id: 01M8PKGZFHE8KS1BH0P33TGDRS
 created: 2026-11-30T16:10:06.705347Z
-updated: 2026-11-30T16:57:40.557291Z
+updated: 2026-11-30T20:14:46.804987Z
 type: task
 title: The custom server checks list shows whether each check is On or Off for the company, not just Saved
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,11 +19,22 @@ comments:
     - Sorting State goes Draft, On, Off. A State filter narrows the list and is kept in the address.
     - Switching a check on or off in its "For <company>" panel updates the list without a reload. Changing company shows that company's On and Off.
     - A check's own page shows Saved (or Draft), then On or Off for the company, at the top.
+- id: 01M8Q1GGY1RKJ4ARYZ4R8TR5HY
+  author: Steve Vine
+  at: 2026-11-30T20:14:31.87323Z
+  text: |-
+    Pre-UAT: Passed (staging ed8bc253f, E2E Admin A, E2E Test Company).
+    - The Server agent list shows ON, DRAFT and OFF, never "Saved".
+    - State ▸ Off listed only the Off check; the address became ?tab=servers&sstate=off.
+    - Switched CHC-32 on in its For E2E Test Company panel, saved and went back: the pill read ON. Off the same way: OFF. No reload needed.
+    - A check's page shows Draft/Saved, then ON/OFF for E2E Test Company.
+    - Second company (Test Company, looked only): CHC-28 and CHC-30 read OFF there (ON in E2E Test Company), CHC-29 DRAFT.
+    Screenshots: ~/compass-uat/sprint-135/COM-2324/
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (the list needs each check's on/off for the company: an API change). Steve, 30 Nov: switching a custom check off for a company (its **For *company*** panel) changes nothing in the Evidence Collection ▸ Server agent list. It still just says **Saved**, so you can't tell from the list which checks are actually being asked.
 

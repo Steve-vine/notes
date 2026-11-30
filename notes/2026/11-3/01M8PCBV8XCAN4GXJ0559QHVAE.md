@@ -1,7 +1,7 @@
 ---
 id: 01M8PCBV8XCAN4GXJ0559QHVAE
 created: 2026-11-30T14:04:58.525382Z
-updated: 2026-11-30T16:42:49.295927Z
+updated: 2026-11-30T20:14:46.117222Z
 type: task
 title: 'Each Polaris chat belongs to the screen it was started on: coming back to a screen brings its chat back, and the chat is named after the screen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,11 +25,23 @@ comments:
     How the screen is chosen: a record counts as the list it's filed under on the trail; otherwise the longest matching page in the Compass menu (so Access Control's tabs are one screen); otherwise the trail's own step name; otherwise the section's name.
 
     Notes: chats started from the Ask Polaris panel beside a workflow or flowchart also belong to that screen. The buttons still say "New conversation" / "Your conversations". On first open the window shows empty for a moment until the list loads. ADR 0127 amended (§7).
+- id: 01M8Q1GATNZ30YGSBEZEPVQM7D
+  author: Steve Vine
+  at: 2026-11-30T20:14:25.621574Z
+  text: |-
+    Pre-UAT: Passed (staging ed8bc253f, E2E Admin A; Polaris answers on staging).
+    - On Evidence Collection sent "E2E pre-UAT 30 Nov evidence": the history names it "Evidence Collection: E2E pre-UAT 30 Nov evidence".
+    - On Vulnerabilities Polaris opened empty; a chat started there is "Vulnerabilities: E2E pre-UAT 30 Nov vulnerabilities…".
+    - Back on Evidence Collection its own chat returned, and it's there on the Server agent tab too.
+    - Opened the Vulnerabilities chat from the history while on Evidence Collection, went to the Dashboard (empty) and came back: Evidence Collection's own chat. Vulnerabilities still brings back its own.
+    - An older chat with no screen opens from the history.
+    The two "E2E pre-UAT 30 Nov" chats are left on Admin A so you can see the names.
+    Screenshots: ~/compass-uat/sprint-135/COM-2319/
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (a chat records the screen it started on: a migration and an API change). Steve, 30 Nov.
 
