@@ -1,7 +1,7 @@
 ---
 id: 01M8P9SPPN9SFN1RZEGTT3WJE7
 created: 2026-11-30T13:20:06.86915Z
-updated: 2026-11-30T13:20:08.900524Z
+updated: 2026-11-30T13:23:10.440858Z
 type: task
 title: A filter with a long list (System, Owner, Vendor…) has a box at the top of its drop-down to find an option by typing, starting with the Vulnerabilities register's System filter
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (screen only; no migration or API change). Steve asked on 30 Nov while testing sprint 133.
 
