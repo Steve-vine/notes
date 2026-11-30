@@ -1,0 +1,43 @@
+---
+id: 01M8PKGRBAZ4EHT2WMBB7T223K
+created: 2026-11-30T16:09:59.402638Z
+updated: 2026-11-30T16:10:09.576938Z
+type: task
+title: A custom server check can be deleted if it has never been switched on, or archived (with a reason) if it has, keeping its evidence
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2323
+sprint: sx39tkg
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
+---
+**On the chain** (archiving needs a migration and new API actions). Steve, 30 Nov: there's no way to get rid of a custom server check (Evidence Collection ▸ Server agent). Today it can only be switched off company by company, and it stays in the list for good.
+
+## What people see
+Whoever can write custom checks (manages Evidence Collection) sees, on the check's page:
+
+- **Delete**, on a check that has **never been switched on** for any company. That includes every Draft, and a Saved check nobody has used.
+  - It asks once ("Delete CHC-12 for good? It's never been used, so nothing else goes with it."), then the check is gone.
+  - Its trial runs go with it.
+  - The activity log keeps a line saying who deleted it and when.
+- **Archive**, on a check that **has been switched on** somewhere. It has results and evidence, so it can't simply vanish.
+  - It asks for a reason, as archiving a piece of evidence does (COM-1738).
+  - If any company still has it switched on, the window names them and says archiving switches it off for them too.
+  - Once archived:
+    - it isn't asked of any server again;
+    - it leaves the Server agent list;
+    - it can't be switched on.
+  - Its **results and evidence stay** where they are, still naming the check (CHC number and name), so an auditor sees what collected them.
+  - **Show archived** on the Server agent list brings archived checks back into view, marked Archived, with the reason, who and when.
+  - **Restore** on an archived check brings it back as Saved and switched off everywhere, ready to switch on again.
+- A deleted or archived check's CHC number is never given to another check.
+- Polaris can't delete or archive a check (as it never switches one on, ADR 0191).
+- ADR 0191 gets an amendment saying so.
+
+**Done when:** on staging, as E2E Admin A in E2E Test Company:
+- A new Draft custom check can be deleted and is gone from the list.
+- A check switched on for E2E Test Company offers Archive, not Delete. Archiving it asks for a reason and names the company it's on for.
+- After archiving, it's off the list and no longer asked; its evidence is still there and names it.
+- Show archived lists it with the reason. Restore brings it back as Saved and Off.
