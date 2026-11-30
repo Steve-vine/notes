@@ -1,12 +1,30 @@
 ---
 id: 01M8PCBV8XCAN4GXJ0559QHVAE
 created: 2026-11-30T14:04:58.525382Z
-updated: 2026-11-30T16:15:28.45279Z
+updated: 2026-11-30T16:42:49.295927Z
 type: task
 title: 'Each Polaris chat belongs to the screen it was started on: coming back to a screen brings its chat back, and the chat is named after the screen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2319
 sprint: sx39tkg
+comments:
+- id: 01M8PNCW2FA2QTAS37N60SKK10
+  author: Steve Vine
+  at: 2026-11-30T16:42:49.295522Z
+  text: |-
+    Built: PR #2331 (migration 0981_polaris_conversation_screen), on auto-merge.
+
+    What people now see:
+    - Opening Polaris on a screen shows the chat you last used of those started there. A screen with none opens empty, and New conversation starts one that the screen then brings back.
+    - A screen's tabs and any record opened from it count as that screen.
+    - New chats are named after their screen, e.g. "Evidence Collection: Create a new evidence collection".
+    - The history lists every chat; any can be opened from any screen and keeps its own screen. A chat that's still answering carries on while you're elsewhere.
+    - Older chats keep their names, have no screen, and no screen brings them back on its own.
+    - It's worked out from the person's chats on the server, so it follows them to any browser.
+
+    How the screen is chosen: a record counts as the list it's filed under on the trail; otherwise the longest matching page in the Compass menu (so Access Control's tabs are one screen); otherwise the trail's own step name; otherwise the section's name.
+
+    Notes: chats started from the Ask Polaris panel beside a workflow or flowchart also belong to that screen. The buttons still say "New conversation" / "Your conversations". On first open the window shows empty for a moment until the list loads. ADR 0127 amended (§7).
 assignee: steve
 label:
 - feature
