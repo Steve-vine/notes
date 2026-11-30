@@ -1,12 +1,30 @@
 ---
 id: 01M8Q9GJ70AHG7WJXTT0VWVWS5
 created: 2026-11-30T22:34:21.792641Z
-updated: 2026-11-30T22:59:24.427631Z
+updated: 2026-11-30T23:28:53.55962Z
 type: task
 title: Discovered software that is already in the company's Software is matched to it, never left awaiting a decision (Windows Server 2019 Datacentre vs SFT-1)
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2328
 sprint: sx39tkg
+comments:
+- id: 01M8QCMD9QZ15J2HNM59J8FY0J
+  author: Steve Vine
+  at: 2026-11-30T23:28:53.559475Z
+  text: |-
+    Built: PR #2341, on auto-merge (no migration; the published API is unchanged).
+
+    What I found in production (read only, nothing changed): SFT-1 is "Windows Server · Datacenter · 2019", typed by hand and never matched to discovered software. The server agent's row is Windows Server / 2019 / Datacenter. Nothing ever compared discovered software with entries typed by hand, so it waited for a decision, while Add (which does compare) refused it.
+
+    What people now see:
+    - Discovered software that is the same product, edition and version as an entry already in the company's Software is matched to it at the next discovery read: it never sits under Awaiting a decision, and the server lists it as installed.
+    - "The same" ignores word order, which field a word is in, case, spacing and British/American spelling (Datacentre/Datacenter, Centre/Center, Licence/License…). One rule, used by adding, editing, the CSV import and the automatic matching.
+    - If something still waits and Add would duplicate an entry, the window says "This is SFT-1 · Windows Server Datacenter 2019" and offers Match to SFT-1, with no red error. If that entry is already matched to other discovered software, it says so instead.
+    - Not matched automatically: a different edition (Standard vs Datacenter), an entry already matched to something else, or anything someone discarded.
+
+    Production: mpwxautomate's entry should match SFT-1 at the server agent's first report after the release (within about 6 hours), or straight away with Read now on that server.
+
+    Worth knowing: duplicates are now refused more widely. "Windows Server 2019" (all in the title) and "Windows Server" with version 2019 now count as the same, so the second is refused. Existing entries that are now duplicates of each other are left alone; if two existing entries share an identity, discovered software matching them keeps waiting for a person to choose.
 assignee: steve
 label:
 - bug
