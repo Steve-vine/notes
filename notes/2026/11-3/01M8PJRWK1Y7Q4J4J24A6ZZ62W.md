@@ -1,7 +1,7 @@
 ---
 id: 01M8PJRWK1Y7Q4J4J24A6ZZ62W
 created: 2026-11-30T15:56:57.313773Z
-updated: 2026-11-30T15:57:00.096524Z
+updated: 2026-11-30T15:57:21.032926Z
 type: task
 title: 'Grouped Vulnerabilities: clicking the title of a one-vulnerability issue opens it (today the title still only expands)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (screen only). Fix forward for COM-2313, found in the pre-UAT pass on 30 Nov (staging 10369550b).
 
