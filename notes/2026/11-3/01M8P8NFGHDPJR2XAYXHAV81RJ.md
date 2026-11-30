@@ -1,7 +1,7 @@
 ---
 id: 01M8P8NFGHDPJR2XAYXHAV81RJ
 created: 2026-11-30T13:00:19.85707Z
-updated: 2026-11-30T15:06:48.840857Z
+updated: 2026-11-30T15:57:45.466866Z
 type: task
 title: .NET shows its real version on a server ("8.0.33", "10.0.15"), not the installer's internal number ("64.132.61667"), so .NET security fixes can be matched
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,20 @@ comments:
     What differed: nothing material. Cloud discovery's software lists (Systems Manager, Change Tracking) are read by the same rule, so they're fixed the same way. Management Studio (COM-2308, already merged) reads its version from its name too, and this rule gives the same answer.
 
     What Steve should look at: after the deploy and mpwxautomate's next read, Discovered ▸ Software shows .NET 8 (8.0.33) and .NET 10 (10.0.15), and no "Microsoft .NET Host" or "Host FX Resolver" rows.
+- id: 01M8PJTBKTHQ28T60AV250DNXB
+  author: Steve Vine
+  at: 2026-11-30T15:57:45.466596Z
+  text: |-
+    **Pre-UAT: Passed** (staging 10369550b, 30 Nov ~15:55)
+
+    **Steps:** after the deploy and a fresh read, looked at mpwxautomate's software list.
+
+    **Seen:**
+    - **Two .NET entries:** **.NET 8.0.33** (major 8) and **.NET 10.0.15** (major 10). The "64.132.61667"-style versions have gone, and the Host / Host FX Resolver rows folded into them.
+    - **.NET 8 end of support:** VUL-79 ("… runs .NET 8, which stopped being supported on 10 November 2026") is still open, as it should be.
+    - **Still separate:** "Microsoft .NET Core SDK Uninstall Tool" 4.96.657 stays its own entry. It's a separate small tool and its version is real.
+
+    **What to look at:** that 8.0.33 and 10.0.15 match what `dotnet --list-runtimes` shows on the VM.
 assignee: steve
 label:
 - bug

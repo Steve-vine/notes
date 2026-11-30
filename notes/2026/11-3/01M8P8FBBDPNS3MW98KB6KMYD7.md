@@ -1,7 +1,7 @@
 ---
 id: 01M8P8FBBDPNS3MW98KB6KMYD7
 created: 2026-11-30T12:56:58.989472Z
-updated: 2026-11-30T14:39:14.07787Z
+updated: 2026-11-30T15:57:40.860235Z
 type: task
 title: 'A server''s operating system entry keeps its full version and its edition: "Windows Server 2019 · Datacenter 10.0.17763.9487", "Rocky Linux 9.9", not "Windows Server 2019 10.0.17763" or "Rocky Linux release 9.9 (Blue Onyx)"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,20 @@ comments:
     - On a directory server that also reports through the agent, the server's own operating system entry now takes the place of the directory's entry for the same release. Otherwise the directory's entry (version "10.0 (20348)", no edition) would have won.
 
     What Steve should look at: after the deploy and each server's next read, look at Discovered ▸ Software ▸ Windows Server 2019 → mpwxautomate reads "Datacenter 10.0.17763.9487". Rocky Linux 9 → srv-rig-rocky reads "9.9". Adding Windows Server 2019 to the register starts with Edition "Datacenter".
+- id: 01M8PJT73W0M7SNV4N93DZS68S
+  author: Steve Vine
+  at: 2026-11-30T15:57:40.85997Z
+  text: |-
+    **Pre-UAT: Passed** (staging 10369550b, 30 Nov ~15:55)
+
+    **Steps:** after the deploy and a fresh read, looked at each reporting server's operating system entry in its software list, and at mpwxautomate's Server agent details.
+
+    **Seen:**
+    - **mpwxautomate:** Windows Server · **Datacenter** · **10.0.17763.9487**. The Server agent details agree: Microsoft Windows Server 2019 Datacenter, build 17763.9487.
+    - **srv-rig-rocky:** Rocky Linux **9.9** (the "release … (Blue Onyx)" wording has gone).
+    - **srv-rig-ubuntu:** Ubuntu **24.04.5**.
+
+    **What to look at:** mpwxautomate's software list, where "Windows Server" should show Datacenter beside its version.
 assignee: steve
 label:
 - bug

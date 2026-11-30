@@ -1,7 +1,7 @@
 ---
 id: 01M8P8NWPCGRDQRSGJZDCHW7QV
 created: 2026-11-30T13:00:33.356569Z
-updated: 2026-11-30T15:39:24.865587Z
+updated: 2026-11-30T15:57:55.984591Z
 type: task
 title: 'A server''s software list leaves out what''s part of its operating system: Windows'' built-in apps and Rocky''s system packages are hidden by default like Ubuntu''s, and Microsoft is one publisher'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,28 @@ comments:
     - Asking for the package's builder changes what Rocky reports once. Its exact matches are worked out again at its next read, with the same results.
 
     What Steve should look at: after the deploy and the servers' next reads, open Discovered ▸ Software for E2E Test Company. mpwxautomate's Windows system apps and GUID entries, and srv-rig-rocky's system packages, should be hidden until the operating-system packages filter is on, and "Microsoft" should be the only Microsoft publisher.
+- id: 01M8PJTNWGXZ0JH6XCF2192XEA
+  author: Steve Vine
+  at: 2026-11-30T15:57:55.984376Z
+  text: |-
+    **Pre-UAT: Passed** (staging 10369550b, 30 Nov ~15:55)
+
+    **Steps:** after the deploy and a fresh read of all three servers, counted what each server's software list hides as part of the operating system, and read what's left.
+
+    **Seen:**
+
+    | Server | Hidden as part of the OS | Still shown |
+    |---|---|---|
+    | mpwxautomate | 28 of 74 | 46 |
+    | srv-rig-rocky | 145 of 149 | 4 |
+    | srv-rig-ubuntu | 102 of 118 | 16 (unchanged) |
+
+    - **What mpwxautomate still shows** is real installed software: Automox, Datadog, SentinelOne, Splashtop, NXLog, WinSCP, osquery, .NET, Edge, the Visual C++ runtimes, the Azure tools, Management Studio, the SQL drivers, Web Deploy, IIS Express and similar. No store apps or GUID-named entries are left.
+    - **Publishers:** "Microsoft" is one publisher (63 entries); no "Microsoft Corporation" or "CN=Microsoft…" forms remain.
+    - **No version:** the one entry without a version, "IIS Express Application Compatibility Database for x64", reads "version not reported".
+    - **Matching unchanged:** hidden packages are still matched against their fixes. srv-rig-rocky's curl, expat and vim fixes still show on the Missing fixes list.
+
+    **What to look at:** mpwxautomate's software list with "Show operating system packages" off. It should read like Add/Remove Programs without Windows' own parts.
 assignee: steve
 label:
 - improvement

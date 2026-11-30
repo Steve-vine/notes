@@ -1,7 +1,7 @@
 ---
 id: 01M8P9G5EYV6ETEG5TRBRVSC5E
 created: 2026-11-30T13:14:54.302197Z
-updated: 2026-11-30T14:00:41.023795Z
+updated: 2026-11-30T15:58:09.017441Z
 type: task
 title: 'In Vulnerabilities grouped by issue, a vulnerability opens with one click: each server''s line opens it, and a group on one server opens straight away'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,23 @@ comments:
     What differed: the asset link reads "Asset ›", not "AST-71 ›". The register doesn't carry the asset's reference, and adding it would have meant an API change. It goes to the right asset.
 
     Steve to check on staging: grouped by issue, open the CHB-17 group and click mpwxautomate's line. It should open that VUL-n, and "Asset ›" should open the server. Then click a group on one server and it should open its vulnerability directly.
+- id: 01M8PJV2KSG0N9NX3RH3HW3YBY
+  author: Steve Vine
+  at: 2026-11-30T15:58:09.017257Z
+  text: |-
+    **Pre-UAT: Failed (in part)**, fixed forward as COM-2322 (staging 10369550b, 30 Nov ~15:56, E2E Admin A, E2E Test Company)
+
+    **Steps:** Vulnerabilities ▸ Register with Group by issue on.
+
+    **Seen:**
+    - **Server lines work:** expanding "Administrators include accounts not on the allowed list (CHB-17)" (2 systems) shows a line per server. Each line ends in "Open VUL-n ›" and a small "Asset ›". Clicking srv-rig-ubuntu's line opened **VUL-85**, and "Asset ›" points at the server's asset.
+    - **One-vulnerability issue, the row works:** for "E2E UAT4 Polaris company-wide - no MFA on the VPN", the row shows "Open VUL-17 ›", and clicking its Severity cell opened **VUL-17**.
+    - **Failed, the title:** clicking that issue's **title** only expanded it, as before. The title is the expand button, so the part people actually click still doesn't open the vulnerability.
+    - **Several-server issues** still expand on click, as intended.
+
+    **Fix forward:** COM-2322. A one-vulnerability issue's title becomes a link to it, and a separate caret expands it.
+
+    **Differs from the task:** the asset link reads "Asset ›", not "AST-71 ›". The Register doesn't carry the asset's reference, and adding it would be an API change.
 assignee: steve
 label:
 - improvement

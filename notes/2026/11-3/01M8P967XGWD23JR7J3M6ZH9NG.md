@@ -1,7 +1,7 @@
 ---
 id: 01M8P967XGWD23JR7J3M6ZH9NG
 created: 2026-11-30T13:09:29.136715Z
-updated: 2026-11-30T15:13:45.148091Z
+updated: 2026-11-30T15:58:02.729545Z
 type: task
 title: A Misconfiguration vulnerability's title names the problem, not the server ("Administrators include accounts not on the allowed list (CHB-17)"), and what was seen names the accounts
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,29 @@ comments:
     What Steve should check on staging, after the next read:
     - Vulnerabilities grouped by issue show "Administrators include accounts not on the allowed list (CHB-17)" covering mpwxautomate and srv-rig-ubuntu.
     - Each server's vulnerability, and its Configuration card, say which accounts. srv-rig-ubuntu's is probably "ubuntu (member of sudo)".
+- id: 01M8PJTWF95JK67JZXM1M0PZH9
+  author: Steve Vine
+  at: 2026-11-30T15:58:02.729329Z
+  text: |-
+    **Pre-UAT: Passed** (staging 10369550b, 30 Nov ~15:55)
+
+    **Steps:** after the deploy and a fresh read, looked at the E2E Test Company's open Misconfiguration vulnerabilities, ungrouped and grouped by issue, and opened the two CHB-17 ones.
+
+    **Seen:**
+    - **Titles name the problem only:**
+      - "System drive isn't encrypted (CHB-13)"
+      - "TLS 1.0 or TLS 1.1 is on (CHB-22)"
+      - "Neither SELinux nor AppArmor is enforcing (CHB-31)", twice
+      - "IP forwarding is on (CHB-34)"
+      - "Administrators include accounts not on the allowed list (CHB-17)", on both VUL-85 and VUL-88
+    - **Grouped by issue:** the two CHB-17 vulnerabilities group together as one issue, "on 2 systems".
+    - **VUL-85** (srv-rig-ubuntu): "What was seen on srv-rig-ubuntu: Not on the allowed list: ubuntu (member of sudo)".
+    - **VUL-88** (mpwxautomate): "What was seen on mpwxautomate.moneypenny.local: Not on the allowed list: compass-scripts".
+    - **Existing ones retitled:** they took the new titles at the read.
+
+    **Worth knowing:**
+    - mpwxautomate's unallowed administrator is **compass-scripts**, the account the Windows test-server script set up for Compass's scripting. Either add it to the allowed list or take it out of Administrators.
+    - One older custom-check vulnerability, VUL-89, keeps its old title. It had already closed, wrongly, when CHC-28 was switched off; that's logged as COM-2321.
 assignee: steve
 label:
 - bug

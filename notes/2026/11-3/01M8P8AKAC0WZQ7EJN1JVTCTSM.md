@@ -1,7 +1,7 @@
 ---
 id: 01M8P8AKAC0WZQ7EJN1JVTCTSM
 created: 2026-11-30T12:54:23.308865Z
-updated: 2026-11-30T14:03:24.652864Z
+updated: 2026-11-30T15:57:35.052629Z
 type: task
 title: SQL Server LocalDB, client drivers and Management Studio aren't mistaken for a SQL Server database server; the drivers are judged against Microsoft's fixes for them by their own version
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,6 +36,25 @@ comments:
     What Steve should check on staging, after mpwxautomate's next read:
     - Its Patch level no longer says "SQL Server 2019: build not known".
     - Its software list shows "SQL Server 2019 LocalDB" and a single "SQL Server Management Studio" at 18.12.1.
+- id: 01M8PJT1ECTHBCR8HH1AMFBZT5
+  author: Steve Vine
+  at: 2026-11-30T15:57:35.052256Z
+  text: |-
+    **Pre-UAT: Passed**, with one small follow-up noted (staging 10369550b, 30 Nov ~15:55)
+
+    **Steps:**
+    - After the deploy and a fresh read, opened mpwxautomate's Server agent details and software list.
+    - Opened the company's Missing fixes list (E2E Test Company).
+
+    **Seen:**
+    - **Patch level:** no SQL Server line at all; "SQL Server 2019: build not known" has gone. Security fixes are judged, and none is missing.
+    - **Software list:**
+      - "SQL Server 2019 LocalDB" 15.0.4153.1 is its own entry and isn't the database server.
+      - "SQL Server Management Studio" reads 18.12.1.
+      - "Microsoft OLE DB Driver 19 for SQL Server" is 19.3.5.0, and "Microsoft SQL Server 2012 Native Client" is 11.4.7462.6.
+    - **Missing fixes:** mpwxautomate isn't on the list. Staging's Security Feed has no Microsoft fix naming these drivers or SSMS 18, so nothing applies yet; the version rule is proven by the automated tests only.
+
+    **Small follow-up, not a failure:** two Management Studio helper entries still show on their own: "SSMS Post Install Tasks" 15.0.18424.0 and "Visual Studio 2017 Isolated Shell for SSMS". They don't affect matching. Say if you'd like them folded into Management Studio too.
 assignee: steve
 label:
 - bug
