@@ -1,7 +1,7 @@
 ---
 id: 01M8P7ESS8EJD6MXGG4E8CYJY5
 created: 2026-11-30T12:39:12.42404Z
-updated: 2026-11-30T14:11:39.13752Z
+updated: 2026-11-30T14:22:29.359707Z
 type: task
 title: Hide Server ▸ Windows server while Windows remote scripting is parked, so staging can be released
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,10 @@ comments:
     - Screenshots: ~/compass-uat/134/COM-2306/.
 
     Deploy note: the deploy's Browser smoke had 41 of 42 screen walks pass and the journeys 13/13. The failure was the viewer's walk (2 of 3) timing out clicking Reports in the Compass menu, which this change doesn't touch; the same happened on the previous deploy (8a4c681cf) and passed when re-run. Re-run dispatched.
+- id: 01M8PDBXFFRY9XZ99YJ157C4W4
+  author: Steve Vine
+  at: 2026-11-30T14:22:29.359542Z
+  text: 'Browser smoke re-run on staging 027956ead: green, journeys 13/13 and every screen 42/42.'
 assignee: steve
 label:
 - feature
