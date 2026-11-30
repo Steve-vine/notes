@@ -4,6 +4,7 @@ created: 2026-11-30T10:52:37.086391Z
 updated: 2026-11-30T11:25:30.728216Z
 type: memo
 title: CRM - Single Points of Failure
+trashed: 2026-11-30T15:58:57.600242Z
 company:
 - moneypenny
 scope:
