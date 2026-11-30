@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJH399XQW8JFHYE65D2V3
 created: 2026-11-29T09:53:25.609459Z
-updated: 2026-11-29T14:41:44.305652Z
+updated: 2026-11-30T12:29:18.630617Z
 type: task
 title: Scripts send checked commands to a Windows server, and read what comes back
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,11 +30,15 @@ comments:
   author: Steve Vine
   at: 2026-11-29T14:41:44.305431Z
   text: 'Pre-UAT (staging e7116a0b9): **Couldn''t check** (no Windows test server yet — COM-2264). The shared parts are proven on Linux: the same command rule (a word not in the script refused before sending), the run record, Try it sending nothing, Event log entries. Steve, once the server is ready: a PowerShell script returning {''command'': ''Import-Module WebAdministration; Restart-WebAppPool -Name $Pool'', ''arguments'': {''Pool'': ...}} on the CompassTest pool; Try it, Run now, and a value containing "; Stop-Computer".'
+- id: 01M8P6WMTX98MQA832VC64SV83
+  author: Steve Vine
+  at: 2026-11-30T12:29:17.53289Z
+  text: 'Cancelled (Steve, 30 Nov 2026): Windows remote scripting is parked, moved to COM-2305 (with the options: an existing Ansible controller, or Azure Arc Run Command). The checked-command rule and run record built here are shared with Linux and stay in use (COM-2268). Also found and recorded on COM-2305: a restricted remoting endpoint would refuse a command sent the way Compass sends it today.'
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: cancelled
 ---
 **On the chain.** ADR 0190 §2, §3, §6. After Server ▸ Windows server.
 

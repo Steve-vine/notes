@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJ1XDH73NSDWXQE0GPX6K
 created: 2026-11-29T09:53:10.061633Z
-updated: 2026-11-29T16:58:36.853565Z
+updated: 2026-11-30T12:29:20.44787Z
 type: task
 title: Staging has a Windows test server Compass can reach by PowerShell remoting, and a Linux test server it can reach by SSH
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -46,6 +46,10 @@ comments:
     - Safe to run again; parse-checked with PowerShell.
 
     **Check on mpwxautomate:** the first run got past the listener step before it stopped, so if mpwxautomate had an HTTPS remoting listener before (used by other automation), it was replaced by a self-signed one. If so, put the original back (Get-ChildItem WSMan:\localhost\Listener shows the current one) before re-running; the new script then keeps it.
+- id: 01M8P6WQNZ56HTP212TMQNGFTX
+  author: Steve Vine
+  at: 2026-11-30T12:29:20.447114Z
+  text: The Windows half is parked with Windows remote scripting in COM-2305 (Steve, 30 Nov 2026). The Linux SSH test server (this task's other half) is done and in use by COM-2267/2268, so this task stays in Review for that part.
 assignee: steve
 label:
 - feature

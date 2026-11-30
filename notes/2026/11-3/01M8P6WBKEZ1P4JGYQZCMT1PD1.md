@@ -1,17 +1,18 @@
 ---
 id: 01M8P6WBKEZ1P4JGYQZCMT1PD1
 created: 2026-11-30T12:29:08.078275Z
-updated: 2026-11-30T12:29:08.078275Z
+updated: 2026-11-30T12:29:28.340631Z
 type: task
 title: Scripts make changes on Windows servers without any security change on the servers themselves (parked)
-label: feature
-task_status: backlog
-assignee: steve
-priority: low
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2305
+assignee: steve
+label:
+- feature
+priority: low
+task_status: backlog
 ---
-**Parked** (Steve, 30 Nov 2026). Replaces COM-2265 and COM-2266 (cancelled), and the Windows half of COM-2264. ADR 0190's Windows part needs amending before this is picked up.
+**Parked** (Steve, 30 Nov 2026). Replaces COM-2265 and COM-2266 (cancelled), and the Windows half of COM-2264 (its Linux half is done). ADR 0190's Windows part needs amending before this is picked up.
 
 ## Why it's parked
 Sprint 134 built Server ▸ Windows server: Compass reaching into a Windows server by PowerShell remoting over HTTPS, with checked commands (COM-2265, COM-2266, merged, on staging, not released). Testing it against mpwxautomate showed that reaching *into* a Windows server needs setup on **every** server:
@@ -36,3 +37,4 @@ Also found: a **restricted remoting endpoint** (the "session configuration" fiel
 ## Left in place
 - The Windows server kind is merged on main and on staging, unreleased (decide before the next release whether to hide it from Add).
 - On mpwxautomate (test setup, to undo when convenient): the `compass-scripts` local account, the HTTPS remoting listener with its self-signed certificate ("Compass remoting test"), the firewall rule CompassRemotingHttps, the IIS app pool CompassTest. The Twingate resource for mpwxautomate:5986.
+- On staging, the test integration "E2E Windows test server (UAT 134)" and the approved address mpwxautomate.moneypenny.local:5986 were removed.
