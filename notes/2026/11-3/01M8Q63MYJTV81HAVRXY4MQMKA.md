@@ -1,15 +1,17 @@
 ---
 id: 01M8Q63MYJTV81HAVRXY4MQMKA
 created: 2026-11-30T21:34:52.882503Z
-updated: 2026-11-30T21:34:52.882503Z
+updated: 2026-11-30T21:35:00.454417Z
 type: task
 title: With the New request picker open, Polaris's status bar names the screen once, not "Requests · Requests · Requests"
-task_status: todo
-label: bug
-priority: low
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2326
+sprint: sx39tkg
+assignee: steve
+label:
+- bug
+priority: low
+task_status: todo
 ---
 **Independent** (screen only). Noticed in the pre-UAT pass of COM-2315, 30 Nov.
 
