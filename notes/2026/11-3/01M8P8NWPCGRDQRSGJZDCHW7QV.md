@@ -1,17 +1,37 @@
 ---
 id: 01M8P8NWPCGRDQRSGJZDCHW7QV
 created: 2026-11-30T13:00:33.356569Z
-updated: 2026-11-30T15:06:52.022226Z
+updated: 2026-11-30T15:39:24.865587Z
 type: task
 title: 'A server''s software list leaves out what''s part of its operating system: Windows'' built-in apps and Rocky''s system packages are hidden by default like Ubuntu''s, and Microsoft is one publisher'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2311
 sprint: srsrrbg
+comments:
+- id: 01M8PHRQW58D0CH86ZFMCM0XE3
+  author: Steve Vine
+  at: 2026-11-30T15:39:23.909198Z
+  text: |-
+    Built: PR #2324, merged to main (goes to staging with the sprint's deploy).
+
+    What people see:
+    - Windows' own parts are hidden from a server's software by default, the same way Ubuntu's system packages are. The operating-system packages filter shows them, and they're never suggested for the Software register. A program counts as part of Windows when Microsoft published it and it is signed as Windows, or named only by a GUID, or is a store app, or carries Windows' own build in its version. On mpwxautomate that covers the system apps (LockApp, CloudExperienceHost, AAD.BrokerPlugin, PrintDialog, immersivecontrolpanel, CapturePicker, Shell Input Application…) and the four GUID entries. Edge, SQL Server, Management Studio, .NET and the rest stay visible.
+    - Rocky, RHEL and AlmaLinux packages from the distribution are hidden by default, like Ubuntu's. The agent now also asks who built each package, and the distribution's own are marked. Packages from someone else's repository (Docker, NVIDIA) aren't, and a product Compass knows (Python, PostgreSQL…) never is.
+    - Microsoft is one publisher: "Microsoft Corporation" and the long "CN=Microsoft Windows, O=Microsoft Corporation, …" forms both read Microsoft. Any publisher written that certificate way reads as its organisation.
+    - Tidy-ups: "Microsoft Azure Storage Explorer version" loses the stray "version". A server's entry with no version shows "version not reported" where it runs.
+    - Matching is unchanged. Hidden distribution packages are still checked against their distribution's fixes as before.
+
+    What differed and why:
+    - The IIS Express entry wasn't really missing its ending. It is "… Database for x64", and Compass was taking "x64" off as if the agent had added it. It now keeps it, and like every entry without a version it shows "version not reported".
+    - Each entry keeps its existing identity under the new publisher name, so nothing already added to the register, matched or discarded loses its place.
+    - Asking for the package's builder changes what Rocky reports once. Its exact matches are worked out again at its next read, with the same results.
+
+    What Steve should look at: after the deploy and the servers' next reads, open Discovered ▸ Software for E2E Test Company. mpwxautomate's Windows system apps and GUID entries, and srv-rig-rocky's system packages, should be hidden until the operating-system packages filter is on, and "Microsoft" should be the only Microsoft publisher.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (how a server's software is marked; no migration or API change expected). Follows COM-2205 and the Discovered ▸ Software "hide operating-system packages" filter. Found reviewing the agent servers' software lists on 30 Nov.
 
