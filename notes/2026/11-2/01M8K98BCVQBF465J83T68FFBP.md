@@ -1,7 +1,7 @@
 ---
 id: 01M8K98BCVQBF465J83T68FFBP
 created: 2026-11-29T09:12:54.939917Z
-updated: 2026-11-30T16:46:13.271405Z
+updated: 2026-11-30T17:35:15.925535Z
 type: task
 title: 'PowerShell and Python scripts in production: production''s cluster enforces network rules, the script-runner image is public, and the runner is switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,6 +16,19 @@ comments:
   author: Steve Vine
   at: 2026-11-30T16:46:13.270902Z
   text: 'Step 2 done (30 Nov): Steve made compass/generator public; anonymous pull of generator 0.30.0 now 200, alongside backend, frontend, converter and chart. Still to do: step 1 (production''s cluster enforces network rules) and step 3 (switch the runner on in production''s settings), then the Done-when check.'
+- id: 01M8PRCWYNE5CGK1DG45JPSWYG
+  author: Steve Vine
+  at: 2026-11-30T17:35:15.925267Z
+  text: |-
+    Step 1 investigated, nothing changed (30 Nov, read-only against env-production-uk-pri over Twingate):
+    - Production's VPC CNI add-on v1.21.1-eksbuild.7, config only prefix delegation: network rules are NOT enforced today. The node agent (aws-eks-nodeagent) is already in aws-node, idle; NETWORK_POLICY_ENFORCING_MODE=standard; ENABLE_POD_ENI=false.
+    - Network rules in the cluster: exactly one, compass-prod/compass-converter (Compass's own). No ApplicationNetworkPolicy, ClusterNetworkPolicy or PolicyEndpoint objects. Converter pod ready, 0 restarts, image 0.29.0.
+    - Neither devops.infrastructure.aws nor devops.library.crossplane declares any NetworkPolicy.
+
+    Proposed change (shown to Steve, not applied):
+    1. devops.library.crossplane apis/eks/ekscluster-comp-v2.yaml: an opt-in `enableNetworkPolicy` per cluster that adds "enableNetworkPolicy":"true" to the vpc-cni addon's configurationValues (prefix-delegation env unchanged); changelog entry. Repo flow: feature branch from staging → staging → main; sandbox → staging → production.
+    2. devops.infrastructure.aws env/production/build-pri/env-production-xr.yaml: `enableNetworkPolicy: true` under cluster-envproductionukpri only (not the US cluster). Staged for Steve to commit (that clone already has his staged COM-2157 + 0.26.0 edits; keep separate).
+    Effect: only the converter's rule starts being enforced (worker → converter only, converter reaches nothing), as on staging. Kubelet probes: in standard mode a pod accepts traffic from its own node, so the converter's /healthz probes should pass; watch its restart count after enabling. Then the deny-all test pod (Done when).
 assignee: steve
 label:
 - feature
