@@ -1,7 +1,7 @@
 ---
 id: 01M8P1BMAY3YFRTX681E4Q9ZP4
 created: 2026-11-30T10:52:37.086391Z
-updated: 2026-11-30T10:53:58.188511Z
+updated: 2026-11-30T10:54:06.289586Z
 type: memo
 title: CRM - Single Points of Failure
 company:
@@ -11,4 +11,4 @@ scope:
 ---
 ### HubSpot
 Hosted in AWS
-Proprietry 
+Proprietry mail service
