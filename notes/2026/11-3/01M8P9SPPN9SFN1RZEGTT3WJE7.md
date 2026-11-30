@@ -1,17 +1,36 @@
 ---
 id: 01M8P9SPPN9SFN1RZEGTT3WJE7
 created: 2026-11-30T13:20:06.86915Z
-updated: 2026-11-30T13:23:10.440858Z
+updated: 2026-11-30T14:00:47.881642Z
 type: task
 title: A filter with a long list (System, Owner, Vendor…) has a box at the top of its drop-down to find an option by typing, starting with the Vulnerabilities register's System filter
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2314
 sprint: srsrrbg
+comments:
+- id: 01M8PC45HRKACFDYAH8Y31NWH4
+  author: Steve Vine
+  at: 2026-11-30T14:00:46.904721Z
+  text: |-
+    Built: PR #2320, merged to main (goes to staging with the sprint's deploy).
+
+    What people see: any filter on any list whose drop-down has more than 8 options now has a "Find…" box at the top.
+    - The cursor is already in the box when the drop-down opens. Typing narrows the list to options containing those letters, in any case and anywhere in the name ("mpwx", "rig-ub").
+    - The first match is ready to choose with Enter. ↓ and ↑ move through the list, and the option you're on is shaded as if pointed at.
+    - Escape clears what you typed. Pressed again with the box empty, it closes the drop-down.
+    - If nothing matches, it says so, e.g. "No system matches 'xyz'".
+    - Options you've already chosen stay ticked at the top, even when your words don't match them, so you can always untick them.
+    - What you type is never kept in the address, and it's cleared when the drop-down closes. The values you choose stay in the address, as before.
+    - Filters with 8 or fewer options (Severity, Kind, State…) are unchanged.
+
+    What differed: nothing from the task as written.
+
+    Steve to check on staging: on Vulnerabilities ▸ Register, open System, type "mpwx" and press Enter. It should choose mpwxautomate. Then try a long filter on another list, such as Owner or Vendor, and a short one like Severity, which should have no box.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only; no migration or API change). Steve asked on 30 Nov while testing sprint 133.
 
