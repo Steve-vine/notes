@@ -1,12 +1,26 @@
 ---
 id: 01M8QAW3VCEZW3X814GHG7FV9N
 created: 2026-11-30T22:58:08.876871Z
-updated: 2026-11-30T22:59:26.547655Z
+updated: 2026-11-30T23:19:38.99626Z
 type: task
 title: 'Security Feed ▸ Products: each row''s Confirm, Change/Choose and Not tracked/Undo sit in their own place, under a heading, lined up down the table'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2330
 sprint: sx39tkg
+comments:
+- id: 01M8QC3FQMS3D8ATNX8TNDG6FE
+  author: Steve Vine
+  at: 2026-11-30T23:19:38.996125Z
+  text: |-
+    Built: PR #2337, on auto-merge (screen only).
+
+    What people now see:
+    - The buttons sit under a column headed "Actions".
+    - Each kind of button has a fixed place: Confirm, then Change or Choose, then Not tracked or Undo. A row without Confirm leaves that place empty, so the buttons line up down the table and under the heading.
+    - On a narrow window the table scrolls sideways inside the tab, as the other registers do, instead of squeezing the buttons.
+    - The status pill stays in Status; the buttons do what they did before.
+
+    For you to decide: the screen conventions say row actions sit in a trailing, unlabelled column, and about 93 lists follow that. I kept that rule for everything else and added that where rows offer different buttons, the column is headed and each kind has a fixed place (Products being the example). If you'd rather every list headed its actions column, that's a sweep as a task of its own.
 assignee: steve
 label:
 - bug
