@@ -1,7 +1,7 @@
 ---
 id: 01M8M3QWYM52WQQH626ZK9D68X
 created: 2026-11-29T16:55:47.412214Z
-updated: 2026-11-29T18:02:53.331362Z
+updated: 2026-11-30T22:59:33.842923Z
 type: task
 title: Add with Polaris hides a password in what a person types, rather than refusing the whole description
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (follows COM-2263). Steve, 29 Nov 2026.
 

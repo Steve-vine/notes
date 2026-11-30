@@ -1,7 +1,7 @@
 ---
 id: 01M8K98RNYD582SSGBRA4NY4XN
 created: 2026-11-29T09:13:08.542243Z
-updated: 2026-11-29T14:41:20.303154Z
+updated: 2026-11-30T22:59:33.666331Z
 type: task
 title: The browser used for pre-UAT can watch a script run without losing its connection
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,7 +27,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (test tooling only).
 

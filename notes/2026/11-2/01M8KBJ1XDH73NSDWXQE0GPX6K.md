@@ -1,7 +1,7 @@
 ---
 id: 01M8KBJ1XDH73NSDWXQE0GPX6K
 created: 2026-11-29T09:53:10.061633Z
-updated: 2026-11-30T12:29:20.44787Z
+updated: 2026-11-30T22:59:33.753149Z
 type: task
 title: Staging has a Windows test server Compass can reach by PowerShell remoting, and a Linux test server it can reach by SSH
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -54,7 +54,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (test infrastructure only). ADR 0190, Consequences. Needed before the Windows and Linux script tasks can be checked on staging.
 

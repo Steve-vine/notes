@@ -1,7 +1,7 @@
 ---
 id: 01M8KTBKJAQQDXJMAB7317XEC8
 created: 2026-11-29T14:11:47.402197Z
-updated: 2026-11-29T15:16:38.636882Z
+updated: 2026-11-30T22:59:33.801025Z
 type: task
 title: Journey 6's tidy-up sometimes leaves its draft behind, and the staging deploy shows red
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (test suite only). Found by the staging deploy of e7116a0b9 (29 Nov 2026), sprint 134's first deploy.
 

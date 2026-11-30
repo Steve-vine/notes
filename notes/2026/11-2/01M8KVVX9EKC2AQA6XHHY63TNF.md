@@ -1,7 +1,7 @@
 ---
 id: 01M8KVVX9EKC2AQA6XHHY63TNF
 created: 2026-11-29T14:38:10.2229Z
-updated: 2026-11-29T15:16:43.246972Z
+updated: 2026-11-30T22:59:33.81494Z
 type: task
 title: 'Scripting phase 3 polish from pre-UAT: a SQL check says what it selects, and a server''s "Signs in as" reads naturally'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent.** Found in sprint 134's pre-UAT on staging (e7116a0b9), 29 Nov 2026.
 
