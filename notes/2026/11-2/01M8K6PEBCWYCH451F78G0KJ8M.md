@@ -1,7 +1,7 @@
 ---
 id: 01M8K6PEBCWYCH451F78G0KJ8M
 created: 2026-11-29T08:28:10.988142Z
-updated: 2026-11-29T21:15:16.083781Z
+updated: 2026-11-30T19:52:02.282732Z
 type: task
 title: 'SQL Server and Exchange are matched exactly: each server''s build against Microsoft''s fix for its own update line (GDR or CU for SQL Server, its CU for Exchange)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -51,7 +51,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain** (expected: matching data and the patch level read). Follows ADR 0188 §3. Deferred from COM-2213.
 

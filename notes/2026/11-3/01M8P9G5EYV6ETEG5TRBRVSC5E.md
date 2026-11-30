@@ -1,7 +1,7 @@
 ---
 id: 01M8P9G5EYV6ETEG5TRBRVSC5E
 created: 2026-11-30T13:14:54.302197Z
-updated: 2026-11-30T15:58:09.017441Z
+updated: 2026-11-30T19:52:02.759461Z
 type: task
 title: 'In Vulnerabilities grouped by issue, a vulnerability opens with one click: each server''s line opens it, and a group on one server opens straight away'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only; no migration or API change). Steve found it on 30 Nov while testing sprint 133.
 

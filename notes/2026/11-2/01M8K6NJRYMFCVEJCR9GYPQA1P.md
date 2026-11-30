@@ -1,7 +1,7 @@
 ---
 id: 01M8K6NJRYMFCVEJCR9GYPQA1P
 created: 2026-11-29T08:27:42.750512Z
-updated: 2026-11-29T21:11:10.708842Z
+updated: 2026-11-30T19:52:02.265118Z
 type: task
 title: ADRs 0187 (the server agent) and 0188 (known vulnerabilities from discovered software) accepted, with their calls
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,7 +28,7 @@ assignee: steve
 label:
 - brief
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (decision records only). Steve accepted both on 29 Nov 2026.
 

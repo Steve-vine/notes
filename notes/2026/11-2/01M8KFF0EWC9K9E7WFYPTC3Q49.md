@@ -1,7 +1,7 @@
 ---
 id: 01M8KFF0EWC9K9E7WFYPTC3Q49
 created: 2026-11-29T11:01:24.572972Z
-updated: 2026-11-29T21:17:00.789951Z
+updated: 2026-11-30T19:52:02.397627Z
 type: task
 title: Making a technology asset from a server reporting through the agent starts it as a server, on-premises, Virtual or Physical from what it reports, with its make, model and serial number
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent**. Fix forward for COM-2205. Found 29 Nov on the first real Windows server on staging (mpwxautomate).
 

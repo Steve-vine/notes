@@ -1,7 +1,7 @@
 ---
 id: 01M8K6QAAG2P9NRVTZYQQT54ZV
 created: 2026-11-29T08:28:39.632766Z
-updated: 2026-11-29T21:15:38.994505Z
+updated: 2026-11-30T19:52:02.314454Z
 type: task
 title: 'Linux servers'' system disks are checked for encryption: CHB-13 judges Linux too (LUKS on the root filesystem); a server whose disk its platform encrypts is Excluded from the check with a reason (COM-2278)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -47,7 +47,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 **On the chain** (expected: check rules only, now that COM-2278 gives the per-server exclusion). Follows ADR 0187 §8. Left out of COM-2210 as a call; Steve asked for it on 29 Nov. **After COM-2278.**
 

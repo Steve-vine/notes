@@ -1,7 +1,7 @@
 ---
 id: 01M8P8FBBDPNS3MW98KB6KMYD7
 created: 2026-11-30T12:56:58.989472Z
-updated: 2026-11-30T15:57:40.860235Z
+updated: 2026-11-30T19:52:02.672272Z
 type: task
 title: 'A server''s operating system entry keeps its full version and its edition: "Windows Server 2019 · Datacenter 10.0.17763.9487", "Rocky Linux 9.9", not "Windows Server 2019 10.0.17763" or "Rocky Linux release 9.9 (Blue Onyx)"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,7 +43,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Probably on the chain**: discovered software has no edition column today, so keeping one is likely a migration. If a migration is needed, it joins the chain. Follows COM-2205. Steve found the missing edition on 30 Nov; the version problems came from a review of the software lists the same day.
 

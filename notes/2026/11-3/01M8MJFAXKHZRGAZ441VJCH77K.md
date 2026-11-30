@@ -1,7 +1,7 @@
 ---
 id: 01M8MJFAXKHZRGAZ441VJCH77K
 created: 2026-11-29T21:13:15.443621Z
-updated: 2026-11-29T21:45:13.787759Z
+updated: 2026-11-30T19:52:02.551574Z
 type: task
 title: 'A custom server check can''t read container environment variables: docker_containers'' env_variables is refused like process_envs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (the question's checking only). Fix forward for COM-2253. Found in the pre-UAT pass on 29 Nov.
 

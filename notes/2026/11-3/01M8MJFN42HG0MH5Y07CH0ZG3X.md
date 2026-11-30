@@ -1,7 +1,7 @@
 ---
 id: 01M8MJFN42HG0MH5Y07CH0ZG3X
 created: 2026-11-29T21:13:25.890304Z
-updated: 2026-11-29T22:11:32.871927Z
+updated: 2026-11-30T19:52:02.5678Z
 type: task
 title: 'A custom check''s Misconfiguration vulnerability names the check, not just what came back ("srv-rig-ubuntu: Nothing came back")'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,7 +26,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (the vulnerability's wording). Fix forward for COM-2254. Found in the pre-UAT pass on 29 Nov.
 

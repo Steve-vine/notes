@@ -1,7 +1,7 @@
 ---
 id: 01M8M10E8HEDED9CW958STMZF4
 created: 2026-11-29T16:08:01.553346Z
-updated: 2026-11-29T21:16:07.374849Z
+updated: 2026-11-30T19:52:02.520416Z
 type: task
 title: 'A failing check that raised no gap says why: "No gap raised: NES.14 isn''t assessed for this company", with a link to assess it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -51,7 +51,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen and assistant wording; no change to when gaps are raised). Steve asked on 29 Nov.
 

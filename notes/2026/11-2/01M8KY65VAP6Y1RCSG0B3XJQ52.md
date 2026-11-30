@@ -1,7 +1,7 @@
 ---
 id: 01M8KY65VAP6Y1RCSG0B3XJQ52
 created: 2026-11-29T15:18:43.818603Z
-updated: 2026-11-29T21:12:10.758411Z
+updated: 2026-11-30T19:52:02.430332Z
 type: task
 title: 'Discovered items read as sightings: "In Inventory as AST-71" instead of "Attached" and "Beneath", "Seen by" on the asset, and "Add to Inventory"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -48,7 +48,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent**: wording and layout only. Discovery, attaching and matching don't change. If the state's name is part of the API's text rather than only the screen, keep the API value and change only what people read. Steve chose this on 29 Nov.
 

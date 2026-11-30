@@ -1,7 +1,7 @@
 ---
 id: 01M8KFEJT7QDXWCA238V85VDXE
 created: 2026-11-29T11:01:10.599021Z
-updated: 2026-11-29T21:16:55.690384Z
+updated: 2026-11-30T19:52:02.382589Z
 type: task
 title: A Windows server reporting through the agent shows its real memory, not "0.0 GB"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,7 +38,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent**. Fix forward for COM-2205. Found 29 Nov on the first real Windows server on staging (mpwxautomate, Windows Server 2019 Datacenter, a Hyper-V VM with 4 cores).
 

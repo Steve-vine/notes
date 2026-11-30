@@ -1,7 +1,7 @@
 ---
 id: 01M8M0W2AHBMDZRFRS4QVCT5DM
 created: 2026-11-29T16:05:38.257852Z
-updated: 2026-11-29T21:15:55.952448Z
+updated: 2026-11-30T19:52:02.505421Z
 type: task
 title: 'A failing configuration check raises a Misconfiguration vulnerability per server ("mpwxautomate: TLS 1.0 and 1.1 are on"), closed when the next read passes; the gap on the control stays as the company-wide picture'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -52,7 +52,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain** (expected: a default severity per check, a vulnerability source, and settings). Steve decided on 29 Nov. Follows ADR 0188 §6 (Version match raising) and COM-2207 / COM-2210 / COM-2278. After COM-2278 (exclusions).
 
