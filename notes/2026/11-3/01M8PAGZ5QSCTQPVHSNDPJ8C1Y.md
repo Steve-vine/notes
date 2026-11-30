@@ -1,7 +1,7 @@
 ---
 id: 01M8PAGZ5QSCTQPVHSNDPJ8C1Y
 created: 2026-11-30T13:32:49.207835Z
-updated: 2026-11-30T16:55:45.595378Z
+updated: 2026-11-30T20:14:17.074069Z
 type: task
 title: New request in Access Control opens the picker (JML, Groups, Exceptions), the same as Workflows' picker, and R opens it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,19 @@ comments:
     - Membership change: "Add or remove someone's groups, mailboxes or roles outside their role"
 
     The workflow builder's Add picker and New request now share one picker, so both have the dark-mode glow (COM-2317) and the pins line (COM-2316). ADR 0152 amended.
+- id: 01M8Q1G2FJ7CSQBDD7T84CWJQA
+  author: Steve Vine
+  at: 2026-11-30T20:14:17.073842Z
+  text: |-
+    Pre-UAT: Passed (staging ed8bc253f, E2E Test Company).
+    - As E2E Admin A on Access Control ▸ Requests: New request (no arrow) opens a centred "New request" picker with the cursor in Find a request. JML (Joiner, Mover, Leaver), Groups (Group create, Group delete) and Exceptions (Membership change), each with its description.
+    - Joiner opened the "New joiner(s)" form; cancelled, nothing submitted.
+    - R opens the picker on the Requests tab; R in the "Find a reference or a name" box just types; R on the Role matrix tab does nothing; "r" types in Find; Esc closes.
+    - Pinned Joiner and Group create: they show above Find as 1 and 2 with the line, and are still there after a reload. Unpinned them again.
+    - E2E Viewer can't open Access Control at all, so there's no button and R does nothing there.
+    - The workflow builder's Add picker (same picker) still works.
+    Small thing noticed (not part of this task): with the picker open, Polaris's status bar reads "Access Control ▸ Requests · Requests · Requests · New request".
+    Screenshots: ~/compass-uat/sprint-135/COM-2315/
 assignee: steve
 label:
 - improvement
