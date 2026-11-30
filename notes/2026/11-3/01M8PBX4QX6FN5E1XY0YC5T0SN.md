@@ -1,0 +1,28 @@
+---
+id: 01M8PBX4QX6FN5E1XY0YC5T0SN
+created: 2026-11-30T13:56:56.701235Z
+updated: 2026-11-30T13:56:58.546155Z
+type: task
+title: In dark mode Polaris has a soft glow round its edge so it stands out from the page, as its shadow does in light mode
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2317
+sprint: sx39tkg
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
+---
+**Independent** (screen only). Steve, 30 Nov: in light mode Polaris has a shadow round it that lifts it off the page. In dark mode the shadow is dark on a dark page, so it can't be seen and Polaris runs into the background. Give it a glow instead.
+
+## Where
+- **The Polaris window** docked along the bottom of every screen (its shadow is above its top edge).
+- **The floating Polaris card** in the workflow builder (beside the settings card on the canvas).
+
+## What people see
+- **Light mode**: no change. Each keeps the shadow it has now.
+- **Dark mode**: where light mode has the shadow, a soft glow shows instead. It's a faint light tint in the Polaris/brand colour that fades out a few pixels from the edge, so Polaris clearly sits above the page. The glow is quiet: a halo, not a bright neon line, and it doesn't get in the way of reading the text inside.
+- The glow follows the theme switch straight away, and follows the system setting when the theme is left on Auto.
+- The same rule goes into the IA brief's *Screen conventions*: a raised surface that relies on a shadow gets a glow in dark mode. The builder's settings card and the Add picker should then get it too, so Polaris isn't the only one. Do both here, as long as it stays a styling change.
+
+**Done when:** on staging, as E2E Admin A in dark mode, the docked Polaris window and the builder's floating Polaris card each show a visible glow round their edge against the page; light mode looks the same as before (screenshots side by side, before and after); and switching theme changes it without a reload.
