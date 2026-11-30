@@ -1,7 +1,7 @@
 ---
 id: 01M8QAG92E0WTMQCKXMC3ERAVQ
 created: 2026-11-30T22:51:41.006124Z
-updated: 2026-11-30T22:51:42.807802Z
+updated: 2026-11-30T22:59:25.281516Z
 type: task
 title: On the flowchart canvas a shape's words wrap only when they really run out of room, left- or right-aligned as well as centred
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (screen only). Steve, 30 Nov, while testing.
 
