@@ -1,17 +1,30 @@
 ---
 id: 01M8PJRWK1Y7Q4J4J24A6ZZ62W
 created: 2026-11-30T15:56:57.313773Z
-updated: 2026-11-30T15:57:21.032926Z
+updated: 2026-11-30T16:15:16.898144Z
 type: task
 title: 'Grouped Vulnerabilities: clicking the title of a one-vulnerability issue opens it (today the title still only expands)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2322
 sprint: srsrrbg
+comments:
+- id: 01M8PKTDHQVXQF6EEE8A7PB2E4
+  author: Steve Vine
+  at: 2026-11-30T16:15:16.023341Z
+  text: |-
+    Built: PR #2325, merged to main as 92b96ebaa (goes to staging with the next deploy).
+
+    What people see in Vulnerabilities ▸ Register with Group by issue on:
+    - An issue with one vulnerability: its title is now a link to the vulnerability. Clicking it (or Tab to it and Enter) opens it, as the rest of the row already did. Only the caret (▸) opens the issue in place. The caret is its own button, read out as "Show where <title> is".
+    - An issue on several servers: unchanged. Clicking its title still opens it in place.
+    - Also unchanged: the selection box, the "Open VUL-n ›" link under the title, and the bulk actions.
+
+    What to check on staging: click "E2E UAT4 Polaris company-wide - no MFA on the VPN" and you should land on VUL-17. Back on the Register, click its caret and the issue opens in place without leaving the page. Click the CHB-17 group's title and it still opens in place.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only). Fix forward for COM-2313, found in the pre-UAT pass on 30 Nov (staging 10369550b).
 
