@@ -1,17 +1,41 @@
 ---
 id: 01M8P967XGWD23JR7J3M6ZH9NG
 created: 2026-11-30T13:09:29.136715Z
-updated: 2026-11-30T14:03:28.019872Z
+updated: 2026-11-30T15:13:45.148091Z
 type: task
 title: A Misconfiguration vulnerability's title names the problem, not the server ("Administrators include accounts not on the allowed list (CHB-17)"), and what was seen names the accounts
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2312
 sprint: srsrrbg
+comments:
+- id: 01M8PG9Q589W6V47MRYK94GPAP
+  author: Steve Vine
+  at: 2026-11-30T15:13:43.080551Z
+  text: |-
+    Built: PR #2321, merged to main (goes to staging with the sprint's deploy).
+
+    What people see:
+    - A Misconfiguration vulnerability's title names the problem, the same on every server. For example "Administrators include accounts not on the allowed list (CHB-17)", "System drive isn't encrypted (CHB-13)" and "SMBv1 is on (CHB-15)". So the grouped-by-issue entry for CHB-17 reads that way and covers mpwxautomate and srv-rig-ubuntu, and the system column says which servers.
+    - A custom check's title is its name turned round, with no server in it: "The cron service isn't running (CHC-28)". A name that can't be turned round reads "Fails: <name>", for example "Fails: No world-writable files in /etc".
+    - The server and what was seen are in each vulnerability's description and its sighting: "What was seen on mpwxautomate.moneypenny.local: Not on the allowed list: SVC-BACKUP".
+    - The administrators check (CHB-17) names the accounts everywhere it's shown: in the check's results, on the Configuration card and on the vulnerability.
+      - Windows: "Not on the allowed list: SVC-BACKUP".
+      - Linux: "Not on the allowed list: ubuntu (member of sudo)", or "deploy (sudoers rule)" when the account is named in a sudoers rule.
+      - Names are only shown, never acted on: at most ten, then "and N more".
+    - No more "(s)". Counts read "1 account besides root has user ID 0: toor" and "2 accounts have an empty password: …", and these also name the accounts.
+    - Existing vulnerabilities take the new title at the server's next read, unless a person has changed the title. If Compass wrote the description, it is updated too, so it names the server.
+
+    What differed and why:
+    - TLS's title reads "TLS 1.0 or TLS 1.1 is on (CHB-22)", not "TLS 1.0 and TLS 1.1 are on": a server with only one of them on fails the check too, so "and" would be wrong for it.
+
+    What Steve should check on staging, after the next read:
+    - Vulnerabilities grouped by issue show "Administrators include accounts not on the allowed list (CHB-17)" covering mpwxautomate and srv-rig-ubuntu.
+    - Each server's vulnerability, and its Configuration card, say which accounts. srv-rig-ubuntu's is probably "ubuntu (member of sudo)".
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (wording of raised vulnerabilities and check results; no migration or API change expected). Fix forward for COM-2280 and COM-2296. Steve found it on 30 Nov.
 
