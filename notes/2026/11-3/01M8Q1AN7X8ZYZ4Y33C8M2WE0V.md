@@ -1,7 +1,7 @@
 ---
 id: 01M8Q1AN7X8ZYZ4Y33C8M2WE0V
 created: 2026-11-30T20:11:19.677699Z
-updated: 2026-11-30T20:45:56.418738Z
+updated: 2026-11-30T22:59:22.718929Z
 type: task
 title: Switching a custom check on changes its page's Delete to Archive straight away, without leaving the page
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,7 +23,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Found in the pre-UAT pass of COM-2323, 30 Nov.
 

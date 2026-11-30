@@ -1,7 +1,7 @@
 ---
 id: 01M8PC22ADK5515TZXKHWC1QF4
 created: 2026-11-30T13:59:38.061666Z
-updated: 2026-11-30T20:14:42.447598Z
+updated: 2026-11-30T22:59:22.656871Z
 type: task
 title: In Polaris's conversation history the bin icon (and Delete/Cancel) sit clear of the scroll bar, not under it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,7 +28,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Steve, 30 Nov: deleting chats from Polaris's conversation history (the list button on Polaris's status bar), the bin icon at the end of each row is under the scroll bar on the right, so it's awkward to see and to click.
 

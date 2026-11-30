@@ -1,7 +1,7 @@
 ---
 id: 01M8K98KZWMDKVZAWRT4RBVYJ1
 created: 2026-11-29T09:13:03.740636Z
-updated: 2026-11-29T18:41:52.330049Z
+updated: 2026-11-30T22:59:33.651308Z
 type: task
 title: The staging deploy's Browser smoke finishes within its time limit
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (CI only).
 

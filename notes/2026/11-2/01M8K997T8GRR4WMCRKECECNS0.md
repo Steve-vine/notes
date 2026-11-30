@@ -1,7 +1,7 @@
 ---
 id: 01M8K997T8GRR4WMCRKECECNS0
 created: 2026-11-29T09:13:24.040135Z
-updated: 2026-11-29T09:53:46.127488Z
+updated: 2026-11-30T22:59:33.719741Z
 type: task
 title: Scripts reach Windows servers (PowerShell remoting) and Linux servers (SSH) through checked commands; evidence stays with the Server Agent
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,7 +34,7 @@ assignee: steve
 label:
 - feature
 priority: low
-task_status: review
+task_status: done
 ---
 **On the chain** (new kinds of action integration; a migration and API changes are likely). An ADR is written first, from the decisions below.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8P7ESS8EJD6MXGG4E8CYJY5
 created: 2026-11-30T12:39:12.42404Z
-updated: 2026-11-30T14:22:29.359707Z
+updated: 2026-11-30T22:59:33.86492Z
 type: task
 title: Hide Server ▸ Windows server while Windows remote scripting is parked, so staging can be released
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,7 +34,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (screen only; no migration, no API change). Windows remote scripting is parked in COM-2305 (COM-2265 and COM-2266 cancelled). Its code is on main and staging. This hides it from people so everything on staging can go to production as it stands.
 

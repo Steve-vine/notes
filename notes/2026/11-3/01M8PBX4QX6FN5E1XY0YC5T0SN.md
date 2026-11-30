@@ -1,7 +1,7 @@
 ---
 id: 01M8PBX4QX6FN5E1XY0YC5T0SN
 created: 2026-11-30T13:56:56.701235Z
-updated: 2026-11-30T20:14:40.382077Z
+updated: 2026-11-30T22:59:22.643648Z
 type: task
 title: In dark mode Polaris has a soft glow round its edge so it stands out from the page, as its shadow does in light mode
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,7 +30,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Steve, 30 Nov: in light mode Polaris has a shadow round it that lifts it off the page. In dark mode the shadow is dark on a dark page, so it can't be seen and Polaris runs into the background. Give it a glow instead.
 

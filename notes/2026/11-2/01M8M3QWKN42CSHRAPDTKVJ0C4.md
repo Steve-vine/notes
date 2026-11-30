@@ -1,7 +1,7 @@
 ---
 id: 01M8M3QWKN42CSHRAPDTKVJ0C4
 created: 2026-11-29T16:55:47.061466Z
-updated: 2026-11-29T18:02:48.738982Z
+updated: 2026-11-30T22:59:33.829798Z
 type: task
 title: 'Event log changes from testing: break-glass is Info, a vulnerability raised to Critical is logged, and the log is kept through a restore other than the full one'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,7 +24,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (follows COM-2261). Steve, 29 Nov 2026, after sprint 134's pre-UAT.
 
