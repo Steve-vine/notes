@@ -1,7 +1,7 @@
 ---
 id: 01M8P9SPPN9SFN1RZEGTT3WJE7
 created: 2026-11-30T13:20:06.86915Z
-updated: 2026-11-30T14:00:47.881642Z
+updated: 2026-11-30T15:58:15.387774Z
 type: task
 title: A filter with a long list (System, Owner, Vendor…) has a box at the top of its drop-down to find an option by typing, starting with the Vulnerabilities register's System filter
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,24 @@ comments:
     What differed: nothing from the task as written.
 
     Steve to check on staging: on Vulnerabilities ▸ Register, open System, type "mpwx" and press Enter. It should choose mpwxautomate. Then try a long filter on another list, such as Owner or Vendor, and a short one like Severity, which should have no box.
+- id: 01M8PJV8TV2AZX4Q2ZS21BMVPK
+  author: Steve Vine
+  at: 2026-11-30T15:58:15.387484Z
+  text: |-
+    **Pre-UAT: Passed** (staging 10369550b, 30 Nov ~15:56, E2E Admin A, E2E Test Company)
+
+    **Steps:**
+    - Opened Vulnerabilities ▸ Register and its **System** filter.
+    - Typed "mpwx" without clicking anywhere first.
+    - Pressed Enter.
+
+    **Seen:**
+    - **On opening:** a "Find…" box (labelled "Find in System") at the top of the drop-down, with the cursor already in it.
+    - **Typing:** "mpwx" narrowed the list to the one system, "mpwxautomate.moneypenny.local (4)".
+    - **Enter:** chose it. The Register filtered to that system, and the address kept the chosen system.
+    - **Short filters** (Kind, Severity) are unchanged, with no box.
+
+    **What to look at:** a long filter elsewhere, e.g. Owner on the Risk register, to see the same box.
 assignee: steve
 label:
 - improvement
