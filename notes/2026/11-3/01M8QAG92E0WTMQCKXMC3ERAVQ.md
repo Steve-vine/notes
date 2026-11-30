@@ -1,12 +1,29 @@
 ---
 id: 01M8QAG92E0WTMQCKXMC3ERAVQ
 created: 2026-11-30T22:51:41.006124Z
-updated: 2026-11-30T22:59:25.281516Z
+updated: 2026-11-30T23:16:34.027105Z
 type: task
 title: On the flowchart canvas a shape's words wrap only when they really run out of room, left- or right-aligned as well as centred
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2329
 sprint: sx39tkg
+comments:
+- id: 01M8QBXV3BJ35P87EVWD54JPVQ
+  author: Steve Vine
+  at: 2026-11-30T23:16:34.026934Z
+  text: |-
+    Built: PR #2339, on auto-merge (screen only).
+
+    What people now see:
+    - As a shape narrows, its words stay on one line until they reach the shape's inner margin; only then does the last word move down.
+    - Left-aligned words fill to the right-hand margin and right-aligned to the left, so the big gap on the open side has gone.
+    - Decisions, documents, sub-processes and the other shapes keep their words clear of their outlines as before.
+    - The canvas, the published view and the PDF break lines in the same places.
+    - Shapes already drawn keep their size, and no word that showed whole before is cut short now.
+
+    The cause: line breaks counted every letter at an average width about 8% wider than the font really draws, so lines broke early; centred words hid it by splitting the slack, aligned words showed it all on one side. Now each letter's real width (from the Inter font itself) is used everywhere.
+
+    Note: a published document keeps the picture it was published with, so it shows the new line breaks the next time it's published.
 assignee: steve
 label:
 - bug
