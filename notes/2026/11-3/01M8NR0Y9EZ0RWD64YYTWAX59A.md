@@ -1,7 +1,7 @@
 ---
 id: 01M8NR0Y9EZ0RWD64YYTWAX59A
 created: 2026-11-30T08:09:29.646753Z
-updated: 2026-11-30T08:53:19.854644Z
+updated: 2026-11-30T13:23:49.121441Z
 type: task
 title: Typing "m" in the menu's Find a page types the letter; M closes the menu only when the cursor isn't in Find a page
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,7 +27,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Steve, 30 Nov: the same as COM-2303, in the Compass menu (ADR 0152 §2).
 

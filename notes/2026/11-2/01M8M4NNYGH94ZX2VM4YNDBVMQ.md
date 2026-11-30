@@ -1,7 +1,7 @@
 ---
 id: 01M8M4NNYGH94ZX2VM4YNDBVMQ
 created: 2026-11-29T17:12:03.28039Z
-updated: 2026-11-29T21:19:21.303815Z
+updated: 2026-11-30T13:23:49.040062Z
 type: task
 title: The workflow canvas fills the window below the tabs; + Add at its top left opens a block picker like the menu (Triggers / Conditions / Actions down the left, tiles three across); a block's settings float over the canvas; a blank workflow starts with nothing on it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -51,7 +51,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only: the server already keeps a workflow with nothing to start it, as a problem that blocks enabling but not saving). Build after **COM-2286** (the shared tile and the *Choosing from a list* convention). COM-2288 (the page's header) touches the same builder file; build this after it, since 2288 moves Canvas/Sentences and Ask Polaris out of the row this task removes, and takes away the "things to put right" banner. Pinned blocks along the top of the picker are **COM-2290** (on the chain: they're saved with the person).
 

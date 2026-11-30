@@ -1,7 +1,7 @@
 ---
 id: 01M8M4N5AZBSAHS1YG85BQP58J
 created: 2026-11-29T17:11:46.271195Z
-updated: 2026-11-29T21:19:06.003796Z
+updated: 2026-11-30T13:23:49.02422Z
 type: task
 title: The Compass menu opens in the centre of the screen, and each group's pages are fixed-size tiles three across (icon, name, description, pin) with no group title over them; the tile layout becomes the pattern for choosing from a list
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only: no migration, no API change). Steve asked for it on 29 Nov as the first task of "UI - Consistency and Improvements". Amends ADR 0152 (the floating menu, COM-1744). The first screen to follow the pattern is the workflow builder (COM-2287).
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8MJB2HVFEZRYZC8M2YSB86G
 created: 2026-11-29T21:10:55.803007Z
-updated: 2026-11-29T22:14:06.870254Z
+updated: 2026-11-30T13:23:49.095178Z
 type: task
 title: 'Workflow builder polish from pre-UAT: the canvas keeps to the window when the title wraps, a new block is brought into view, Blank''s tile says it starts empty, and a workflow opened by its ID no longer flashes "Workflow not found"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). A fix-forward found in Claude's pre-UAT of sprint 135 on staging cca5f016d (29 Nov), against COM-2287 and COM-2288.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8NQBPHYGF56MRFY4DEAR6SF
 created: 2026-11-30T07:57:53.598836Z
-updated: 2026-11-30T08:53:16.405919Z
+updated: 2026-11-30T13:23:49.115782Z
 type: task
 title: Typing "a" in the block picker's Find a block types the letter; A closes the picker only when the cursor isn't in Find a block
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,7 +29,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Steve, 30 Nov, testing sprint 135 on staging (against COM-2287).
 

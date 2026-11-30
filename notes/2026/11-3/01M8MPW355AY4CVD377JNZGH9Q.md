@@ -1,7 +1,7 @@
 ---
 id: 01M8MPW355AY4CVD377JNZGH9Q
 created: 2026-11-29T22:30:07.781213Z
-updated: 2026-11-29T23:28:54.488695Z
+updated: 2026-11-30T13:23:49.10124Z
 type: task
 title: A workflow's "Unsaved changes" pill sits on the line above the title, beside its ID and status, so making a change never wraps the title or moves the page down
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,7 +30,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Steve, 29 Nov, testing sprint 135 on staging 6a4d47c8c (against COM-2288).
 
