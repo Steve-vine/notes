@@ -1,7 +1,7 @@
 ---
 id: 01M8P1BMAY3YFRTX681E4Q9ZP4
 created: 2026-11-30T10:52:37.086391Z
-updated: 2026-11-30T11:18:12.01745Z
+updated: 2026-11-30T11:18:23.25475Z
 type: memo
 title: CRM - Single Points of Failure
 company:
@@ -14,6 +14,8 @@ Hosted in AWS
 Proprietry mail service
 SMS Via Marketplace
 Logon via Entra
+
+
 
 They host their own mail relays so that mitigates against an email failure affecting both Moneypenny internal email services and the CRM simultaneously.
 An email issue like the one from a couple of weeks ago which affected clients could be mitigated by using SMS via marketplace add-on’s. Although this is dependent on having the client contact data.
