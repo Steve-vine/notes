@@ -1,12 +1,34 @@
 ---
 id: 01M8PKGRBAZ4EHT2WMBB7T223K
 created: 2026-11-30T16:09:59.402638Z
-updated: 2026-11-30T16:15:29.909116Z
+updated: 2026-11-30T16:57:45.509707Z
 type: task
 title: A custom server check can be deleted if it has never been switched on, or archived (with a reason) if it has, keeping its evidence
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2323
 sprint: sx39tkg
+comments:
+- id: 01M8PP8795YJAE7SNZ9Q5R4F82
+  author: Steve Vine
+  at: 2026-11-30T16:57:45.509495Z
+  text: |-
+    Built: PR #2334 (migration 0983_server_check_archive), stacked on COM-2324.
+
+    What people now see:
+    - Delete shows only on a check never switched on anywhere. It asks once ("Delete CHC-12 for good? It's never been used, so nothing else goes with it."), then the check goes with its trials. The activity log keeps who and when.
+    - Archive shows on a check that has been switched on. It asks for a reason, in the same look as archiving evidence, and names any companies that still have it on, saying archiving switches it off for them too. Switching off goes through the same path as the panel, so vulnerabilities read "Not checked since …" (COM-2321).
+    - An archived check is off everywhere, never asked of a server, can't be switched on, edited or tried, and is out of the list. Its results and evidence stay and still name it.
+    - Show archived lists archived checks with the reason, who and when. Restore brings one back, Off for every company.
+    - Polaris can't delete, archive or restore.
+    - A CHC number is never reused, even after the newest check is deleted.
+
+    "Ever switched on" means any of: on now for a company; a result recorded for it; evidence filed from it; a server's answer kept; or the activity log showing it switched on.
+
+    Judgement calls:
+    - A company that had it switched on still sees an archived check in its All checks list, shown Off, so its evidence and history stay named. Switching it on there says to restore it first.
+    - A check archived while still a Draft comes back as a Draft when restored (its current version was never tried). One archived while Saved comes back Saved.
+
+    ADR 0191 amended.
 assignee: steve
 label:
 - feature

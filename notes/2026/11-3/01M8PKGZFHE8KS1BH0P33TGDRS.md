@@ -1,12 +1,24 @@
 ---
 id: 01M8PKGZFHE8KS1BH0P33TGDRS
 created: 2026-11-30T16:10:06.705347Z
-updated: 2026-11-30T16:15:30.699368Z
+updated: 2026-11-30T16:57:40.557291Z
 type: task
 title: The custom server checks list shows whether each check is On or Off for the company, not just Saved
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2324
 sprint: sx39tkg
+comments:
+- id: 01M8PP82ED5PYQ80MJD8H8J5YB
+  author: Steve Vine
+  at: 2026-11-30T16:57:40.557131Z
+  text: |-
+    Built: PR #2330, on the chain after COM-2319.
+
+    What people now see:
+    - The State column says Draft, On (saved and switched on here) or Off (saved, not on here) for the company you're in. On and Off use the built-in checks' pills and colours; Draft stays yellow.
+    - Sorting State goes Draft, On, Off. A State filter narrows the list and is kept in the address.
+    - Switching a check on or off in its "For <company>" panel updates the list without a reload. Changing company shows that company's On and Off.
+    - A check's own page shows Saved (or Draft), then On or Off for the company, at the top.
 assignee: steve
 label:
 - bug
