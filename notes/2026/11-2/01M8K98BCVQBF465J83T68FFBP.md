@@ -1,7 +1,7 @@
 ---
 id: 01M8K98BCVQBF465J83T68FFBP
 created: 2026-11-29T09:12:54.939917Z
-updated: 2026-11-30T17:48:23.243829Z
+updated: 2026-11-30T19:09:21.672824Z
 type: task
 title: 'PowerShell and Python scripts in production: production''s cluster enforces network rules, the script-runner image is public, and the runner is switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,6 +39,12 @@ comments:
     - Test on staging UK (namespace np-test-com2256, deleted after): no rule → client reached server, internet, DNS. Deny-all rule → all three blocked. The server's HTTP readiness/liveness probes kept passing under the rule (ready, 0 restarts, no Unhealthy events) — the converter's case. Rule removed → all reachable again.
 
     Production: edit ready, uncommitted, in ~/code/devops.infrastructure.aws-np on branch com-2256-network-policy-production (`enableNetworkPolicy: true` under cluster-envproductionukpri only). Needs the template's staging → main release in devops.library.crossplane first (a CAB step; main..staging holds only #73), then Steve commits the edit; then watch the converter (restarts) and run the deny-all test there.
+- id: 01M8PXS6C8146MXW1VFP9X7GYR
+  author: Steve Vine
+  at: 2026-11-30T19:09:21.67259Z
+  text: |-
+    Staging UK EKS check at 19:08, about 1h20 after enforcement went on: healthy. Add-on ACTIVE with enforcement; aws-node 8/8 ready, 0 restarts (a node was replaced at 18:47 by normal churn, and the new node's agent came up cleanly). Every pod Running/Completed; no container restarts since the change.
+    One blip: at 18:50 an openanswer cron pod (processexecute) got "failed to setup network policy" from aws-cni while its network was being set up. Kubelet retried 12 s later, the pod started and the job completed. That was the only FailedCreatePodSandBox in the past hour of events, against dozens of cron pods every 2–5 min. The node had been up 15 min, so it wasn't a node still starting. The agent logs to a file on the node, so the cause wasn't read. Watch for repeats on staging before production; the impact is a pod starting about 12 s late, retried automatically.
 assignee: steve
 label:
 - feature
