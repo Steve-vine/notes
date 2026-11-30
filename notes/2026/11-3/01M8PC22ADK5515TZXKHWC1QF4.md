@@ -1,12 +1,20 @@
 ---
 id: 01M8PC22ADK5515TZXKHWC1QF4
 created: 2026-11-30T13:59:38.061666Z
-updated: 2026-11-30T16:15:27.291984Z
+updated: 2026-11-30T16:48:17.19274Z
 type: task
 title: In Polaris's conversation history the bin icon (and Delete/Cancel) sit clear of the scroll bar, not under it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2318
 sprint: sx39tkg
+comments:
+- id: 01M8PNPW98KFM43BGTTDW2SF12
+  author: Steve Vine
+  at: 2026-11-30T16:48:17.192489Z
+  text: |-
+    Built: PR #2328, merged to main (67e002c57).
+
+    What people now see: when the conversation history is long enough to scroll, the scroll bar has its own strip. Each row's bin, and Delete/Cancel while confirming, sits just left of it and is fully visible. A short list that doesn't scroll looks exactly as before. Titles, hover and dates are unchanged, and no sideways scroll bar can appear.
 assignee: steve
 label:
 - bug

@@ -1,12 +1,22 @@
 ---
 id: 01M8PBX4QX6FN5E1XY0YC5T0SN
 created: 2026-11-30T13:56:56.701235Z
-updated: 2026-11-30T16:15:26.822361Z
+updated: 2026-11-30T16:48:19.832623Z
 type: task
 title: In dark mode Polaris has a soft glow round its edge so it stands out from the page, as its shadow does in light mode
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2317
 sprint: sx39tkg
+comments:
+- id: 01M8PNPYVRZXYHEFECYBFSD1GN
+  author: Steve Vine
+  at: 2026-11-30T16:48:19.832344Z
+  text: |-
+    Built: PR #2329, merged to main.
+
+    What people now see: light mode is unchanged. In dark mode, the docked Polaris window has a soft violet halo just above its top edge. The workflow builder's floating cards (a block's settings, Ask Polaris) and its Add picker glow all round. It's a faint tint, not a line, and it switches the moment the theme toggle changes, or the computer's setting does under Auto.
+
+    The IA brief's Screen conventions gained "A raised surface glows in dark mode". Strength is 30% for the cards and 34% for the window; it's easy to make stronger or softer.
 assignee: steve
 label:
 - improvement
