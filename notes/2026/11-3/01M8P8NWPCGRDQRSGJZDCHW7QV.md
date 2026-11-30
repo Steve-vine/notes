@@ -1,7 +1,7 @@
 ---
 id: 01M8P8NWPCGRDQRSGJZDCHW7QV
 created: 2026-11-30T13:00:33.356569Z
-updated: 2026-11-30T13:00:36.472676Z
+updated: 2026-11-30T15:06:52.022226Z
 type: task
 title: 'A server''s software list leaves out what''s part of its operating system: Windows'' built-in apps and Rocky''s system packages are hidden by default like Ubuntu''s, and Microsoft is one publisher'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (how a server's software is marked; no migration or API change expected). Follows COM-2205 and the Discovered ▸ Software "hide operating-system packages" filter. Found reviewing the agent servers' software lists on 30 Nov.
 

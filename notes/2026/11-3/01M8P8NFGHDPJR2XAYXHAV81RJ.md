@@ -1,17 +1,34 @@
 ---
 id: 01M8P8NFGHDPJR2XAYXHAV81RJ
 created: 2026-11-30T13:00:19.85707Z
-updated: 2026-11-30T14:39:20.20588Z
+updated: 2026-11-30T15:06:48.840857Z
 type: task
 title: .NET shows its real version on a server ("8.0.33", "10.0.15"), not the installer's internal number ("64.132.61667"), so .NET security fixes can be matched
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2310
 sprint: srsrrbg
+comments:
+- id: 01M8PFX1X4ARBZEF6MTN8GRAWY
+  author: Steve Vine
+  at: 2026-11-30T15:06:48.100072Z
+  text: |-
+    Built: PR #2323, merged to main (goes to staging with the sprint's deploy).
+
+    What people see:
+    - .NET shows its real release on a server. mpwxautomate's .NET 8 reads 8.0.33 and .NET 10 reads 10.0.15, where they read 64.132.61667 and 80.60.61788 (the installer's internal numbers).
+    - The ".NET Host" and ".NET Host FX Resolver" rows fold into their release's .NET entry. There are no separate host rows with a major of 64 or 80 any more.
+    - With the release as its version, a .NET advisory ("fixed in 8.0.34") can be judged against the server's 8.0.33, and that is the version shown.
+
+    How it works, in general (not only for .NET): when a program's name ends in a release of three or more parts ("Microsoft .NET Host - 8.0.33", "Acme Agent 3.2.1 (x64)") and the installer's version starts with a different number, Compass keeps the release from the name. Programs whose name and version agree don't change: "Python 3.12.1" stays as installed. A product's own two-part number ("Web Deploy 4.0") is never taken for a release. A program with no version doesn't get one made up.
+
+    What differed: nothing material. Cloud discovery's software lists (Systems Manager, Change Tracking) are read by the same rule, so they're fixed the same way. Management Studio (COM-2308, already merged) reads its version from its name too, and this rule gives the same answer.
+
+    What Steve should look at: after the deploy and mpwxautomate's next read, Discovered ▸ Software shows .NET 8 (8.0.33) and .NET 10 (10.0.15), and no "Microsoft .NET Host" or "Host FX Resolver" rows.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Independent** (how a Windows program's version is read; no migration or API change expected). Follows COM-2205 and COM-2212. Found reviewing mpwxautomate's software list on 30 Nov.
 
