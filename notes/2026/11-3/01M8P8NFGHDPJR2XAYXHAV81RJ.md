@@ -1,15 +1,17 @@
 ---
 id: 01M8P8NFGHDPJR2XAYXHAV81RJ
 created: 2026-11-30T13:00:19.85707Z
-updated: 2026-11-30T13:00:19.85707Z
+updated: 2026-11-30T13:00:35.820365Z
 type: task
 title: .NET shows its real version on a server ("8.0.33", "10.0.15"), not the installer's internal number ("64.132.61667"), so .NET security fixes can be matched
-task_status: todo
-assignee: steve
-label: bug
-priority: high
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2310
+sprint: srsrrbg
+assignee: steve
+label:
+- bug
+priority: high
+task_status: todo
 ---
 **Independent** (how a Windows program's version is read; no migration or API change expected). Follows COM-2205 and COM-2212. Found reviewing mpwxautomate's software list on 30 Nov.
 

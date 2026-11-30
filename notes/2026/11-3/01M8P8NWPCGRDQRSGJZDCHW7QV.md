@@ -1,0 +1,45 @@
+---
+id: 01M8P8NWPCGRDQRSGJZDCHW7QV
+created: 2026-11-30T13:00:33.356569Z
+updated: 2026-11-30T13:00:36.472676Z
+type: task
+title: 'A server''s software list leaves out what''s part of its operating system: Windows'' built-in apps and Rocky''s system packages are hidden by default like Ubuntu''s, and Microsoft is one publisher'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2311
+sprint: srsrrbg
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
+---
+**Independent** (how a server's software is marked; no migration or API change expected). Follows COM-2205 and the Discovered ▸ Software "hide operating-system packages" filter. Found reviewing the agent servers' software lists on 30 Nov.
+
+## What's wrong
+- **Windows (mpwxautomate, 81 entries):** about 25 entries are parts of Windows itself, listed as installed software:
+  - the system apps (Microsoft.LockApp, Microsoft.Windows.CloudExperienceHost, Microsoft.AAD.BrokerPlugin, Windows.PrintDialog, windows.immersivecontrolpanel, CapturePicker, Shell Input Application…);
+  - four entries named only by a GUID ("1527c705-839a-4832-9118-54d4bd6a0c89" and others).
+
+  Several carry a publisher written as "CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US", so "Microsoft" appears as three different publishers ("Microsoft", "Microsoft Corporation" and the CN= forms). None is marked as part of the operating system, so they all show by default.
+- **Rocky Linux (srv-rig-rocky):** **0 of 149** packages are marked as part of the operating system. On Ubuntu, 102 of 118 are, and hidden by default. So Rocky's list shows every system package.
+
+## What people see after the fix
+- **Windows:** the system apps that come with Windows (published by Microsoft Windows, with Windows' own build as their version, or named only by a GUID) are marked as part of the operating system. Like Linux system packages, they're hidden from a server's software by default, shown with the "operating-system packages" filter, and never suggested for the Software register.
+- **Rocky, RHEL and Alma:** packages from the distribution are marked as part of the operating system, the same way Ubuntu's and Debian's are. Packages from elsewhere (a vendor's repository) aren't.
+- **One publisher:** "Microsoft Corporation" and the "CN=Microsoft Windows, O=Microsoft Corporation, …" forms read as **Microsoft**. Generally, a certificate-style publisher name reads as its organisation.
+- **Small tidy-ups:**
+  - "Microsoft Azure Storage Explorer version" loses the stray "version";
+  - an entry with no version and no publisher (e.g. "IIS Express Application Compatibility Database for") shows "version not reported" rather than nothing.
+- **Matching:** nothing changes. Hidden system packages are still matched exactly against their distribution's fixes, as now.
+
+## Notes (technical)
+- `os_package` on discovered software is the existing flag. Ubuntu's are set from the dpkg answer; set it for rpm distributions from the rpm answer (e.g. vendor or packager naming the distribution, or the package's origin), and for Windows AppX/system apps (osquery's `programs` rows from the Windows store / system with the OS build version, CN=Microsoft Windows publisher, or a GUID name).
+- Publisher normalisation where programs become discovered software: take O= from a certificate-style publisher, and map "Microsoft Corporation" to "Microsoft".
+- Keep it general: no per-product special cases beyond these patterns.
+
+**Done when:**
+- In CI:
+  - a Windows system app and a GUID-named entry are marked as part of the operating system;
+  - a Rocky package from the distribution is marked;
+  - "CN=Microsoft Windows, O=Microsoft Corporation, …" reads Microsoft.
+- On staging after the next reads, mpwxautomate's and srv-rig-rocky's software lists hide their system packages by default, and Microsoft is one publisher.
