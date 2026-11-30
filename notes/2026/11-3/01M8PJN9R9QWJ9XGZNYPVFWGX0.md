@@ -1,7 +1,7 @@
 ---
 id: 01M8PJN9R9QWJ9XGZNYPVFWGX0
 created: 2026-11-30T15:54:59.721678Z
-updated: 2026-11-30T15:55:10.43952Z
+updated: 2026-11-30T15:55:40.093363Z
 type: task
 title: Switching a server check off for a company leaves its vulnerabilities as they are, never "Fixed — confirmed by Server agent"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (how a check's vulnerabilities are closed; no migration or API change expected). Fix forward for COM-2280 / COM-2254, found in the pre-UAT pass on 30 Nov.
 
