@@ -1,7 +1,7 @@
 ---
 id: 01M8P967XGWD23JR7J3M6ZH9NG
 created: 2026-11-30T13:09:29.136715Z
-updated: 2026-11-30T13:09:31.509588Z
+updated: 2026-11-30T14:03:28.019872Z
 type: task
 title: A Misconfiguration vulnerability's title names the problem, not the server ("Administrators include accounts not on the allowed list (CHB-17)"), and what was seen names the accounts
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (wording of raised vulnerabilities and check results; no migration or API change expected). Fix forward for COM-2280 and COM-2296. Steve found it on 30 Nov.
 

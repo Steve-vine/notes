@@ -1,7 +1,7 @@
 ---
 id: 01M8P8AKAC0WZQ7EJN1JVTCTSM
 created: 2026-11-30T12:54:23.308865Z
-updated: 2026-11-30T13:22:58.200718Z
+updated: 2026-11-30T14:03:24.652864Z
 type: task
 title: SQL Server LocalDB, client drivers and Management Studio aren't mistaken for a SQL Server database server; the drivers are judged against Microsoft's fixes for them by their own version
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,11 +18,29 @@ comments:
       - Judging SSMS needs the 18.12.1 version, taken from the name where the installer's version is the internal build.
       - It's one product: the component rows should fold into the one entry.
     - **Microsoft Analysis Services OLE DB Provider** (15.0.2000.832) and **Integration Services** (15.0.2000.229) are client and tool components too, not the engine.
+- id: 01M8PC8XDX6JE7Z2P0BMMTNETD
+  author: Steve Vine
+  at: 2026-11-30T14:03:22.429777Z
+  text: |-
+    Built: PR #2318, merged to main (goes to staging with the sprint's deploy).
+
+    What people see:
+    - LocalDB is no longer taken for a SQL Server database server. It shows in a server's software list as its own entry, "SQL Server 2019 LocalDB", not "SQL Server 2019, database engine". Integration Services, Analysis Services (and its OLE DB Provider), Reporting Services, Native Client, the OLE DB and ODBC drivers and Management Studio never count as the database server either.
+    - Only a server with a real database instance gets a SQL Server line on its Patch level. When the agent has asked a server for its SQL Server instances and it has none, there's no SQL Server line, whatever its software list says. So mpwxautomate's "SQL Server 2019: build not known" goes at its next read. A server the agent has never asked (a cloud server, for example) still says "build not known" as before. A real instance is still judged by its own build, as in COM-2249.
+    - Management Studio is one entry. Its four rows fold into "SQL Server Management Studio" at 18.12.1, the version in its name, not the installer's internal 15.0.18424.0.
+    - The OLE DB and ODBC drivers, Management Studio, LocalDB and Native Client are judged by their own version against the fixes Microsoft names them in, matched on the same major version: Driver 19 by Driver 19's fixes, Management Studio 18 by 18's. Each missing fix shows on the server's Patch level, the Security Feed judges each server at its own version, and Version match raises the vulnerability and closes it once the next read shows the fix. A fix for the Linux or Mac driver doesn't count against a Windows server. Anything Microsoft names in no fix (LocalDB today) stays "possibly affects us", as other software does.
+
+    What differed and why:
+    - Staging's Security Feed (I only read it) has no Microsoft fix naming the OLE DB or ODBC drivers, or Management Studio 18. The only one is for "SQL Server Management Studio 22". So on staging, mpwxautomate's OLE DB driver and Management Studio are recognised and checked by version, but no fix applies to them yet, and nothing is missing. That's the "or say why not" case. The rule is proven in CI against Microsoft-shaped fixes, including an older OLE DB Driver 19 that's missing a fix and a newer one that has it.
+
+    What Steve should check on staging, after mpwxautomate's next read:
+    - Its Patch level no longer says "SQL Server 2019: build not known".
+    - Its software list shows "SQL Server 2019 LocalDB" and a single "SQL Server Management Studio" at 18.12.1.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (matching rules; no migration or API change expected). Follows COM-2249, whose pre-UAT couldn't be checked. Found 30 Nov.
 
