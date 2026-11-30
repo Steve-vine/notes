@@ -1,17 +1,35 @@
 ---
 id: 01M8P8FBBDPNS3MW98KB6KMYD7
 created: 2026-11-30T12:56:58.989472Z
-updated: 2026-11-30T14:04:03.116289Z
+updated: 2026-11-30T14:39:14.07787Z
 type: task
 title: 'A server''s operating system entry keeps its full version and its edition: "Windows Server 2019 · Datacenter 10.0.17763.9487", "Rocky Linux 9.9", not "Windows Server 2019 10.0.17763" or "Rocky Linux release 9.9 (Blue Onyx)"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2309
 sprint: srsrrbg
+comments:
+- id: 01M8PEAHJM7HQ5FNSEHQPG6F4A
+  author: Steve Vine
+  at: 2026-11-30T14:39:12.980701Z
+  text: |-
+    Built: PR #2322, merged to main (goes to staging with the sprint's deploy). It was on the chain: it adds one database change (discovered software can now hold an edition).
+
+    What people see:
+    - A server's operating system entry keeps the edition the server itself reports and its full version. mpwxautomate reads Windows Server 2019 · Datacenter 10.0.17763.9487; srv-rig-rocky reads Rocky Linux 9.9; srv-rig-ubuntu's version reads 24.04.5.
+    - Editions read: Datacenter, Standard, Essentials, Foundation, and Datacenter: Azure Edition as its own edition. A name that says it's a Server Core installation reads e.g. "Standard, Server Core". A name without an edition shows none, as before. The edition always comes from the server, never from the directory.
+    - Where it shows: opening a row in Discovered ▸ Software ("mpwxautomate · Datacenter 10.0.17763.9487"), and the asset's software card. Add to Software starts the form with the edition when every server running it reports the same one. A register entry that's already there without an edition now shows the edition on each server it runs on, so a person can decide. Nothing in the register changes on its own.
+    - Matching is unchanged.
+
+    What differed and why:
+    - Cloud discovery (AWS, Azure, Google) doesn't keep a Windows Server edition at all. It names the release only, so there was nothing to reuse, and the edition needed its own place to be kept.
+    - On a directory server that also reports through the agent, the server's own operating system entry now takes the place of the directory's entry for the same release. Otherwise the directory's entry (version "10.0 (20348)", no edition) would have won.
+
+    What Steve should look at: after the deploy and each server's next read, look at Discovered ▸ Software ▸ Windows Server 2019 → mpwxautomate reads "Datacenter 10.0.17763.9487". Rocky Linux 9 → srv-rig-rocky reads "9.9". Adding Windows Server 2019 to the register starts with Edition "Datacenter".
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **Probably on the chain**: discovered software has no edition column today, so keeping one is likely a migration. If a migration is needed, it joins the chain. Follows COM-2205. Steve found the missing edition on 30 Nov; the version problems came from a review of the software lists the same day.
 
