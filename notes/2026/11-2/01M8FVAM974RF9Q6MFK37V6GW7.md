@@ -1,15 +1,16 @@
 ---
 id: 01M8FVAM974RF9Q6MFK37V6GW7
 created: 2026-11-28T01:11:46.215797Z
-updated: 2026-11-28T01:11:46.215797Z
+updated: 2026-12-01T12:42:58.741732Z
 type: task
 title: 'The staging Browser smoke has outgrown its 15-minute limit: every screen passes, but the deploy reads as failed'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2221
+sprint: s5b5ggc
+assignee: steve
 label: bug
 priority: medium
 task_status: todo
-assignee: steve
-project: 01KXGC5PTGYHV30VM3E78G76S1
-number: 2221
 ---
 **Independent** (CI only). Seen twice on 28 Nov 2026 (staging cb5b5e49f and 89c46a222).
 
