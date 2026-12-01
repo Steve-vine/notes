@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-01T00:26:14.474824Z
+updated: 2026-12-01T08:59:44.188235Z
 type: project
 title: Compass
 identifier: COM
@@ -1118,6 +1118,9 @@ sprints:
 - id: sx39tkg
   title: UI - Consistency and Improvements
   description: 'Improvements to the UI and more consistency across screens: the same thing looks and behaves the same way wherever it appears. Tasks to be added with Steve.'
+- id: s5b5ggc
+  title: Tweaks and Improvements
+  description: Tweaks and fixes Steve finds while testing Compass in production. Tasks are added as he finds them; no work starts until testing is finished.
 assignee: steve
 priority: medium
 project_status: active
