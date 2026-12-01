@@ -1,7 +1,7 @@
 ---
 id: 01M8K98BCVQBF465J83T68FFBP
 created: 2026-11-29T09:12:54.939917Z
-updated: 2026-12-01T19:48:33.741422Z
+updated: 2026-12-01T19:49:31.198262Z
 type: task
 title: 'PowerShell and Python scripts in production: production''s cluster enforces network rules, the script-runner image is public, and the runner is switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -73,6 +73,10 @@ comments:
   author: Steve Vine
   at: 2026-12-01T19:48:33.741064Z
   text: 'Both COM-2256 test scripts retired by Steve (1 Dec). Scripts can''t be deleted by design: a retired script is kept with its versions and runs, and nothing can run it. Only the System status read-back is left to confirm.'
+- id: 01M8SJFEDYTJQS54AZMNZ5WAKF
+  author: Steve Vine
+  at: 2026-12-01T19:49:31.197927Z
+  text: 'System status in production shows "Script runner (PowerShell and Python)" as working (Steve, 1 Dec). Every part of Done-when is met: the internet-reaching Try it was refused, the normal one handed back its values, and System status shows the runner working.'
 assignee: steve
 label:
 - feature
