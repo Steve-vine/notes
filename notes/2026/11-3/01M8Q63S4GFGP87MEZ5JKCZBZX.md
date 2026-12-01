@@ -1,7 +1,7 @@
 ---
 id: 01M8Q63S4GFGP87MEZ5JKCZBZX
 created: 2026-11-30T21:34:57.168205Z
-updated: 2026-12-01T00:27:01.27725Z
+updated: 2026-12-01T07:54:56.193086Z
 type: task
 title: Esc closes Polaris's conversation list, even while its list button has the focus
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,7 +29,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Noticed in the pre-UAT pass of COM-2318, 30 Nov.
 
