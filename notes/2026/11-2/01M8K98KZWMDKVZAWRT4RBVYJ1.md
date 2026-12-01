@@ -1,7 +1,7 @@
 ---
 id: 01M8K98KZWMDKVZAWRT4RBVYJ1
 created: 2026-11-29T09:13:03.740636Z
-updated: 2026-11-30T22:59:33.651308Z
+updated: 2026-12-01T19:51:57.652071Z
 type: task
 title: The staging deploy's Browser smoke finishes within its time limit
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,6 +40,10 @@ comments:
   author: Steve Vine
   at: 2026-11-29T18:41:52.329677Z
   text: 'Deploy 4 (e838ebd20, 29 Nov 18:30, with COM-2289): **green inside the deploy** — journeys 13/13 in 2.0 min, checks 42/42 in 8.7 min (≈11 min against the 15-min step). 1 green in a row since the count restarted; two more to go on the next deploys.'
+- id: 01M8SJKXEMH9GF5F64Z76MSZEF
+  author: Steve Vine
+  at: 2026-12-01T19:51:57.651857Z
+  text: 'Three green deploys met, and more: six staging deploys in a row green, each with the Browser smoke inside its time limit. They were 10369550b (30 Nov 15:43), 641925079 (16:43), ed8bc253f (19:33), cf0f9eeb5 (20:34), f301f597e (23:55) and 66d05ff98 (1 Dec 00:55). The two red deploys before them (8a4c681cf, 027956ead) were the viewer walk timing out on Reports in the menu, not the time limit; it passed on re-run.'
 assignee: steve
 label:
 - bug
