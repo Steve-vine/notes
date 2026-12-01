@@ -1,17 +1,43 @@
 ---
 id: 01M8SB36CG7DQZW76MFYN7474X
 created: 2026-12-01T17:40:29.712804Z
-updated: 2026-12-01T23:01:30.728062Z
+updated: 2026-12-01T23:39:52.83976Z
 type: task
 title: A change made in on-premises AD says "made in AD — who made it isn't recorded" on the Validation tab, not "no matching entry in the directory audit log"
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2351
 sprint: s5b5ggc
+comments:
+- id: 01M8SZN7ZKQ0VW0RR02Y3HCSD9
+  author: Steve Vine
+  at: 2026-12-01T23:39:52.691311Z
+  text: |-
+    Built and merged: PR #2362 (e6fee49fa on main). Backend only, no migration.
+
+    What production showed (read only):
+    - **"Domain Power Users" is synced to Entra**, so the task's guess (an AD-only group) was wrong. In September Compass put a change to it down to the sync app (ConnectSyncProvisioning_MPWXAADC_…), which is only possible for a synced group. N Berlinski is synced too.
+    - **Real cause:** while Compass reads AD, a synced group's membership comes from AD, so Compass sees the change in AD at once. Entra Connect copies it across up to a sync cycle later. Its log entry then falls outside Compass's 5-minute search window, so each item aged out after a day as "no matching entry".
+    - **Affected:** 8 items on Domain Power Users read "no matching entry": G Williams, S Pitcher, J Munang, W Donald, J Passey, D Dandy and N Berlinski (25 Nov), and M Justice (19 Nov). All are waiting in Recorded changes. A ninth, from 24 Sep, names the sync app. **All 9 are reworded on the first pass after the release.**
+
+    What people now see:
+    - A membership change Compass sees in on-premises AD reads **"Made in AD — who made it isn't recorded"** as soon as it's raised, whether the group is AD-only or synced, and whether or not the person is synced.
+    - Any change to a group or person only AD holds reads the same, even when the other half is in Entra.
+    - A change Entra's log puts down to directory sync reads **"Actor unavailable — made in AD and copied across by directory sync — who made it in AD isn't recorded"**, instead of naming the sync account as if it had made the change.
+    - If an Access admin trusts the sync account, its changes still go to Recorded changes as "Made by trusted account …" (trust is checked first, ADR 0180).
+    - Polaris reports these the same way.
+
+    Decisions / for Steve:
+    - **Changes counted as made in AD:** any membership change to a group whose membership Compass reads from AD. That includes cloud groups written back to AD, matching how Compass already reads them.
+    - **How the sync account is recognised:** by name — `ConnectSyncProvisioning_*` (confirmed in this tenant), "Directory Synchronization Accounts", `Sync_*@`, "On-Premises Directory Synchronization Service Account" and `ADToAADSyncServiceAccount@` (from Microsoft's naming).
+    - **The sync wording shows in orange.** It reads as "Actor unavailable — …" while the AD wording keeps its dimmed style, because no screen change was made. If Steve wants it dimmed too, that's a small follow-up.
+    - No ADR change (ADR 0180 §4 already covers AD-made changes).
+
+    After the release, the N Berlinski / Domain Power Users item in production should read "made in AD — who made it isn't recorded".
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (backend only, no migration, no API change). Steve, 1 Dec, testing production.
 
