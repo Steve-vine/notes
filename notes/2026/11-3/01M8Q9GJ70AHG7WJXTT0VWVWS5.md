@@ -1,7 +1,7 @@
 ---
 id: 01M8Q9GJ70AHG7WJXTT0VWVWS5
 created: 2026-11-30T22:34:21.792641Z
-updated: 2026-12-01T00:26:58.286382Z
+updated: 2026-12-01T07:56:43.588285Z
 type: task
 title: Discovered software that is already in the company's Software is matched to it, never left awaiting a decision (Windows Server 2019 Datacentre vs SFT-1)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** unless the fix needs an API change (then on the chain). Steve, 30 Nov, found in production.
 
