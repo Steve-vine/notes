@@ -1,9 +1,9 @@
 ---
 id: 01M8S1QDEGWRAKY3SPY24EDER7
 created: 2026-12-01T14:56:46.544119Z
-updated: 2026-12-01T15:02:42.057552Z
+updated: 2026-12-01T15:07:56.633236Z
 type: task
-title: A group picked in a Change access request keeps its name in the Joining and Leaving boxes, instead of turning into a long ID
+title: A group picked in Access keeps its name (Change access Joining and Leaving, a recertification schedule's Group), instead of turning into a long ID or a blank box
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2345
 sprint: s5b5ggc
@@ -13,21 +13,28 @@ label:
 priority: medium
 task_status: backlog
 ---
-**Independent** (screen only: no migration, no API change). Steve, 1 Dec, testing production.
+**Independent** (screen only: no migration, no API change). Steve, 1 Dec, testing production. Widened the same day after a sweep of every pick box that fills from a search (see the end of this task).
 
 ## What happens
 In Access Control, raise a **Change access** request for a person. In **Groups ▸ Joining**, search for and pick a group, e.g. **compass-script-manager** (a cloud security group Compass has read, name and all). The pill in the Joining box shows the group's long ID, not its name. Only some groups do it.
 
 ## Why only some
-The box can name a picked group only if that group is in the latest search results or is one the person is already in. When you pick a group, the search changes and the results no longer include it. A group the person already belongs to, or one that happens to come back in the next results, keeps its name. Any other group shows its ID. People had the same problem in this form and it was fixed in COM-522: each person keeps the name they were found under. Groups never got the same fix.
+The box can name a picked group only if that group is in the latest search results or is one the first person is already in. When you pick a group, the search clears and the list goes back to the first 200 groups by name. Any picked group outside that list, and any group already picked when you type again, shows its ID. People had the same problem in this form and it was fixed in COM-522: each person keeps the name they were found under. Groups never got the same fix.
+
+## The same gap elsewhere (one fix)
+- **Leaving**, in the same request, has no search of its own. It offers whatever Joining's results are, so it can only offer the first 200 groups or whatever was last typed in Joining. A picked group shows its ID when Joining holds search text, or when the group is past the first 200, unless the first person is in it. It's always an ID for groups picked for a second or later person, and on a request opened from a group's member group to remove it.
+- **Opened from a group** (Group ▸ Add member): that group, pre-filled in Joining, shows its ID if it's past the first 200, and again as soon as you type.
+- **The warning "… grants Entra directory roles"** is worked out from the current search results, so it disappears once a picked directory-role group is searched away. The request still needs an Access Admin. The warning just stops saying so.
+- **Access ▸ Recertification ▸ schedule ▸ Group:** editing an existing schedule whose group is past the first 200 groups by name shows a **blank** required box. The saved group is kept, but it looks unset.
 
 ## What people should see
 - Every group picked in **Joining** or **Leaving** shows its name, with the same suffix it had in the list ("— grants directory roles", "— distribution list", "— Microsoft 365 group"), however the search changes afterwards, and for every person on the request.
-- The same applies to a request opened from a group (that group already in the box) and to a request being amended: each group shows its name.
-- A group that has since gone from the directory shows its last known name with "(gone)", never a bare ID.
-- The warning "… grants Entra directory roles" names every directory-role group picked, not only the ones in the current search results. Today it can miss one that has dropped out of the results.
+- **Leaving** gets its own search, so any group can be picked, not just the first 200.
+- A request opened from a group, a request being amended, and an existing recertification schedule all show each group by name.
+- A group that has since gone from the directory shows its last known name with "(gone)", never a bare ID or a blank box.
+- The Access Admin warning names every directory-role group picked, whatever is in the search box.
 
 ## Technical (for the PR)
-`RaiseRequestModal.tsx` `MembershipChangeFields`: `groupOptions` is built only from `useDirectoryGroupSearch(groupQuery)` results. `withSeeded` falls back to `currentGroups` (the first person's groups), then to the ID. Remember each group's label when it is seen in a search, as `useSearchedPeople` / `withResolvedSelections` do for people, and resolve any remaining ID from the directory mirror. `privilegedPicked` should use the remembered groups too.
+`RaiseRequestModal.tsx` `MembershipChangeFields`: `groupOptions` is built only from `useDirectoryGroupSearch(groupQuery)` results, and `withSeeded` falls back to `currentGroups` (the first person's groups), then to the ID. That `{value: id, label: id}` fallback also defeats Mantine's own remembered label. Add a `useSearchedGroups()` beside `useSearchedPeople` in `access/pickerLabels.ts`, reading the `['directory-groups']` query cache. Use it with `withResolvedSelections`, resolve seeded/unknown IDs with `useDirectoryGroup`, and drop the ID fallback. Base `privilegedPicked` on the picked groups, not the results. Give Leaving its own search state. `RecertPage.tsx` around :658, the schedule Group Select: use the same resolver plus a fetch by ID for the saved group.
 
-**Done when:** on staging, as E2E Admin A in E2E Test Company, in a Change access request for a person: picking a group they aren't in and that sorts late in the list (search for it by name), then searching for something else, leaves the pill showing the group's name; the same holds in Leaving, with two people on the request, and when amending a request; a directory-role group picked and then searched away still appears in the Access Admin warning; and a vitest covers a picked group that is no longer in the search results.
+**Done when:** on staging, as E2E Admin A in E2E Test Company, in a Change access request for a person: picking a group they aren't in and that sorts late in the list (search for it by name), then searching for something else, leaves the pill showing the group's name; the same holds in Leaving (which finds any group by its own search), with two people on the request, when amending a request, and when opened from a group; a directory-role group picked and then searched away still appears in the Access Admin warning; an existing recertification schedule for a late-sorting group opens with the group named; and vitests cover a picked group no longer in the search results, and the Recert edit case.
