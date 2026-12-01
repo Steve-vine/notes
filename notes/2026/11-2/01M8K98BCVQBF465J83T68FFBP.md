@@ -1,7 +1,7 @@
 ---
 id: 01M8K98BCVQBF465J83T68FFBP
 created: 2026-11-29T09:12:54.939917Z
-updated: 2026-12-01T19:14:23.056007Z
+updated: 2026-12-01T19:34:42.1704Z
 type: task
 title: 'PowerShell and Python scripts in production: production''s cluster enforces network rules, the script-runner image is public, and the runner is switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -57,11 +57,23 @@ comments:
     - Test in production (namespace np-test-com2256, deleted after): no rule → pod, internet and DNS reachable. Deny-all → all three blocked, and the target's probes kept passing (ready, 0 restarts, no warnings). Rule removed → all reachable again.
     - Converter's own rule now enforced (PolicyEndpoint compass-prod/compass-converter): worker → converter /healthz 200; api → converter blocked; converter ready, 0 restarts.
     Next: step 3, switch the script runner on in production's settings (scriptRunner.enabled in devops.application.compass envs/prod-uk-compass-app.yaml; Steve commits), then the Done-when check.
+- id: 01M8SHM9BSSZKM010XQKAJ6EXM
+  author: Steve Vine
+  at: 2026-12-01T19:34:41.272967Z
+  text: |-
+    Steps 3 and 4 DONE (1 Dec):
+    - Step 3: devops.application.compass 11e73ca (Steve), `scriptRunner.enabled: true` in envs/prod-uk-compass-app.yaml. Argo synced healthy 19:27. Added: NetworkPolicy compass-script-runner-sealed (no ingress, no egress, runner pods only), Role and RoleBinding compass-script-runner bound to compass-worker (pods create/get/delete, pods/log get, secrets create/delete only, get on that one policy). Worker restarted with SCRIPT_RUNNER=kubernetes and image ghcr.io/rootcause-it/compass/generator:0.32.0; API restarted; nothing else touched. can-i: worker create pods yes, list secrets no.
+    - Done-when, tried by Steve in production with two Polaris-drafted Python scripts:
+      - Seal test (DNS lookup + HTTPS to example.com, nothing caught): REFUSED, failed at line 6 with "gaierror: [Errno -3] Temporary failure in name resolution. Nothing was sent". Direct-by-address egress is covered by today's production deny-all test (pod/internet/DNS all blocked).
+      - Runner test (input Name → Greeting + Letters): succeeded with its values.
+      - System status "Script runner (PowerShell and Python)": not read back yet; Steve to glance at Admin ▸ System status.
+    - Both test scripts to be deleted by Steve.
+    PowerShell and Python scripts now run in production. Linux server and Web/API scripts can be set up there, each with an action integration and its address approved under Internal addresses where internal.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: todo
+task_status: review
 ---
 **Independent** (no migration, no API change). From sprint 132 (COM-2230, ADR 0189). Production follows a release; nothing here is released or deployed until Steve says so.
 
