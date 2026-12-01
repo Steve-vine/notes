@@ -1,17 +1,38 @@
 ---
 id: 01M8RR6TRBPCZPY0H26RTXAW6M
 created: 2026-12-01T12:10:25.931282Z
-updated: 2026-12-01T15:51:21.439361Z
+updated: 2026-12-01T16:14:16.731223Z
 type: task
 title: The technology asset list shows a pill for each source that discovered an asset (Agent, Azure, AWS, GCP, AD, a Collection service) instead of a Resources count
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2334
 sprint: s5b5ggc
+comments:
+- id: 01M8S659H050CV7MKZWM2SPW6E
+  author: Steve Vine
+  at: 2026-12-01T16:14:15.584421Z
+  text: |-
+    Built and merged: PR #2348 (62d86a3f6 on main). Screen only, no migration or API change.
+
+    What people now see on Inventory ▸ Technology:
+    - The **Resources** column, which showed a bare number, is now **Discovered by**, with a pill for each source that found the asset: Agent, Azure, AWS, GCP, AD, and a Collection service by its own name.
+    - Pills always appear in that order (Collection services after AD, alphabetically), so rows line up. A source that found the asset more than once shows a count, e.g. "Azure ×2".
+    - Hovering a pill lists the resources behind it.
+    - When every resource from a source is gone or no longer read, its pill stays but dims, and hovering shows "Gone since 3 Nov 2026" or "No longer read".
+    - Hand-entered assets stay blank.
+    - The source filter is now **Discovered by**. It lists each source found among the company's assets, plus **Not discovered** for hand-entered ones, and the choice stays in the address.
+    - Sorting the column orders rows by their first pill, with blank rows last.
+
+    Notes:
+    - The technology list has no export today (only the import template), so there was nothing to carry the sources into. An export of the list would be a new task.
+    - The filter offers only sources actually present, rather than all five.
+    - Links using the old filter's values stop matching. None were found in the app.
+    - Covered by new Vitest tests. The staging steps come with the pre-UAT pass.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only: the list already carries each asset's discovered resources and their source). Steve, 1 Dec, testing production.
 
