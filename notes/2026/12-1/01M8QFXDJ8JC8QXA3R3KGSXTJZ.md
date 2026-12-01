@@ -1,12 +1,30 @@
 ---
 id: 01M8QFXDJ8JC8QXA3R3KGSXTJZ
 created: 2026-12-01T00:26:14.472609Z
-updated: 2026-12-01T00:26:18.435703Z
+updated: 2026-12-01T00:37:10.656978Z
 type: task
 title: A Decision's words stay inside the diamond, top and bottom lines included, at every size
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2331
 sprint: sx39tkg
+comments:
+- id: 01M8QGHEC0B4K6HE9GWAV50BPE
+  author: Steve Vine
+  at: 2026-12-01T00:37:10.656862Z
+  text: |-
+    Built: PR #2342, on auto-merge (screen only).
+
+    What people now see:
+    - Every line of a Decision's words stays inside the diamond, first and last included, at its first size and down to its smallest width.
+    - Where an end line would touch the edges, the diamond is a little taller; its width and line breaks stay as they were. "Reconfiguration authorisation acknowledged?" goes from 200×80 to 200×102; "Did the backup finish overnight without any errors?" first fits at 240×102.
+    - Two-line labels look as before ("Is the change approved?" at 200×80 is unchanged). Canvas, document picture and PDF still share the same lines.
+
+    Why taller rather than narrower end lines: growing keeps every existing line break, and narrower end lines couldn't help a long single word like "Reconfiguration" anyway.
+
+    Worth knowing:
+    - A Decision already saved too short keeps crossing its edges until it's next fitted (its label edited, the shape resized, or Tidy up). Opening a flowchart doesn't refit it, so saved diagrams don't change by themselves.
+    - A few three-line labels at the first size grow slightly too, and the smallest a two-line Decision can be dragged rises a little (54 → 60 high at width 198); normal sizes are unaffected.
+    - A Decision with its words aligned to its top or bottom point keeps the old minimum and can still touch the edge next to that point.
 assignee: steve
 label:
 - bug
