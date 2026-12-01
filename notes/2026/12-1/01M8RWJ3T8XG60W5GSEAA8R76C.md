@@ -1,7 +1,7 @@
 ---
 id: 01M8RWJ3T8XG60W5GSEAA8R76C
 created: 2026-12-01T13:26:29.960547Z
-updated: 2026-12-01T19:50:12.729789Z
+updated: 2026-12-01T23:26:06.858702Z
 type: task
 title: 'Polaris proposes software rules from what''s awaiting a decision: which to add, which to count as part of something else, and which to discard, with its reasons; a person keeps or drops each'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,35 @@ number: 2341
 sprint: s5b5ggc
 blocked_by:
 - 01M8RWHM5KM5VCA13SSZY7FCET
+comments:
+- id: 01M8SYW0H4DTKYP24H7YKMQMKV
+  author: Steve Vine
+  at: 2026-12-01T23:26:05.860115Z
+  text: |-
+    Built and merged: PR #2357 (149a70f5d on main). No migration: proposals run as a background Polaris job (the ADR 0142 §9 job system), like custom server-check drafts.
+
+    What people now see:
+    - On Discovered ▸ Software ▸ Awaiting a decision, a **Suggest rules** button. It shows only while Polaris is on, and only to people who can manage the Inventory. If a spend limit has paused Polaris, the button shows and says why it can't start.
+    - Polaris reads everything waiting (names, publishers, types, where found, which assets, support dates), plus the Software register and existing rules. It proposes a small set of rules (at most 15), each with **its reason in a sentence** and **exactly which software it would file now**, from the Rules tab's own preview. Proposals that would file nothing are left out.
+    - **Keep** opens the rule form filled in, to save as proposed or change first. Saving files nothing until the rule is applied with its usual preview and confirm. **Drop** removes a proposal and leaves everything waiting.
+    - A product Polaris suggests appears as "suggested product … for you to confirm". The person ticks the confirmation when saving; Polaris never confirms it.
+    - **Worth a look**, shown apart from the rules, lists software out of support and developer tools on servers. Nothing acts on these flags; each can be dismissed.
+    - Polaris in chat can do the same through a new Inventory tool. Its proposals are checked and previewed the same way, show on the same screen, and save nothing.
+
+    Decisions:
+    - Keep and edit are one action: Keep opens the filled-in form for editing.
+    - If Polaris breaks the form's rules (e.g. names an SFT entry that doesn't exist), the proposal goes back to it with the reason to correct.
+    - If Polaris names a product the Security Feed doesn't know, Compass's own suggestion is used instead.
+    - Polaris is shown at most the first 400 pieces of software waiting (OS packages left out) and the first 300 register entries.
+    - A failed or stopped Suggest rules run shows for 30 minutes, with Close.
+    - ADR 0192 has an Amendments block.
+
+    For pre-UAT: proposing needs staging's Polaris provider. If staging can't reach it, mark the propose, keep, drop and flag steps "Couldn't check", and Steve should look at whether Suggest rules returns a handful of sensible rules. "No button while Polaris is off" doesn't need the provider.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain, after COM-2340** (software rules). Steve, 1 Dec, testing production. With the agent on about 100 servers, the hard part isn't applying decisions, it's making them: which of hundreds of programs are real products that get vulnerabilities, and which are components, installers and fonts. The 53 on Moneypenny's first two servers needed exactly this sorting (Claude's suggestion: about 31 to add and 22 to discard).
 
