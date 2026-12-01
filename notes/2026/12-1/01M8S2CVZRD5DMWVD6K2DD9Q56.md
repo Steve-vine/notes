@@ -1,7 +1,7 @@
 ---
 id: 01M8S2CVZRD5DMWVD6K2DD9Q56
 created: 2026-12-01T15:08:29.560583Z
-updated: 2026-12-01T15:08:50.884816Z
+updated: 2026-12-01T22:59:37.896569Z
 type: task
 title: 'Three pick boxes can flicker between two names for the chosen item without stopping (Inventory Edit access on a group, Move a check to another control, Security Feed Choose product): reproduce, then fix'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Independent** (screen only). Steve, 1 Dec, testing production. Found by the pick-box sweep that followed COM-2345, **from reading the code. None of the three has been seen on screen yet: the first step is to reproduce each one.** If one doesn't reproduce, say so on the task and drop it.
 

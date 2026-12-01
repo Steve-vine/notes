@@ -1,7 +1,7 @@
 ---
 id: 01M8SB36CG7DQZW76MFYN7474X
 created: 2026-12-01T17:40:29.712804Z
-updated: 2026-12-01T17:40:31.723059Z
+updated: 2026-12-01T22:59:37.933952Z
 type: task
 title: A change made in on-premises AD says "made in AD — who made it isn't recorded" on the Validation tab, not "no matching entry in the directory audit log"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Independent** (backend only, no migration, no API change). Steve, 1 Dec, testing production.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8S6B6Y7Z14YQPJZ8JHYS4BB
 created: 2026-12-01T16:17:29.543527Z
-updated: 2026-12-01T16:17:33.402467Z
+updated: 2026-12-01T22:59:37.920818Z
 type: task
 title: The Browser smoke's menu walk sometimes times out clicking a page in the Compass menu, turning a healthy staging deploy red
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Independent** (test suite only). Found 1 Dec while building COM-2221.
 

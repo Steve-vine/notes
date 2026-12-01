@@ -1,7 +1,7 @@
 ---
 id: 01M8SNRPMDQDNG8EJN9MZ5CQED
 created: 2026-12-01T20:47:00.237078Z
-updated: 2026-12-01T20:47:02.106771Z
+updated: 2026-12-01T22:59:37.972897Z
 type: task
 title: Automation ▸ Scripts hides retired scripts by default and gets a search, filters and sortable columns, like other Compass lists
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Independent** (screen only: the list already returns every script, so no API change or migration). Steve, 1 Dec, testing production.
 
