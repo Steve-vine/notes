@@ -1,7 +1,7 @@
 ---
 id: 01M8RYES1VTQP7AZFBV1RF716A
 created: 2026-12-01T13:59:37.787185Z
-updated: 2026-12-01T14:23:23.386397Z
+updated: 2026-12-01T14:26:07.506796Z
 type: task
 title: The server agent install script always installs the osquery version Compass currently names, so one saved script installs and upgrades; servers on an older version are shown
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,13 @@ comments:
     Steve, 1 Dec: he is waiting for this before putting the agent into Automox (no interim script). The script he downloads from Compass becomes his permanent Automox worklet, so it must never need editing for an osquery upgrade. Only a change of joining code or agent address should mean downloading it again, and the Agent settings page should say exactly that.
 
     Added to Done when: a script downloaded before a (test) change of Compass's osquery version still installs and upgrades correctly afterwards, unedited, for both the Windows Evaluation/Remediation pair and the Linux script.
+- id: 01M8RZZ9GJRJ39ZDNJWZ5FNKKV
+  author: Steve Vine
+  at: 2026-12-01T14:26:07.506561Z
+  text: |-
+    Added to scope (Steve asked what moving to a newer osquery looks like, 1 Dec). The process is: a task adopts the new version (version + packages + checksums), staging upgrades through its saved script, then a release to production when Steve says, and Automox upgrades every server unedited. Two gaps in that path:
+    - **Fetch packages on deploy.** Today Compass fetches a package only when the first server asks for it, answering 503 "try again in a minute" until then, so Automox runs just after a release would fail once. Compass should fetch the named version's packages as part of the deploy (or at startup), so the first request after a release is served.
+    - **Going back down.** If a version is rolled back (a revert and release), the script must install the older version over the newer one: on Windows uninstall then install (msiexec refuses a downgrade), on Linux allow the downgrade (dpkg with the older package, rpm --oldpackage). The server keeps its key either way. Done when also covers: a server on a newer osquery than Compass names is moved back to Compass's version by the same unedited script.
 assignee: steve
 label:
 - bug
