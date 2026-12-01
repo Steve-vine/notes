@@ -1,7 +1,7 @@
 ---
 id: 01M8QAW3VCEZW3X814GHG7FV9N
 created: 2026-11-30T22:58:08.876871Z
-updated: 2026-12-01T00:26:59.291072Z
+updated: 2026-12-01T07:58:31.377415Z
 type: task
 title: 'Security Feed ▸ Products: each row''s Confirm, Change/Choose and Not tracked/Undo sit in their own place, under a heading, lined up down the table'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,7 +34,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Steve, 30 Nov, while testing.
 
