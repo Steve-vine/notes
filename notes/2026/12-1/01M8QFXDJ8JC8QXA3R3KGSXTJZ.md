@@ -1,7 +1,7 @@
 ---
 id: 01M8QFXDJ8JC8QXA3R3KGSXTJZ
 created: 2026-12-01T00:26:14.472609Z
-updated: 2026-12-01T01:39:27.440434Z
+updated: 2026-12-01T07:59:02.071781Z
 type: task
 title: A Decision's words stay inside the diamond, top and bottom lines included, at every size
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,7 +40,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Found in the pre-UAT pass of COM-2329, 1 Dec.
 
