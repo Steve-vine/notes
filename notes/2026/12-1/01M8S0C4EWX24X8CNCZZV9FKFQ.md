@@ -7,6 +7,8 @@ title: Compass notices when osquery publishes a newer version than the one it na
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2344
 sprint: s5b5ggc
+blocked_by:
+- 01M8RYES1VTQP7AZFBV1RF716A
 assignee: steve
 label:
 - feature
