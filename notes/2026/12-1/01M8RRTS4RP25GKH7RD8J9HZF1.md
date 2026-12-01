@@ -1,7 +1,7 @@
 ---
 id: 01M8RRTS4RP25GKH7RD8J9HZF1
 created: 2026-12-01T12:21:19.640231Z
-updated: 2026-12-01T18:39:15.906033Z
+updated: 2026-12-01T18:39:16.796164Z
 type: task
 title: 'A technology asset has one RTO (and RPO): an empty one is filled from the approved BIA, a different one asks to Update or Discard, and the list''s "Needed back within" column becomes RTO with a flag where they differ'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,7 +34,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain, after COM-2333** (reuses its Update / Discard prompt and the Info column's Updates pill; remembers a discarded BIA value: a migration and an API change). Amends ADR 0131 §3 and the COM-1409 reading of an asset's RTO/RPO as "what IT says it can do". Steve, 1 Dec, testing production.
 
