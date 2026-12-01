@@ -1,12 +1,42 @@
 ---
 id: 01M8SJSGVTKPW47NE6S85VD2BB
 created: 2026-12-01T19:55:01.370043Z
-updated: 2026-12-01T23:29:58.37701Z
+updated: 2026-12-01T23:49:01.713904Z
 type: task
 title: The Vendor Portal and Polaris's public address rate-limit each visitor, not everyone together
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2355
 sprint: s5b5ggc
+comments:
+- id: 01M8T0604HJS8RFDZNYPHBZXCN
+  author: Steve Vine
+  at: 2026-12-01T23:49:01.713756Z
+  text: |-
+    Built and merged: PR #2365 (0ea262346 on main). No migration. Nothing on staging or production was changed: the route edits are Steve's (below).
+
+    **Chosen: Option 2**, the public hostnames going straight from the tunnel to Compass's front end, as the agent door already does in production. Compass's existing rule then picks the address Cloudflare wrote, and an address a visitor writes into the request can't choose their bucket.
+    - Option 1 (Traefik trusts the connector) is the right fix for every app behind the tunnel, but it's a platform/CAB change. Recommendation only (below).
+    - Option 3 (reading Cloudflare's own header) was rejected, because other things than the tunnel can reach those hosts.
+
+    What changes:
+    - **The bare Vendor Portal address now redirects properly.** This was a real bug: on staging, `https://vendor-portal.citops.net/` sent you to `http://vendor-portal.citops.net:8080/vendor-portal`. Compass's redirects now give only the path, so they work whatever sits in front. **This fix must be released before production's Vendor Portal route skips Traefik.**
+    - The portal host check script now checks where the redirect goes.
+    - **Proven on staging** by reading the rate-limit counters on the assistant's host:
+      - through the current route (Traefik), a visitor (81.2.69.162) was counted as 10.42.0.1;
+      - sent straight to the front end, each visitor got their own counter;
+      - a visitor who wrote someone else's address in front of their own was still counted under their own.
+    - ADR 0120 has an Amended block, and the production guide has a new section, *The public hostnames go straight to the frontend*.
+
+    **Finding:** the Vendor Portal limits nobody per address today, because a supplier's link is their key. So the per-visitor fix matters now for the assistant's sign-in steps (and the agent door, and a Trust Centre once published). Moving the Vendor Portal's route as well is recommended, for one rule on every public host, but can wait.
+
+    **Steve to do:**
+    - **Staging** (Cloudflare tunnel ▸ Public hostnames): `compass-mcp.citops.net` → HTTP `10.43.56.56:80`, as in COM-2353.
+    - **Production**, with steps in `scripts/infra/production/README.md`:
+      1. `compass-mcp.moneypenny.uk` → HTTP `compass-frontend.compass-prod.svc.cluster.local:80`, Host Header empty (no release needed). Check that `/.well-known/oauth-authorization-server` answers, `/login` gives 404, and claude.ai and Copilot still list their tools.
+      2. `vendor-portal.moneypenny.uk` → the same, but **only after a release containing this fix**. Check that `/` gives a 302 to `/vendor-portal`, and that a supplier's link opens.
+      3. Prove it: POST `https://compass-mcp.moneypenny.uk/api/oauth/token` once from each of two networks; `valkey-cli -n 2 --scan --pattern 'ratelimit:assistant-token:*'` then shows one key per address.
+      4. Later tidy-up: the old Traefik Ingresses and the vendor-portal-root middleware in devops.application.compass. Keep them until the routes are proven, so rollback is just undoing the Cloudflare edit.
+    - **CAB recommendation (Option 1):** the platform Traefik trusts forwarded headers from the cloudflared pods only, never the whole cluster range, because Twingate traffic shares it.
 assignee: steve
 label:
 - bug
