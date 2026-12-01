@@ -1,0 +1,32 @@
+---
+id: 01M8RWH3GVTDC1BQBW3GKY0DP6
+created: 2026-12-01T13:25:56.891667Z
+updated: 2026-12-01T13:25:56.891667Z
+type: task
+title: 'Inventory ▸ Discovered ▸ Software gets an In Inventory view, like Resources: what was found and which Software entry it counts as, filed by a person or a rule'
+label: improvement
+priority: medium
+assignee: steve
+task_status: backlog
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2339
+---
+**On the chain** (a new list of what discovered software was added or matched to, and by whom: an API change). Comes before the software rules task, which files into it. Steve, 1 Dec, testing production.
+
+## What's there now
+Discovered ▸ **Resources** has *Awaiting a decision*, *In Inventory*, *Discarded* and *Rules*. Discovered ▸ **Software** has only *Awaiting a decision* and *Discarded*. Once a piece of software is added to the Software register, or matched to an existing entry, it leaves Discovered and there's no list of what was found and where it went.
+
+## What people see
+- Discovered ▸ Software has the same choices as Resources: **Awaiting a decision**, **In Inventory**, **Discarded** and (from the rules task) **Rules**.
+- **In Inventory** lists each piece of discovered software that's been added or matched, one row per product and major version as found ("Microsoft Edge 158"). Each row shows:
+  - the **Software entry** it counts as (SFT-n, linked)
+  - where it was found (Agent, Azure…)
+  - how many technology assets it's on now
+  - **who filed it**: a person, or a rule (named, linked to the rule)
+  - when it was filed
+- Filters: found in, type, **filed by** (a person / a rule), and words from the name. Same in **Discarded**, which also gains *filed by* and shows the discard reason.
+- From an In Inventory row, someone who can manage the Inventory can **undo**: the software goes back to Awaiting a decision. Undo never deletes the Software entry. If nothing else counts as that entry and it has no typed-in installations, it simply reads Not deployed (COM-2338).
+- The tab count (COM-2336) still counts only what's awaiting a decision.
+- Polaris can list what's In Inventory and Discarded, with who filed it.
+
+**Done when:** on staging, as E2E Admin A in E2E Test Company: adding a piece of discovered software puts it under In Inventory with its SFT entry and "you" as filer; matching one to an existing entry shows that entry; the filed-by filter works in both In Inventory and Discarded; undo sends a row back to Awaiting a decision without deleting the entry; a viewer sees the lists but no undo; and the Browser smoke crawl walks the new view.
