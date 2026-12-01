@@ -1,7 +1,7 @@
 ---
 id: 01M8QAG92E0WTMQCKXMC3ERAVQ
 created: 2026-11-30T22:51:41.006124Z
-updated: 2026-12-01T00:26:45.005799Z
+updated: 2026-12-01T01:39:30.188929Z
 type: task
 title: On the flowchart canvas a shape's words wrap only when they really run out of room, left- or right-aligned as well as centred
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,11 +35,15 @@ comments:
     - Draft print preview (PDF): every shape breaks its lines exactly as on the canvas.
     - Decision: FAILED. With a three-line label the ends of the top and bottom lines touch or cross the diamond's slanted edges by up to ~2 px (two-line labels are clear). The wrapping is right; the diamond narrows towards its points. Fix in COM-2331.
     Screenshots: ~/compass-uat/sprint-135/COM-2329/
+- id: 01M8QM3HAG9ER39676MC7KRDXR
+  author: Steve Vine
+  at: 2026-12-01T01:39:29.232111Z
+  text: 'Decision shapes now pass too, after COM-2331 (staging 66d05ff98): every line of a three-line Decision sits inside the diamond at its first size and smallest width, on the canvas and in the draft PDF. COM-2329 as a whole passes.'
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only). Steve, 30 Nov, while testing.
 
