@@ -1,17 +1,42 @@
 ---
 id: 01M8RE1TW2YAB1CE85YR7H24MW
 created: 2026-12-01T09:12:56.450038Z
-updated: 2026-12-01T17:31:10.121997Z
+updated: 2026-12-01T21:49:19.273794Z
 type: task
 title: Each company has a list of Locations (beside Business services), and a technology asset picks its Location from it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2332
 sprint: s5b5ggc
+comments:
+- id: 01M8SSAS3MMK4KGNFV5KJX5KZA
+  author: Steve Vine
+  at: 2026-12-01T21:49:18.323832Z
+  text: |-
+    Built and merged: PR #2355 (abfc1ed72 on main). Migration 0989_company_locations (after 0988).
+
+    What people now see:
+    - **Locations** is a new page in the menu's Exposure group, right after Business services. It lists the company's locations: name, kind (Office, Data centre, Server room, Cloud account, Other), address, notes, how many technology assets are at it (a link to Inventory ▸ Technology filtered to it), and a note when the company's scope lists it. Filters: search, Kind and Status (opens on Active).
+    - Whoever can manage the Inventory can add, edit, retire and bring back a location; Delete is offered only when nothing uses it. Anyone who can view the Inventory can read the list. Names are unique within the company, ignoring case and end spaces. Every change is in the activity log.
+    - **A technology asset has an optional Location**, picked from the company's active locations. The form has **+ New location**, which adds one without leaving the form. A retired location the asset already has stays, marked "(retired)", but can't be chosen again.
+    - The asset's page shows the location in its Hosting and supplier card. **Inventory ▸ Technology** has a sortable Location column and a Location filter (including "No location"), with Info still last.
+    - Renaming a location changes it on every asset and in the scope.
+    - **The company's scope** on Admin ▸ Companies now picks its locations from the Locations list. Every location already typed into a scope was moved onto the list, so nothing is lost. A retired one stays in the scope, marked on screen but not shown to auditors. Audits that already ended keep their own copy.
+    - **Polaris** can list, add and update (rename, change, retire, bring back) locations, set or clear an asset's location, and list the assets at a location. Deleting stays on screen.
+
+    Decisions:
+    - **No page per location.** Edit, Retire, Bring back and Delete are on each row, so there's no History card; the activity log has the changes.
+    - **Delete is permanent, and only when nothing uses it.** "In use" includes decommissioned assets and the scope.
+    - **On the company page,** "Add location" picks an existing active location and points to the Locations page for new ones. The scope's own Edit button is gone.
+    - **Typed scope locations with the same name** in one company became one location (the first's kind, address and notes kept).
+    - **The owner's portal** shows the location as plain text, not editable.
+    - ADR 0151 has an Amended block superseding its call 4.
+
+    Not covered: Inventory ▸ Technology has no export today, so there was nothing to add Location to (it's in the API, Polaris and the backup comparison).
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (a new per-company list, a field on technology assets, and moving the company scope's typed locations onto it: a migration and an API change). Steve, 1 Dec, testing production: technology assets have no location. Each company should have its own list of locations (e.g. *Wrexham office*, *Azure Prod account*), kept like Business services, and a technology asset should pick its location from that list.
 
