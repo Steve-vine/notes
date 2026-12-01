@@ -1,7 +1,7 @@
 ---
 id: 01M8RR6TRBPCZPY0H26RTXAW6M
 created: 2026-12-01T12:10:25.931282Z
-updated: 2026-12-01T12:10:29.422782Z
+updated: 2026-12-01T14:33:44.329424Z
 type: task
 title: The technology asset list shows a pill for each source that discovered an asset (Agent, Azure, AWS, GCP, AD, a Collection service) instead of a Resources count
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Independent** (screen only: the list already carries each asset's discovered resources and their source). Steve, 1 Dec, testing production.
 

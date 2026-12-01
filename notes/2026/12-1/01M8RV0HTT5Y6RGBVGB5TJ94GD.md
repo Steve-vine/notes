@@ -1,7 +1,7 @@
 ---
 id: 01M8RV0HTT5Y6RGBVGB5TJ94GD
 created: 2026-12-01T12:59:25.914554Z
-updated: 2026-12-01T12:59:35.21063Z
+updated: 2026-12-01T14:33:44.359228Z
 type: task
 title: Inventory ▸ Discovered ▸ Resources, when nothing is waiting, names every source that finds resources, not just AWS and Azure
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: backlog
+task_status: todo
 ---
 **Independent** (wording only). Steve, 1 Dec, testing production.
 

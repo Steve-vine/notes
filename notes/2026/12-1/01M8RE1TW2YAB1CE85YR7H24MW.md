@@ -1,7 +1,7 @@
 ---
 id: 01M8RE1TW2YAB1CE85YR7H24MW
 created: 2026-12-01T09:12:56.450038Z
-updated: 2026-12-01T09:19:58.427526Z
+updated: 2026-12-01T14:33:44.287664Z
 type: task
 title: Each company has a list of Locations (beside Business services), and a technology asset picks its Location from it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **On the chain** (a new per-company list, a field on technology assets, and moving the company scope's typed locations onto it: a migration and an API change). Steve, 1 Dec, testing production: technology assets have no location. Each company should have its own list of locations (e.g. *Wrexham office*, *Azure Prod account*), kept like Business services, and a technology asset should pick its location from that list.
 

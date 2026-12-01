@@ -1,7 +1,7 @@
 ---
 id: 01M8RVZ5G5DTQB9JW5HGX5HB7H
 created: 2026-12-01T13:16:09.093048Z
-updated: 2026-12-01T13:16:11.269852Z
+updated: 2026-12-01T14:33:44.367859Z
 type: task
 title: 'Software that is no longer installed anywhere drops out of view: the Software list opens on Deployed, and the Security Feed matches only software that is deployed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Independent** (a list default and a rule in the Security Feed's matching, with no change to what's stored). If withdrawing an open match turns out to need a new state, it joins the end of the chain. Amends ADR 0139 §7 (*Everything we run* means what is deployed). Steve, 1 Dec, testing production.
 

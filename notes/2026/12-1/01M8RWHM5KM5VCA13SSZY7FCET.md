@@ -1,7 +1,7 @@
 ---
 id: 01M8RWHM5KM5VCA13SSZY7FCET
 created: 2026-12-01T13:26:13.939444Z
-updated: 2026-12-01T13:26:53.428404Z
+updated: 2026-12-01T14:33:44.385497Z
 type: task
 title: 'Rules for discovered software: standing decisions that add new software to the register (or as a new version of an existing entry), match it to an entry, or discard it, as it''s found'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: backlog
+task_status: todo
 ---
 **On the chain, after COM-2339** (the Software In Inventory view; rules, their order and what each filed: a migration and an API change). **New ADR**: software discovery rules. It amends ADR 0114 (until now a person adds or discards every piece of discovered software) and follows ADR 0099 §5's resource rules. COM-2341 (Polaris proposes rules) follows this. Steve, 1 Dec, testing production.
 

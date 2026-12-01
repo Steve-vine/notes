@@ -1,7 +1,7 @@
 ---
 id: 01M8RWJ3T8XG60W5GSEAA8R76C
 created: 2026-12-01T13:26:29.960547Z
-updated: 2026-12-01T13:26:54.086331Z
+updated: 2026-12-01T14:33:44.394242Z
 type: task
 title: 'Polaris proposes software rules from what''s awaiting a decision: which to add, which to count as part of something else, and which to discard, with its reasons; a person keeps or drops each'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **On the chain, after COM-2340** (software rules). Steve, 1 Dec, testing production. With the agent on about 100 servers, the hard part isn't applying decisions, it's making them: which of hundreds of programs are real products that get vulnerabilities, and which are components, installers and fonts. The 53 on Moneypenny's first two servers needed exactly this sorting (Claude's suggestion: about 31 to add and 22 to discard).
 

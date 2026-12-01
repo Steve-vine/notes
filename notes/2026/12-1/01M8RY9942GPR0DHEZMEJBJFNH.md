@@ -1,7 +1,7 @@
 ---
 id: 01M8RY9942GPR0DHEZMEJBJFNH
 created: 2026-12-01T13:56:37.634646Z
-updated: 2026-12-01T13:56:39.541197Z
+updated: 2026-12-01T14:33:44.40303Z
 type: task
 title: 'Add several at once from Discovered: selected resources each become their own technology asset, and selected software each becomes its own Software entry (or all match one entry), with shared details filled in once'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **On the chain** (adding many in one go, all or none: an API change). Sits beside COM-2339 to COM-2341. A rule handles what keeps arriving, and this handles a one-off batch picked by hand. Steve, 1 Dec, testing production.
 

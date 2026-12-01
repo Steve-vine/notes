@@ -1,7 +1,7 @@
 ---
 id: 01M8RTNY8Y45DD303AFHN7SNAC
 created: 2026-12-01T12:53:38.206577Z
-updated: 2026-12-01T12:53:44.959783Z
+updated: 2026-12-01T14:33:44.350331Z
 type: task
 title: Inventory's Discovered tab counts software awaiting a decision as well as resources, "Discovered (0/54)", and the Resources / Software switch shows each count
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Independent** (screen only: both views already know how many are awaiting a decision). Steve, 1 Dec, testing production.
 
