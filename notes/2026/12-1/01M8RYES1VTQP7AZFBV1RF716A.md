@@ -1,0 +1,34 @@
+---
+id: 01M8RYES1VTQP7AZFBV1RF716A
+created: 2026-12-01T13:59:37.787185Z
+updated: 2026-12-01T13:59:47.994842Z
+type: task
+title: The server agent install script always installs the osquery version Compass currently names, so one saved script installs and upgrades; servers on an older version are shown
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2343
+sprint: s5b5ggc
+assignee: steve
+label:
+- bug
+priority: high
+task_status: backlog
+---
+**On the chain** (the agent address answers which version and checksum to install: an agent API change). Amends ADR 0187 §4. Steve, 1 Dec, testing production.
+
+## What's there now
+- The Windows and Linux install scripts say "Run it again to upgrade", but each one has the osquery version (`$Version = '5.24.1'`) and that version's checksum **written into it** when it's downloaded from Compass.
+- So a script saved in Automox, Group Policy or Intune upgrades nothing when run again. A server already on 5.24.1 matches the script's version and is left alone, even after a Compass release has moved to a newer osquery. Upgrading means downloading a fresh script and replacing it everywhere it's saved, and nothing says so.
+- **It also breaks.** The download address always serves the package Compass names *now*. After Compass moves to a newer osquery, an old saved script run on a **new** server downloads the new package, compares it with the old checksum, and stops: "The downloaded package's checksum is wrong: not installing."
+
+## What people see
+- **One script, saved once, keeps working.** Each time it runs, the script asks the agent address which osquery version Compass names and that package's checksum, then downloads the package from the same address.
+  - If the server already runs that version, it just rewrites the settings and restarts, as now.
+  - If it runs an older version, or none, it installs or upgrades.
+  - So "Run it again to upgrade" becomes true: Automox can run the same saved script on a schedule, and every server follows Compass's version.
+- **The safety checks stay.** The checksum is checked before anything is installed, and on Windows the package's code signature too. The version and checksum come from the same Compass address, over the same verified connection as the package itself and the joining code.
+- **The script's comments say exactly that**: "Installs the osquery version Compass names when it runs (5.24.1 today). Run it again, by hand or on a schedule, to upgrade." No version is written into the script except in that comment.
+- **Scripts already saved** (Moneypenny's two servers' copy) keep working until Compass moves to a newer osquery. The Agent settings page says, once, to download the script again and replace the saved copy, and that this is the last time that's needed.
+- **Servers on an older osquery are shown.** Each agent server's page shows the osquery version it runs. Where that's older than Compass's, it reads "Agent out of date: run the install script again". Inventory ▸ Technology's Info column (COM-2333) shows an **Agent out of date** pill. The Agent settings page counts how many servers are behind.
+- Compass still chooses the osquery version only in a release, never by itself (ADR 0187 §1).
+
+**Done when:** on staging, as E2E Admin A in E2E Test Company: the downloaded Windows and Linux scripts contain no fixed version or checksum apart from the comment; running a script installs the version Compass names; running it again on a server already on that version only refreshes its settings; a server reporting an older osquery shows "Agent out of date" on its page and as a pill in the Info column, and is counted on the Agent settings page; and a script whose download is tampered with still stops at the checksum. If the Windows test server on staging is parked (Server Agent - Phase 2), check the Linux script and say what Steve should run on a Windows server.
