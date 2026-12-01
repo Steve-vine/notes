@@ -1,7 +1,7 @@
 ---
 id: 01M8Q63MYJTV81HAVRXY4MQMKA
 created: 2026-11-30T21:34:52.882503Z
-updated: 2026-12-01T00:27:00.230501Z
+updated: 2026-12-01T07:54:45.527769Z
 type: task
 title: With the New request picker open, Polaris's status bar names the screen once, not "Requests · Requests · Requests"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,7 +29,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Noticed in the pre-UAT pass of COM-2315, 30 Nov.
 
