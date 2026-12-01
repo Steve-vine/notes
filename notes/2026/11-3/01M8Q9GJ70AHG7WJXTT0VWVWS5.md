@@ -1,7 +1,7 @@
 ---
 id: 01M8Q9GJ70AHG7WJXTT0VWVWS5
 created: 2026-11-30T22:34:21.792641Z
-updated: 2026-11-30T23:28:53.55962Z
+updated: 2026-12-01T00:26:58.286382Z
 type: task
 title: Discovered software that is already in the company's Software is matched to it, never left awaiting a decision (Windows Server 2019 Datacentre vs SFT-1)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,11 +25,21 @@ comments:
     Production: mpwxautomate's entry should match SFT-1 at the server agent's first report after the release (within about 6 hours), or straight away with Read now on that server.
 
     Worth knowing: duplicates are now refused more widely. "Windows Server 2019" (all in the title) and "Windows Server" with version 2019 now count as the same, so the second is refused. Existing entries that are now duplicates of each other are left alone; if two existing entries share an identity, discovered software matching them keeps waiting for a person to choose.
+- id: 01M8QFY7H0YRHFYEDS4X823NH8
+  author: Steve Vine
+  at: 2026-12-01T00:26:41.056097Z
+  text: |-
+    Pre-UAT: Passed (staging f301f597e, E2E Admin A, E2E Test Company).
+    - Fallback: "Rocky Linux 9" (srv-rig-rocky) was awaiting a decision. Added SFT-34 by hand as "Linux Rocky" / version 9, then chose Add on the waiting item: a blue box (not a red error) said "This is SFT-34 · Linux Rocky 9 — It's already in the register…" with Match to SFT-34. Matched: the awaiting count went 62 → 61 and SFT-34 lists srv-rig-rocky as Discovered.
+    - Automatic: added SFT-35 "UBUNTU 24.04" by hand, pressed Read now (00:15); when the servers reported (00:19) Ubuntu 24.04 left Awaiting a decision (60) on its own, and srv-rig-ubuntu's Installed software shows "SFT-35 UBUNTU 24.04 · Found by discovery".
+    - A reworded duplicate typed by hand ("ROCKY linux", edition 9) is refused: "Linux Rocky 9 already exists in this company (SFT-34)".
+    Left on staging: SFT-34 and SFT-35 in E2E Test Company (now matched to the test servers' operating systems, so they stay while discovery sees them).
+    Screenshots: ~/compass-uat/sprint-135/COM-2328/
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** unless the fix needs an API change (then on the chain). Steve, 30 Nov, found in production.
 

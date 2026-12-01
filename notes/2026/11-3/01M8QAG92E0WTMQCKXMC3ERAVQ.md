@@ -1,7 +1,7 @@
 ---
 id: 01M8QAG92E0WTMQCKXMC3ERAVQ
 created: 2026-11-30T22:51:41.006124Z
-updated: 2026-11-30T23:16:34.027105Z
+updated: 2026-12-01T00:26:45.005799Z
 type: task
 title: On the flowchart canvas a shape's words wrap only when they really run out of room, left- or right-aligned as well as centred
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,17 @@ comments:
     The cause: line breaks counted every letter at an average width about 8% wider than the font really draws, so lines broke early; centred words hid it by splitting the slack, aligned words showed it all on one side. Now each letter's real width (from the Inter font itself) is used everywhere.
 
     Note: a published document keeps the picture it was published with, so it shows the new line breaks the next time it's published.
+- id: 01M8QFYBCDJ77S6G577WJVG1N2
+  author: Steve Vine
+  at: 2026-12-01T00:26:45.005612Z
+  text: |-
+    Pre-UAT: Passed, except Decision shapes, logged as COM-2331 (staging f301f597e, E2E Admin A; a draft flowchart, never published, deleted afterwards).
+    - Step, centred: one line down to 460 px; the first break at 440 px, exactly when the sentence no longer fits inside the margin. At every width no line broke while its next word would still have fitted, and none ran past the margin.
+    - Step, left- and right-aligned: the same breaks; the gap on the open side was always narrower than the next word.
+    - Document shape: words stay inside the outline down to its smallest size.
+    - Draft print preview (PDF): every shape breaks its lines exactly as on the canvas.
+    - Decision: FAILED. With a three-line label the ends of the top and bottom lines touch or cross the diamond's slanted edges by up to ~2 px (two-line labels are clear). The wrapping is right; the diamond narrows towards its points. Fix in COM-2331.
+    Screenshots: ~/compass-uat/sprint-135/COM-2329/
 assignee: steve
 label:
 - bug

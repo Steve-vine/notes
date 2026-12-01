@@ -1,7 +1,7 @@
 ---
 id: 01M8QAW3VCEZW3X814GHG7FV9N
 created: 2026-11-30T22:58:08.876871Z
-updated: 2026-11-30T23:19:38.99626Z
+updated: 2026-12-01T00:26:59.291072Z
 type: task
 title: 'Security Feed ▸ Products: each row''s Confirm, Change/Choose and Not tracked/Undo sit in their own place, under a heading, lined up down the table'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,11 +21,20 @@ comments:
     - The status pill stays in Status; the buttons do what they did before.
 
     For you to decide: the screen conventions say row actions sit in a trailing, unlabelled column, and about 93 lists follow that. I kept that rule for everything else and added that where rows offer different buttons, the column is headed and each kind has a fixed place (Products being the example). If you'd rather every list headed its actions column, that's a sweep as a task of its own.
+- id: 01M8QFYE0TCFBET48G49EDYCDE
+  author: Steve Vine
+  at: 2026-12-01T00:26:47.706695Z
+  text: |-
+    Pre-UAT: Passed (staging f301f597e, E2E Admin A).
+    - The last column is headed ACTIONS. Measured on all 18 rows: Confirm always starts at the same place, Change/Choose at the next, Not tracked/Undo at the third, across Suggested, Confirmed, Not tracked and No match rows; a row without Confirm leaves its place empty.
+    - At a 900 px window the table scrolls sideways inside its frame (the page doesn't), and every button stays on one line.
+    No data changed.
+    Screenshots: ~/compass-uat/sprint-135/COM-2330/
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only). Steve, 30 Nov, while testing.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8Q63S4GFGP87MEZ5JKCZBZX
 created: 2026-11-30T21:34:57.168205Z
-updated: 2026-11-30T23:19:43.640215Z
+updated: 2026-12-01T00:27:01.27725Z
 type: task
 title: Esc closes Polaris's conversation list, even while its list button has the focus
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,11 +17,19 @@ comments:
     What people now see: Esc closes the conversation list whether the cursor is in the list or on its button, and the cursor goes back to the list button. That same press doesn't close the Polaris window; the next Esc closes it, as today. Picking a conversation still puts the cursor in the Ask box (COM-2320 unchanged).
 
     Small thing: a second Esc pressed within about 150 ms, while the list is still fading out, does nothing.
+- id: 01M8QFYJJ3BA9MFD0JQZ68FDGS
+  author: Steve Vine
+  at: 2026-12-01T00:26:52.35497Z
+  text: |-
+    Pre-UAT: Passed (staging f301f597e, E2E Admin A).
+    - Opened Polaris, opened its conversation list (7 conversations), pressed Esc straight away: the list closed, the list button kept the focus, the Polaris window stayed open.
+    - A second Esc closed the Polaris window.
+    Screenshots: ~/compass-uat/sprint-135/COM-2327/
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **Independent** (screen only). Noticed in the pre-UAT pass of COM-2318, 30 Nov.
 
