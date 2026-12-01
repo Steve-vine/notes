@@ -1,17 +1,39 @@
 ---
 id: 01M8RVZ5G5DTQB9JW5HGX5HB7H
 created: 2026-12-01T13:16:09.093048Z
-updated: 2026-12-01T16:14:17.635263Z
+updated: 2026-12-01T17:31:09.272198Z
 type: task
 title: 'Software that is no longer installed anywhere drops out of view: the Software list opens on Deployed, and the Security Feed matches only software that is deployed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2338
 sprint: s5b5ggc
+comments:
+- id: 01M8SAJ1YRNJP9HVDFAD8EXS39
+  author: Steve Vine
+  at: 2026-12-01T17:31:08.120709Z
+  text: |-
+    Built and merged: PR #2351 (72c62c26d on main). No migration or API change: Compass already lets go of an open match nobody has decided on once it stops matching, so withdrawal uses that.
+
+    What people now see:
+    - **Inventory ▸ Software opens on Deployed.** The Deployment filter offers All, Deployed and Not deployed. A line under the list reads "n not deployed hidden · Show", and Show switches to All. The choice stays in the address.
+    - **Software that isn't deployed is kept**, with its page, history and licences. Its *Deployed on* card says "Not installed on any technology asset, so it isn't checked for vulnerabilities" ("…on any live technology asset…" if it's only on decommissioned ones). Installing it again makes it Deployed with nothing to restore.
+    - **The Security Feed's *Everything we run* matches only software installed on at least one live asset.** Decommissioned assets don't count, and a match names live systems only. The same goes for the systems a *Product + versions* rule names.
+    - **An open *possibly affects us* match** on software that's no longer deployed is withdrawn and leaves the to-dos. The item's page explains under *Why it doesn't match what we run*: "No longer installed: PHP · 8.2.20 (SFT-n) isn't installed on any live technology asset". It comes back if the software is reinstalled. Confirmed and not-relevant matches stay.
+    - **Vulnerabilities already raised** are left alone. Compass adds a note "No longer installed on this system." (and "Installed on this system again." if it returns).
+    - **Any change to where software is installed** (an installation added or removed, a resource attached, detached or gone, an asset decommissioned, reopened or deleted) triggers the company's re-match within about five minutes.
+    - **Review reminders pause** while software isn't deployed: no next review date and no action, and the page says "Paused while not deployed". They resume once it's installed.
+    - **Polaris** lists Deployed by default and says how many it left out. Its Security Feed answers include "No longer installed".
+    - The Inventory tile "software out of support" now counts deployed software only, matching the list it opens.
+
+    Trade-offs (no migration):
+    - A withdrawn match's own history isn't kept; it's matched afresh if it returns.
+    - The "no longer installed" mark on a raised vulnerability is a Compass note, not a label.
+    - ADR 0139 §7 has an Amended block.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (a list default and a rule in the Security Feed's matching, with no change to what's stored). If withdrawing an open match turns out to need a new state, it joins the end of the chain. Amends ADR 0139 §7 (*Everything we run* means what is deployed). Steve, 1 Dec, testing production.
 
