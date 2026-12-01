@@ -1,7 +1,7 @@
 ---
 id: 01M8K98BCVQBF465J83T68FFBP
 created: 2026-11-29T09:12:54.939917Z
-updated: 2026-12-01T19:51:11.495689Z
+updated: 2026-12-01T20:10:01.906453Z
 type: task
 title: 'PowerShell and Python scripts in production: production''s cluster enforces network rules, the script-runner image is public, and the runner is switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -77,6 +77,10 @@ comments:
   author: Steve Vine
   at: 2026-12-01T19:49:31.197927Z
   text: 'System status in production shows "Script runner (PowerShell and Python)" as working (Steve, 1 Dec). Every part of Done-when is met: the internet-reaching Try it was refused, the normal one handed back its values, and System status shows the runner working.'
+- id: 01M8SKN09JZZ9Y37SGM4KQJEHX
+  author: Steve Vine
+  at: 2026-12-01T20:10:01.906145Z
+  text: 'US follow-on (change amended for US, 1 Dec): US staging done. devops.infrastructure.aws 5f9b89a (Steve) set `enableNetworkPolicy: true` on cluster-envstagingus. The add-on was ACTIVE with enforcement at 20:01:45 (us-east-1). aws-node 5/5 restarted 20:01:14–20:01:31, all ready, 0 restarts; every pod running; no restarts or warnings. The cluster has no network policies of its own, so nothing else started being enforced. Deny-all test (namespace deleted after): reachable before, then blocked (pod, internet, DNS), with the target''s probes passing (ready, 0 restarts, no warnings), then reachable again. US production (cluster-envproductionuspri, us-east-1, 10 nodes, no network policies) follows in a day, same two lines, Steve pushes from his laptop.'
 assignee: steve
 label:
 - feature
