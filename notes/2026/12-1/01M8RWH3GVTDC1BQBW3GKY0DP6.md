@@ -1,7 +1,7 @@
 ---
 id: 01M8RWH3GVTDC1BQBW3GKY0DP6
 created: 2026-12-01T13:25:56.891667Z
-updated: 2026-12-01T14:33:44.376641Z
+updated: 2026-12-01T16:37:50.477763Z
 type: task
 title: 'Inventory ▸ Discovered ▸ Software gets an In Inventory view, like Resources: what was found and which Software entry it counts as, filed by a person or a rule'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **On the chain** (a new list of what discovered software was added or matched to, and by whom: an API change). Comes before COM-2340 (software rules), which files into it. Steve, 1 Dec, testing production.
 
