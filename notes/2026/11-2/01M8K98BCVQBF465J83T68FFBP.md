@@ -1,7 +1,7 @@
 ---
 id: 01M8K98BCVQBF465J83T68FFBP
 created: 2026-11-29T09:12:54.939917Z
-updated: 2026-12-01T20:10:01.906453Z
+updated: 2026-12-01T20:27:16.661421Z
 type: task
 title: 'PowerShell and Python scripts in production: production''s cluster enforces network rules, the script-runner image is public, and the runner is switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -81,6 +81,16 @@ comments:
   author: Steve Vine
   at: 2026-12-01T20:10:01.906145Z
   text: 'US follow-on (change amended for US, 1 Dec): US staging done. devops.infrastructure.aws 5f9b89a (Steve) set `enableNetworkPolicy: true` on cluster-envstagingus. The add-on was ACTIVE with enforcement at 20:01:45 (us-east-1). aws-node 5/5 restarted 20:01:14–20:01:31, all ready, 0 restarts; every pod running; no restarts or warnings. The cluster has no network policies of its own, so nothing else started being enforced. Deny-all test (namespace deleted after): reachable before, then blocked (pod, internet, DNS), with the target''s probes passing (ready, 0 restarts, no warnings), then reachable again. US production (cluster-envproductionuspri, us-east-1, 10 nodes, no network policies) follows in a day, same two lines, Steve pushes from his laptop.'
+- id: 01M8SMMJSNZY28VKV8SEXTQ3Z7
+  author: Steve Vine
+  at: 2026-12-01T20:27:16.661101Z
+  text: |-
+    US production done (change amended for US, 1 Dec). All four EKS clusters now enforce NetworkPolicies.
+    - US staging re-checked at 20:11 (10 min after its switch, Steve chose to go on): add-on ACTIVE with enforcement, aws-node 5/5, 0 restarts, every pod running, no warnings.
+    - US production pre-check: healthy outside openanswer. openanswer itself has been broken for 10 days, unrelated to this change: openanswer-app-68dff74c45 can't pull its image (ImagePullBackOff, one pod at 2,838 restarts, 502 start-up probes); its HPA openanswer-api-hpa points at a rollout openanswer-api-app that doesn't exist; and node ip-172-22-109-52 can't be drained because openanswer's PDB blocks evicting its broken pod. Together about 560k warnings. Steve went ahead.
+    - devops.infrastructure.aws a60917e (Steve): `enableNetworkPolicy: true` on cluster-envproductionuspri. The add-on was ACTIVE with enforcement at 20:17:49 (us-east-1). aws-node 10/10 restarted about 20:17:04–20:17:39, all ready, 0 restarts. Since then, outside openanswer, only the existing drain failure and one readiness warning from a replaced aws-node pod.
+    - Deny-all test (namespace deleted after): reachable before, then blocked (pod, internet, DNS), with the target's probes passing (ready, 0 restarts, no warnings), then reachable again.
+    openanswer's owners should be told about its 10-day outage and the blocked node drain.
 assignee: steve
 label:
 - feature
