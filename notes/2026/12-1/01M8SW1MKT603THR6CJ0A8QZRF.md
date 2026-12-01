@@ -1,7 +1,7 @@
 ---
 id: 01M8SW1MKT603THR6CJ0A8QZRF
 created: 2026-12-01T22:36:44.538273Z
-updated: 2026-12-01T22:59:37.980949Z
+updated: 2026-12-01T23:01:29.273802Z
 type: task
 title: Previewing a large Collection feed can run Compass out of memory and restart it; a preview must never take the API down
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 **Independent** (no migration, no API change, unless moving the preview to the worker changes its response). Found 1 Dec ~22:35 in production while setting up the Aikido feeds.
 

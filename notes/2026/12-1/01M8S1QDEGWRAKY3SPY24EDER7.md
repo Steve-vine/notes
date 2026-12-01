@@ -1,7 +1,7 @@
 ---
 id: 01M8S1QDEGWRAKY3SPY24EDER7
 created: 2026-12-01T14:56:46.544119Z
-updated: 2026-12-01T22:59:37.869655Z
+updated: 2026-12-01T23:01:29.974564Z
 type: task
 title: A group picked in Access keeps its name (Change access Joining and Leaving, a recertification schedule's Group), instead of turning into a long ID or a blank box
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (screen only: no migration, no API change). Steve, 1 Dec, testing production. Widened the same day after a sweep of every pick box that fills from a search (see the end of this task).
 
