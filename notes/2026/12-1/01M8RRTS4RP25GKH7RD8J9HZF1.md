@@ -1,12 +1,35 @@
 ---
 id: 01M8RRTS4RP25GKH7RD8J9HZF1
 created: 2026-12-01T12:21:19.640231Z
-updated: 2026-12-01T15:58:27.026069Z
+updated: 2026-12-01T18:39:15.906033Z
 type: task
 title: 'A technology asset has one RTO (and RPO): an empty one is filled from the approved BIA, a different one asks to Update or Discard, and the list''s "Needed back within" column becomes RTO with a flag where they differ'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2335
 sprint: s5b5ggc
+comments:
+- id: 01M8SEESY2VJV22W999ER9CBR4
+  author: Steve Vine
+  at: 2026-12-01T18:39:15.905852Z
+  text: |-
+    Built and merged: PR #2349 (8ff4c790f on main). Migration 0985_asset_rto_from_bia (after 0984), a backfill only. A discarded BIA figure uses COM-2333's discard memory.
+
+    What people now see:
+    - **One RTO and one RPO per technology asset.** "IT's RTO", "what IT can do" and "Can't meet the business need" are gone from the screens, help text and Polaris.
+    - **An empty RTO or RPO fills itself** when a BIA is approved, for every system it reaches, and the activity log says so ("RTO filled from RAS-12 · BIA 2026: 1 hour, for LiveChat"). On release, every open asset the current approved BIA reaches with an empty RTO or RPO is filled once.
+    - **A different figure asks**, stricter or looser: the asset's RTO/RPO card shows "BIA needs 1 hour (LiveChat) [Update] [Discard]". Discard isn't asked again for the same figure; a later BIA with a different figure asks again. RPO works the same way. Only Inventory managers see the buttons; both choices are logged. A waiting figure also puts the **Updates** pill in the Info column.
+    - **Inventory ▸ Technology:** "Needed back within" is now **RTO**, showing the asset's own RTO and sorted by it. A flag marks an RTO that differs from the BIA's; hovering says "BIA needs 1 hour (LiveChat)". "Flagged" for no runbook is no longer part of this column. The Continuity filter reads "RTO differs from the BIA".
+    - **Posture ▸ Continuity** reads "RTO longer than the business needs (4 hours against 1 hour)" (and for RPO), even after a Discard. The same wording appears on the asset's Continuity card, a business service's Recovery targets, the CSV/PDF and Polaris. Under each needed figure the system's own figure reads "Its RTO: 8 hours".
+    - Polaris can Update or Discard the BIA's figures under the same permission.
+    - An asset no approved BIA reaches keeps its RTO, with no flag or prompt.
+
+    Decisions worth Steve's eye:
+    - **New service links wait for the next BIA.** For a services BIA, what a service relies on is fixed at approval (ADR 0178 §7), so a new service link counts only at the next approved BIA. Live changes (a dependency added, or data held) fill straight away only for an older BIA's functions.
+    - **A cleared RTO/RPO isn't refilled automatically.** The BIA's figure waits on it with Update/Discard instead.
+    - **The list's flag covers RTO only** (including an empty RTO the BIA needs). An RPO difference shows via the Updates pill and on the asset's page.
+    - ADR 0131 has an Amended block after §3.
+
+    For pre-UAT: it needs an approved BIA in E2E Test Company whose service relies on an asset. Integration tests cover fill, Update, Discard, RPO, the viewer's 403, the Continuity wording and the backfill.
 assignee: steve
 label:
 - improvement
