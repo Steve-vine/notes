@@ -1,0 +1,33 @@
+---
+id: 01M8S0C4EWX24X8CNCZZV9FKFQ
+created: 2026-12-01T14:33:08.316536Z
+updated: 2026-12-01T14:33:10.396478Z
+type: task
+title: Compass notices when osquery publishes a newer version than the one it names, and raises an action to adopt it, with the release notes and whether it fixes anything security-related
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2344
+sprint: s5b5ggc
+assignee: steve
+label:
+- feature
+priority: low
+task_status: backlog
+---
+**On the chain** (a daily check that remembers the newest release it has seen, and a new kind of action: a migration). Follows COM-2343, which makes moving to a new osquery a Compass release followed by Automox, with no script editing. Steve, 1 Dec, testing production.
+
+## Why
+Compass chooses the osquery version only in a release (ADR 0187 §1), and nothing tells anyone a newer osquery exists. Today it's noticed only if someone happens to look. The step that starts an upgrade should come to the person, like every other piece of work in Compass.
+
+## What people see
+- **Once a day**, Compass checks osquery's published releases. Pre-releases and drafts are ignored.
+- When a release is **newer than the version Compass names**, an **action** appears for whoever manages the server agent: "osquery 5.25.0 is available (Compass installs 5.24.1)". It links to the release notes and gives the release date.
+  - If the release notes mention security fixes or CVEs, the action says so ("includes security fixes") and is raised as high priority. Otherwise it's normal priority.
+  - **One action per newer version**, never repeated. If a later release arrives while one is open, the open action moves to the newest version rather than adding another.
+  - The action can be **dismissed with a reason** ("skipping 5.25.0, waiting for 5.25.1"). A later release raises a new one.
+  - When a Compass release adopts that version or a later one, the action closes itself.
+- The **Agent settings page** shows the version Compass installs and the newest osquery available, with the date Compass last checked.
+- If the check can't reach osquery's releases, it tries again the next day. After three failed days, the Agent settings page says "Couldn't check for new osquery versions since …". No action is raised for a failed check.
+- Steve then asks for the version to be adopted (a Compass task, as COM-2343 describes). Compass never upgrades itself.
+- Separately, **osquery itself** can be on the Software register (it shows as discovered software on every agent server), and the Security Feed then reports any vulnerability in osquery like any other software. This task doesn't change that.
+
+**Done when:** on staging, as E2E Admin A in E2E Test Company, with the check pointed at a test list of releases: a newer release raises one action with the version, date and link; a release mentioning a CVE is marked as including security fixes; a pre-release raises nothing; a second newer release updates the open action rather than adding one; dismissing with a reason clears it until a later release; the Agent settings page shows the version Compass installs, the newest available and the last check; and a failed check raises no action.
