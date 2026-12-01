@@ -1,7 +1,7 @@
 ---
 id: 01M8S0C4EWX24X8CNCZZV9FKFQ
 created: 2026-12-01T14:33:08.316536Z
-updated: 2026-12-01T17:21:45.833115Z
+updated: 2026-12-01T21:13:13.843262Z
 type: task
 title: Compass notices when osquery publishes a newer version than the one it names, and raises an action to adopt it, with the release notes and whether it fixes anything security-related
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,34 @@ number: 2344
 sprint: s5b5ggc
 blocked_by:
 - 01M8RYES1VTQP7AZFBV1RF716A
+comments:
+- id: 01M8SQ8PG9ZFN9PGNTAAAYVKX7
+  author: Steve Vine
+  at: 2026-12-01T21:13:12.969098Z
+  text: |-
+    Built and merged: PR #2354 (7ce501551 on main). Migration 0988_osquery_release_check (after 0987): the daily check's state and the adopt-osquery actions.
+
+    What people now see:
+    - **Once a day** Compass looks at osquery's published releases, ignoring pre-releases and drafts. It only looks where a company has switched the server agent on.
+    - When a release is newer than the version Compass installs, an **action** appears for whoever manages integrations: "osquery 5.25.0 is available (Compass installs 5.24.1) · released 28 Nov 2026". It opens Admin ▸ Integrations ▸ Server agent ▸ Configure, which links to the release notes.
+    - If the release notes mention security fixes, a CVE or a vulnerability, the action adds "includes security fixes" and is **high priority**: emailed straight away and due in a week. Otherwise it goes in the daily digest and is due in a month. Both periods can be changed on Admin ▸ Actions.
+    - There's only ever **one action**: a later release moves the open action to the newest version. A security flag carries forward, because the later version brings the earlier fixes.
+    - **Dismiss…** with a reason clears it; only a later release raises a new one. The action closes itself when a Compass release installs that version or later.
+    - Configure has a new **osquery versions** panel: the version Compass installs, the newest available (date, notes, a security badge), when Compass last checked, the open action with Dismiss, and the last dismissal with its reason.
+    - A check that can't reach the releases raises nothing and retries next day. After three failed days the panel says "Couldn't check for new osquery versions since …".
+    - Compass never upgrades anything itself.
+
+    Decisions:
+    - Actions have no priority field, so there are two action types under the Type "osquery" ("Adopt (security fixes)" 7 days, emailed at once; "Adopt the new version" 30 days, digest).
+    - The action is owned by the integrations team, with no single owner.
+    - ADR 0187 has an Amended block after §1.
+
+    For pre-UAT: point the check at a test list by copying a JSON file in GitHub's release format into the worker pod (kubectl cp), then run `python -m compass_api.cli check-osquery-releases --from <file.json>`. Reading GitHub live was only tested with a mocked response.
 assignee: steve
 label:
 - feature
 priority: low
-task_status: active
+task_status: review
 ---
 **On the chain** (a daily check that remembers the newest release it has seen, and a new kind of action: a migration). Follows COM-2343, which makes moving to a new osquery a Compass release followed by Automox, with no script editing. Steve, 1 Dec, testing production.
 
