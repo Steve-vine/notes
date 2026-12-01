@@ -1,17 +1,45 @@
 ---
 id: 01M8RY9942GPR0DHEZMEJBJFNH
 created: 2026-12-01T13:56:37.634646Z
-updated: 2026-12-01T20:47:47.804739Z
+updated: 2026-12-01T23:26:36.627131Z
 type: task
 title: 'Add several at once from Discovered: selected resources each become their own technology asset, and selected software each becomes its own Software entry (or all match one entry), with shared details filled in once'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2342
 sprint: s5b5ggc
+comments:
+- id: 01M8SYWXQGVN128PHKD6YM2ADF
+  author: Steve Vine
+  at: 2026-12-01T23:26:35.760704Z
+  text: |-
+    Built and merged in two PRs, no migration:
+    - **#2358** (c65e7c9f8): add several at once
+    - **#2359** (4dfb594e7): Match all to an entry, which needed COM-2340's "counted as part of" record
+
+    What people now see:
+    - **Discovered ▸ Resources:** with two or more resources selected, **Add each as its own asset** sits beside **Add to Inventory as one asset**.
+      - Shared details are filled in once: owner (starts as you), co-owners, criticality, review interval, Hosting and Location. Hosting starts as found when all the selected resources agree; left blank, each keeps its own.
+      - One row per asset: its name from the resource (editable), its kind (as Compass proposes, changeable) and a tick to leave it out.
+      - Each asset is made with its resource beneath it, filed by you.
+    - **Discovered ▸ Software:** the selection bar has **Add each to Software**, **Match all to an entry**, **Discard** and the rule button.
+      - **Add each to Software** fills in type, owner, co-owners and review interval once (a blank type keeps each as found). One row per piece shows its title and version (editable), a tick to leave it out, and Compass's **suggested product link** to confirm by ticking. Software the register already has says so and starts unticked. Only Security Feed managers can tick a link.
+      - **Match all to an entry** asks for the Software entry they all count as, e.g. the Visual C++ runtimes as the Redistributable. If the entry has no discovered software of its own, the first selected is matched to it and the rest count as part of it; otherwise all count as part of it. The window says which before saving. Each then shows under In Inventory with that entry, filed by you, and Undo sends each back.
+    - **All or none:** if any row fails, nothing is saved, and the window says "Nothing was saved" and marks each failing row with the reason.
+    - **Activity log:** each new entry or asset is logged as usual, plus one batch line on the company ("added 12 pieces of software to the Software register from Discovered ▸ Software").
+    - Only Inventory managers see these buttons.
+    - **Polaris** has tools to add several pieces of discovered software as entries, several resources each as their own asset, and to match several to one entry. Each lists what it would do first and saves only on confirm.
+
+    Decisions:
+    - **Type and Hosting can be left blank**, meaning "each as found", so a shared choice can't turn a database engine into an operating system.
+    - **Resource rows have a kind picker**, so an unclear resource isn't forced into the wrong kind.
+    - **Confirming a product link needs the Security Feed right**, as on Security Feed ▸ Products.
+    - **Add each as its own asset only appears with two or more selected**, because with one it's the same as Add to Inventory.
+    - The batch line is filed under the company, since a batch has no single record.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (adding many in one go, all or none: an API change). Sits beside COM-2339 to COM-2341. A rule handles what keeps arriving, and this handles a one-off batch picked by hand. Steve, 1 Dec, testing production.
 
