@@ -1,17 +1,38 @@
 ---
 id: 01M8SJRN7M50WSJ7PDCCXBTR63
 created: 2026-12-01T19:54:33.076433Z
-updated: 2026-12-01T23:01:31.692473Z
+updated: 2026-12-01T23:29:57.091601Z
 type: task
 title: Staging's server agent checks each server's real address, as production does
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2353
 sprint: s5b5ggc
+comments:
+- id: 01M8SZ319JCJ9H1R9Q1AGQK2DX
+  author: Steve Vine
+  at: 2026-12-01T23:29:56.013993Z
+  text: |-
+    Merged: PR #2360 (ec96c078b on main). Documentation and diagnosis. The route change itself needs Steve, because staging's tunnel routes live in the Cloudflare dashboard, which the build had no access to. Nothing on staging was changed.
+
+    What's now written down:
+    - `scripts/infra/README.md` has a new section, *Staging's Cloudflare Tunnel*. The tunnel runs on the g5 host as a system service, with its routes set in the Cloudflare dashboard. Today `agent.citops.net` and `compass-mcp.citops.net` both go to `localhost:80`, which is Traefik, so every server is recorded as `10.42.0.1` (confirmed in staging's database, mpwxautomate included).
+    - It says `agent.citops.net` should go straight to Compass's front end (`http://10.43.56.56:80`, its cluster IP, because the host can't look up in-cluster names), as production's does.
+    - The `10.42.0.0/24` allowed address is documented as being for the two in-cluster test servers only. It can't let a tunnelled server in once the route goes direct, so it was left in place.
+    - The production guide now explains why the agent route must skip Traefik. It no longer claims Compass's own address check was proven on staging (it was first proven in production on 30 Nov). It also adds a check to run after any route change: a joining server shows a public address, never 10.x.
+
+    Proven from g5, sending requests to the front end exactly as the tunnel would: a listed address (194.73.43.203) is let in, an unlisted one (8.8.8.8) is refused, and a listed address written in front of an unlisted real one is still refused.
+
+    **Steve to do (staging, Cloudflare ▸ Zero Trust ▸ Networks ▸ Tunnels ▸ the g5 tunnel ▸ Public hostnames; undo = set back to `localhost:80`):**
+    1. `agent.citops.net` → Service HTTP, URL `10.43.56.56:80`, Host Header empty.
+    2. `compass-mcp.citops.net` → the same (this is for COM-2355).
+    3. End-to-end check: a server whose address is on staging's Cloudflare list reports in and shows its real address, not 10.x. Remove its range from Allowed addresses briefly and it's refused; then put it back.
+
+    Staging has no Windows test server now that mpwxautomate reports to production.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (staging configuration and the production guide; no migration, no API change). Found 30 Nov while publishing production's agent door (COM-2256 session).
 
