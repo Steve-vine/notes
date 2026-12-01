@@ -1,17 +1,39 @@
 ---
 id: 01M8RWH3GVTDC1BQBW3GKY0DP6
 created: 2026-12-01T13:25:56.891667Z
-updated: 2026-12-01T16:37:50.477763Z
+updated: 2026-12-01T20:48:29.698765Z
 type: task
 title: 'Inventory ▸ Discovered ▸ Software gets an In Inventory view, like Resources: what was found and which Software entry it counts as, filed by a person or a rule'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2339
 sprint: s5b5ggc
+comments:
+- id: 01M8SNVD0TFQXS2BDRYMGAJ4S0
+  author: Steve Vine
+  at: 2026-12-01T20:48:28.698402Z
+  text: |-
+    Built and merged: PR #2353 (d285989cb on main; I merged it by hand when GitHub's auto-merge stalled on a green PR). Migration 0987_software_filed_by (after 0986).
+
+    What people now see:
+    - **Discovered ▸ Software** has **Awaiting a decision**, **In Inventory** and **Discarded**, like Resources. **Rules** arrives with COM-2340.
+    - **In Inventory** lists each piece of discovered software added to the register or matched to an entry, one row per product and major version ("Microsoft Edge 158"). Each row shows the SFT entry it counts as (linked), where it was found, how many technology assets it's on now, who filed it and when.
+    - **Who filed it** reads "You", a person's name, "Compass" (Compass recognised it as software already in the register), or "Rule: …" once rules exist.
+    - **Discarded** now shows who discarded each piece and when, beside the reason.
+    - A **Filed by** filter (A person / A rule / Compass) is in both lists.
+    - **Undo**, from a row or a selection, sends software back to Awaiting a decision after a confirmation. The Software entry is never deleted, and Compass won't match that software back to it by itself afterwards.
+    - Viewers see both lists but no checkboxes or Undo. The tab's count still counts only what's waiting.
+    - Polaris can list what's In Inventory or Discarded, with the entry, filer and date.
+    - The Browser smoke now walks Software ▸ In Inventory and Discarded.
+
+    Worth Steve's eye:
+    - **Older filings mostly read "Not recorded".** Only past Matches made by editing an entry can be proved from the activity log; past Adds and Compass's own matches weren't logged. On production most existing rows will say "Not recorded".
+    - **Undo stops the entry's support dates following the published ones.** It keeps their current values.
+    - ADR 0114 has an Amended block.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (a new list of what discovered software was added or matched to, and by whom: an API change). Comes before COM-2340 (software rules), which files into it. Steve, 1 Dec, testing production.
 
