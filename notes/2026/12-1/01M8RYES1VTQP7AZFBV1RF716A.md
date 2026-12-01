@@ -1,7 +1,7 @@
 ---
 id: 01M8RYES1VTQP7AZFBV1RF716A
 created: 2026-12-01T13:59:37.787185Z
-updated: 2026-12-01T16:24:15.295284Z
+updated: 2026-12-01T17:21:44.78745Z
 type: task
 title: The server agent install script always installs the osquery version Compass currently names, so one saved script installs and upgrades; servers on an older version are shown
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,11 +32,33 @@ comments:
     Added to scope (Steve asked what moving to a newer osquery looks like, 1 Dec). The process is: a task adopts the new version (version + packages + checksums), staging upgrades through its saved script, then a release to production when Steve says, and Automox upgrades every server unedited. Two gaps in that path:
     - **Fetch packages on deploy.** Today Compass fetches a package only when the first server asks for it, answering 503 "try again in a minute" until then, so Automox runs just after a release would fail once. Compass should fetch the named version's packages as part of the deploy (or at startup), so the first request after a release is served.
     - **Going back down.** If a version is rolled back (a revert and release), the script must install the older version over the newer one: on Windows uninstall then install (msiexec refuses a downgrade), on Linux allow the downgrade (dpkg with the older package, rpm --oldpackage). The server keeps its key either way. Done when also covers: a server on a newer osquery than Compass names is moved back to Compass's version by the same unedited script.
+- id: 01M8SA0TSR0VQ8HM7FBKV7N352
+  author: Steve Vine
+  at: 2026-12-01T17:21:43.735859Z
+  text: |-
+    Built and merged: PR #2350 (886b85713 on main). No migration: the osquery version each server runs was already stored, and every server is now asked for it at each read.
+
+    What people now see:
+    - **One script, saved once, keeps working.** The downloaded Windows and Linux scripts hold no osquery version or checksum except in the opening comment: "Installs the osquery version Compass names when it runs (5.24.1 today). Run it again, by hand or on a schedule, to upgrade." Each run asks the agent address which version Compass names and its checksum, then downloads the package from the same address.
+    - **The safety checks stay.** The checksum is checked before anything is installed, and on Windows the code signature too. A tampered download still stops.
+    - **Going back down.** If a server runs a newer osquery than Compass names (after a rollback), the same script moves it back. On Windows the newer one is uninstalled first, keeping the server's key.
+    - **Ready for Automox.** The Windows script works in 32-bit PowerShell, checks for an administrator itself, and exits 0, or 1 with the reason. It also works on PowerShell 4 / Server 2012 R2. The Agent settings page offers an **Automox worklet (Windows)** with **Evaluation code** and **Remediation code**. Evaluation checks the version, joining code, settings file, certificate file and that the service is automatic and running, and changes nothing.
+    - **When to download again:** the Agent settings page says only when the joining code or agent address changes. It also says once that scripts downloaded before 1 December 2026 must be replaced, and that this is the last time.
+    - **Servers on another version are shown.** The Agent settings page marks each **Agent out of date** and counts them. The asset's Patch level card says "Agent out of date: run the install script again. It runs osquery X; Compass names Y". Inventory ▸ Technology's Info column has an **Agent out of date** pill and filter. A server shows its new version at its next read (six-hourly, or within five minutes after Read now).
+    - **Packages are ready right after a release.** Compass fetches the named version's packages when its workers start, and hourly after that. A script that runs while it's still fetching waits and retries for up to three minutes.
+
+    Decisions: "out of date" means any version other than Compass's, including newer (the same script fixes both). ADR 0187 §4 has an Amended block.
+
+    For Steve: PowerShell can't run on the build machine, so the Windows script and Evaluation were checked by their text only. Please run on a real Windows server before the Automox rollout:
+    1. a fresh install
+    2. a re-run on the current version
+    3. Evaluation as an Automox worklet (32-bit)
+    The Linux script ran for real in the Docker test. The "saved script survives a version change" check is covered by a test that switches Compass's version to 5.25.0 and back.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **On the chain** (the agent address answers which version and checksum to install: an agent API change). Amends ADR 0187 §4. Steve, 1 Dec, testing production.
 
