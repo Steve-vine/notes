@@ -1,17 +1,38 @@
 ---
 id: 01M8S1QDEGWRAKY3SPY24EDER7
 created: 2026-12-01T14:56:46.544119Z
-updated: 2026-12-01T23:01:29.974564Z
+updated: 2026-12-01T23:33:20.778978Z
 type: task
 title: A group picked in Access keeps its name (Change access Joining and Leaving, a recertification schedule's Group), instead of turning into a long ID or a blank box
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2345
 sprint: s5b5ggc
+comments:
+- id: 01M8SZ98Q0ZQPDHHNC5RY7F35J
+  author: Steve Vine
+  at: 2026-12-01T23:33:20.224112Z
+  text: |-
+    Built and merged: PR #2361 (4d77625d4 on main). Screen only.
+
+    What people now see:
+    - In a Change access request, a group picked in **Joining** or **Leaving** shows its name, with the suffix it had in the list ("— grants directory roles", "— distribution list", "— Microsoft 365 group"). This holds however the search changes afterwards and however many people are on the request.
+    - **Leaving** has its own search, so any group can be taken away, not just the first 200 or whatever was last typed in Joining.
+    - A request opened from a group, or one being amended, names every group it arrives with, even ones far down the list.
+    - A group that has since gone from the directory shows its last known name with "(gone)", never a long ID or a blank box.
+    - The Access Admin warning names every directory-role group picked, even after it's been searched away.
+    - Editing an existing recertification schedule shows its group by name, even past the first 200, instead of a blank required box.
+
+    Decisions:
+    - A gone group reads just "<name> (gone)", without its kind suffix.
+    - Leaving searches all groups, not only those the person is in.
+    - Groups no search has turned up are looked up one at a time, so a big request makes a few small extra lookups.
+
+    New vitests cover each case, and all of them fail on the old code. The staging steps come with the pre-UAT pass.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only: no migration, no API change). Steve, 1 Dec, testing production. Widened the same day after a sweep of every pick box that fills from a search (see the end of this task).
 

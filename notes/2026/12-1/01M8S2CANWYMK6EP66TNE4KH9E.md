@@ -1,17 +1,33 @@
 ---
 id: 01M8S2CANWYMK6EP66TNE4KH9E
 created: 2026-12-01T15:08:11.836744Z
-updated: 2026-12-01T22:59:37.884028Z
+updated: 2026-12-01T23:33:24.583305Z
 type: task
 title: In a Change access request, directory roles being made eligible or taken away keep their names while you search for another role, and the roles a person holds stay on offer to take away
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2346
 sprint: s5b5ggc
+comments:
+- id: 01M8SZ9CY2928WPP3QE1PGKJ9H
+  author: Steve Vine
+  at: 2026-12-01T23:33:24.546663Z
+  text: |-
+    Built and merged: PR #2363 (bdbf6b6b2 on main). Screen only; built straight after COM-2345 in the same pass.
+
+    What people now see in a Change access request's Directory roles:
+    - Every role added under **Make eligible for** stays named ("<role> — eligible until …") whatever is typed in the search box, including straight after choosing a role and before pressing **Add**.
+    - A role chosen under **Take away** stays named ("Take away <role> (active)") while you search for another.
+    - **Take away** always offers every role assigned straight to the person, whatever is typed in Make eligible for. Roles held through a group are still not offered there, because they go with the group.
+
+    Notes:
+    - If the full role list hasn't loaded yet, a role can show its ID for a moment.
+    - The recertification schedule's **Directory role** box may have the same kind of gap. It wasn't in this task and was left alone; worth a look in a later sweep.
+    - A new vitest covers both cases and fails on the old code. The staging steps come with the pre-UAT pass.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: review
 ---
 **Independent** (screen only). Steve, 1 Dec, testing production. Found by the pick-box sweep that followed COM-2345, from reading the code. Not yet seen on screen.
 
