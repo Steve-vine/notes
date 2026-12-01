@@ -1,7 +1,7 @@
 ---
 id: 01M8RYES1VTQP7AZFBV1RF716A
 created: 2026-12-01T13:59:37.787185Z
-updated: 2026-12-01T14:16:20.223225Z
+updated: 2026-12-01T14:23:23.386397Z
 type: task
 title: The server agent install script always installs the osquery version Compass currently names, so one saved script installs and upgrades; servers on an older version are shown
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,6 +18,13 @@ comments:
     - Wrap the Windows script so a failure exits 1 with the reason, and success exits 0 (tools like Automox read the exit code).
     - The Agent settings page also offers the script as an **Automox Worklet pair**: an Evaluation (exit 0 when osquery is at Compass's version, the joining code and flags are in place, and the service runs automatically; uses Win32_Service so it works on PowerShell 4 / Server 2012 R2) and the Remediation (the install script). Once the version is fetched at run time, Evaluation asks Compass for the version too.
     - Steve was given a hand-made pair today (version still pinned to 5.24.1), to replace once this ships.
+- id: 01M8RZT97TQ2SG95JF0R2VQ1ZT
+  author: Steve Vine
+  at: 2026-12-01T14:23:23.386244Z
+  text: |-
+    Steve, 1 Dec: he is waiting for this before putting the agent into Automox (no interim script). The script he downloads from Compass becomes his permanent Automox worklet, so it must never need editing for an osquery upgrade. Only a change of joining code or agent address should mean downloading it again, and the Agent settings page should say exactly that.
+
+    Added to Done when: a script downloaded before a (test) change of Compass's osquery version still installs and upgrades correctly afterwards, unedited, for both the Windows Evaluation/Remediation pair and the Linux script.
 assignee: steve
 label:
 - bug
