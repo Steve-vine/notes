@@ -1,12 +1,23 @@
 ---
 id: 01M8RYES1VTQP7AZFBV1RF716A
 created: 2026-12-01T13:59:37.787185Z
-updated: 2026-12-01T13:59:47.994842Z
+updated: 2026-12-01T14:16:20.223225Z
 type: task
 title: The server agent install script always installs the osquery version Compass currently names, so one saved script installs and upgrades; servers on an older version are shown
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2343
 sprint: s5b5ggc
+comments:
+- id: 01M8RZDBZZS6YZQF8RZBV7H8D5
+  author: Steve Vine
+  at: 2026-12-01T14:16:20.223066Z
+  text: |-
+    Added to scope (Steve asked for an Automox-ready script, 1 Dec):
+    - Automox may run worklets in 32-bit PowerShell, where $env:ProgramFiles is "C:\Program Files (x86)". The generated Windows script then never finds osquery (it reinstalls every run) and fails writing osquery.flags. Use $env:ProgramW6432 (falling back to ProgramFiles) for the osquery folder.
+    - `#Requires -RunAsAdministrator` is only honoured when the code runs as a script file. Replace it with an explicit administrator check that stops with a clear message.
+    - Wrap the Windows script so a failure exits 1 with the reason, and success exits 0 (tools like Automox read the exit code).
+    - The Agent settings page also offers the script as an **Automox Worklet pair**: an Evaluation (exit 0 when osquery is at Compass's version, the joining code and flags are in place, and the service runs automatically; uses Win32_Service so it works on PowerShell 4 / Server 2012 R2) and the Remediation (the install script). Once the version is fetched at run time, Evaluation asks Compass for the version too.
+    - Steve was given a hand-made pair today (version still pinned to 5.24.1), to replace once this ships.
 assignee: steve
 label:
 - bug
