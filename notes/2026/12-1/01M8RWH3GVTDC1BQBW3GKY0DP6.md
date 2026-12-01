@@ -1,23 +1,25 @@
 ---
 id: 01M8RWH3GVTDC1BQBW3GKY0DP6
 created: 2026-12-01T13:25:56.891667Z
-updated: 2026-12-01T13:25:56.891667Z
+updated: 2026-12-01T13:26:41.823878Z
 type: task
 title: 'Inventory ▸ Discovered ▸ Software gets an In Inventory view, like Resources: what was found and which Software entry it counts as, filed by a person or a rule'
-label: improvement
-priority: medium
-assignee: steve
-task_status: backlog
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2339
+sprint: s5b5ggc
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: backlog
 ---
-**On the chain** (a new list of what discovered software was added or matched to, and by whom: an API change). Comes before the software rules task, which files into it. Steve, 1 Dec, testing production.
+**On the chain** (a new list of what discovered software was added or matched to, and by whom: an API change). Comes before COM-2340 (software rules), which files into it. Steve, 1 Dec, testing production.
 
 ## What's there now
 Discovered ▸ **Resources** has *Awaiting a decision*, *In Inventory*, *Discarded* and *Rules*. Discovered ▸ **Software** has only *Awaiting a decision* and *Discarded*. Once a piece of software is added to the Software register, or matched to an existing entry, it leaves Discovered and there's no list of what was found and where it went.
 
 ## What people see
-- Discovered ▸ Software has the same choices as Resources: **Awaiting a decision**, **In Inventory**, **Discarded** and (from the rules task) **Rules**.
+- Discovered ▸ Software has the same choices as Resources: **Awaiting a decision**, **In Inventory**, **Discarded** and (from COM-2340) **Rules**.
 - **In Inventory** lists each piece of discovered software that's been added or matched, one row per product and major version as found ("Microsoft Edge 158"). Each row shows:
   - the **Software entry** it counts as (SFT-n, linked)
   - where it was found (Agent, Azure…)

@@ -1,17 +1,21 @@
 ---
 id: 01M8RWHM5KM5VCA13SSZY7FCET
 created: 2026-12-01T13:26:13.939444Z
-updated: 2026-12-01T13:26:13.939444Z
+updated: 2026-12-01T13:26:53.428404Z
 type: task
 title: 'Rules for discovered software: standing decisions that add new software to the register (or as a new version of an existing entry), match it to an entry, or discard it, as it''s found'
-label: feature
-priority: high
-assignee: steve
-task_status: backlog
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2340
+sprint: s5b5ggc
+blocked_by:
+- 01M8RWH3GVTDC1BQBW3GKY0DP6
+assignee: steve
+label:
+- feature
+priority: high
+task_status: backlog
 ---
-**On the chain, after the Software In Inventory view task** (rules, their order and what each filed: a migration and an API change). **New ADR**: software discovery rules. It amends ADR 0114 (until now a person adds or discards every piece of discovered software) and follows ADR 0099 §5's resource rules. Steve, 1 Dec, testing production.
+**On the chain, after COM-2339** (the Software In Inventory view; rules, their order and what each filed: a migration and an API change). **New ADR**: software discovery rules. It amends ADR 0114 (until now a person adds or discards every piece of discovered software) and follows ADR 0099 §5's resource rules. COM-2341 (Polaris proposes rules) follows this. Steve, 1 Dec, testing production.
 
 ## Why
 Two servers report through the agent today, and they already bring 53 pieces of software awaiting a decision, after leaving out OS packages. Rolled out to about 100 servers, deciding each by hand is unmanageable. Fast-moving products make it worse: Edge and WebView2 arrive as a new major version every four weeks. Resources already have **Rules**. Software needs the same, so a decision is made once and applied to everything that matches, now and as it arrives.
@@ -29,7 +33,7 @@ Two servers report through the agent today, and they already bring 53 pieces of 
   - **Add as a new version of an existing entry** (the Edge case): when "Microsoft Edge 159" arrives and the rule names SFT-n (Edge 158), a new entry is made **like SFT-n**, with its type, owner, review interval and product link, at the new version. Old versions stay. Once nothing runs them they read Not deployed and drop out of the default view (COM-2338).
   - **Match to an existing entry**: counts the software as part of an entry that's already there, e.g. Splashtop Software Updater as part of Splashtop Streamer, or the Visual C++ Minimum and Additional Runtimes as part of the Redistributable.
   - **Discard**, with a reason ("Visual Studio component, no product of its own").
-- **When rules run**: on every read, for software that's newly found. Each filing shows under In Inventory or Discarded with the rule's name as filer, and is in the activity log as the rule author's decision, "by rule". Rules **never** change what a person has already decided.
+- **When rules run**: on every read, for software that's newly found. Each filing shows under In Inventory or Discarded (COM-2339) with the rule's name as filer, and is in the activity log as the rule author's decision, "by rule". Rules **never** change what a person has already decided.
 - **Applying to what's already waiting**: a rule can be applied to what's awaiting a decision. A **preview** first lists exactly what it would add, match or discard. Nothing happens until the person confirms.
 - **Make a rule from these**: select several pieces of software awaiting a decision, and Compass opens a new rule with the common conditions filled in, as Resources' "Add a rule like these" does.
 - **Safety**:

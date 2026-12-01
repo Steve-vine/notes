@@ -1,12 +1,14 @@
 ---
 id: 01M8RWJ3T8XG60W5GSEAA8R76C
 created: 2026-12-01T13:26:29.960547Z
-updated: 2026-12-01T13:26:34.029516Z
+updated: 2026-12-01T13:26:54.086331Z
 type: task
 title: 'Polaris proposes software rules from what''s awaiting a decision: which to add, which to count as part of something else, and which to discard, with its reasons; a person keeps or drops each'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2341
 sprint: s5b5ggc
+blocked_by:
+- 01M8RWHM5KM5VCA13SSZY7FCET
 assignee: steve
 label:
 - feature
