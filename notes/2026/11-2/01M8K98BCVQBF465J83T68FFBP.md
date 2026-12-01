@@ -1,7 +1,7 @@
 ---
 id: 01M8K98BCVQBF465J83T68FFBP
 created: 2026-11-29T09:12:54.939917Z
-updated: 2026-11-30T19:09:21.672824Z
+updated: 2026-12-01T19:14:23.056007Z
 type: task
 title: 'PowerShell and Python scripts in production: production''s cluster enforces network rules, the script-runner image is public, and the runner is switched on'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,6 +45,18 @@ comments:
   text: |-
     Staging UK EKS check at 19:08, about 1h20 after enforcement went on: healthy. Add-on ACTIVE with enforcement; aws-node 8/8 ready, 0 restarts (a node was replaced at 18:47 by normal churn, and the new node's agent came up cleanly). Every pod Running/Completed; no container restarts since the change.
     One blip: at 18:50 an openanswer cron pod (processexecute) got "failed to setup network policy" from aws-cni while its network was being set up. Kubelet retried 12 s later, the pod started and the job completed. That was the only FailedCreatePodSandBox in the past hour of events, against dozens of cron pods every 2–5 min. The node had been up 15 min, so it wasn't a node still starting. The agent logs to a file on the node, so the cause wasn't read. Watch for repeats on staging before production; the impact is a pod starting about 12 s late, retried automatically.
+- id: 01M8SGF3PFYZ510HAYT1PMWBAQ
+  author: Steve Vine
+  at: 2026-12-01T19:14:23.055778Z
+  text: |-
+    Step 1 DONE in production (approved change, 1 Dec):
+    - Staging UK one day on: healthy. Add-on active with enforcement, aws-node 8/8 with 0 restarts, every pod running. The 01:18 openanswer cronemailqueue failure was openanswer's own service not answering (7 attempts over 6 min, during its overnight redeploys), not the network setup. Six controllers restarted together at 09:01, which points at the control plane, not networking.
+    - devops.library.crossplane PR #74 staging → main merged (1437fb898); production's management cluster took composition revision 6, and the add-ons were unchanged until the switch.
+    - devops.infrastructure.aws 3da35e4 (Steve): `enableNetworkPolicy: true` on cluster-envproductionukpri only. Applied 19:05; the US cluster is unchanged.
+    - aws-node 9/9 restarted 19:04:54–19:05:29, all ready, 0 restarts; node agent --enable-network-policy=true. No pod restarts, nothing unhealthy (one expected readiness warning from an aws-node pod being replaced).
+    - Test in production (namespace np-test-com2256, deleted after): no rule → pod, internet and DNS reachable. Deny-all → all three blocked, and the target's probes kept passing (ready, 0 restarts, no warnings). Rule removed → all reachable again.
+    - Converter's own rule now enforced (PolicyEndpoint compass-prod/compass-converter): worker → converter /healthz 200; api → converter blocked; converter ready, 0 restarts.
+    Next: step 3, switch the script runner on in production's settings (scriptRunner.enabled in devops.application.compass envs/prod-uk-compass-app.yaml; Steve commits), then the Done-when check.
 assignee: steve
 label:
 - feature
