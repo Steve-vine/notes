@@ -1,17 +1,44 @@
 ---
 id: 01M8RM5R275DYNR67E86PDQRPW
 created: 2026-12-01T10:59:56.103567Z
-updated: 2026-12-01T14:37:38.174419Z
+updated: 2026-12-01T16:24:10.228596Z
 type: task
 title: A technology asset's empty make, model, serial number and form are filled from its server agent; a different value asks to Update or Discard, and the asset list's new Info column shows an Updates pill
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2333
 sprint: s5b5ggc
+comments:
+- id: 01M8S6QD6P0ZQ0XAV12745EJHZ
+  author: Steve Vine
+  at: 2026-12-01T16:24:09.17413Z
+  text: |-
+    Built and merged: PR #2345 (dab2efda1 on main). Migration 0984_container_discarded_values (after 0983).
+
+    What people now see:
+    - **Empty fields fill themselves.** A technology asset's empty Make, Model, Serial number and Form are filled from its server agent on each read, with no button. The activity log records it as done by Compass ("Make filled from WRX-SQL01's server agent: Dell Inc."). Clearing a field means it's filled again at the next read.
+    - **A different value asks.** Where the asset already holds a value and the agent reports another, the asset's own field reads "Server agent reports 'PowerEdge R900'" with **Update** and **Discard**. Update replaces the value. Discard keeps it, and Compass doesn't ask about that value again, though a new value asks again. Both are in the activity log.
+    - Only people who can manage the Inventory see the buttons. Everyone else sees the asset's value.
+    - **Several servers under one asset:** an empty field fills only when they all agree. Otherwise each value is offered with its server's name.
+    - The **Reported by the server** box is now a read-only record, with no buttons.
+    - **Inventory ▸ Technology has an Info column, last in the table.** An asset with anything waiting shows an **Updates** pill that opens it, and an **Info** filter ("Updates waiting") narrows the list to those assets.
+    - Polaris shows waiting updates when reading an asset, and can Update or Discard one.
+    - Decommissioned assets are left alone.
+    - **On release**, existing assets' empty fields are filled once from each server's latest read, with the same activity log lines.
+
+    Decisions:
+    - Values are compared ignoring case and extra spaces ("Dell Inc." = "DELL  INC.").
+    - Firmware filler values ("Unknown", "To be filled by O.E.M.", "System Serial Number", "Default string", "0"…) never fill or prompt.
+    - **Form also prompts when it differs.** The agent's form is a guess (Virtual if the make or model names a hypervisor, otherwise Physical), so a "Virtual" asset on an unrecognised hypervisor may get one Physical prompt, which Discard settles.
+    - Make, model and serial are filled whatever the form, but stay hidden on a non-physical asset unless a value is waiting on them.
+    - The Updates pill shows to everyone; only the buttons need the manage permission.
+    - ADR 0187 has an Amended block under §6.
+
+    For pre-UAT: E2E Test Company's agent runs in a container, so the read-and-fill steps depend on what it reports and may need a real server.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (fill on each read, remember a discarded value per field, and a new list column with its filter: a migration and an API change). Steve, 1 Dec, testing production. Follows COM-2277 (ADR 0187 Server Agent).
 

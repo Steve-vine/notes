@@ -1,7 +1,7 @@
 ---
 id: 01M8RYES1VTQP7AZFBV1RF716A
 created: 2026-12-01T13:59:37.787185Z
-updated: 2026-12-01T14:33:44.411246Z
+updated: 2026-12-01T16:24:15.295284Z
 type: task
 title: The server agent install script always installs the osquery version Compass currently names, so one saved script installs and upgrades; servers on an older version are shown
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,7 +36,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 **On the chain** (the agent address answers which version and checksum to install: an agent API change). Amends ADR 0187 §4. Steve, 1 Dec, testing production.
 
