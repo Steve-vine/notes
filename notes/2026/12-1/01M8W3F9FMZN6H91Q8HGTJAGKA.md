@@ -1,7 +1,7 @@
 ---
 id: 01M8W3F9FMZN6H91Q8HGTJAGKA
 created: 2026-12-02T19:25:00.78876Z
-updated: 2026-12-02T19:26:16.368089Z
+updated: 2026-12-02T21:30:10.522976Z
 type: task
 title: 'Discovered servers read "Not recorded" for support: software discovery finds on a server doesn''t count as installed on it, and a discovered VM or cloud server''s own support isn''t set to N/A'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: backlog
+task_status: active
 ---
 **Independent** (reproduce first; may touch how an asset's support is worked out, ADR 0150). Found by Steve while testing production, 2 Dec.
 

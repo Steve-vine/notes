@@ -1,7 +1,7 @@
 ---
 id: 01M8WA2DM8NK1FYGT995TJYXV2
 created: 2026-12-02T21:20:19.080456Z
-updated: 2026-12-02T21:21:25.710184Z
+updated: 2026-12-02T21:30:09.409811Z
 type: task
 title: 'Asset page layout (1 of 7): the asset pages take the Vendor page''s tabbed layout — header facts and ⋯ menu, fact cards, URL-backed tabs — plus a new shared Needs attention card'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Parent of the asset page redesign.** Steve's design is at https://claude.ai/artifact/YJuP5eQ7Guu7EtjqGoHr3m (reviewed 2 Dec). The other tasks in the series build on this one. It's **independent**: screen only, unless the Needs attention list turns out to need data the pages don't load (decide when planned). The series is stacked, because every task edits the same three pages.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8W75RYVDX3RZVKZMMGY0ZW5
 created: 2026-12-02T20:29:43.259777Z
-updated: 2026-12-02T20:29:45.195187Z
+updated: 2026-12-02T21:30:13.489392Z
 type: task
 title: 'Read now on an agent-reported technology asset: a button at the top of its page asks just that server for a fresh read at its next check-in'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Likely on the chain**: today's Read now is one request for the whole company (it stamps the company's server agent connection), so asking one server needs a per-server request (probably a migration) and a new API route. Asked for by Steve while testing production, 2 Dec.
 
