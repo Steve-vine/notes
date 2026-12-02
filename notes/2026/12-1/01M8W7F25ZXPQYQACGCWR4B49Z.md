@@ -1,7 +1,7 @@
 ---
 id: 01M8W7F25ZXPQYQACGCWR4B49Z
 created: 2026-12-02T20:34:47.615318Z
-updated: 2026-12-02T22:33:45.525516Z
+updated: 2026-12-02T22:53:39.157854Z
 type: task
 title: A "Compass checks" vulnerability's title names the problem, not the server (e.g. ".NET 8 is out of support"), so grouping by issue reads right; the server stays in the description
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,7 +27,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (wording only, no migration or API change; the same pattern as COM-2312). Found by Steve while testing production, 2 Dec.
 
