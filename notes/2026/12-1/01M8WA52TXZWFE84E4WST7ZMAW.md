@@ -1,7 +1,7 @@
 ---
 id: 01M8WA52TXZWFE84E4WST7ZMAW
 created: 2026-12-02T21:21:46.333477Z
-updated: 2026-12-02T22:04:44.11827Z
+updated: 2026-12-02T22:47:20.345698Z
 type: task
 title: 'Asset page layout (2 of 7): Technology asset — new header, facts row and tabs, and the Overview tab (Needs attention, Specification, Hosting and access, Runs on and supports, Security health, Lifecycle)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,35 @@ number: 2375
 sprint: s5b5ggc
 blocked_by:
 - 01M8WA2DM8NK1FYGT995TJYXV2
+comments:
+- id: 01M8WF1RBY5WS85YTE62Z8SG6D
+  author: Steve Vine
+  at: 2026-12-02T22:47:20.19031Z
+  text: |-
+    Merged: PR #2379 (b77630fdc), 2 Dec 22:46. Screen only, no migration, no API change.
+
+    What people now see on a technology asset
+    - Header: the kind and form under the name ("System · Virtual"), the description, and Confirm accurate, Edit, Start a risk assessment (critical only), then ⋯.
+    - Facts row: Environment, Criticality, Classification ("Not classified" when none), Vulnerabilities (the worst open one with "N open", or "None open"; hidden for people who can't see vulnerabilities), RTO / RPO (Update / Discard as before), Owner, Last seen (latest source and its name, or "Entered by hand").
+    - Needs attention, in order: each open vulnerability by severity (View; "N more high vulnerabilities" with See all), each failing then couldn't-tell check (View check), software out of support, "needs completing" with Mark as complete (replaces the banner), each waiting value ("Make: Server agent reports 'X'", "RTO: BIA needs 1 hour") with Update / Discard, a changed AI impact (Reassess), and TO DOs: Nobody is recorded as holding access (Add access), No recertification schedule (Add schedule), No recovery runbook (Link runbook), Not linked to any business service (Link service); then review and owner-left rows. A decommissioned asset gets none of the TO DO, waiting, needs-completing or AI rows.
+    - Specification replaces "Reported by the server": tiles for OS (with its support), processor, memory, IP addresses; then OS version, build, make, model, form, serial, OS installed, last started, agent and last read; the Entra ID device (Link / Change / Unlink) at its foot. A hand-entered asset shows only what was entered, or nothing.
+    - Hosting and access, and Runs on and supports (one-line summaries with "All relationships →"), replace the Record and Hosting and supplier cards.
+    - Side column: Security health (one coloured line each for vulnerabilities, configuration, patching, software support) and Lifecycle (status and since, overall support with "Own support: …" under it, review facts, co-owners, reopenings). The Owners card is gone.
+    - The owner portal's page is unchanged.
+
+    Decisions
+    - A waiting RTO / RPO keeps Update / Discard on the fact and also gets a WAITING row; make, model, serial and form are settled from their rows.
+    - Informational vulnerabilities get no row.
+
+    Not done yet
+    - Read now (COM-2372) goes in the header once that lands.
+    - "Critical but no risk assessment" row: the page has no way to know whether a risk assessment exists without an API change, so it's left out.
+    - The cards later tabs take (Software, Security, Relationships, Access, Seen by) stay below Overview until COM-2381 / 2377 / 2378 move them.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **Stacked on COM-2374** (layout). Screen only, so independent of the chain. Design: https://claude.ai/artifact/YJuP5eQ7Guu7EtjqGoHr3m. Tasks 3–5 fill in the other tabs. Until they land, the cards they move stay where they are today, below Overview.
 
