@@ -1,7 +1,7 @@
 ---
 id: 01M8SNRPMDQDNG8EJN9MZ5CQED
 created: 2026-12-01T20:47:00.237078Z
-updated: 2026-12-02T00:17:41.905611Z
+updated: 2026-12-02T02:19:50.998602Z
 type: task
 title: Automation ▸ Scripts hides retired scripts by default and gets a search, filters and sortable columns, like other Compass lists
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,32 @@ comments:
     - The "Every script is retired" message is an addition.
 
     Covered by vitest; the staging steps come with the pre-UAT pass.
+- id: 01M8T8T5APZH1DVK7YEX716TG3
+  author: Steve Vine
+  at: 2026-12-02T02:19:50.998392Z
+  text: |-
+    Pre-UAT: **Passed.** Staging 958a8994e, as E2E Admin A in E2E Test Company. The list had 9 published scripts, 2 drafts and 1 retired. I used E2E Admin B, who has the Script Manager role, to make one test script.
+
+    1. **Default:** the list opens on "Published and draft (11)" with "11 scripts". The retired one ("Built from pieces (UAT 134, refused)") is hidden. The chips read Published 9, Draft 2, Retired 1, All 12.
+    2. **Retired** shows just that script; it still opens from its link, marked RETIRED.
+    3. **Search** "display name" finds 3 scripts by name or description, and it survives a refresh.
+    4. **Filters:**
+       - Runs against "Not chosen" shows 3 scripts.
+       - Language "SQL" shows 3.
+       - Owner offers Anyone and E2E Admin B (every script has an owner, so no "No owner").
+       - Each filter goes into the page address and survives a refresh.
+    5. **Unpublished changes:** at first nothing matched, which was right: no published script had a pending change. So, as E2E Admin B, I made "COM-2356 pre-UAT unpublished changes", published it as version 1 and edited its script without publishing. Ticking the box then showed just that script, with "Version 1 · unpublished changes". Editing only the description doesn't count as an unpublished change; the script itself has to change.
+    6. **Sorting:**
+       - Script sorts both ways.
+       - Runs against groups by integration, with Not chosen last.
+       - Published puts drafts first, then by version, with retired last. Retired stays last when the order is reversed too.
+       - Owner sorts.
+       - The sort is in the address and survives a refresh.
+    7. **Empty filters:** SQL + E2E Admin B + Unpublished changes gives "0 scripts" and "No script matches these filters." with **Clear filters**, which returns to the default list of 11.
+
+    Test data: I **retired** the test script afterwards, so the list now shows Retired 2 and All 13. It's kept with its versions, as retired scripts are.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2356/
 assignee: steve
 label:
 - improvement
