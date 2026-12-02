@@ -1,7 +1,7 @@
 ---
 id: 01M8S6B6Y7Z14YQPJZ8JHYS4BB
 created: 2026-12-01T16:17:29.543527Z
-updated: 2026-12-02T00:17:41.838916Z
+updated: 2026-12-02T00:49:53.637419Z
 type: task
 title: The Browser smoke's menu walk sometimes times out clicking a page in the Compass menu, turning a healthy staging deploy red
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,10 @@ comments:
     - **Three on-demand runs in a row** passed all 20 menu walks (every account, every part): 46770977266, 46773540308 and 46775623218.
     - **A deliberately broken entry** ("No such page" in Playbook, run locally against staging, not committed) failed with "No such page in the Compass menu's Playbook group". Screenshot: /home/steve/.claude/jobs/4957d961/tmp/com2350/broken-entry.png
     - All three runs were red on one unrelated check, "Inventory ▸ Discovered, both views". It expects COM-2336's new tab count, which staging's older build doesn't have yet, and should clear once this sprint is on staging.
+- id: 01M8T3NEF5CCACSR3NWSG221ZN
+  author: Steve Vine
+  at: 2026-12-02T00:49:53.637199Z
+  text: 'Pre-UAT: **Passed** (staging 958a8994e, 2 Dec). Three on-demand Browser smoke runs in a row passed every menu walk for every account: 46770977266, 46773540308 and 46775623218. The deploy''s own smoke then passed 42 of 42 checks, including every menu walk, so no menu-click timeout. A deliberately broken entry fails naming its page and group (screenshot in the build comment).'
 assignee: steve
 label:
 - bug

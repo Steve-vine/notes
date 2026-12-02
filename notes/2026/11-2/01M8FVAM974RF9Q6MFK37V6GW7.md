@@ -1,7 +1,7 @@
 ---
 id: 01M8FVAM974RF9Q6MFK37V6GW7
 created: 2026-11-28T01:11:46.215797Z
-updated: 2026-12-01T16:17:23.558793Z
+updated: 2026-12-02T00:49:49.47296Z
 type: task
 title: 'The staging Browser smoke has outgrown its 15-minute limit: every screen passes, but the deploy reads as failed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,10 @@ comments:
     Proof so far: the on-demand run after the merge took 13 minutes ("11 of its 25 minutes", no warning) and correctly read as failed on two checks that aren't this change. One expects COM-2336's new Discovered tab, which isn't on staging yet. The other is the menu-click time-out logged as its own task. A real staging deploy going green comes with this sprint's deploy.
 
     Found along the way: the red deploys since 29 Nov weren't time-outs. A walk sometimes times out (15 s) clicking a page in the Compass menu (Frameworks, Reports, Evidence). Logged as a separate task.
+- id: 01M8T3NAD0KF79KY23TME4HPRC
+  author: Steve Vine
+  at: 2026-12-02T00:49:49.472791Z
+  text: 'Pre-UAT: **Passed** (staging 958a8994e, 2 Dec 00:48 GMT, deploy run 46779190177). The staging deploy''s Browser smoke ran to the end and the deploy is green: journeys 13 of 13 passed (2.1 min), screen checks 42 of 42 passed (9.2 min). The step logged "Browser smoke took 12 of its 25 minutes", with no warning.'
 assignee: steve
 label:
 - bug
