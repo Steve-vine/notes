@@ -1,7 +1,7 @@
 ---
 id: 01M8T8VMSEWY30PA02MN3T9M9F
 created: 2026-12-02T02:20:39.598887Z
-updated: 2026-12-02T02:39:41.97371Z
+updated: 2026-12-02T03:41:28.042945Z
 type: task
 title: After Reset password, Admin ▸ Users shows "Must choose a new password" straight away, and the staging tunnel notes say which routes are still waiting on the Cloudflare change
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,21 @@ comments:
     - "Production's tunnel does the same" now reads "Production's guide asks for the same", because whether production's route has changed couldn't be confirmed.
 
     A new vitest fails if the refresh is removed. Staging check after the redeploy.
+- id: 01M8TDFKKANPN0XDSDX4EFN7E5
+  author: Steve Vine
+  at: 2026-12-02T03:41:28.042722Z
+  text: |-
+    Pre-UAT: **Passed** (staging 2bcb6e1c2, E2E Admin A, E2E Test Company)
+
+    1. Admin ▸ Users ▸ Create user: I made the throwaway local account com-2364-preuat@example.com (Viewer). Its row showed "Must choose a new password" straight away, as before.
+    2. I signed in as that account and chose a new password, so its row read plain "Active".
+    3. Back as E2E Admin A, I used Reset password on that row. The dialog was headed with that account, and I confirmed. With the new-password dialog still open, the row underneath already read "Active · Must choose a new password". After Done it still showed, with no reload.
+    4. I then deleted the account ("Delete permanently"). It is gone from the list. No shared test account was touched.
+    5. README: on origin/main, scripts/infra/README.md ▸ Staging's Cloudflare Tunnel reads correctly. It says both hostnames still go to Traefik (http://localhost:80) today, and the change to http://10.43.56.56:80 "has not been made yet". The table puts each hostname's route today beside the route waiting for Steve. It gives the steps, the undo (back to HTTP localhost:80) and "update the table afterwards", and says to keep the 10.42.0.0/24 entry until then. This matches the connector's own last configuration on g5 (29 Nov: both hostnames → http://localhost:80).
+
+    A small wording nit, not part of this task: the Delete user dialog says "Also going: 1 roles."
+
+    Screenshot: ~/compass-uat/sprint-136/COM-2364/
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01M8T73K74RW24NMPV1FZJHJBN
 created: 2026-12-02T01:50:02.98096Z
-updated: 2026-12-02T02:59:51.312466Z
+updated: 2026-12-02T03:41:22.382061Z
 type: task
 title: Security Feed ▸ Products counts only live systems for each product, and a decommissioned asset's installed software can still be removed, as its decommission dialog says
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,21 @@ comments:
     - **Removing a Windows release kept from the Entra ID device is refused from either end.** Before, removing it from the software side deleted it, and the next sync brought it back.
 
     Staging check after the redeploy.
+- id: 01M8TDFE2EXPCH95N6EQV0Z76F
+  author: Steve Vine
+  at: 2026-12-02T03:41:22.381868Z
+  text: |-
+    Pre-UAT: **Passed** (staging 2bcb6e1c2, E2E Admin A, E2E Test Company)
+
+    1. Security Feed ▸ Products: PHP · 8.2.20 (SFT-15) read 1 system to start with (it read 2 in the earlier pre-UAT). SFT-15 is deployed on 1 live asset, AST-32.
+    2. I made AST-73 "COM-2363 pre-UAT box" and added SFT-15 PHP to it. PHP then read 2.
+    3. I decommissioned AST-73. PHP went back to 1, so only live systems count.
+    4. On the decommissioned AST-73, Installed software showed a Remove button on PHP, and there was no Add software. Remove opened "Remove SFT-15?" with a required Reason: "AST-73 is decommissioned: say why, for the activity log". Remove stayed greyed out until I typed a reason.
+    5. With the reason "COM-2363 pre-UAT: box scrapped", PHP came off, and the card read "No software recorded on this technology asset." The activity log reads "removed installed software SFT-15 PHP 8.2.20 from AST-73 · COM-2363 pre-UAT box (decommissioned) — COM-2363 pre-UAT: box scrapped".
+
+    Clean-up: I then deleted AST-73, which the decommission dialog allows once its links are off. Nothing is left behind.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2363/
 assignee: steve
 label:
 - bug

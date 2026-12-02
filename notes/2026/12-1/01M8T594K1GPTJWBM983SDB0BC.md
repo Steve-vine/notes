@@ -1,7 +1,7 @@
 ---
 id: 01M8T594K1GPTJWBM983SDB0BC
 created: 2026-12-02T01:18:07.457446Z
-updated: 2026-12-02T02:05:39.86678Z
+updated: 2026-12-02T03:41:11.979528Z
 type: task
 title: A feed preview's summary reads in plain words ("22 unmatched, 14,286 waiting for parts"), not raw count names, and the Update/Discard prompt keeps its buttons together
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,19 @@ comments:
     - New words for other counts: "already open", "parts read", "with a new value" (secrets), "rotations recorded".
 
     Tests: a backend test fails if any feed area returns a count with no words on screen, or the screen has words nothing returns; Vitest checks the list, the summary, and that the two buttons sit in one row that never wraps. Staging check after the redeploy.
+- id: 01M8TDF3XBZ3D1D11FRS4Z2BKS
+  author: Steve Vine
+  at: 2026-12-02T03:41:11.979319Z
+  text: |-
+    Pre-UAT: **Passed** (staging 2bcb6e1c2, E2E Admin A, E2E Test Company)
+
+    1. Admin ▸ Integrations ▸ Aikido ▸ Feeds ▸ Issues in clouds ▸ Preview (it only reads; nothing is saved). The summary read: "Through Aikido: 33,016 items read, 33,016 mapped. It would make 3,390 already open, 31 closed, 22 on Unmatched, 22 parts read, 14,286 waiting for their part to be given a company." Every count has words and thousands separators, with no underscores or internal names. Each run's line in the feed list and the feed's run history reads the same way ("44 closed, 22 on Unmatched"). I couldn't see a held run's "It would make …" line: the held feed (Issues in containers) only shows "Waiting behind a held run" rows.
+    2. AST-71: I set Form to Physical and Serial number to "COM-2361", which differ from what the server agent reports. Under Serial number, "Server agent reports '2039-3317-0328-9662-7746-4303-53'" wrapped onto two lines, and Update and Discard sat side by side on their own row under it. Under Form, the short "Server agent reports 'Virtual'" had both buttons inline beside it.
+    3. I put it back with Update on both, so AST-71 reads Virtual again and its serial is the reported value. I didn't use Discard, so no discarded values were left behind.
+
+    Not part of this task, for Steve: the preview's sample table still has raw column headings (target, target_kind, issue…), which are the feed's own field names.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2361/
 assignee: steve
 label:
 - improvement
