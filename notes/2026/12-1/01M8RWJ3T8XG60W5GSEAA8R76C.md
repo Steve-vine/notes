@@ -1,7 +1,7 @@
 ---
 id: 01M8RWJ3T8XG60W5GSEAA8R76C
 created: 2026-12-01T13:26:29.960547Z
-updated: 2026-12-01T23:26:06.858702Z
+updated: 2026-12-02T01:49:04.61602Z
 type: task
 title: 'Polaris proposes software rules from what''s awaiting a decision: which to add, which to count as part of something else, and which to discard, with its reasons; a person keeps or drops each'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,29 @@ comments:
     - ADR 0192 has an Amendments block.
 
     For pre-UAT: proposing needs staging's Polaris provider. If staging can't reach it, mark the propose, keep, drop and flag steps "Couldn't check", and Steve should look at whether Suggest rules returns a handful of sensible rules. "No button while Polaris is off" doesn't need the provider.
+- id: 01M8T71T781221EG3HPN6SGDV5
+  author: Steve Vine
+  at: 2026-12-02T01:49:04.615785Z
+  text: |-
+    Pre-UAT: **Passed, except** "no button while Polaris is off": **Couldn't check** (staging 958a8994e, E2E Admin A, E2E Test Company; staging's Polaris provider works)
+
+    1. Suggest rules: the button showed on Awaiting a decision, with 44 waiting. The run took about 1–2 minutes ("Polaris is starting…", "Looking up products", Stop). It returned 15 proposals, each with its conditions, what it does, a one-sentence reason and "It would file …" with the exact software. Examples:
+       - Add: Sentinel Agent, osquery ("suggested product Osquery · Osquery, for you to confirm"), Automox, NXLog, Azure Connected Machine Agent, LocalDB…
+       - Match to: Visual C++ v14 Redistributable → SFT-40; SSMS Post Install Tasks → SFT-51.
+       - Discard: IIS Express, .NET SDK Uninstall Tool, Help Viewer.
+       - osquery 5's second copy was shown as "Left waiting: another piece of software is being added as the same entry".
+       **Passed.**
+    2. Flags apart from the rules: a "Worth a look" section ("Nothing is done about them"), each with Dismiss. It covered out of support (SQL Native Client 11, VC++ 2013, Azure Data Studio, MMA), "Developer tools on a server" (IIS Express, NVM, LocalDB… on AST-71), the Ubuntu/Rocky OS packages, and the ones left out by the 15-rule limit. **Passed.**
+    3. Drop: dropping the Help Viewer proposal removed it; Help Viewer stayed waiting (44). **Passed.**
+    4. Edit: Keep on IIS Express opened the filled-in rule form with the preview of 2. I changed the name and the reason and saved without ticking Apply. The rule listed with my edits and Filed 0; IIS Express stayed waiting. **Passed.**
+    5. Keep, then apply: Keep on WinSCP, saved; WinSCP stayed waiting. Apply to waiting showed a preview, and Apply to 1 filed it as "Rule: COM-2341 pre-UAT WinSCP (kept)". **Passed.** The result exposed the defect reported on COM-2340: it filed WinSCP as "Part of SFT-36", leaving SFT-36 Not deployed, because SFT-36's own WinSCP had been undone earlier.
+    6. Proposals persisted across page loads. "Suggest software rules · Review" appears in Actions.
+    7. With Polaris off, no button: **Couldn't check.** Polaris is switched on or off install-wide in Admin ▸ Polaris, so switching it off would affect every company on staging. Steve: confirm the button is gone while Polaris is off.
+
+    Small note: the Keep/Drop buttons are all named just "Keep" and "Drop", with no rule name, for screen readers.
+
+    Left behind: the "Worth a look" flags are still showing; I didn't dismiss them. Every proposal was dropped or kept, and the kept rules were then deleted and their filings undone.
+    Screenshots: ~/compass-uat/sprint-136/COM-2341/.
 assignee: steve
 label:
 - feature

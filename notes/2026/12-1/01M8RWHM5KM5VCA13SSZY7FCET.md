@@ -1,7 +1,7 @@
 ---
 id: 01M8RWHM5KM5VCA13SSZY7FCET
 created: 2026-12-01T13:26:13.939444Z
-updated: 2026-12-01T22:49:21.480462Z
+updated: 2026-12-02T01:48:53.670597Z
 type: task
 title: 'Rules for discovered software: standing decisions that add new software to the register (or as a new version of an existing entry), match it to an entry, or discard it, as it''s found'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,6 +40,39 @@ comments:
     - "Where found" offers "A Collection integration" as one choice, never a named service (ADR 0147 §9).
     - If an Add would create an entry the register already has, it matches that entry when it can; otherwise the software is left waiting, and the preview says why.
     - Held additions and broken rules are actions for the Inventory team.
+- id: 01M8T71FH6C2QSCPFX9PVPBB33
+  author: Steve Vine
+  at: 2026-12-02T01:48:53.670364Z
+  text: |-
+    Pre-UAT: **Failed**. One defect; most steps passed, and two couldn't be checked (staging 958a8994e, E2E Admin A, E2E Test Company; the agent servers' real discovered software, nothing seeded)
+
+    **Defect:** a "Match to" rule on an entry whose software was undone files the software only as "part of" it, so the entry stays Not deployed.
+    - Steps:
+      1. Add WinSCP 6 to Software (SFT-36).
+      2. Under In Inventory, Undo it (COM-2339). SFT-36 now reads Not deployed and has no discovered software.
+      3. Save a rule "Match to SFT-36", name starts with "WinSCP" (Polaris proposed exactly this, COM-2341), and apply it.
+    - Seen: the preview and result say "WinSCP 6: Counted as part of SFT-36". In Inventory shows "Part of SFT-36". SFT-36 still reads Not deployed, "Not installed on any technology asset, so it isn't checked for vulnerabilities", though WinSCP runs on AST-71.
+    - Expected: SFT-36 has no software of its own, so the rule should match WinSCP to it. SFT-36 would then be Deployed on AST-71 and watched.
+    - For comparison, a probe rule to SFT-27 (an empty entry that was never matched) previewed "Automox Agent 2: Matched to SFT-27".
+    - Screenshot: ~/compass-uat/sprint-136/COM-2341/COM-2341-3-winscp-part-of-sft36-not-deployed.png
+
+    Steps:
+    1. Make a rule from these: I selected the five "Visual Studio" items. The form opened with publisher Microsoft, type Application and found in Server agent filled in. The name was left blank: the names share "Visual Studio" but not a common start. I set name contains "Visual Studio", Discard with a reason. The preview listed exactly those 5. **Passed.**
+    2. Saved without applying, the rule filed 0. Apply to waiting showed a preview, and confirming filed them under Discarded as "Rule: COM-2340 pre-UAT Visual Studio components". The activity log reads "discarded 4 pieces of software by rule …", by the rule's author. **Passed.**
+    3. First match wins: a second rule (name contains "Isolated Shell") previewed "Nothing waiting matches yet" while it sat below the Visual Studio rule. After I moved it Up to 1st, the Visual Studio rule's preview offered 4, leaving Isolated Shell out, and the Isolated Shell rule took that one. **Passed.**
+    4. Match to: rule "name contains Splashtop" → Match to SFT-37 (Streamer, matched by me earlier). The preview showed only "Splashtop Software Updater 1: Counted as part of SFT-37"; Streamer, my earlier decision, wasn't touched. Saved with "Apply it to these now". In Inventory showed "Part of SFT-37 … Rule: COM-2340 pre-UAT Splashtop parts". **Passed** (a person's decision is never changed).
+    5. Add as a new version: test entry SFT-38 "Microsoft Edge 157" (Business application, review 7 months, product Microsoft · Edge confirmed). Rule: name is "Microsoft Edge", publisher Microsoft → new version of SFT-38. The preview read "Microsoft Edge 158: New entry Microsoft Edge 158, like SFT-38". Applied, it made SFT-39 Microsoft Edge 158: Business application, 7 months, same owner, product Microsoft · Edge CONFIRMED, Deployed. **Passed via Apply to waiting.** A new major version arriving on a read couldn't be triggered.
+    6. Broken: deleting SFT-38 marked the rule "BROKEN: ITS SOFTWARE ENTRY HAS GONE". Actions shows "Software rule … its Software entry has gone · Fix · Inventory team". **Passed.**
+    7. **Couldn't check:**
+       - More than 20 additions from one read held for confirmation.
+       - Rules running by themselves on a read.
+       Both need a read that brings new software, and staging's agent servers bring nothing new. Steve should check these on production's first reads after release.
+    8. The Browser smoke crawl walks Software ▸ Rules, and this build's smoke was green.
+
+    Note: only E2E Admin A could be picked as an owner, so "same owner as the entry" couldn't be told apart from the rule author's default. Type and review interval did copy.
+
+    Left as found: all rules deleted, rule discards restored, filings undone, SFT-37/38/39 deleted; 60 waiting, 5 In Inventory, 0 Discarded, 0 rules.
+    Screenshots: ~/compass-uat/sprint-136/COM-2340/.
 assignee: steve
 label:
 - feature
