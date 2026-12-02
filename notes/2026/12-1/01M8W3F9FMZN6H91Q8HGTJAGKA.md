@@ -1,17 +1,39 @@
 ---
 id: 01M8W3F9FMZN6H91Q8HGTJAGKA
 created: 2026-12-02T19:25:00.78876Z
-updated: 2026-12-02T21:30:10.522976Z
+updated: 2026-12-02T22:19:59.525399Z
 type: task
 title: 'Discovered servers read "Not recorded" for support: software discovery finds on a server doesn''t count as installed on it, and a discovered VM or cloud server''s own support isn''t set to N/A'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2367
 sprint: s5b5ggc
+comments:
+- id: 01M8WDFN5ZCAB8EDVT1K7BPZJ4
+  author: Steve Vine
+  at: 2026-12-02T22:19:58.527061Z
+  text: |-
+    Merged: PR #2377 (fbcde2da8), 2 Dec 22:19. No migration, no API change. ADR 0150 gains a dated Amended block (discovered software now counts).
+
+    What people now see
+    - A server's Installed software card lists every Software register entry discovery found on it (added, matched or filed by a rule), and each counts in the server's support: the worst of its own and everything installed.
+    - Rows discovery found carry a small "Discovered" badge. An entry both typed and found is one row, counted once.
+    - An agent-added Windows VM whose OS is in the register reads that OS's support (e.g. Extended support) without anyone touching it; one on an out-of-support OS reads Out of support and fails "Software is in support".
+    - Own support is set to N/A where it's still blank for a server the agent reports as a virtual machine, and for an AWS EC2 instance, Azure VM or GCP instance made into an asset from Discovered ▸ Resources (singly, Add each as its own asset, attached by a person or a discovery rule). The activity log says why ("Own support set to N/A: mpwxaadc is a virtual machine, so the software installed on it decides").
+    - Compass never overwrites a date, Unknown or N/A a person set, and leaves Physical assets alone.
+    - The Technology tab's support filter, out-of-support tile, the check, workflow lookups and Polaris all agree with the page; Polaris's asset read lists discovered entries under installed software.
+
+    Existing assets: automatic, no one-off step. Discovered software counts as soon as it's deployed; N/A reaches an existing discovered VM at its next read (within 6 hours for AST-168/169/171 in production).
+
+    For Steve to know
+    - If someone clears the N/A back to blank, the next read sets N/A again (a date or Unknown sticks).
+    - Software counted only as "part of" another entry still doesn't count, matching that entry's Deployed on list.
+    - Most of the "Not recorded" was the support sentence and Polaris's read ignoring discovered entries; the page already listed them.
+    - AST-170 reports Windows Server 2019 Standard but is filed under SFT-1 Datacenter: that's COM-2366, now being built.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Independent** (reproduce first; may touch how an asset's support is worked out, ADR 0150). Found by Steve while testing production, 2 Dec.
 
