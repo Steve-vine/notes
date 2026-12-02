@@ -1,7 +1,7 @@
 ---
 id: 01M8SB36CG7DQZW76MFYN7474X
 created: 2026-12-01T17:40:29.712804Z
-updated: 2026-12-01T23:39:52.83976Z
+updated: 2026-12-02T02:19:29.846611Z
 type: task
 title: A change made in on-premises AD says "made in AD — who made it isn't recorded" on the Validation tab, not "no matching entry in the directory audit log"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,21 @@ comments:
     - No ADR change (ADR 0180 §4 already covers AD-made changes).
 
     After the release, the N Berlinski / Domain Power Users item in production should read "made in AD — who made it isn't recorded".
+- id: 01M8T8SGNP6KF5PPFP5SG9G16M
+  author: Steve Vine
+  at: 2026-12-02T02:19:29.846244Z
+  text: |-
+    Pre-UAT: **Passed.** Staging 958a8994e, as E2E Admin A, on Access ▸ Validation in E2E Test Company. Staging's directory copy reads the same tenant, AD included, so the real items were there to look at.
+
+    - **Domain Power Users** (shown as an on-premises group on staging) has nine removals under Recorded changes: N Berlinski, D Dandy, J Passey, S Pitcher, J Munang, W Donald and G Williams (25 Nov), and M Justice (19 Nov). All of them now read **"Made in AD — who made it isn't recorded"**, in the dimmed style. Before, they read "no matching entry in the directory audit log".
+    - The directory-sync wording appears too, on items such as "SVC _. VeeamBackup was disabled in the tenant" and "J Munang" (user created): "Actor unavailable — made in AD and copied across by directory sync — who made it in AD isn't recorded".
+    - "No matching entry" still appears on some items, for example Melissa Evans / Intune.Users.UK.M to P and Sharon Evans / My Place and intune.users.PAs (1 Dec). I checked those groups: all three are cloud groups, so that wording is right for them.
+
+    Still for Steve after the release: in production, the N Berlinski / Domain Power Users item should read "made in AD — who made it isn't recorded".
+
+    Side note: the Validation tab is very heavy on staging (about 11,000 entries; the page took more than 30 seconds to settle). That's not from this task.
+
+    Screenshot: ~/compass-uat/sprint-136/COM-2351/COM-2351-1-domain-power-users-made-in-ad.png
 assignee: steve
 label:
 - bug

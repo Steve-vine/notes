@@ -1,7 +1,7 @@
 ---
 id: 01M8SJSGVTKPW47NE6S85VD2BB
 created: 2026-12-01T19:55:01.370043Z
-updated: 2026-12-01T23:49:02.298721Z
+updated: 2026-12-02T02:19:43.497987Z
 type: task
 title: The Vendor Portal and Polaris's public address rate-limit each visitor, not everyone together
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,6 +37,25 @@ comments:
       3. Prove it: POST `https://compass-mcp.moneypenny.uk/api/oauth/token` once from each of two networks; `valkey-cli -n 2 --scan --pattern 'ratelimit:assistant-token:*'` then shows one key per address.
       4. Later tidy-up: the old Traefik Ingresses and the vendor-portal-root middleware in devops.application.compass. Keep them until the routes are proven, so rollback is just undoing the Cloudflare edit.
     - **CAB recommendation (Option 1):** the platform Traefik trusts forwarded headers from the cloudflared pods only, never the whole cluster range, because Twingate traffic shares it.
+- id: 01M8T8SY09RA7JQN40ZNCCC0EM
+  author: Steve Vine
+  at: 2026-12-02T02:19:43.497687Z
+  text: |-
+    Pre-UAT: **Passed** for what can be checked now (the Vendor Portal's bare address). **Couldn't check** the per-visitor counting, which needs Steve's Cloudflare route change first.
+
+    1. **The bare Vendor Portal address now redirects properly.** On staging, `https://vendor-portal.citops.net/` answers 302 with the address given as a path only (`/vendor-portal`). In the browser it lands on `https://vendor-portal.citops.net/vendor-portal`. Before, it sent you to `http://vendor-portal.citops.net:8080/vendor-portal`. With no supplier link it shows "This link is no longer valid", as expected.
+    2. The assistant's host still answers as the build note describes: `https://compass-mcp.citops.net/.well-known/oauth-authorization-server` gives 200, and `/login` gives 404.
+    3. **Couldn't check:** whether each visitor is counted on their own. The staging tunnel still sends traffic to Traefik (`localhost:80`, per the tunnel's log on g5 at 00:00 2 Dec), so every visitor still arrives as one address.
+
+    **Steve to do:**
+    - **Staging** (Cloudflare tunnel ▸ Public hostnames): `compass-mcp.citops.net` → HTTP `10.43.56.56:80`, Host Header empty (the same as COM-2353).
+    - **Production**, following scripts/infra/production/README.md → "The public hostnames go straight to the frontend":
+      1. `compass-mcp.moneypenny.uk` → HTTP `compass-frontend.compass-prod.svc.cluster.local:80`, Host Header empty. Then check that `/.well-known/oauth-authorization-server` answers, `/login` gives 404, and claude.ai and Copilot still list their tools.
+      2. `vendor-portal.moneypenny.uk` → the same, **only after a release that contains this fix**. Then check that `/` gives a 302 to `/vendor-portal` and that a supplier's link opens.
+      3. Prove it: POST to `https://compass-mcp.moneypenny.uk/api/oauth/token` once from each of two networks. The valkey scan for `ratelimit:assistant-token:*` should then show one key per address.
+    - CAB recommendation, as in the build note: the platform Traefik should trust forwarded headers from the cloudflared pods only.
+
+    Screenshot: ~/compass-uat/sprint-136/COM-2355/COM-2355-1-vendor-portal-root-redirect.png. Nothing was changed on staging, production or Cloudflare.
 assignee: steve
 label:
 - bug

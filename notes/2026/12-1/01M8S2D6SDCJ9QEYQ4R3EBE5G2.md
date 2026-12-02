@@ -1,7 +1,7 @@
 ---
 id: 01M8S2D6SDCJ9QEYQ4R3EBE5G2
 created: 2026-12-01T15:08:40.621727Z
-updated: 2026-12-02T00:01:43.283868Z
+updated: 2026-12-02T02:19:24.149224Z
 type: task
 title: 'Two pick boxes briefly show the wrong name for what''s chosen: the Access Graph''s starting point (a long ID while the graph loads) and the Security Feed''s Vendor and Product filters (a lowercase code)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,25 @@ comments:
     - A directory role or device opened from a link has no name until its graph loads, so the box is briefly empty.
     - The stand-in name while looking up follows the server's rules for ordinary words, so a special spelling like "FortiOS" can briefly read "Fortios".
     - Every new test fails on the old code.
+- id: 01M8T8SB3NRC741XZ8SY20DAA0
+  author: Steve Vine
+  at: 2026-12-02T02:19:24.148991Z
+  text: |-
+    Pre-UAT: **Passed.** Staging 958a8994e, as E2E Admin A in E2E Test Company. I recorded what each box showed every few milliseconds.
+
+    **Access ▸ Graph:**
+    - **After picking Aaron Eagles,** the box read "Aaron Eagles" from the pick onwards and never changed. The first graph load failed with a network blip in the test browser, and the box still kept the name (before the fix, an ID stayed).
+    - **Opened from a link** (?root=…): the box was empty for a moment, then read "Aaron Eagles". For a group link it read "Twingate.Department.Tech.QA". It never showed an ID.
+    - **Changing Up, Down and depth 3→2:** the name never changed.
+
+    **Security Feed ▸ Feed:**
+    - Picking Vendor **Microsoft** and Product **Microsoft · Windows Server 2019** showed the proper names straight away.
+    - Opened from a link, both pills read "Microsoft" and "Microsoft · Windows Server 2019" on first display, never lowercase.
+    - From a Fortinet link, the product read "Fortinet · Fortios" for about 0.4 seconds, then "Fortinet · FortiOS", as the build note said.
+
+    Small observation, not a failure: opening the Graph from a link always logs one failed lookup in the browser console. It is a "not found" on the user lookup for a group, or the group lookup for a person, because both are tried. Nothing shows on screen. The Browser smoke doesn't open Graph links, so it isn't affected.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2348/
 assignee: steve
 label:
 - bug

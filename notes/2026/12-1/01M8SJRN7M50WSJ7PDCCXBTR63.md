@@ -1,7 +1,7 @@
 ---
 id: 01M8SJRN7M50WSJ7PDCCXBTR63
 created: 2026-12-01T19:54:33.076433Z
-updated: 2026-12-01T23:29:57.091601Z
+updated: 2026-12-02T02:19:36.045877Z
 type: task
 title: Staging's server agent checks each server's real address, as production does
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,20 @@ comments:
     3. End-to-end check: a server whose address is on staging's Cloudflare list reports in and shows its real address, not 10.x. Remove its range from Allowed addresses briefly and it's refused; then put it back.
 
     Staging has no Windows test server now that mpwxautomate reports to production.
+- id: 01M8T8SPQD8CZCBC8DZX3QRSAT
+  author: Steve Vine
+  at: 2026-12-02T02:19:36.045543Z
+  text: |-
+    Pre-UAT: **Couldn't check.** It needs Steve's Cloudflare route change first, and that hasn't happened yet. The staging tunnel's own log on g5, to its last entry (00:00 2 Dec), still sends traffic to `http://localhost:80`, which is Traefik. So a server reporting through agent.citops.net would still be recorded as 10.42.0.1.
+
+    What I could check now: the written guidance reads correctly. scripts/infra/README.md → "Staging's Cloudflare Tunnel" explains why the agent route must skip Traefik. The production guide no longer claims Compass's own address check was proven on staging, and it adds the check to run after any route change ("a public address, never 10.x"). One nit: the README's table states the new routes (`http://10.43.56.56:80`) as if they were already live. They aren't yet.
+
+    **Steve to do** (Cloudflare ▸ Zero Trust ▸ Networks ▸ Tunnels ▸ the g5 tunnel ▸ Public hostnames; to undo, set back to `localhost:80`):
+    1. `agent.citops.net` → Service HTTP, URL `10.43.56.56:80`, Host Header empty.
+    2. `compass-mcp.citops.net` → the same (this one is for COM-2355).
+    3. Check: a server whose address is on staging's Cloudflare list reports in and shows its real public address, not 10.x. Remove its range from Allowed addresses briefly and it's refused; then put the range back. Staging has no Windows test server now that mpwxautomate reports to production, so this needs one of the Linux test servers reaching through the tunnel, or a new Windows server.
+
+    Nothing was changed on staging or in Cloudflare.
 assignee: steve
 label:
 - bug
