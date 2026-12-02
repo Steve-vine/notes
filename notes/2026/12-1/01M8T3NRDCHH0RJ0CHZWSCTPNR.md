@@ -1,7 +1,7 @@
 ---
 id: 01M8T3NRDCHH0RJ0CHZWSCTPNR
 created: 2026-12-02T00:50:03.820785Z
-updated: 2026-12-02T21:47:49.868104Z
+updated: 2026-12-02T23:06:45.540114Z
 type: task
 title: 'Staging''s API sits at about 930 MB of its 1 GB limit after the Browser smoke: find what holds the memory before a busy moment restarts it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 **Independent**. Found 2 Dec 00:50 after deploying sprint 136 to staging (958a8994e). The deploy and Browser smoke were green and nothing had restarted, but `kubectl top` showed **compass-api at 928Mi of its 1Gi limit** just after the smoke's traffic (Beat 359Mi of 512Mi, fine). After sprint 85 the API idled at ~434Mi (COM-1284). Production's API was OOMKilled on 1 Dec previewing feeds (COM-2357, now moved to the worker), so the API has little headroom.
 

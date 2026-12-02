@@ -1,17 +1,40 @@
 ---
 id: 01M8VWVQ7DDM0RM4WXNDMNGEXV
 created: 2026-12-02T17:29:28.045624Z
-updated: 2026-12-02T22:03:54.165753Z
+updated: 2026-12-02T23:06:42.965696Z
 type: task
 title: 'Discovered ▸ Software shows an operating system''s edition, and automatic matching respects it (e.g. "Windows Server 2022 Datacenter: Azure Edition"; a Standard server is never filed under Datacenter)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2366
 sprint: s5b5ggc
+comments:
+- id: 01M8WG56VYDKXKTM6C2RWVZVPG
+  author: Steve Vine
+  at: 2026-12-02T23:06:41.918669Z
+  text: |-
+    Merged: PR #2380 (67ab5ab4b), 2 Dec 23:05. No migration (each server's next read writes its new row). ADR 0114 and ADR 0192 each have a dated amendment.
+
+    What people now see
+    - Discovered ▸ Software names an operating system with its Windows Server edition, e.g. "Windows Server 2022 Datacenter: Azure Edition", "Windows Server 2019 Standard", in the list and the row's details, before anyone adds it. The edition comes from what the server reports about itself (server agent, a cloud agent, or the directory).
+    - Standard and Datacenter servers of the same release are separate rows. Where one row's servers report more than one edition, it shows each with a count ("Editions: Datacenter on 2 · Datacenter, Server Core on 1").
+    - Automatic filing only goes to the entry with the same product, version and edition; a Standard server is never filed under Datacenter. With no entry for that edition, it waits on Discovered ▸ Software.
+    - "It is already here" opens with the same-edition entry chosen ("Suggested: SFT-3 Windows Server Datacenter 2022, the same edition"); failing that, the entry whose edition is part of the server's (Datacenter for Datacenter: Azure Edition). Never a different edition.
+    - Polaris's software suggestions return each row's edition, per-edition counts and the likely entry.
+    - A software rule's name condition sees the edition ("contains Datacenter" picks up Datacenter servers only); existing rules on the plain name still match.
+    - Existing wrong filings are corrected automatically, once no server reports the old row any more, so no deployment is lost in between.
+
+    Production after the deploy: once the three agent servers have each reported again, SFT-1 keeps the two Datacenter servers and mpwxaadc moves to SFT-5 (Windows Server Standard 2019). SFT-3 keeps the Datacenter: Azure Edition server Steve matched today.
+
+    For Steve to confirm
+    - Because your SFT-3 match is carried forward, a future Datacenter: Azure Edition server will count under SFT-3. If you'd rather Azure Edition stayed separate, Undo on SFT-3 and add an Azure Edition entry.
+    - Server Core isn't treated as an edition: adding now gives "Datacenter", not "Datacenter, Server Core".
+    - Editions come only from what a server reports about itself, not cloud image names (those can say "Standard" about SQL Server). A server that names no edition keeps the plain release row.
+    - Support dates are the same for every edition of a release.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (likely no migration, so reproduce first). Found by Steve while testing production, 2 Dec.
 
