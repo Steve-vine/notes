@@ -1,15 +1,20 @@
 ---
 id: 01M8WA6R6593KAXB8JC8NS8XNH
 created: 2026-12-02T21:22:40.965748Z
-updated: 2026-12-02T21:22:40.965748Z
+updated: 2026-12-02T21:23:02.518791Z
 type: task
 title: 'Asset page layout (3 of 7): Technology asset — Software tab: everything installed, register entries and discovered alike, with filter chips by support and a search'
-assignee: steve
-task_status: backlog
-label: feature
-priority: medium
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2381
+sprint: s5b5ggc
+blocked_by:
+- 01M8WA52TXZWFE84E4WST7ZMAW
+- 01M8W3F9FMZN6H91Q8HGTJAGKA
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: backlog
 ---
 **Stacked on task 2 (COM-2375).** Screen only. **Needs COM-2367** (discovered software counts as installed on the asset, and in its support) for the counts and support to be right. Design: https://claude.ai/artifact/YJuP5eQ7Guu7EtjqGoHr3m, Software tab.
 

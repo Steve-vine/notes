@@ -1,15 +1,19 @@
 ---
 id: 01M8WA6CS9BX7V6XC0YKZX0M50
 created: 2026-12-02T21:22:29.289375Z
-updated: 2026-12-02T21:22:29.289375Z
+updated: 2026-12-02T21:23:07.939409Z
 type: task
 title: 'Asset page layout (7 of 7): Software asset page on the same design — facts row, Needs attention, and Overview / Deployed on / Relationships / History tabs'
-assignee: steve
-priority: medium
-task_status: backlog
-label: feature
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2380
+sprint: s5b5ggc
+blocked_by:
+- 01M8WA63ZRZMJG6X5WJDJPW4EP
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: backlog
 ---
 **Stacked on task 6.** Screen only. Same design as the Technology asset page (https://claude.ai/artifact/YJuP5eQ7Guu7EtjqGoHr3m) and COM-2374's layout. Software has no lifecycle status and is never decommissioned, so there's no status dot and its ⋯ menu holds only Delete (with its guard).
 

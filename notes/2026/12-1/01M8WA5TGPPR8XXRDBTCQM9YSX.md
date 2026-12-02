@@ -1,15 +1,19 @@
 ---
 id: 01M8WA5TGPPR8XXRDBTCQM9YSX
 created: 2026-12-02T21:22:10.582025Z
-updated: 2026-12-02T21:22:10.582025Z
+updated: 2026-12-02T21:23:04.317275Z
 type: task
 title: 'Asset page layout (5 of 7): Technology asset — Relationships, Access and History tabs take the remaining cards, so nothing from today''s page is lost'
-task_status: backlog
-assignee: steve
-priority: medium
-label: feature
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2378
+sprint: s5b5ggc
+blocked_by:
+- 01M8WA5JWXR74879Y5CRGAZ176
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: backlog
 ---
 **Stacked on task 4.** Screen only. Design: https://claude.ai/artifact/YJuP5eQ7Guu7EtjqGoHr3m. After this task, every card on today's page has a home, and the long single column is gone.
 
