@@ -1,7 +1,7 @@
 ---
 id: 01M8WA6R6593KAXB8JC8NS8XNH
 created: 2026-12-02T21:22:40.965748Z
-updated: 2026-12-02T21:47:50.034689Z
+updated: 2026-12-02T22:30:25.333086Z
 type: task
 title: 'Asset page layout (3 of 7): Technology asset — Software tab: everything installed, register entries and discovered alike, with filter chips by support and a search'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,7 +14,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Stacked on task 2 (COM-2375).** Screen only. **Needs COM-2367** (discovered software counts as installed on the asset, and in its support) for the counts and support to be right. Design: https://claude.ai/artifact/YJuP5eQ7Guu7EtjqGoHr3m, Software tab.
 
