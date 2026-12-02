@@ -1,17 +1,37 @@
 ---
 id: 01M8WA2DM8NK1FYGT995TJYXV2
 created: 2026-12-02T21:20:19.080456Z
-updated: 2026-12-02T21:30:09.409811Z
+updated: 2026-12-02T22:18:31.389981Z
 type: task
 title: 'Asset page layout (1 of 7): the asset pages take the Vendor page''s tabbed layout — header facts and ⋯ menu, fact cards, URL-backed tabs — plus a new shared Needs attention card'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2374
 sprint: s5b5ggc
+comments:
+- id: 01M8WDCZ98ZV848GG5AWRAN87W
+  author: Steve Vine
+  at: 2026-12-02T22:18:30.568821Z
+  text: |-
+    Merged: PR #2378 (baf7bc48e), 2 Dec 22:17. Screen only, no migration.
+
+    What people now see
+    - The Technology, Data and Software asset pages take the Vendor page's layout: header, facts row, then tabs. Overview holds today's cards for now (tasks 2–7 move them into their tabs); History holds the audit trail, for people who can read the activity log. The chosen tab is in the address (?tab=history); a tab you can't see lands on Overview.
+    - A ⋯ menu in the header holds the lifecycle moves that were buttons on the Lifecycle card: Mark live / offline / deprecated / cold storage, Decommission…, Reopen…, Delete…, Delete as a duplicate…. Only people who can edit the register see it, and it offers only the moves allowed (decommissioned: Reopen and Delete; Software: Delete only).
+    - Delete's window now lists what's in the way, each with Remove; Delete stays off until nothing is left.
+    - Status moved from a fact card to a dot in the header (Technology and Data).
+    - New Needs attention card at the top of Overview with the rows every asset shares: "Never confirmed accurate" / "Review overdue since…" (Confirm), "The owner, X, has left" (Change owner). Readers see the rows without buttons; hidden when there's nothing to fix.
+    - Screen conventions gain "An asset page". The owner portal's pages are unchanged.
+
+    For Steve to check
+    - "Never confirmed accurate" will show on many assets: correct, but judge whether it's too noisy.
+    - Look at an asset page and /dev/kit in light and dark (colours are the theme's own; a test bans fixed colours).
+
+    Survey of every card on today's three pages, with the task that places it: kept for tasks 2–7.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **Parent of the asset page redesign.** Steve's design is at https://claude.ai/artifact/YJuP5eQ7Guu7EtjqGoHr3m (reviewed 2 Dec). The other tasks in the series build on this one. It's **independent**: screen only, unless the Needs attention list turns out to need data the pages don't load (decide when planned). The series is stacked, because every task edits the same three pages.
 
