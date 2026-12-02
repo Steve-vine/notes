@@ -1,17 +1,43 @@
 ---
 id: 01M8SNRPMDQDNG8EJN9MZ5CQED
 created: 2026-12-01T20:47:00.237078Z
-updated: 2026-12-01T22:59:37.972897Z
+updated: 2026-12-02T00:17:41.905611Z
 type: task
 title: Automation ▸ Scripts hides retired scripts by default and gets a search, filters and sortable columns, like other Compass lists
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2356
 sprint: s5b5ggc
+comments:
+- id: 01M8T1TFZE0QP3HV0T9ZFFM8CE
+  author: Steve Vine
+  at: 2026-12-02T00:17:41.870149Z
+  text: |-
+    Built and merged: PR #2368 (0f38369db on main). Screen only, no migration or API change.
+
+    What people now see on Automation ▸ Scripts:
+    - **Retired scripts are hidden by default.** Status chips, each with its count: **Published and draft** (the default), **Published**, **Draft**, **Retired**, **All**.
+    - **Search** finds a script by name or description.
+    - **Filters:**
+      - Runs against: the action integration, or Not chosen
+      - Language
+      - Owner: Anyone, a person, or No owner when some script has none
+      - an **Unpublished changes** tick box, for published scripts with changes not yet published
+    - **Every column sorts:** Script, Runs against, Owner, and Published (drafts first, then by version, retired last). The list is by name until someone chooses otherwise.
+    - Status, search, filters and sort stay in the page address, so a filtered list survives a refresh and can be shared.
+    - When filters hide everything: "No script matches these filters." with **Clear filters**. If every script is retired: "Every script is retired." with **Show retired**.
+    - The count reads "n scripts". A retired script still opens from a workflow, a run or a link.
+
+    Decisions:
+    - The default chip is named "Published and draft".
+    - Unpublished changes is a tick box (like Registers' Archived) rather than a drop-down, since it's on or off.
+    - The "Every script is retired" message is an addition.
+
+    Covered by vitest; the staging steps come with the pre-UAT pass.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: review
 ---
 **Independent** (screen only: the list already returns every script, so no API change or migration). Steve, 1 Dec, testing production.
 
