@@ -1,7 +1,7 @@
 ---
 id: 01M8RM5R275DYNR67E86PDQRPW
 created: 2026-12-01T10:59:56.103567Z
-updated: 2026-12-02T01:16:01.84468Z
+updated: 2026-12-02T21:30:41.559988Z
 type: task
 title: A technology asset's empty make, model, serial number and form are filled from its server agent; a different value asks to Update or Discard, and the asset list's new Info column shows an Updates pill
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -57,7 +57,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **On the chain** (fill on each read, remember a discarded value per field, and a new list column with its filter: a migration and an API change). Steve, 1 Dec, testing production. Follows COM-2277 (ADR 0187 Server Agent).
 

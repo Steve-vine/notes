@@ -1,7 +1,7 @@
 ---
 id: 01M8S2CANWYMK6EP66TNE4KH9E
 created: 2026-12-01T15:08:11.836744Z
-updated: 2026-12-02T02:19:11.547076Z
+updated: 2026-12-02T21:30:41.754011Z
 type: task
 title: In a Change access request, directory roles being made eligible or taken away keep their names while you search for another role, and the roles a person holds stay on offer to take away
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Steve, 1 Dec, testing production. Found by the pick-box sweep that followed COM-2345, from reading the code. Not yet seen on screen.
 

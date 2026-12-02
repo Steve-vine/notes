@@ -1,7 +1,7 @@
 ---
 id: 01M8S2D6SDCJ9QEYQ4R3EBE5G2
 created: 2026-12-01T15:08:40.621727Z
-updated: 2026-12-02T02:19:24.149224Z
+updated: 2026-12-02T21:30:41.785682Z
 type: task
 title: 'Two pick boxes briefly show the wrong name for what''s chosen: the Access Graph''s starting point (a long ID while the graph loads) and the Security Feed''s Vendor and Product filters (a lowercase code)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -49,7 +49,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Steve, 1 Dec, testing production. Found by the pick-box sweep that followed COM-2345, from reading the code. Cosmetic: nothing wrong is saved or shown in the results.
 

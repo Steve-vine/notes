@@ -1,7 +1,7 @@
 ---
 id: 01M8T58Y2SS8ZNX8AGKKTJ6JY6
 created: 2026-12-02T01:18:00.793886Z
-updated: 2026-12-02T03:41:05.58542Z
+updated: 2026-12-02T21:30:41.927481Z
 type: task
 title: '"Take out of Inventory" on a resource a Collection feed found deletes it instead of sending it back to awaiting a decision'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -48,7 +48,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent**. Found in sprint 136's pre-UAT on staging (958a8994e), 2 Dec, as E2E Admin A in E2E Test Company. Not caused by the sprint.
 

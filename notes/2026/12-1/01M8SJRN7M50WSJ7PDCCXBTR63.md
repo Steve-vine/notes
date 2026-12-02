@@ -1,7 +1,7 @@
 ---
 id: 01M8SJRN7M50WSJ7PDCCXBTR63
 created: 2026-12-01T19:54:33.076433Z
-updated: 2026-12-02T02:19:36.045877Z
+updated: 2026-12-02T21:30:41.847303Z
 type: task
 title: Staging's server agent checks each server's real address, as production does
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -46,7 +46,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (staging configuration and the production guide; no migration, no API change). Found 30 Nov while publishing production's agent door (COM-2256 session).
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8T594K1GPTJWBM983SDB0BC
 created: 2026-12-02T01:18:07.457446Z
-updated: 2026-12-02T03:41:11.979528Z
+updated: 2026-12-02T21:30:41.944005Z
 type: task
 title: A feed preview's summary reads in plain words ("22 unmatched, 14,286 waiting for parts"), not raw count names, and the Update/Discard prompt keeps its buttons together
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Found in sprint 136's pre-UAT on staging (958a8994e), 2 Dec.
 

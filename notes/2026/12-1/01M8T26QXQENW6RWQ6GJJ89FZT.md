@@ -1,7 +1,7 @@
 ---
 id: 01M8T26QXQENW6RWQ6GJJ89FZT
 created: 2026-12-02T00:24:23.223138Z
-updated: 2026-12-02T00:49:57.429476Z
+updated: 2026-12-02T21:30:41.911469Z
 type: task
 title: The deploy's seed import runs out of memory seeding the control crosswalk, so the staging deploy fails after the app is up
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ assignee: steve
 label:
 - bug
 priority: urgent
-task_status: review
+task_status: done
 ---
 **Independent** (chart only). Found 2 Dec 00:23 deploying sprint 136 to staging (12cfc722e, run 46777675497).
 

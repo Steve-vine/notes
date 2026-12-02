@@ -1,7 +1,7 @@
 ---
 id: 01M8SJSGVTKPW47NE6S85VD2BB
 created: 2026-12-01T19:55:01.370043Z
-updated: 2026-12-02T02:19:43.497987Z
+updated: 2026-12-02T21:30:41.863292Z
 type: task
 title: The Vendor Portal and Polaris's public address rate-limit each visitor, not everyone together
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -60,7 +60,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (platform configuration, possibly a Compass fallback; no migration, no API change). Found 30 Nov while publishing production's agent door (COM-2256 session).
 

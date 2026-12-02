@@ -1,7 +1,7 @@
 ---
 id: 01M8T73K74RW24NMPV1FZJHJBN
 created: 2026-12-02T01:50:02.98096Z
-updated: 2026-12-02T03:41:22.382061Z
+updated: 2026-12-02T21:30:41.976841Z
 type: task
 title: Security Feed ▸ Products counts only live systems for each product, and a decommissioned asset's installed software can still be removed, as its decommission dialog says
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,7 +45,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen + read logic, no migration). Found in sprint 136's pre-UAT of COM-2338 on staging (958a8994e), 2 Dec.
 

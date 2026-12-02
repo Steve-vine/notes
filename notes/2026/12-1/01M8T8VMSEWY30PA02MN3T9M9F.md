@@ -1,7 +1,7 @@
 ---
 id: 01M8T8VMSEWY30PA02MN3T9M9F
 created: 2026-12-02T02:20:39.598887Z
-updated: 2026-12-02T03:41:28.042945Z
+updated: 2026-12-02T21:30:42.002134Z
 type: task
 title: After Reset password, Admin ▸ Users shows "Must choose a new password" straight away, and the staging tunnel notes say which routes are still waiting on the Cloudflare change
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (screen + docs, no migration). Found in sprint 136's pre-UAT on staging (958a8994e), 2 Dec.
 

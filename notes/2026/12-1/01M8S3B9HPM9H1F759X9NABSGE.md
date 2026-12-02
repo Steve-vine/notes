@@ -1,7 +1,7 @@
 ---
 id: 01M8S3B9HPM9H1F759X9NABSGE
 created: 2026-12-01T15:25:06.486004Z
-updated: 2026-12-02T00:49:53.671215Z
+updated: 2026-12-02T21:30:41.801744Z
 type: task
 title: Frontend dependencies move past today's advisories (react-router 7.18.7, cross-spawn 7.1.2), so the dependency scan passes again
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,7 +25,7 @@ assignee: steve
 label:
 - chore
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (lockfile only). Found 1 Dec while building sprint 136: every PR's dependency scan started failing on three advisories published against packages Compass ships:
 - react-router below 7.18.5: GHSA-2rq8-3rm6-2w8f (high) and GHSA-qhgm-jj2j-75wj (high)

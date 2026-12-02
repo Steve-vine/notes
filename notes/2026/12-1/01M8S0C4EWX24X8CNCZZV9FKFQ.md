@@ -1,7 +1,7 @@
 ---
 id: 01M8S0C4EWX24X8CNCZZV9FKFQ
 created: 2026-12-01T14:33:08.316536Z
-updated: 2026-12-02T01:16:47.24611Z
+updated: 2026-12-02T21:30:41.722989Z
 type: task
 title: Compass notices when osquery publishes a newer version than the one it names, and raises an action to adopt it, with the release notes and whether it fixes anything security-related
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -47,7 +47,7 @@ assignee: steve
 label:
 - feature
 priority: low
-task_status: review
+task_status: done
 ---
 **On the chain** (a daily check that remembers the newest release it has seen, and a new kind of action: a migration). Follows COM-2343, which makes moving to a new osquery a Compass release followed by Automox, with no script editing. Steve, 1 Dec, testing production.
 
