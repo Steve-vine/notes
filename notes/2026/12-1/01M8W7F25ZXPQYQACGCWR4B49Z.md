@@ -1,12 +1,24 @@
 ---
 id: 01M8W7F25ZXPQYQACGCWR4B49Z
 created: 2026-12-02T20:34:47.615318Z
-updated: 2026-12-02T20:34:51.683395Z
+updated: 2026-12-02T20:40:26.074918Z
 type: task
 title: A "Compass checks" vulnerability's title names the problem, not the server (e.g. ".NET 8 is out of support"), so grouping by issue reads right; the server stays in the description
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2373
 sprint: s5b5ggc
+comments:
+- id: 01M8W7SCPTZ22G9E2CMZEWPERT
+  author: Steve Vine
+  at: 2026-12-02T20:40:26.074789Z
+  text: |-
+    Sweep of every vulnerability source (2 Dec): Compass checks is the only built-in source that puts a system name in the title. Production: .NET 8 (3 systems) and .NET 6. Staging examples to test against:
+    - "srv-rig-rocky runs Python 3.9…"
+    - "MPUSASQLDS runs Windows Server 2012 R2, which Microsoft stopped supporting…"
+    - "MPUSASQLDS runs SQL Server 2012…"
+    - "The directory account of mpazsqlvm3 is disabled, yet it is still part of this asset."
+    - "mpazsqlvm3 has not signed in to the directory for over 90 days."
+    Checked clean: Server agent (post COM-2312), AWS, Azure/GCP (code), Nessus, Version match, Security Feed, pen tests (a pen-test title naming a host is how the tester wrote it), recorded by hand. Collection feeds take the service's own title: a service that puts a host in it would need a feed setting, not code (ADR 0147).
 assignee: steve
 label:
 - bug
