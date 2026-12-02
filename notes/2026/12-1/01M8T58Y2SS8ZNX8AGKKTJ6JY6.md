@@ -1,7 +1,7 @@
 ---
 id: 01M8T58Y2SS8ZNX8AGKKTJ6JY6
 created: 2026-12-02T01:18:00.793886Z
-updated: 2026-12-02T02:05:39.341291Z
+updated: 2026-12-02T03:41:05.58542Z
 type: task
 title: '"Take out of Inventory" on a resource a Collection feed found deletes it instead of sending it back to awaiting a decision'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,20 @@ comments:
     - One shared rule drives both the take-out and the badge, so the screen and the outcome always agree.
 
     Tests cover a live feed (back to awaiting, page opens), a switched-off feed (back to awaiting), and a deleted feed ("No longer read", then removed). Staging check after the redeploy.
+- id: 01M8TDEXNHJ72QSVBFNZ25CGVB
+  author: Steve Vine
+  at: 2026-12-02T03:41:05.585255Z
+  text: |-
+    Pre-UAT: **Passed** (staging 2bcb6e1c2, E2E Admin A, E2E Test Company)
+
+    1. Inventory ▸ Discovered ▸ Resources: the only CRM-feed sighting awaiting a decision was "Name" (CRM account, from "E2E test CRM database (read, UAT 132) · CRM_TEST reader (UAT 134)"). The ada.lovelace / grace.hopper sightings the bug deleted earlier have not come back yet, so I used this one.
+    2. Add to an existing asset → AST-62 (E2E pre-UAT COM-1790 empty asset). It moved to In Inventory as part of AST-62, and appeared on AST-62's Seen by card.
+    3. Seen by ▸ Take out of Inventory: the dialog said "AST-62 … stays in Inventory, as it is. It just stops being updated from E2E test CRM database (read, UAT 132) · Name. It goes back to awaiting a decision on the Discovered tab."
+    4. After confirming, the sighting was back under Awaiting a decision (count 1 again), and its page opened as before (identifier f:c2eebd92:1003, "Add to Inventory / Add to an existing asset / Discard"). It did not vanish.
+
+    Left as found: the sighting is back under Awaiting a decision and AST-62 has nothing on Seen by.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2360/
 assignee: steve
 label:
 - bug
