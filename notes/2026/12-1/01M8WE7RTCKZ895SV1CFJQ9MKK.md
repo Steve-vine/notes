@@ -1,7 +1,7 @@
 ---
 id: 01M8WE7RTCKZ895SV1CFJQ9MKK
 created: 2026-12-02T22:33:08.684061Z
-updated: 2026-12-02T22:33:38.294585Z
+updated: 2026-12-02T23:32:08.491405Z
 type: task
 title: 'Vulnerability titles (1 of 4): one naming standard — the title names the problem in sentence case, with no system, reference or full stop; references get their own field beside it; the source''s own title is kept'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Parent of the titles series.** Likely **on the chain**: references become a field of their own, shown and searched in the API. Decided by Steve, 2 Dec, testing production: *keep outside services' wording but tidy it* (option a), and don't rewrite it.
 
