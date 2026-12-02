@@ -1,17 +1,36 @@
 ---
 id: 01M8T73K74RW24NMPV1FZJHJBN
 created: 2026-12-02T01:50:02.98096Z
-updated: 2026-12-02T01:50:20.121447Z
+updated: 2026-12-02T02:59:51.312466Z
 type: task
 title: Security Feed ▸ Products counts only live systems for each product, and a decommissioned asset's installed software can still be removed, as its decommission dialog says
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2363
 sprint: s5b5ggc
+comments:
+- id: 01M8TB3CQXJWKJ5NZQ88G2TH7C
+  author: Steve Vine
+  at: 2026-12-02T02:59:50.653734Z
+  text: |-
+    Built and merged: PR #2374 (2bcb6e1c2 on main). No migration or API change. One frontend run failed on an unrelated timer error in SampleReview.test.tsx (all tests passed) and went green when re-run.
+
+    What people now see:
+    - **Security Feed ▸ Products ▸ Systems** counts only live technology assets. An installation on a decommissioned asset drops out, and software installed only on decommissioned assets reads 0.
+    - **The count now includes discovered systems.** Systems where discovery found the software count as well as typed ones, each counted once, the same as the matches and the Software register. Before, it counted typed installations only, so **some numbers will rise** (e.g. 3 → 4 where discovery found a fourth box; the matches already said 4).
+    - **Remove on a decommissioned asset.** People who manage the Inventory see **Remove** on each piece of typed installed software. It asks for a short reason, which the asset's activity log keeps ("removed installed software SFT-7 PHP from AST-9 · Test box (decommissioned) — Box scrapped").
+    - Adding software and editing licence counts stay closed on a decommissioned asset. Discovered software, and software kept from the Entra ID device, still can't be removed there.
+
+    Decisions:
+    - **Removal, not a dialog change.** ADR 0072 §6 (as amended by COM-1758) already says a decommissioned asset is "closed for change, not for clearing up", with typed installations among the links that come off with a reason. So the dialog was right and the card was wrong; no ADR change.
+    - **The one-click remove refuses on a decommissioned asset** and asks for a reason; Polaris gets the same answer there.
+    - **Removing a Windows release kept from the Entra ID device is refused from either end.** Before, removing it from the software side deleted it, and the next sync brought it back.
+
+    Staging check after the redeploy.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen + read logic, no migration). Found in sprint 136's pre-UAT of COM-2338 on staging (958a8994e), 2 Dec.
 
