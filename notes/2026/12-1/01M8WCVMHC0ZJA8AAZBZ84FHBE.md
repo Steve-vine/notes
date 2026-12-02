@@ -1,17 +1,30 @@
 ---
 id: 01M8WCVMHC0ZJA8AAZBZ84FHBE
 created: 2026-12-02T22:09:02.508749Z
-updated: 2026-12-02T23:09:32.096509Z
+updated: 2026-12-02T23:50:59.540031Z
 type: task
 title: 'Vulnerabilities ▸ Unmatched: "Place on a system" reads "Place on Technology asset", and the placing and rule windows say technology asset, not system'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2384
 sprint: s5b5ggc
+comments:
+- id: 01M8WJP8R1SXRRSH2GBNDJBZ1Q
+  author: Steve Vine
+  at: 2026-12-02T23:50:58.049709Z
+  text: |-
+    Merged to main, 2 Dec 23:49 GMT: PR #2385, e0865bd54. No migration or API change.
+    What you now see:
+    - Vulnerabilities ▸ Unmatched: the row menu reads "Place on Technology asset". The placing window's field is "Technology asset" and its button is "Place on Technology asset". Its confirmation and error say "technology asset".
+    - Save as a rule / Edit matching rule window: "Choose a technology asset", and the explanation says "the technology asset you choose… What is already on a technology asset stays where it is".
+    - Settings ▸ Matching rules: the help text and the warning for a rule whose asset was deleted say "technology asset". "Belongs to" is unchanged.
+    - The Unmatched empty state, the Overview line ("N findings aren't on a technology asset yet"), the Nessus upload note and the "already placed" message all say "technology asset".
+    - Polaris's placing and matching-rule tools say "technology asset" in their titles, descriptions and replies. What you type into them is unchanged, so Copilot agents keep working.
+    Left as "system", as agreed: the Register's System column and filters, the pen-test import's "Choose a system, or Company-wide", "Owner when a system has none", the portal pages, and the Overview's "Systems with the most critical and high" panel.
 assignee: steve
 label:
 - improvement
 priority: low
-task_status: active
+task_status: review
 ---
 **Independent** (wording only, screen). Asked for by Steve while testing production, 2 Dec.
 
