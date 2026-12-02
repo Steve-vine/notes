@@ -1,7 +1,7 @@
 ---
 id: 01M8RYES1VTQP7AZFBV1RF716A
 created: 2026-12-01T13:59:37.787185Z
-updated: 2026-12-01T17:21:44.78745Z
+updated: 2026-12-02T01:16:41.397376Z
 type: task
 title: The server agent install script always installs the osquery version Compass currently names, so one saved script installs and upgrades; servers on an older version are shown
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -54,6 +54,22 @@ comments:
     2. a re-run on the current version
     3. Evaluation as an Automox worklet (32-bit)
     The Linux script ran for real in the Docker test. The "saved script survives a version change" check is covered by a test that switches Compass's version to 5.25.0 and back.
+- id: 01M8T56GHNE92NV1HTGEHRTAT1
+  author: Steve Vine
+  at: 2026-12-02T01:16:41.397034Z
+  text: |-
+    Pre-UAT: **Passed, except** the run-the-script steps and "Agent out of date": Couldn't check (staging 958a8994e, E2E Admin A, E2E Test Company).
+
+    - **The downloaded scripts: Passed.** I downloaded the Windows script, Linux script, Automox Evaluation and Remediation from Admin ▸ Integrations ▸ Server agent ▸ For a company. None holds a fixed osquery version or a checksum (no 64-character hash at all). The version appears only in the opening comment: "Installs the osquery version Compass names when it runs (5.24.1 today) … Run it again, by hand or on a schedule, to upgrade". Each asks /api/agent/downloads/<platform>/release for the version and sha256 at run time, then checks the package's checksum before installing ("The downloaded package's checksum is wrong: not installing").
+      - The Windows script uses ProgramW6432 first, checks for an administrator itself, exits 0 or 1, and uninstalls a newer osquery first.
+      - The Linux script uses rpm --oldpackage for a downgrade.
+      - Evaluation uses Win32_Service.
+      - Remediation is the same file as the Windows script.
+    - **The page's wording: Passed.** It says to download again only when the joining code or agent address changes. It also says once that scripts downloaded before 1 December 2026 must be replaced and that this is the last time.
+    - **Running a script, a re-run, a tampered download and a version change: Couldn't check.** There's no Windows host here, and the agent address only answers the allowed addresses. Steve: on a real Windows server, run (1) a fresh install, (2) a re-run on 5.24.1, and (3) Evaluation as a 32-bit Automox worklet, as the build comment asks.
+    - **Agent out of date: Couldn't check.** All three E2E servers run 5.24.1. Status shows "Out of date: 0", and the Info filter offers "Agent out of date", but there's nothing to show.
+
+    Downloaded copies (they carry E2E Test Company's staging joining code, mode 600): ~/compass-uat/sprint-136/COM-2343/. Screenshot of the page is in the same folder.
 assignee: steve
 label:
 - bug

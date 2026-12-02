@@ -1,7 +1,7 @@
 ---
 id: 01M8RE1TW2YAB1CE85YR7H24MW
 created: 2026-12-01T09:12:56.450038Z
-updated: 2026-12-01T21:49:19.273794Z
+updated: 2026-12-02T01:16:34.54816Z
 type: task
 title: Each company has a list of Locations (beside Business services), and a technology asset picks its Location from it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,26 @@ comments:
     - ADR 0151 has an Amended block superseding its call 4.
 
     Not covered: Inventory ▸ Technology has no export today, so there was nothing to add Location to (it's in the API, Polaris and the backup comparison).
+- id: 01M8T569VM4209F1V524866KYP
+  author: Steve Vine
+  at: 2026-12-02T01:16:34.547919Z
+  text: |-
+    Pre-UAT: **Passed** (staging 958a8994e, E2E Admin A, E2E Test Company).
+
+    - **The menu: Passed.** Exposure lists Locations right after Business services: "The company's offices, data centres, server rooms and cloud accounts."
+    - **The page: Passed.** It already held "E2E Test Server Room" (Server room, 1 Test Street, Testville, marked "In the company's scope"): the scope's earlier typed-in location, carried over.
+    - **Adding: Passed.** I added "COM-2332 pre-UAT Wrexham office" (Office, with an address) and "COM-2332 pre-UAT Azure Prod account" (Cloud account), and both were listed. Adding the Wrexham name again in different case with extra spaces was refused: "This company already has a location called …".
+    - **An asset's Location: Passed.** On AST-62's Edit, the Location picker offers only this company's active locations plus "+ New location". "+ New location" opened Add a location over the form, and the new one was selected without leaving the form. I chose Wrexham office and saved. It shows in the Hosting and supplier card, in Inventory ▸ Technology's Location column, and the Location filter (All / Wrexham / No location) narrowed the list to AST-62. The column sorts.
+    - **Renaming: Passed.** I renamed it to "COM-2332 pre-UAT Wrexham HQ", and the asset showed the new name.
+    - **Retiring a location in use: Passed.** It offers only Edit and Retire (no Delete). Once retired, it left the Active list and appeared under Status ▸ Retired with "Bring back". AST-62 still shows it marked RETIRED, and its own picker lists it as "(retired)". Another asset's picker doesn't offer it. Bring back made it active again.
+    - **Delete: Passed.** It's offered only on unused locations. I deleted the form-added one, with the message "Nothing uses it, and its history stays in the activity log".
+    - **Company scope: Passed.** On Admin ▸ Companies ▸ E2E Test Company, Locations · 1 still shows E2E Test Server Room. "Add location" picks from the Locations list: it offered the two COM-2332 locations (not the one already in scope) and points to Locations for new ones.
+    - Browser smoke on this build is green, and walks the new page.
+    - The viewer can't open Locations (no Inventory permission), as designed.
+
+    Left in E2E Test Company: locations "COM-2332 pre-UAT Wrexham HQ" (on AST-62) and "COM-2332 pre-UAT Azure Prod account".
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2332/
 assignee: steve
 label:
 - feature

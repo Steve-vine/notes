@@ -1,7 +1,7 @@
 ---
 id: 01M8SW1MKT603THR6CJ0A8QZRF
 created: 2026-12-01T22:36:44.538273Z
-updated: 2026-12-01T23:49:03.877935Z
+updated: 2026-12-02T01:16:53.401522Z
 type: task
 title: Previewing a large Collection feed can run Compass out of memory and restart it; a preview must never take the API down
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,26 @@ comments:
     2. Press Preview on all three feeds within a few seconds (three tabs, or ask Polaris).
     3. Each shows Waiting… then Reading…. "Issues in clouds" returns full counts, and the third queues behind the first two.
     4. No API pod restarts. The worker should not restart either. If it does, the fix is one preview per general-lane slot, not moving previews back into the API.
+- id: 01M8T56W8SX65J62F6VZK6Z4KK
+  author: Steve Vine
+  at: 2026-12-02T01:16:53.401333Z
+  text: |-
+    Pre-UAT: **Passed** (staging 958a8994e, E2E Admin A; previews only, nothing saved).
+
+    - I watched the compass-api and compass-worker pods (kubectl get pods -w) from before the test until after the results came back.
+    - At 01:12:28–29 I pressed Preview on all three Aikido feeds in three browser tabs: Issues in clouds, Issues in code repositories, and Issues in containers.
+    - Two showed "Reading the feed. A large one can take a few minutes." and the third "Waiting for the worker to start the preview." (queued behind the first two).
+    - All three answered by 01:14, each with full counts:
+      - clouds: 33,087 items read, 33,087 mapped
+      - code repositories: 7,929 read, 7,929 mapped
+      - containers: 31,024 read, 31,024 mapped, plus the would-be changes and the first records
+    - **Restarts: none.** compass-api-6879c8544-zplcj and compass-worker-f64c685db-wvl44 stayed at 0 restarts, with no events in the watch.
+
+    Two things for Steve's eye, neither caused by this task:
+    - The API pod was using 928 MiB of its 1 GiB limit afterwards (the worker 2.1 GiB). The previews ran on the worker, so this looks like the API's usual memory creep (glibc arenas) after the session and smoke, but it's close to the limit.
+    - The preview's summary line shows raw count names: "It would make 3390 open before, 22 unmatched, 22 parts, 14286 waiting for_parts." This wording has been the same since 11 Nov (it isn't from this change), but "open before" and "waiting for_parts" read badly.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2357/
 assignee: steve
 label:
 - bug

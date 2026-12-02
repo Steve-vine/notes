@@ -1,7 +1,7 @@
 ---
 id: 01M8S0C4EWX24X8CNCZZV9FKFQ
 created: 2026-12-01T14:33:08.316536Z
-updated: 2026-12-01T21:13:13.843262Z
+updated: 2026-12-02T01:16:47.24611Z
 type: task
 title: Compass notices when osquery publishes a newer version than the one it names, and raises an action to adopt it, with the release notes and whether it fixes anything security-related
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,17 @@ comments:
     - ADR 0187 has an Amended block after §1.
 
     For pre-UAT: point the check at a test list by copying a JSON file in GitHub's release format into the worker pod (kubectl cp), then run `python -m compass_api.cli check-osquery-releases --from <file.json>`. Reading GitHub live was only tested with a mocked response.
+- id: 01M8T56P8ERFXFGXE9XZAVHQB9
+  author: Steve Vine
+  at: 2026-12-02T01:16:47.245812Z
+  text: |-
+    Pre-UAT: **Couldn't check**, except the osquery versions panel (staging 958a8994e, E2E Admin A).
+
+    - **The osquery versions panel: Passed as it stands.** Admin ▸ Integrations ▸ Server agent ▸ Configure has the panel. It reads "Compass installs osquery 5.24.1 · a newer one is adopted in a Compass release, never by itself", then "Compass hasn't read osquery's published releases yet. It looks once a day." and "Not checked yet" (about 45 minutes after the deploy).
+    - **The action steps: Couldn't check.** Those are a newer release raising one action, a CVE marking it as including security fixes, a pre-release raising nothing, a second release updating the open action, Dismiss with a reason, and a failed check raising nothing. I didn't run the CLI check with a test list. Besides needing kubectl exec/cp in the worker, any newer release would raise a real action for the integrations team, and on staging that's real mail (a security one is emailed at once, the other goes in the daily digest). Steve should run it, or say it's fine to email the team, or point it at a company with nobody real on the integrations team.
+    - **Worth a look tomorrow:** whether the panel shows a last-checked date and the newest version (5.24.1 or later) once the first daily check has run.
+
+    Screenshot: ~/compass-uat/sprint-136/COM-2344/
 assignee: steve
 label:
 - feature

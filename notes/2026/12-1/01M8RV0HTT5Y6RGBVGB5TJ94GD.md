@@ -1,7 +1,7 @@
 ---
 id: 01M8RV0HTT5Y6RGBVGB5TJ94GD
 created: 2026-12-01T12:59:25.914554Z
-updated: 2026-12-01T16:37:32.090685Z
+updated: 2026-12-02T01:16:26.396859Z
 type: task
 title: Inventory ▸ Discovered ▸ Resources, when nothing is waiting, names every source that finds resources, not just AWS and Azure
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,21 @@ comments:
     - The discovery rule window's "Found in" placeholder still reads "Any account or subscription". It names no provider but reads cloud-only; changing it to "Any source" is a one-word change.
     - Polaris's evidence-collection tool that lists what each connection is used for mentions AWS and Azure. It's about evidence, not discovery, so it was left as is.
     - Connections are now actually set up under Admin ▸ Integrations, and Inventory ▸ Settings points there. The task's wording "set up under Settings" was kept as decided.
+- id: 01M8T561WW5M1NYNVN0RN1F3EK
+  author: Steve Vine
+  at: 2026-12-02T01:16:26.396661Z
+  text: |-
+    Pre-UAT: **Passed, except** the viewer step: Couldn't check (staging 958a8994e, E2E Admin A, E2E Test Company).
+
+    - **The new wording: Passed.** I emptied Discovered ▸ Resources (two CRM accounts attached to an asset, one discarded). It then read exactly: "Nothing is awaiting a decision. Resources appear here when Compass reads a connected AWS account, Azure subscription or Google Cloud project, the directory, a server reporting through the agent, or a Collection integration's Inventory feed. Connections are set up under Settings." No em dashes.
+    - **Settings link: Passed.** It opens Inventory ▸ Settings (/inventory?tab=settings, Settings tab selected).
+    - **A viewer sees only the first sentence: Couldn't check.** No E2E account can view the Inventory without being an Inventory admin (the Viewer, Analyst and Access Manager get "You need permission to view the inventory").
+    - **Search of the screens: Passed.** A search of the frontend and Polaris's tools found only the evidence-collection tool's text naming AWS and Azure, which the build comment left alone on purpose.
+    - Browser smoke on this build is green.
+
+    The discarded resource was restored afterwards. The two attached ones were taken back out of Inventory, but they vanished rather than returning to awaiting a decision. I've reported that separately. It isn't caused by this task.
+
+    Screenshot: ~/compass-uat/sprint-136/COM-2337/
 assignee: steve
 label:
 - bug
