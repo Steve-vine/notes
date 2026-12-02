@@ -1,7 +1,7 @@
 ---
 id: 01M8WA63ZRZMJG6X5WJDJPW4EP
 created: 2026-12-02T21:22:20.280289Z
-updated: 2026-12-02T21:47:50.018803Z
+updated: 2026-12-02T23:49:03.38289Z
 type: task
 title: 'Asset page layout (6 of 7): Data asset page on the same design — facts row, Needs attention, and Overview / Privacy / Relationships / Access / History tabs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Stacked on task 5.** Screen only. Same design as the Technology asset page (https://claude.ai/artifact/YJuP5eQ7Guu7EtjqGoHr3m) and COM-2374's layout.
 
