@@ -1,7 +1,7 @@
 ---
 id: 01M8RR6TRBPCZPY0H26RTXAW6M
 created: 2026-12-01T12:10:25.931282Z
-updated: 2026-12-01T16:14:16.731223Z
+updated: 2026-12-02T01:16:08.144764Z
 type: task
 title: The technology asset list shows a pill for each source that discovered an asset (Agent, Azure, AWS, GCP, AD, a Collection service) instead of a Resources count
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,23 @@ comments:
     - The filter offers only sources actually present, rather than all five.
     - Links using the old filter's values stop matching. None were found in the app.
     - Covered by new Vitest tests. The staging steps come with the pre-UAT pass.
+- id: 01M8T55G2GZ6PZ7HY80N2GV8CK
+  author: Steve Vine
+  at: 2026-12-02T01:16:08.144469Z
+  text: |-
+    Pre-UAT: **Passed, except** Azure, AWS, GCP, AD and the dimmed "gone" pill: Couldn't check, because E2E Test Company has no such sources (staging 958a8994e, E2E Admin A, E2E Test Company).
+
+    - The column is headed **Discovered by**. mpwxautomate, srv-rig-rocky and srv-rig-ubuntu show an **Agent** pill. The other 26 hand-entered assets are blank.
+    - **A Collection service's pill: Passed.** I attached two CRM-account sightings from the "E2E test CRM database (read, UAT 132)" Inventory feed to AST-62. The asset showed a pill named after the service, then "E2E TEST CRM DATABASE (READ, UAT 132) ×2" once both were attached.
+    - **Hover: Passed.** Agent on srv-rig-ubuntu lists "srv-rig-ubuntu". The ×2 pill lists both account names.
+    - **Filter: Passed.** Discovered by offers only the sources present (All, Agent, the CRM service, Not discovered). Agent gives exactly the 3 agent servers (source=agent stays in the address). Not discovered gives the other 26.
+    - **Sort: Passed.** Ascending puts Agent before the Collection service. Descending reverses them. Blank rows stay last both ways.
+    - Other sources, and a dimmed "Gone since …" / "No longer read" pill: Couldn't check, with nothing of that kind in E2E Test Company. Steve should look at Moneypenny's list in production.
+    - Browser smoke on this build is green.
+
+    I undid the two attachments afterwards ("Take out of Inventory"), but the two sightings didn't go back to awaiting a decision: they vanished. I've reported that separately as a defect. It isn't caused by this task.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2334/
 assignee: steve
 label:
 - improvement

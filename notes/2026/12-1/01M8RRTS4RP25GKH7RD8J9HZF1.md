@@ -1,7 +1,7 @@
 ---
 id: 01M8RRTS4RP25GKH7RD8J9HZF1
 created: 2026-12-01T12:21:19.640231Z
-updated: 2026-12-01T18:39:16.796164Z
+updated: 2026-12-02T01:16:16.896861Z
 type: task
 title: 'A technology asset has one RTO (and RPO): an empty one is filled from the approved BIA, a different one asks to Update or Discard, and the list''s "Needed back within" column becomes RTO with a flag where they differ'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,24 @@ comments:
     - ADR 0131 has an Amended block after §3.
 
     For pre-UAT: it needs an approved BIA in E2E Test Company whose service relies on an asset. Integration tests cover fill, Update, Discard, RPO, the viewer's 403, the Continuity wording and the backfill.
+- id: 01M8T55RM0RVHCCH2XR64BMQ5K
+  author: Steve Vine
+  at: 2026-12-02T01:16:16.896638Z
+  text: |-
+    Pre-UAT: **Passed, except** the viewer step: Couldn't check (staging 958a8994e, E2E Admin A, E2E Test Company). E2E Test Company already had an approved BIA (RAS-5 · E2E BS 0359, service TAS: RTO 4 hours, RPO 1 hour) that reaches AST-42 and AST-54.
+
+    - **Empty RTO/RPO filled: Passed.** At release both assets' empty RTO and RPO were filled. The activity log on each: "RTO filled from RAS-5 · E2E BS 0359 Business impact analysis: 4 hours, for TAS" and the same for RPO 1 hour. Filling at the moment a BIA is approved wasn't run separately. The release backfill is the same step.
+    - **A different value asks: Passed.** I set AST-54 to RTO 8 hours and RPO 2 hours. Its RTO / RPO card at once read "BIA needs 4 hours (TAS) [Update] [Discard]" and "BIA needs 1 hour (TAS) [Update] [Discard]".
+    - **Update: Passed.** Update on RTO set it back to 4 hours. Logged as "updated … (from RAS-5 · E2E BS 0359 … (TAS))", 480 → 240.
+    - **Discard: Passed.** Discard on RPO kept 2 hours, and the prompt stayed gone after a reload. Logged as "discarded RPO 1 hour from RAS-5 … keeping 2 hours".
+    - **Inventory ▸ Technology: Passed.** The column is **RTO**, and "Needed back within" is gone. AST-54 showed "8 hours" with an orange flag whose hover reads "BIA needs 4 hours (TAS)", plus **Updates** in Info. Both cleared once nothing was waiting.
+    - **Posture ▸ Continuity: Passed.** It read "RTO LONGER THAN THE BUSINESS NEEDS (8 HOURS AGAINST 4 HOURS)" and "RPO LONGER … (2 HOURS AGAINST 1 HOUR)", with "Its RTO: 8 hours" under each needed figure. After the Discard it still read "RPO longer than the business needs (2 hours against 1 hour)". No "Can't meet the business need" or "what IT can do" anywhere.
+    - **A viewer sees no buttons: Couldn't check.** E2E Viewer, Analyst and Access Manager can't open the Inventory at all, and the Viewer can't open Continuity ("You need permission to view risk assessments").
+    - Browser smoke on this build is green.
+
+    AST-54 was put back to RTO 4 hours / RPO 1 hour afterwards. Its activity log keeps my test changes.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2335/
 assignee: steve
 label:
 - improvement

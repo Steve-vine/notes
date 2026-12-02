@@ -1,7 +1,7 @@
 ---
 id: 01M8RM5R275DYNR67E86PDQRPW
 created: 2026-12-01T10:59:56.103567Z
-updated: 2026-12-01T16:24:10.228596Z
+updated: 2026-12-02T01:16:01.84468Z
 type: task
 title: A technology asset's empty make, model, serial number and form are filled from its server agent; a different value asks to Update or Discard, and the asset list's new Info column shows an Updates pill
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,25 @@ comments:
     - ADR 0187 has an Amended block under §6.
 
     For pre-UAT: E2E Test Company's agent runs in a container, so the read-and-fill steps depend on what it reports and may need a real server.
+- id: 01M8T559XMQJ2BW1YSNKW4TBWY
+  author: Steve Vine
+  at: 2026-12-02T01:16:01.844503Z
+  text: |-
+    Pre-UAT: **Passed, except** the read-and-fill step and the viewer step: Couldn't check (staging 958a8994e, E2E Admin A, E2E Test Company).
+
+    - **Empty fields fill on a read: Couldn't check.** The two container servers (srv-rig-ubuntu, srv-rig-rocky) report no make, model, serial number or form at all, and the Windows test server (mpwxautomate, AST-71) is parked, last read 30 Nov, and its fields were already filled. Steve: on a real server whose asset has an empty Make, check it fills at the next read and the activity log says "Make filled from …'s server agent: …".
+    - **A different value asks: Passed.** On AST-71 I set Form to Physical and changed Make and Model. Straight away each field in the Hosting and supplier card read "Server agent reports 'Virtual'" / "'Microsoft Corporation'" / "'Virtual Machine'" with Update and Discard.
+    - **Update: Passed.** Update on Make put back "Microsoft Corporation" and the prompt went. The activity log: "updated technology asset AST-71 … (from mpwxautomate.moneypenny.local's server agent)", Make before → after.
+    - **Discard: Passed, as far as staging allows.** Discard on Model kept my value, the prompt went and stayed gone after a reload. The activity log: "discarded Model Virtual Machine from …'s server agent … keeping …". "Doesn't ask again at the next read" couldn't be checked because that server doesn't read.
+    - **Reported by the server box: Passed.** It has no buttons and no "Use the server's" anywhere on the page.
+    - **Info column: Passed.** It's last in Inventory ▸ Technology. AST-71 showed an **Updates** pill while anything was waiting, and the pill opens the asset. Info ▸ "Updates waiting" narrowed the list to AST-71 alone. The Info filter also offers "Agent out of date".
+    - **A viewer sees values without buttons: Couldn't check.** E2E Viewer, E2E Analyst and E2E Access Manager all get "You need permission to view the inventory", and no test account can view the Inventory without managing it.
+    - Browser smoke on this build is green (it walks the asset page).
+    - Small cosmetic point: in the card, Discard wraps onto its own line under Update when the reported value is long (see the prompts screenshot).
+
+    Afterwards AST-71 was put back exactly as it was (Microsoft Corporation / Virtual Machine / Virtual, nothing waiting).
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2333/
 assignee: steve
 label:
 - improvement
