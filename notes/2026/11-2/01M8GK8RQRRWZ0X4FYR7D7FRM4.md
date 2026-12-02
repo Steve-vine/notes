@@ -1,7 +1,7 @@
 ---
 id: 01M8GK8RQRRWZ0X4FYR7D7FRM4
 created: 2026-11-28T08:10:11.064442Z
-updated: 2026-12-01T19:17:42.152589Z
+updated: 2026-12-02T02:18:58.046326Z
 type: task
 title: Local user password reset
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,28 @@ comments:
     - **The new password must differ from the current one**, so the admin's one-time password can't be kept.
     - Existing accounts start unmarked; the command-line bootstrap admin is never marked.
     - No new ADR: ADR 0007 has an Amended block.
+- id: 01M8T8RHKYS64K1PRN1TWKGCWG
+  author: Steve Vine
+  at: 2026-12-02T02:18:58.046112Z
+  text: |-
+    Pre-UAT: **Passed, except** one small display defect (below) and one step I couldn't check (a Microsoft sign-in account). Staging 958a8994e, as E2E Admin A plus a throwaway local account I made for this, "COM-2222 pre-UAT throwaway" (com-2222-preuat@example.com, Viewer). No shared test account's password was touched.
+
+    What I did and saw:
+    1. **Admin ▸ Users ▸ Create user** with an initial password. The dialog says "They choose their own when they first sign in". The new row shows "Must choose a new password".
+    2. **Signed in as the throwaway with the given password.** It went straight to "Choose a new password" ("An administrator set your password, so choose your own before you go on"). Opening /risks or /inventory brought me back to that page, with the address remembered. Other API calls were refused (403, "Choose a new password before you go on: your password was set by an administrator."). The user's own details still loaded.
+    3. **On Choose a new password:** a wrong given password was refused ("Your current password is not right"). Re-using the given password was refused ("Choose a password different from your current one"). A valid new one opened Compass on /risks, where I'd been going. In Admin ▸ Users the mark had cleared.
+    4. **Change password** is on the person's own menu (Preferences / Change password / Log out). A wrong current password was refused. The right one worked: "Password changed. You're still signed in here, and signed out everywhere else." The browser session stayed signed in. A second session I'd opened beforehand, outside the browser, was signed out (it now gets "Not authenticated"). The old password no longer signs in ("Invalid email or password"); the new one does.
+    5. **Admin ▸ Users ▸ Reset password:** the dialog explains the person must choose their own, and API tokens keep working. The new password is shown once. The pre-reset password then stopped working. Signing in with the one-time password led only to Choose a new password, and other screens and API calls were refused. After choosing a new one, Compass opened where I'd been going (/inventory).
+    6. **Activity log** (E2E Test Company): "created user COM-2222 pre-UAT throwaway", "changed their password" (three times), and "reset the password for COM-2222 pre-UAT throwaway, who was asked to choose a new password". No password appears anywhere in it.
+    7. **Test accounts:** none of the E2E accounts shows "Must choose a new password" in Admin ▸ Users. This build's Browser smoke was green (42/42), so it signed in every test account.
+
+    **Defect (small):** after **Reset password ▸ Done**, the Users list doesn't show "Must choose a new password" under the person until the page is reloaded. I saw this twice; 4 seconds after Done it still wasn't there, and after a reload it was. It does show at once after Create user. Screenshot: COM-2222-11-after-reset-list-not-updated.png.
+
+    **Couldn't check:** that a Microsoft (Entra/SSO) account sees no Change password. The pre-UAT browser can only sign in with local accounts. Steve: open your own menu while signed in with Microsoft and check that Change password isn't there.
+
+    Clean-up: the throwaway account has been **deleted** (Admin ▸ Users ▸ Delete permanently). Its activity entries stay in the log by name.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2222/. COM-2222-7-reset-shows-once.png shows the deleted account's one-time password, which no longer works.
 assignee: steve
 label: null
 priority: medium

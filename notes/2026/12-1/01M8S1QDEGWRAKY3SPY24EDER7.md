@@ -1,7 +1,7 @@
 ---
 id: 01M8S1QDEGWRAKY3SPY24EDER7
 created: 2026-12-01T14:56:46.544119Z
-updated: 2026-12-01T23:33:20.778978Z
+updated: 2026-12-02T02:19:07.694558Z
 type: task
 title: A group picked in Access keeps its name (Change access Joining and Leaving, a recertification schedule's Group), instead of turning into a long ID or a blank box
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,24 @@ comments:
     - Groups no search has turned up are looked up one at a time, so a big request makes a few small extra lookups.
 
     New vitests cover each case, and all of them fail on the old code. The staging steps come with the pre-UAT pass.
+- id: 01M8T8RV1EMZQGFZHB86FGPF8W
+  author: Steve Vine
+  at: 2026-12-02T02:19:07.694349Z
+  text: |-
+    Pre-UAT: **Passed, except** one step I couldn't check: amending a request. Staging 958a8994e, as E2E Admin A in E2E Test Company. Every request form was cancelled without being submitted. (As an Access Admin, a submitted request goes straight through to the real directory.)
+
+    What I did and saw:
+    1. **Change access for A Marchant** (Users ▸ person ▸ Change groups…). In Joining I searched for and picked **compass-script-manager**, a group they aren't in and far down the list. Then I searched for "1Password", then "Wrexham". The pill stayed "compass-script-manager".
+    2. **Directory-role group:** I picked **Service Desk Roles**. Its pill reads "Service Desk Roles — grants directory roles". After I searched it away ("Wrexham", then clearing the box), the warning still read "Service Desk Roles grants Entra directory roles. This request needs an Access Admin to approve it — a second person is not enough."
+    3. **Leaving has its own search:** typing "Service" listed 28 groups from across the directory, each with its kind ("— distribution list", "— Microsoft 365 group", "— grants directory roles"). I picked **Twingate.Department.Tech.ServiceDesk**, then searched "1Pass". The pill kept its name. The Joining pills stayed named throughout.
+    4. **Opened from a group** (Groups ▸ Twingate.Department.Tech.QA ▸ Add member…), a late-sorting group. Joining arrived pre-filled "Twingate.Department.Tech.QA", and it stayed named after typing in Joining. **With two people** on the request (Aaron Eagles and Abbie Holland), I picked Twingate.Department.Tech.DevOps in Leaving and then searched both boxes again. Every pill stayed named.
+    5. **Recertification schedule:** I made a temporary schedule, "COM-2345 pre-UAT late group schedule", for group Twingate.Department.Tech.QA (thousands of names down the list, start date June 2027, E2E Admin A as owner). After a page reload, opening it to edit showed the Group box filled with "Twingate.Department.Tech.QA", not blank. I then **deleted** the schedule.
+       Note: picking the group pre-filled a real directory person (the group's owner) as owner 1. Saving would have given them a Compass account and review emails, so I removed them before saving. That is existing behaviour, but worth knowing when testing on staging.
+
+    **Couldn't check:** amending a request. There's no pending Change access request on staging to amend, and raising one as an Access Admin changes the real directory at once. Steve: on a pending Change access request with a group far down the list, choose Amend and check that each group is named.
+    Also not tried: a group that has since gone from the directory, showing "<name> (gone)". There wasn't one to use.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2345/
 assignee: steve
 label:
 - bug

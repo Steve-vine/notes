@@ -1,7 +1,7 @@
 ---
 id: 01M8S2CANWYMK6EP66TNE4KH9E
 created: 2026-12-01T15:08:11.836744Z
-updated: 2026-12-01T23:33:24.583305Z
+updated: 2026-12-02T02:19:11.547076Z
 type: task
 title: In a Change access request, directory roles being made eligible or taken away keep their names while you search for another role, and the roles a person holds stay on offer to take away
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,18 @@ comments:
     - If the full role list hasn't loaded yet, a role can show its ID for a moment.
     - The recertification schedule's **Directory role** box may have the same kind of gap. It wasn't in this task and was left alone; worth a look in a later sweep.
     - A new vitest covers both cases and fails on the old code. The staging steps come with the pre-UAT pass.
+- id: 01M8T8RYSVRCBRBMJFQAW8KSDX
+  author: Steve Vine
+  at: 2026-12-02T02:19:11.546786Z
+  text: |-
+    Pre-UAT: **Passed.** Staging 958a8994e, as E2E Admin A in E2E Test Company. Change access for A Marchant, who holds four roles directly (Compliance Administrator, Compliance Data Administrator, Fabric Administrator, Reports Reader). The form was **cancelled, not submitted**.
+
+    What I did and saw:
+    1. Under Make eligible for I chose **Security Reader** and pressed Add. The line reads "Security Reader — eligible until 2 Jun 2027". I then typed "Global", and later "Exchange", and it stayed named.
+    2. Under Take away I chose **Reports Reader**. The line reads "Take away Reports Reader (active)".
+    3. I chose **Exchange Administrator** in Make eligible for without pressing Add, so the box held its name as the search. Both lines above stayed named, and Take away still offered the other three roles the person holds (Compliance Administrator, Compliance Data Administrator, Fabric Administrator). With nothing chosen, Take away offered all four.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2346/
 assignee: steve
 label:
 - bug
