@@ -1,7 +1,7 @@
 ---
 id: 01M8W7F25ZXPQYQACGCWR4B49Z
 created: 2026-12-02T20:34:47.615318Z
-updated: 2026-12-02T21:47:49.982866Z
+updated: 2026-12-02T22:33:45.525516Z
 type: task
 title: A "Compass checks" vulnerability's title names the problem, not the server (e.g. ".NET 8 is out of support"), so grouping by issue reads right; the server stays in the description
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,10 @@ comments:
     - "The directory account of mpazsqlvm3 is disabled, yet it is still part of this asset."
     - "mpazsqlvm3 has not signed in to the directory for over 90 days."
     Checked clean: Server agent (post COM-2312), AWS, Azure/GCP (code), Nessus, Version match, Security Feed, pen tests (a pen-test title naming a host is how the tester wrote it), recorded by hand. Collection feeds take the service's own title: a service that puts a host in it would need a feed setting, not code (ADR 0147).
+- id: 01M8WE8WSNW7JK840PKT4ED3AA
+  author: Steve Vine
+  at: 2026-12-02T22:33:45.525249Z
+  text: '2 Dec: Steve agreed a vulnerability title standard, COM-2385 (series 2385–2388). The title names the problem in sentence case, with no system, no reference and no trailing full stop. References go in their own field, and the source''s title is kept. This task''s new Compass-check titles should follow it, e.g. ".NET 8 is out of support", "Storage isn''t encrypted at rest". If COM-2385''s references field lands first, use it.'
 assignee: steve
 label:
 - bug
