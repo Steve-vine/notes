@@ -1,17 +1,37 @@
 ---
 id: 01M8S2CVZRD5DMWVD6K2DD9Q56
 created: 2026-12-01T15:08:29.560583Z
-updated: 2026-12-01T23:26:08.221924Z
+updated: 2026-12-02T00:01:42.004563Z
 type: task
 title: 'Three pick boxes can flicker between two names for the chosen item without stopping (Inventory Edit access on a group, Move a check to another control, Security Feed Choose product): reproduce, then fix'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2347
 sprint: s5b5ggc
+comments:
+- id: 01M8T0X6EJZJKYJBYE0P04MTRG
+  author: Steve Vine
+  at: 2026-12-02T00:01:41.842203Z
+  text: |-
+    Built and merged: PR #2367 (5a66ec3dd on main). Screen only.
+
+    Reproduced first, box by box:
+    - **Inventory Edit access on a group: reproduced on staging**, as E2E Admin A in E2E Test Company. It was worse than a flicker: three searches, then the page gave up and the Access card showed "This part of the page couldn't be shown". A test entry "COM-2347 repro" (group Intune.Devices.Script.RDPEnable) was left on AST-62 so the fix can be checked after deploy. Screenshot: ~/compass-uat/browser/COM-2347-1-edit-access-group-before-fix.png
+    - **Move a check to another control: reproduced in a test only.** E2E Test Company has no live collected check, so there was no page to open; in a test whose search answers like the server's, it crashes the same way.
+    - **Security Feed Choose product: reproduced on staging** (FortiOS row). The box flipped between "Fortinet · FortiOS" and "… — 74 items", with 12 searches in 4 seconds. Screenshot: ~/compass-uat/browser/COM-2347-3-choose-product-before-fix.png. The "old product's name" part reproduced in a test.
+
+    What people now see:
+    - **Edit access on a group** opens with the group named once and stays put. The list shows each group's member count beside its name rather than inside it.
+    - **Move to another control** from Polaris's proposed move shows the control as "ref · title", stays still, and is ready to confirm with Polaris's reason. Picking a different control holds, and clearing works.
+    - **Choose product** opens with the current product named once and searches once. The item count shows beside each name. A newly chosen product always keeps its own name; the right product was always the one saved.
+
+    How: each box now names an item one way whether it came from a search or the saved record, with counts moved out of the name. Every new test fails on the old code.
+
+    For pre-UAT: Move control needs a collected check with a Polaris proposed move, which E2E Test Company doesn't have.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screen only). Steve, 1 Dec, testing production. Found by the pick-box sweep that followed COM-2345, **from reading the code. None of the three has been seen on screen yet: the first step is to reproduce each one.** If one doesn't reproduce, say so on the task and drop it.
 

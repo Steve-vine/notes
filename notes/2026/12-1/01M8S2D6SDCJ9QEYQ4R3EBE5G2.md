@@ -1,17 +1,36 @@
 ---
 id: 01M8S2D6SDCJ9QEYQ4R3EBE5G2
 created: 2026-12-01T15:08:40.621727Z
-updated: 2026-12-01T22:59:37.90785Z
+updated: 2026-12-02T00:01:43.283868Z
 type: task
 title: 'Two pick boxes briefly show the wrong name for what''s chosen: the Access Graph''s starting point (a long ID while the graph loads) and the Security Feed''s Vendor and Product filters (a lowercase code)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2348
 sprint: s5b5ggc
+comments:
+- id: 01M8T0X7MX6NAMC3WBNGM4SVFD
+  author: Steve Vine
+  at: 2026-12-02T00:01:43.069264Z
+  text: |-
+    Built and merged: PR #2369 (12cfc722e on main). Screen only; built in the same pass as COM-2347.
+
+    Reproduced first on staging, as E2E Admin A:
+    - The Graph's starting-point box showed the root's ID before its name when opened from a link.
+    - The Feed's pills from a link stayed "fortinet" and "microsoft · windows server 2019" **for good**, not just for a quarter second as the task said.
+
+    What people now see:
+    - **Access ▸ Graph:** after picking someone, the starting-point box keeps their name while the graph loads ("Name (sign-in)" when two people share a name). Clicking a node shows its name straight away, and changing Up/Down/Both, depth or company keeps the name. Opening from a link or "View in graph" shows the person's, group's or business role's name before the graph arrives. A starting point the directory doesn't know leaves the box empty, never an ID.
+    - **Security Feed ▸ Feed:** a freshly picked Vendor or Product pill shows its proper name ("Microsoft · Windows Server 2022") and keeps it. Opened from a link or a refresh, the pills show proper names; while one is being looked up, it reads as the feed writes it ("PHP", "Microsoft · Windows Server 2019"), never the lowercase code.
+
+    Notes:
+    - A directory role or device opened from a link has no name until its graph loads, so the box is briefly empty.
+    - The stand-in name while looking up follows the server's rules for ordinary words, so a special spelling like "FortiOS" can briefly read "Fortios".
+    - Every new test fails on the old code.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: todo
+task_status: review
 ---
 **Independent** (screen only). Steve, 1 Dec, testing production. Found by the pick-box sweep that followed COM-2345, from reading the code. Cosmetic: nothing wrong is saved or shown in the results.
 
