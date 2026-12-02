@@ -1,7 +1,7 @@
 ---
 id: 01M8W5PJ0JCHWAK3G2NH46TR39
 created: 2026-12-02T20:03:56.05097Z
-updated: 2026-12-02T20:03:58.445512Z
+updated: 2026-12-02T21:47:49.974205Z
 type: task
 title: 'Choose which columns a list shows: a Columns control on Inventory ▸ Technology (first), saved per person and following them to any browser'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **On the chain if it stores the choice server-side** (likely a migration or an addition to the person's saved preferences, plus an API change; decide when planned). It's also a new screen convention, so add it to `brief/information-architecture.md` → Screen conventions. Asked for by Steve while testing production, 2 Dec.
 

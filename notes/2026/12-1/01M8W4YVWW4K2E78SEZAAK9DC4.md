@@ -1,7 +1,7 @@
 ---
 id: 01M8W4YVWW4K2E78SEZAAK9DC4
 created: 2026-12-02T19:50:59.740637Z
-updated: 2026-12-02T19:51:01.853812Z
+updated: 2026-12-02T21:47:49.948989Z
 type: task
 title: 'A long name that wraps in a table is centred instead of left-aligned (e.g. Discovered ▸ Software ▸ Discarded): names that open a detail are buttons, and buttons centre their text'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: backlog
+task_status: todo
 ---
 **Independent** (screen only, low, cosmetic). Found by Steve while testing production, 2 Dec.
 

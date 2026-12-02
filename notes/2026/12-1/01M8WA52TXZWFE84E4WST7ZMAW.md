@@ -1,7 +1,7 @@
 ---
 id: 01M8WA52TXZWFE84E4WST7ZMAW
 created: 2026-12-02T21:21:46.333477Z
-updated: 2026-12-02T21:23:01.319081Z
+updated: 2026-12-02T21:47:49.992867Z
 type: task
 title: 'Asset page layout (2 of 7): Technology asset — new header, facts row and tabs, and the Overview tab (Needs attention, Specification, Hosting and access, Runs on and supports, Security health, Lifecycle)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Stacked on COM-2374** (layout). Screen only, so independent of the chain. Design: https://claude.ai/artifact/YJuP5eQ7Guu7EtjqGoHr3m. Tasks 3–5 fill in the other tabs. Until they land, the cards they move stay where they are today, below Overview.
 

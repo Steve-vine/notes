@@ -1,7 +1,7 @@
 ---
 id: 01M8VWVQ7DDM0RM4WXNDMNGEXV
 created: 2026-12-02T17:29:28.045624Z
-updated: 2026-12-02T19:24:49.715551Z
+updated: 2026-12-02T21:47:49.936341Z
 type: task
 title: 'Discovered ▸ Software shows an operating system''s edition, and automatic matching respects it (e.g. "Windows Server 2022 Datacenter: Azure Edition"; a Standard server is never filed under Datacenter)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Independent** (likely no migration, so reproduce first). Found by Steve while testing production, 2 Dec.
 
