@@ -1,7 +1,7 @@
 ---
 id: 01M8RWH3GVTDC1BQBW3GKY0DP6
 created: 2026-12-01T13:25:56.891667Z
-updated: 2026-12-01T20:48:29.698765Z
+updated: 2026-12-02T01:48:36.026903Z
 type: task
 title: 'Inventory ▸ Discovered ▸ Software gets an In Inventory view, like Resources: what was found and which Software entry it counts as, filed by a person or a rule'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,27 @@ comments:
     - **Older filings mostly read "Not recorded".** Only past Matches made by editing an entry can be proved from the activity log; past Adds and Compass's own matches weren't logged. On production most existing rows will say "Not recorded".
     - **Undo stops the entry's support dates following the published ones.** It keeps their current values.
     - ADR 0114 has an Amended block.
+- id: 01M8T70Y9TXG3TZ4B3WJX1SGFT
+  author: Steve Vine
+  at: 2026-12-02T01:48:36.026674Z
+  text: |-
+    Pre-UAT: **Passed, except** the viewer step: **Couldn't check** (staging 958a8994e, E2E Admin A, E2E Test Company)
+
+    1. Discovered ▸ Software offers Awaiting a decision, In Inventory, Discarded and Rules. In Inventory started with 5 (the .NETs, Rocky, Ubuntu, Windows Server). All but Rocky read "Not recorded" as filer, as the build note expected.
+    2. Add: I added WinSCP 6 to Software from its window. It appeared under In Inventory as "SFT-36 WinSCP 6", filed by You, 2 Dec 2026.
+    3. Match: "It is already here" on Splashtop Streamer 3, matched to a test entry (SFT-37). The row showed that entry, filed by You.
+    4. Filed by filter:
+       - In Inventory: A person showed Rocky, Splashtop and WinSCP. Compass showed "No discovered software matches."
+       - Discarded: I discarded vs_CoreEditorFonts 17 with a reason. The row showed the reason, You and the date. A person showed it. A rule (after the COM-2340 tests) showed only the five rule discards, each "Rule: <name>".
+    5. Undo: I selected WinSCP 6 and pressed Undo. The confirmation said "It goes back to Awaiting a decision. SFT-36 WinSCP 6 stays in the Software register…". WinSCP returned to Awaiting a decision (58 waiting), and SFT-36 was kept, reading Not deployed.
+    6. The tab count followed only what's waiting throughout (60 → 57 → 58 …).
+    7. Viewer step: **Couldn't check.** No staging test account can see the Inventory without also being able to manage it. E2E Viewer, Analyst, Assessor and Access Manager all get "You need permission to view the inventory to see this section." Steve: check with a role that has View the inventory but not Manage that it sees the lists with no checkboxes or Undo.
+    8. The Browser smoke crawl walks Software ▸ In Inventory and Discarded (crawlDiscoveredViews), and this build's smoke was green.
+
+    A defect found later involves an undone entry: after Undo, a "Match to" rule on the same entry files the software only as "part of" it. It's reported on COM-2340.
+
+    Left as found: WinSCP back to waiting, vs_CoreEditorFonts restored, SFT-36 and SFT-37 deleted.
+    Screenshots: ~/compass-uat/sprint-136/COM-2339/.
 assignee: steve
 label:
 - improvement

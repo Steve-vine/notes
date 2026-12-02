@@ -1,7 +1,7 @@
 ---
 id: 01M8RVZ5G5DTQB9JW5HGX5HB7H
 created: 2026-12-01T13:16:09.093048Z
-updated: 2026-12-01T17:31:09.272198Z
+updated: 2026-12-02T01:48:27.926102Z
 type: task
 title: 'Software that is no longer installed anywhere drops out of view: the Software list opens on Deployed, and the Security Feed matches only software that is deployed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,26 @@ comments:
     - A withdrawn match's own history isn't kept; it's matched afresh if it returns.
     - The "no longer installed" mark on a raised vulnerability is a Compass note, not a label.
     - ADR 0139 §7 has an Amended block.
+- id: 01M8T70PCPXY7WH7W5Z3AMDKEP
+  author: Steve Vine
+  at: 2026-12-02T01:48:27.925931Z
+  text: |-
+    Pre-UAT: **Passed** (staging 958a8994e, E2E Admin A, E2E Test Company, 2 Dec ~01:20–01:33 UTC)
+
+    1. Inventory ▸ Software opens on Deployment: Deployed, showing 16 of 18, with "2 not deployed hidden · Show" under the list. Show switched the filter to All, and the address became ?deployment=. All 18 were listed, Windows 11 Pro (SFT-27) and Windows 11 Pro 24H2 (SFT-28) reading Not deployed.
+    2. Removing the last installation: I removed PHP 8.2.20 (SFT-15) from AST-32 E2E pre-UAT 102 web-1, its only installation. Its page then read Not deployed / On 0 live technology assets, the Deployed on card said "Not installed on any technology asset, so it isn't checked for vulnerabilities…", and Next review read "Paused while not deployed". The default list dropped it (15 shown, "3 not deployed hidden").
+    3. Decommissioned asset: I made a test asset (AST-72), installed PHP on it, then decommissioned it. PHP stayed Not deployed and the card read "Not installed on any live technology asset…", with AST-72 listed and marked Decommissioned.
+    4. Security Feed: CVE-2026-126714 (PHP) was "Possibly affects us" on 1 system (AST-32). About 5–7 minutes after the removal, the match was withdrawn. The status pill had gone, and the page said under "Why it doesn't match what we run": "No longer installed: PHP · 8.2.20 (SFT-15) isn't installed on any live technology asset, so it isn't matched."
+    5. Installing again: I added PHP back to AST-32 (licence count 1, as before). It read Deployed and was back in the default view (Next review back to 3 Nov 2027). About a minute later the match returned ("2 Dec 01:30 Possibly affects us — Compass") naming Systems: AST-32 only. The decommissioned AST-72 wasn't named.
+    6. This build's Browser smoke was green.
+
+    Worth Steve's eye (not in Done when):
+    - On Security Feed ▸ Products, PHP's Systems column read 2 while it was on live AST-32 and decommissioned AST-72. That count seems to include decommissioned assets, though the match itself didn't.
+    - On a decommissioned asset the Installed software rows have no Remove button. The decommission dialog says "its links can still be removed", but I couldn't take PHP off AST-72; deleting the asset worked.
+    - As the build note says, the withdrawn match's original 19 Nov "Possibly affects us" line is gone from the item's history.
+
+    Left as found: AST-72 deleted, and PHP back on AST-32.
+    Screenshots: ~/compass-uat/sprint-136/COM-2338/ (COM-2338-1 to -8).
 assignee: steve
 label:
 - improvement
