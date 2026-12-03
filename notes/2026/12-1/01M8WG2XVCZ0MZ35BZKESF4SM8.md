@@ -1,7 +1,7 @@
 ---
 id: 01M8WG2XVCZ0MZ35BZKESF4SM8
 created: 2026-12-02T23:05:27.148257Z
-updated: 2026-12-03T01:10:08.062669Z
+updated: 2026-12-03T04:25:42.29602Z
 type: task
 title: 'Vulnerabilities ▸ Unmatched: tick several targets and place them all on one technology asset, or ignore them all with one reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,32 @@ comments:
     - The activity log keeps one line per target, ending e.g. "(one of 12 placed together)".
     - Polaris can preview several targets (how many, which asset, how many findings move), then place or ignore them together. It gives you the findings total before acting.
     Choices made: "Stop ignoring" (the screen's existing wording) acts straight from the bar with a confirmation. Ignoring a target that's already placed now says "X is already on a technology asset", for one target as well.
+- id: 01M8X2DAMR6K1KDCSW7DH9CHB9
+  author: Steve Vine
+  at: 2026-12-03T04:25:42.295763Z
+  text: |-
+    Pre-UAT: **Failed**. Placing, ignoring and stopping ignoring several targets all work, but no confirmation appears after any of them. Staging 86be8f538, as E2E Admin A, in E2E Test Company, with made-up Nessus hosts preuat-*.e2e.example.
+
+    What works:
+    - Filtered to Source Nessus and "preuat-web", the header checkbox reads "Select all 3 shown" and ticks only those three. The bar shows "3 selected" with Place on Technology asset…, Ignore… and Clear. The selection survived sorting by Target.
+    - Place on Technology asset… opens "Place 3 targets", names all three, says "Their 4 findings become vulnerabilities on the technology asset…", and has the searchable picker. Placing them on "COM-2390 pre-UAT web estate" moved all three, and their findings (VUL-111, VUL-112) are on that asset. The rows left the list and the selection cleared.
+    - Ignore… on the three preuat-db hosts: Ignore stays greyed out until a reason is typed. All three went to Ignored with "COM-2390 pre-UAT: made-up lab hosts" shown.
+    - On Ignored, ticking two gives "2 selected" with Stop ignoring and Clear. Stop ignoring brought both back to Waiting, and the third stayed ignored.
+    - All or nothing: I ticked preuat-race-01 and -02 and opened the place window. In a second tab I placed race-01 on its own, then pressed Place in the first tab. The window said "preuat-race-01.e2e.example is already on a technology asset. Nothing was placed.", and race-02 stayed on Unmatched.
+    - Activity log: one line per target, e.g. "updated vulnerability target preuat-web-01.e2e.example (one of 3 placed together)", "(one of 3 ignored together)", "(one of 2 brought back together)".
+
+    **Defect: no confirmation after a bulk action.**
+    - Expected, from "When done": a confirmation saying how many were placed or ignored and how many findings moved, e.g. "3 targets placed on COM-2390 pre-UAT web estate, 4 findings moved".
+    - Seen: nothing, for bulk Place, Ignore and Stop ignoring. I watched the page every 50 ms for 6 s after pressing Place. Placing one target from its row menu does show its confirmation ("2 vulnerabilities added to …").
+    - Probable cause, from reading the code: the confirmation is shown from the bar after the list has refreshed. By then the placed rows have left the list, the selection is empty and the bar has closed, so the confirmation is never shown.
+    - Screenshots: COM-2390-03-after-bulk-place-no-toast.png, -05-after-bulk-ignore-no-toast.png, -07-stop-ignoring.png, -09-after-bulk-place-no-toast.png.
+
+    Also:
+    - Stop ignoring acts straight away with no question first, and also shows no confirmation (same cause).
+    - Couldn't check: that a role without placing rights sees no checkboxes. E2E Viewer and E2E Analyst can't open Vulnerabilities at all.
+    - Couldn't check: Polaris placing or ignoring several at once. My session's Polaris connection still lists the older one-target tools, and Polaris's AI provider isn't available. Steve: ask Polaris to place two targets together.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2390/
 assignee: steve
 label:
 - improvement

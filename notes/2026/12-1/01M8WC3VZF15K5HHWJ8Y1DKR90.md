@@ -1,7 +1,7 @@
 ---
 id: 01M8WC3VZF15K5HHWJ8Y1DKR90
 created: 2026-12-02T21:56:03.695305Z
-updated: 2026-12-03T02:03:20.543649Z
+updated: 2026-12-03T04:25:54.904386Z
 type: task
 title: Matching rules take a wildcard for repositories and container images (chinwag-v2/*, Api.LiveChat*), and can place cloud accounts and resources by name, so a few rules place a whole product's findings now and in future
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,28 @@ comments:
     - A new target that matches is placed at the next read (now tested for images and cloud accounts).
     - Polaris can preview and save each kind.
     Checked: a repository or image rule that already contained "*" would start matching once released. Production Moneypenny has no matching rules, so nothing changes unexpectedly.
+- id: 01M8X2DPYR3J5ZJ5DPRA7TCPP2
+  author: Steve Vine
+  at: 2026-12-03T04:25:54.904074Z
+  text: |-
+    Pre-UAT: **Passed**, except that placing actual images, repositories and cloud accounts couldn't be checked. E2E Test Company has no targets of those kinds. Staging 86be8f538, as E2E Admin A, in E2E Test Company.
+
+    - The rule window's "Match on" offers Hostname matches, IP address in, Repository matches, Container image matches, and the new **Cloud account or resource matches**. Each explains its pattern:
+      - Repository: "As the source names it. * stands for anything, so Api.* takes every repository starting Api. Capitals do not matter."
+      - Image: "Every tag of the image. * stands for anything, so acme-v2/* takes every image under acme-v2. Start with * to allow any registry. Capitals do not matter."
+      - Cloud: "By its name or its id in the cloud. * stands for anything, so * Sandbox takes every account ending Sandbox. Capitals do not matter."
+    - Settings ▸ Matching rules says "…Tried in order; the first that matches places it, so put a specific rule above a broad one."
+    - A specific rule above a broad one, using made-up Nessus hosts:
+      - Rule 1, hostname "PREUAT-RULE-01.*" → COM-2382 pre-UAT rule asset A. The preview said "1 on Unmatched matches: preuat-rule-01.e2e.example", and saving placed it.
+      - Rule 2, hostname "preuat-rule-*" → rule asset B. The preview said "1 on Unmatched matches: preuat-rule-02…" and "1 it matches is already taken by an earlier rule: rule 1, hostname matches preuat-rule-01.* (1). Rules are tried in order and the first match wins, so this rule won't place it." Saving placed only rule-02.
+    - Repository "Api.*", image "*chinwag-v2/*" and cloud "* Sandbox" rules each previewed "Nothing on Unmatched matches it yet. It will place what matches in later reads." and saved.
+    - A new target at the next read: I uploaded a second Nessus file with a new host, preuat-rule-03. It was placed by rule 2 at import (0 waiting on Unmatched), and rule 2's Placed count went from 1 to 2.
+    - Note, not a defect: the rules list shows patterns in lower case ("api.*", "* sandbox"). That's harmless, since capitals don't matter.
+    - Polaris: I ran a read-only preview of "preuat-rule-*" through the Polaris tools. It returned the new "taken by an earlier rule" count, naming rules 1 and 2. Couldn't check saving through Polaris or the cloud kind there: the tool list in my session predates this change (it has no cloud option), and Polaris's AI provider isn't available.
+    - Couldn't check: an image rule placing images of any tag, a repository rule placing repositories, and a cloud rule placing cloud accounts. Staging's E2E company has no cloud, scanner or Collection targets of those kinds. Steve: on production, try "chinwag-v2/*" (or "*chinwag-v2/*") and a cloud rule such as "Chinwag*" from Unmatched, and check the preview count before saving.
+    - **All five rules I created were deleted afterwards**, so later imports aren't affected. Settings ▸ Matching rules reads "No rules yet" again.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2382/
 assignee: steve
 label:
 - feature
