@@ -1,12 +1,27 @@
 ---
 id: 01M8XW8XZ2WGM0E8E8MDXC3PPB
 created: 2026-12-03T11:57:41.218833Z
-updated: 2026-12-03T12:09:40.653428Z
+updated: 2026-12-03T12:30:29.928656Z
 type: task
 title: 'Polaris''s missing-fixes answers come back a sensible size and never restart the API: the company''s missing fixes and one server''s details both answer, worst first, with a way to ask for more'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2401
 sprint: s5b5ggc
+comments:
+- id: 01M8XY50H8X94DHEJXJXFDCSN9
+  author: Steve Vine
+  at: 2026-12-03T12:30:29.928498Z
+  text: |-
+    Addition from Testing, 3 Dec ~12:40, agreed with Steve: the Patch level box must appear quickly.
+
+    After datadogmonitor's clean-up (only kernels 6.8.0-151 and the 149 fallback left), its technology asset's **Patch level box took nearly a minute to appear**, then showed 14 missing fixes. The rest of the page was already there. It looks as if the patch level is worked out from scratch on every page load, across every kernel fix Ubuntu has published for 24.04.
+
+    Wanted:
+    - **Patch level appears within 2 seconds** on the technology asset, and in Polaris's answer for one server.
+    - Work it out **when the server is read**, and again when the Linux distributions or Windows source reads new fixes. Keep the result: the count, by severity, the oldest, known exploited, and the list. The page and Polaris read what was kept, never re-judge on view.
+    - The missing-fixes list (screen and Polaris) reads the kept results too, so the company-wide list doesn't re-judge every server either.
+
+    Done when (add to the task's): datadogmonitor's Patch level shows within 2 seconds of opening the page on production.
 assignee: steve
 label:
 - bug
