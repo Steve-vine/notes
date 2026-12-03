@@ -1,17 +1,43 @@
 ---
 id: 01M8Y0JSHZBWFQQSK7DD0607V1
 created: 2026-12-03T13:12:58.68753Z
-updated: 2026-12-03T13:13:10.098299Z
+updated: 2026-12-03T13:57:37.17422Z
 type: task
 title: 'Wherever vulnerabilities are listed by title, the CVE or reference sits beside it as on the register, and a package''s title keeps its full version: "The linux 6.8.0-149 package has a known flaw · CVE-2024-14040"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2406
 sprint: s5b5ggc
+comments:
+- id: 01M8Y34CEFC09T41ACJ8EMK761
+  author: Steve Vine
+  at: 2026-12-03T13:57:32.239385Z
+  text: |-
+    Built: PR #2414, merged to main 3 Dec 13:56 (68c7b043e). No migration.
+
+    What you'll see:
+    - The technology asset's Security tab ▸ Vulnerabilities shows the CVE beside each title in small grey text: "The linux 6.8.0-149.159 package has a known flaw  CVE-2024-14040". With several CVEs it shows the first and "+2", and hovering lists every one. With no CVE it shows the source's reference (CHB-17, a pen-test reference).
+    - The asset's Overview ▸ Needs attention rows show the same: "VUL-36 · TLS 1.0 is on  CVE-2011-3389 +1".
+    - In the User Portal, My vulnerabilities and the Open vulnerabilities card on an owner's asset both show it.
+    - A Security Feed item's "Raised from this item" list shows it.
+    - Polaris, when listing vulnerabilities to choose between or naming matching issues, gives "title · CVE-… +2".
+    - A package's title keeps the version as the server reports it, including the distribution's build: "The openssl 3.0.13-0ubuntu3.5 package has a known flaw". Only an epoch ("1:") is dropped. This applies to Version match, to vulnerabilities raised from the Security Feed, and to Google Security Command Center findings.
+    - An open one raised under the shorter title takes the full title at its next run. A title a person edited stays. Titles still never contain the CVE.
+    - ADR 0129 has a dated Amended block, and the example in the IA brief is updated.
+
+    **For you to check:**
+    - The kernel reads "6.8.0-149.159", not "6.8.0-149". That's the kernel package's version exactly as the server reports it (Ubuntu's upload number after the dot), following the "as the system reports it" rule. If you'd rather it showed the kernel's release name, that's a small follow-up.
+    - My actions and the actions email still read "VUL-12 · title on system" without the CVE, so same-titled Version match items still look alike there. They weren't on the list. Want a follow-up?
+
+    Checked, with nothing to change: the Vulnerabilities Overview names systems, not titles (its "oldest critical and high" figure isn't shown as titles); the Inventory ▸ Technology pill is a severity and a count; a risk's page lists no vulnerabilities.
+
+    Tested: screen tests for the asset card (one CVE, "+2", the hover list, a check reference, none), the Needs attention rows, both portal lists and the Security Feed raised list. Backend tests cover the full-version title, an open one following, and an edited title staying. CI was green.
+
+    To check: on staging after the deploy, a server's Version match vulnerabilities show the full version with a different CVE beside each (titles change only after the next Version match run), plus the Needs attention rows, the portal lists and a Security Feed item's raised list.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (screens and titles). Found 3 Dec on production with datadogmonitor (AST-176).
 
