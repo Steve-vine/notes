@@ -1,15 +1,17 @@
 ---
 id: 01M8YGWG2QKB3R8EC3NWXXETKD
 created: 2026-12-03T17:57:53.879378Z
-updated: 2026-12-03T17:57:53.879378Z
+updated: 2026-12-03T17:59:29.229435Z
 type: task
 title: 'Get my staff card: each person collects a digital staff card into Microsoft Authenticator carrying their badge photo, or opts out and is reset in person only'
-task_status: todo
-assignee: steve
-priority: medium
-label: feature
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2419
+sprint: s6a1ryb
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 **On the chain** (migration + API). Stacks on COM-2418. Sprint 138 "Password Reset". ADR 0194 §2–§3.
 

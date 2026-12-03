@@ -1,15 +1,17 @@
 ---
 id: 01M8YGX71ZTQD70VQFWBDSXB0P
 created: 2026-12-03T17:58:17.407784Z
-updated: 2026-12-03T17:58:17.407784Z
+updated: 2026-12-03T17:59:29.871317Z
 type: task
 title: 'Check identity: the service desk starts a face check from a person''s page and reads them a code, and the person proves who they are on their phone against their badge photo (privileged accounts refused)'
-assignee: steve
-label: feature
-priority: medium
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2421
+sprint: s6a1ryb
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 **On the chain** (migration + API). Stacks on COM-2420. Sprint 138 "Password Reset". ADR 0194 §4–§5.
 

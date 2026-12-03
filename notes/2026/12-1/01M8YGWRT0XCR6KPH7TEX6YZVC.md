@@ -1,15 +1,17 @@
 ---
 id: 01M8YGWRT0XCR6KPH7TEX6YZVC
 created: 2026-12-03T17:58:02.816771Z
-updated: 2026-12-03T17:58:02.816771Z
+updated: 2026-12-03T17:59:27.435184Z
 type: task
 title: 'A staff card stays true: it''s revoked when the person leaves, their badge photo changes or their phone is lost, and they''re asked to collect a new one before it expires after 12 months'
-label: feature
-task_status: todo
-assignee: steve
-priority: medium
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2420
+sprint: s6a1ryb
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 **On the chain** (migration + API). Stacks on COM-2419. Sprint 138 "Password Reset". ADR 0194 §2.
 
@@ -27,6 +29,6 @@ A card is only as good as the photo and person behind it. A leaver's card, a car
 - Use Verified ID revocation for the credential, keyed by an indexed claim, and keep Compass's own record in step. The face check also checks Compass's record, so a card revoked in Compass fails even if Microsoft's revocation lags.
 - The nightly photo check is a Celery Beat task. It needs a label in `TASK_LABELS`, and must be idempotent and take IDs.
 - The to-do is an Actions source (ADR 0055), so its mail comes from Actions.
-- The new permission is defined here or in COM-2421, whichever lands first. Name it `access.identity_check`, labelled "Check identity and reset passwords".
+- This task adds the new permission, `access.identity_check`, labelled "Check identity and reset passwords". COM-2421 to COM-2424 use it.
 
 **Done when:** on staging, replacing a test person's photo in the test folder and running the nightly check revokes their card and puts the to-do on their Actions. A leaver carried out on a test account revokes its card. Revoke card from the person's page works and is in the activity log. The Browser smoke is green.
