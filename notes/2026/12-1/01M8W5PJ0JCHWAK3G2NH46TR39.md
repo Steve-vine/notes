@@ -1,17 +1,39 @@
 ---
 id: 01M8W5PJ0JCHWAK3G2NH46TR39
 created: 2026-12-02T20:03:56.05097Z
-updated: 2026-12-02T23:59:01.43072Z
+updated: 2026-12-03T01:44:13.666513Z
 type: task
 title: 'Choose which columns a list shows: a Columns control on Inventory ▸ Technology (first), saved per person and following them to any browser'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2371
 sprint: s5b5ggc
+comments:
+- id: 01M8WS5MA2NRBJGVX4J7BKYDNP
+  author: Steve Vine
+  at: 2026-12-03T01:44:12.866605Z
+  text: |-
+    Merged: PR #2397 (89428eb1b), 3 Dec 01:44. Migration 0994_user_list_columns (one nullable column on users, after the other session's 0993); the API gains the saved choice on the signed-in person and a way to save it.
+
+    What people now see
+    - Inventory ▸ Technology has a Columns button at the right-hand end of the filter row, beside the count. It reads "Columns: Standard" until someone changes it, then "Columns: 13 of 19" in the accent colour.
+    - It lists every column with a tick box, in the list's order. Unticking hides a column at once; ticking shows it again. Name is ticked and greyed out, so it can't be hidden.
+    - Saved with the person, like pinned pages: the same columns in any browser, and nobody else's view changes.
+    - Reset to default brings back the standard set. The default is today's columns, so nobody's view changes until they choose.
+    - Form, Make, Model and Serial number stay off until ticked. This button replaces the old "Columns" filter that used to add them.
+    - Vulnerabilities (COM-2370) is one of the columns, offered only to people who can see vulnerabilities, and shown by default even for people who've already made a choice. New columns appear for everyone unless marked off by default.
+    - A hidden column's filter still works and its filter button keeps showing the value. If the list is sorted by a column that then gets hidden, it goes back to its own order.
+    - The convention is written up in Screen conventions ("A wide list lets each person choose its columns"), and the control is built once for reuse.
+
+    For Steve
+    - Form is off by default because today's default doesn't show it; the Done-when step that hides Form needs it ticked on first. Making it on by default is a one-word change.
+    - Below about 992px wide, the list still drops Kind, Environment, Location, Support, RTO, Last verified and Discovered by whatever is ticked, as before. A 13–14" laptop is wider than that.
+    - Old links that added columns through the address are now ignored: columns come from the person's saved choice.
+    - Other lists that would benefit most, in order: Vulnerabilities register, Software assets, Discovered ▸ Resources, Vendors, Risks, and custom registers' Entries tab (which has its own columns setting that could move onto this).
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain if it stores the choice server-side** (likely a migration or an addition to the person's saved preferences, plus an API change; decide when planned). It's also a new screen convention, so add it to `brief/information-architecture.md` → Screen conventions. Asked for by Steve while testing production, 2 Dec.
 
