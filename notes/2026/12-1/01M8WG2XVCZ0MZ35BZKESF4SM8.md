@@ -1,7 +1,7 @@
 ---
 id: 01M8WG2XVCZ0MZ35BZKESF4SM8
 created: 2026-12-02T23:05:27.148257Z
-updated: 2026-12-02T23:05:30.478881Z
+updated: 2026-12-03T00:22:56.589827Z
 type: task
 title: 'Vulnerabilities ▸ Unmatched: tick several targets and place them all on one technology asset, or ignore them all with one reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **On the chain**: it needs bulk place and bulk ignore in the API, since today each is one target at a time (`/vulnerability-targets/{id}/place`, `/ignore`). **Stacked on COM-2383** (text and Source filters), so "filter, then select all shown" works. Use COM-2384's wording ("Technology asset"). Asked for by Steve while testing production, 2 Dec.
 
