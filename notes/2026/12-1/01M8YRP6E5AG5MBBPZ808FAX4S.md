@@ -1,15 +1,17 @@
 ---
 id: 01M8YRP6E5AG5MBBPZ808FAX4S
 created: 2026-12-03T20:14:16.005559Z
-updated: 2026-12-03T20:14:16.005559Z
+updated: 2026-12-03T20:14:24.453922Z
 type: task
 title: Security Feed items tied on known exploited, severity and CVSS are ordered by EPSS (likeliest first), so the Security Dashboard's "Most urgent this week" and Polaris's "what's new" always list them in the same order
-priority: low
-task_status: active
-assignee: steve
-label: bug
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2429
+sprint: sy55wsa
+assignee: steve
+label:
+- bug
+priority: low
+task_status: active
 ---
 **Independent** (no migration, no API change). Fix-forward from the COM-2414 pre-UAT pass on staging, 3 Dec.
 

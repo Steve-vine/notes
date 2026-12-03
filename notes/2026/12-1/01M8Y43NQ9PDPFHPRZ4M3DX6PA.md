@@ -1,7 +1,7 @@
 ---
 id: 01M8Y43NQ9PDPFHPRZ4M3DX6PA
 created: 2026-12-03T14:14:37.545265Z
-updated: 2026-12-03T18:46:59.717538Z
+updated: 2026-12-03T20:14:45.017061Z
 type: task
 title: 'Vulnerabilities and Incidents panels on the Security Dashboard: open by severity, open and overdue over 90 days, and the most exposed systems; where open incidents are, incidents by category, and notifications, reviews and corrective actions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,19 @@ comments:
     - A panel shows only if the reader can see that area. One panel alone fills the row, and on a phone the panels stack.
 
     Pre-UAT pass on staging to follow.
+- id: 01M8YRQ2RSRQ2PDR2MXJR1AHZT
+  author: Steve Vine
+  at: 2026-12-03T20:14:45.016881Z
+  text: |-
+    Pre-UAT on staging (7ea6c59ad), 3 Dec, E2E Test Company: **Passed**.
+
+    - **Vulnerabilities panel against Vulnerabilities ▸ Overview:** the same 119 open, 50 critical & high, 2 overdue. Severity chips 9 / 41 / 59 / 10 each open the register at that severity. The same three most-exposed systems: srv-rig-rocky 3 + 12, srv-rig-ubuntu 2 + 13, COM-2384 app server 2 + 5.
+    - **Incidents panel:** each stage count opens the register at that stage (6 Reported, the rest 0). Categories by month; notifications on time 1 of 1; reviews overdue 0.
+    - **E2E Analyst (Incidents only):** sees just the Incidents panel, filling the row.
+    - **At 390 px wide:** the four panels stack, each full width, with no sideways scroll.
+    - Browser smoke green.
+
+    Screenshots: ~/compass-uat/137/COM-2412/
 assignee: steve
 label:
 - feature

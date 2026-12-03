@@ -1,7 +1,7 @@
 ---
 id: 01M8Y42B2D6R3EN21AW8KZRSBX
 created: 2026-12-03T14:13:53.869175Z
-updated: 2026-12-03T15:51:40.864163Z
+updated: 2026-12-03T20:14:33.219847Z
 type: task
 title: Overview's Dashboard is renamed Compliance Dashboard everywhere it's named (menu, page header, trail, Polaris), keeping its address so links, emails and pins still work, and its Vulnerabilities tile goes (vulnerabilities move to the Security Dashboard)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,21 @@ comments:
     - ADR 0152 has a dated amendment; the IA brief and the Browser smoke's role checks use the new name.
 
     Checked: ruff, prettier, eslint, tsc, and the full frontend suite (one known flaky flowchart test passes when run alone). Not yet on staging; it goes with the sprint.
+- id: 01M8YRPQ830GHAFYGH2QD5D50W
+  author: Steve Vine
+  at: 2026-12-03T20:14:33.21947Z
+  text: |-
+    Pre-UAT on staging (7ea6c59ad), 3 Dec, as E2E Admin A in E2E Test Company: **Passed**.
+
+    - Signing in lands on /dashboard, headed "Compliance Dashboard", same address as before.
+    - The Overview menu tile reads "Compliance Dashboard", with "Company compliance posture at a glance."
+    - No Vulnerabilities tile. Admin A can see Vulnerabilities, and the only vulnerability wording on the page is the Threat & Vulnerability Management row in the domain table.
+    - Admin A's pin, saved as Dashboard, now shows as "Compliance Dashboard".
+    - Browser smoke green.
+
+    Note: on the landing page itself the top bar shows no trail, the same as before the rename, so "Overview › Compliance Dashboard" isn't visible there.
+
+    Screenshots: ~/compass-uat/137/COM-2409/
 assignee: steve
 label:
 - improvement

@@ -1,7 +1,7 @@
 ---
 id: 01M8Y42W97MDQSW6E6CVFW6AB9
 created: 2026-12-03T14:14:11.495516Z
-updated: 2026-12-03T16:29:35.918257Z
+updated: 2026-12-03T20:14:37.366116Z
 type: task
 title: 'A Security Dashboard page in Overview for the chosen company: six headline figures across Vulnerabilities, Incidents, Secrets and the Security Feed, each opening the list it counts, and each shown only to people who can see that area'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,24 @@ comments:
     Note: the Critical & high card first opened a new Severity choice I'd added to the register. COM-2412 points it at the register's existing "Critical and high" choice instead and removes the duplicate.
 
     Checked: backend lint, types and integration tests (each figure compared with its area's own page), the full frontend suite (five flowchart canvas tests fail only under parallel load and pass alone). Not yet on staging; it goes with the sprint.
+- id: 01M8YRPV9PTS8REQT2S1HSYTNS
+  author: Steve Vine
+  at: 2026-12-03T20:14:37.365906Z
+  text: |-
+    Pre-UAT on staging (7ea6c59ad), 3 Dec, E2E Test Company: **Passed**.
+
+    - **Menu:** Overview shows a Security Dashboard tile, with buttons across to and from the Compliance Dashboard.
+    - **Cards against their lists (Admin A):**
+      - Open incidents 4 → the register, Open: 4 incidents.
+      - Critical & high open 50 → the register, "Critical and high only": 50.
+      - Vulnerabilities overdue 2 → the register's "Overdue only (2)".
+      - Secrets overdue or expired 1 → the register, Overdue: 1 secret.
+      - Feed items affecting us 3,311 → the feed with those statuses: 3,311 items, 3,306 unread, as the card says.
+      - Notifications due 7 (7 overdue) → Incidents ▸ Overview.
+    - **Permissions:** no test account sees Vulnerabilities without Incidents, so I checked the reverse. E2E Analyst (Incidents only) gets just Open incidents and Notifications due. In the page's own API response the Vulnerabilities, Secrets and Feed blocks are left out (null), including in "Needs attention", "What changed" and the history.
+    - Browser smoke green.
+
+    Screenshots: ~/compass-uat/137/COM-2410/
 assignee: steve
 label:
 - feature

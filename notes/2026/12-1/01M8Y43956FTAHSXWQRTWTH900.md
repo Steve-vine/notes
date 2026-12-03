@@ -1,7 +1,7 @@
 ---
 id: 01M8Y43956FTAHSXWQRTWTH900
 created: 2026-12-03T14:14:24.678735Z
-updated: 2026-12-03T18:30:30.156697Z
+updated: 2026-12-03T20:14:41.466725Z
 type: task
 title: 'The Security Dashboard''s "Needs attention now": one list across Vulnerabilities, Incidents, Secrets and the Security Feed, most urgent first, each line saying why it''s here and offering the one thing to do next'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,28 @@ comments:
     CI note: backend tests failed twice, on two tests that don't touch the dashboard (a package download and a numbering race). The third run was green.
 
     Pre-UAT pass on staging to follow.
+- id: 01M8YRPZ9TZ36KFPDHV209SJP4
+  author: Steve Vine
+  at: 2026-12-03T20:14:41.466502Z
+  text: |-
+    Pre-UAT on staging (7ea6c59ad), 3 Dec, E2E Test Company: **Passed**.
+
+    Set-up, through the API as the E2E setup admin:
+    - INC-220: P1, with a regulator notice due in 6 hours.
+    - INC-221: a P2 restricted to its own team.
+    - SEC-216: expired yesterday.
+    - Already there: overdue critical VUL-1, and known-exploited feed matches.
+
+    - **Admin A:** all four areas appear. Those past their deadline come first, oldest first: SEC-2, VUL-1, SEC-216 and others. Then INC-220 (due in 6 h), INC-221, then the feed's known-exploited and critical matches.
+    - **Each line's action opens the right place:**
+      - Record rotation → SEC-216.
+      - Record notification → INC-220.
+      - Open → VUL-1.
+      - Confirm or rule out → the CVE-2025-59718 feed item.
+    - **E2E Analyst (Incidents only, can't open restricted incidents):** no secret, vulnerability or feed lines. INC-221 isn't named; the list ends "+1 restricted incident you can't open". The Open incidents card still counts it (6, P2 1).
+    - Browser smoke green.
+
+    Screenshots: ~/compass-uat/137/COM-2411/
 assignee: steve
 label:
 - feature

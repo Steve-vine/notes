@@ -1,15 +1,17 @@
 ---
 id: 01M8YRP0F26DMJ34AH2G67ZFC9
 created: 2026-12-03T20:14:09.890995Z
-updated: 2026-12-03T20:14:09.890995Z
+updated: 2026-12-03T20:14:22.477501Z
 type: task
 title: The Security Dashboard's cards show a change from the first night kept ("since 4 Dec") until the history reaches back to the start of the chosen period, so Incidents, Secrets and the Feed show a change after two nights rather than after 7 or 30 days
-label: bug
-assignee: steve
-priority: medium
-task_status: active
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2428
+sprint: sy55wsa
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: active
 ---
 **Independent** (no migration; the dashboard's response keeps its shape). Fix-forward from the COM-2416 pre-UAT pass on staging, 3 Dec.
 
