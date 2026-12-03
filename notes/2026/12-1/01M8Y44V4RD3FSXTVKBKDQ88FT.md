@@ -1,7 +1,7 @@
 ---
 id: 01M8Y44V4RD3FSXTVKBKDQ88FT
 created: 2026-12-03T14:15:15.864284Z
-updated: 2026-12-03T19:21:08.404826Z
+updated: 2026-12-03T20:14:56.269754Z
 type: task
 title: 'The Security Dashboard can show all companies at once: one row per company you can see, worst first, with the same headline figures, each company opening its own dashboard'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,20 @@ comments:
     My call against the task note, which asked for grouped per-area queries: each row is worked out by the same code as that company's own dashboard, so the two can never disagree. It's still one request from the screen. It measured about a quarter of a second for 13 companies, and a test fails if the work per company grows.
 
     Pre-UAT pass on staging to follow.
+- id: 01M8YRQDRDQQ2YE1ED4ND8SRFF
+  author: Steve Vine
+  at: 2026-12-03T20:14:56.269522Z
+  text: |-
+    Pre-UAT on staging (7ea6c59ad), 3 Dec, as E2E Admin A: **Passed**.
+
+    - **All companies:** four rows, most needing attention first: Test Company 4,574, E2E Test Company 326, Demo 3, Moneypenny 0.
+    - **E2E Test Company's row matches its own dashboard:** 326 needs attention, 2 open P1/P2, 14 notifications due, 50 critical & high, 2 overdue, 2 secrets, 30 known exploited.
+    - **Clicking "Demo"** opens Demo's own dashboard with the top bar switched to Demo, and its figures match its row: 3 / 1 / 4 / 0 / 0 / 0 / 0.
+    - **Speed:** the request takes 1 to 1.7 s, and one large company's own dashboard about 1.8 s. The first load after the deploy took a few seconds longer (cold).
+    - **Small cosmetic point, not a defect:** after opening a company the address ends in an empty "?scope=".
+    - Browser smoke green.
+
+    Screenshots: ~/compass-uat/137/COM-2415/
 assignee: steve
 label:
 - feature
