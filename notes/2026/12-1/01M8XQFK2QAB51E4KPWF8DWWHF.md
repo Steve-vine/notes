@@ -1,7 +1,7 @@
 ---
 id: 01M8XQFK2QAB51E4KPWF8DWWHF
 created: 2026-12-03T10:33:56.567443Z
-updated: 2026-12-03T11:16:53.519653Z
+updated: 2026-12-03T16:32:53.82873Z
 type: task
 title: An Ubuntu 24.04 server's patch level names the security fixes it's missing, rather than "its release isn't covered by the distribution data" and judging by the last update alone
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,21 @@ comments:
     Decision: "found none for this release" is still treated as "can't tell" (judged by last update), not "none missing". Otherwise a release OSV.dev didn't know would wrongly pass.
 
     Tested: new tests match a 24.04 server to its release's fixes (and 22.04, 20.04, Debian 12 names), plus the early read and the three reasons. The unit suite, PatchLevelCard and CI are all green. After deploy I'll check srv-rig-ubuntu on staging still reads "Missing N security fixes…".
+- id: 01M8YC0VJ473Z1ACWT7V0E81VP
+  author: Steve Vine
+  at: 2026-12-03T16:32:53.828495Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed**
+
+    Steps: Read now on srv-rig-ubuntu, then its details.
+
+    Seen:
+    - It's judged by fixes, not by last update.
+    - Missing 35 security fixes: 3 critical, 12 high, 7 medium, 6 low and 7 not rated. 33 are past the company's days, and the oldest is 673 days old.
+    - CHB-24 fails with "Missing 35 security fixes; 33 past the company's days, the oldest released 673 days ago (libxml2 2.9.14+dfsg-1.3ubuntu3.1); 2 with no release date from the distribution".
+    - On the asset's Security tab, the Patch level box showed the same, with the worst 20 and "Show 15 more".
+
+    Files: ~/compass-uat/sprint-136/COM-2398/srv-rig-ubuntu-patch-level.txt.
 assignee: steve
 label:
 - bug

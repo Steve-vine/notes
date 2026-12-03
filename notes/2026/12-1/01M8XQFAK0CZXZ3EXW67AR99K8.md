@@ -1,7 +1,7 @@
 ---
 id: 01M8XQFAK0CZXZ3EXW67AR99K8
 created: 2026-12-03T10:33:47.872413Z
-updated: 2026-12-03T11:48:14.502787Z
+updated: 2026-12-03T16:32:50.981913Z
 type: task
 title: 'An Ubuntu or Debian server''s own packages stay out of Discovered ▸ Software: only software someone added (datadog-agent, amagent…) is suggested, not hundreds of fonts, libraries and tools Ubuntu supplies'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,24 @@ comments:
     Tested: unit tests for an Ubuntu package, Debian-carried packages, third-party debs, known products from Ubuntu's repository, and an old answer without maintainers. An integration test runs a read without maintainers, a person adding one package and discarding another, then a read with maintainers: the OS packages are hidden, datadog-agent, amagent and PostgreSQL stay, the count rises, and the person's decisions are unchanged. The new query was checked with osqueryi on staging's Ubuntu rig. CI was green.
 
     To check: on staging after the deploy, Read now on srv-rig-ubuntu leaves only third-party software (osquery) waiting. In production after release, datadogmonitor's next read shows datadog-agent and amagent and none of Ubuntu's fonts or libraries.
+- id: 01M8YC0RS55TRHP3BCGPDYQ392
+  author: Steve Vine
+  at: 2026-12-03T16:32:50.981649Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed**
+
+    Steps:
+    1. Listed Discovered ▸ Software.
+    2. Read now on srv-rig-ubuntu (the read landed at 16:05).
+    3. Listed it again.
+
+    Seen:
+    - Waiting suggestions went from 60 to 46, and "OS packages left out" from 264 to 278.
+    - The 14 Ubuntu packages are gone (libacl1, libdb5.3t64, libgpg-error0, libhogweed6t64, libidn2-0, liblz4-1, libmd0, libnettle8t64, libunistring5, libzstd1, publicsuffix, sensible-utils, ubuntu-keyring, unminimize).
+    - From the Linux test servers only third-party osquery is left, plus Rocky's gpg-pubkey (unchanged).
+    - The 5 already in Inventory are unchanged.
+
+    Files: ~/compass-uat/sprint-136/COM-2397/ (software-suggestions-before-read.txt, software-suggestions-after-read.txt).
 assignee: steve
 label:
 - bug

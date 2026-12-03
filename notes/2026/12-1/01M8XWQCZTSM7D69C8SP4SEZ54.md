@@ -1,7 +1,7 @@
 ---
 id: 01M8XWQCZTSM7D69C8SP4SEZ54
 created: 2026-12-03T12:05:35.354369Z
-updated: 2026-12-03T13:06:43.669556Z
+updated: 2026-12-03T16:32:57.392197Z
 type: task
 title: 'A Linux server''s patch level counts real missing fixes: the kernel is judged by the one it runs (plus "reboot to finish" when a newer one is installed), old kernels left behind are a note not 112,839 missing fixes, and only installed packages count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -64,6 +64,22 @@ comments:
     - A person's Accepted or False positive still stands.
     - No new ones are raised for the fallback.
     - Test: a fallback kernel's earlier raised vulnerability closes with that reason.
+- id: 01M8YC0Z1G5GE7GQC6VRCEN9BN
+  author: Steve Vine
+  at: 2026-12-03T16:32:57.391701Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed**, with the note lines for production
+
+    Steps: Read now on srv-rig-ubuntu and srv-rig-rocky, then each one's details.
+
+    Seen:
+    - The Kernel fact is there: running kernel "7.0.0-44-generic". That's the host's kernel, since the test servers are containers.
+    - Still 35 missing on Ubuntu, with 2 "no release date" (icu, cyrus-sasl2), as expected. Rocky: the same Kernel fact and 32 missing.
+    - "Reboot to finish", the old-kernel and fallback notes and "Left over from an earlier release" are all empty. That's correct here: the test servers have no kernel packages, nothing left over and no removed packages, so those lines can't appear.
+
+    For you to look at: the note lines themselves can only be seen on a real server, i.e. datadogmonitor after release (running 6.8.0-149 with 151 installed, so expect "Reboot to finish" and the old-kernel notes).
+
+    File: ~/compass-uat/sprint-136/COM-2403/srv-rig-ubuntu-patch-level.txt.
 assignee: steve
 label:
 - bug
