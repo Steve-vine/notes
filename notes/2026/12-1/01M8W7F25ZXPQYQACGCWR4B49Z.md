@@ -1,7 +1,7 @@
 ---
 id: 01M8W7F25ZXPQYQACGCWR4B49Z
 created: 2026-12-02T20:34:47.615318Z
-updated: 2026-12-02T23:32:03.566222Z
+updated: 2026-12-03T03:12:14.548626Z
 type: task
 title: A "Compass checks" vulnerability's title names the problem, not the server (e.g. ".NET 8 is out of support"), so grouping by issue reads right; the server stays in the description
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,6 +41,22 @@ comments:
 
     One difference from the task text, for Steve
     - An unsupported operating system reads "Operating system is out of support", not "Windows Server 2012 R2 is out of support". Every unsupported OS is already grouped as one issue, so a product name in the title would be wrong for some servers in the group; the description names the server and its OS. Splitting OS issues per product would be a small follow-up if you'd rather.
+- id: 01M8WY6T6M4HR2B3BJT7V62178
+  author: Steve Vine
+  at: 2026-12-03T03:12:14.548306Z
+  text: |-
+    Pre-UAT: **Passed**, except two steps I **Couldn't check**: several servers grouped, and the resource checks (staging 89428eb1b, E2E Test Company, as E2E Admin A)
+
+    - **Titles name the problem:** Vulnerabilities ▸ Register, grouped by issue, Source = Compass checks shows 2 issues: ".NET 8 is out of support" (VUL-79 on mpwxautomate) and "Python 3.9 is out of support" (VUL-26 on srv-rig-rocky). Neither title names a server or ends with a full stop. The old "srv-rig-rocky runs Python 3.9…" title was replaced; srv-rig-rocky's read at 02:50 / 03:10 brought in the new one.
+    - **The server is in the description:** opening VUL-26, the title is "Python 3.9 is out of support", the description is "srv-rig-rocky runs Python 3.9, which stopped being supported on 31 October 2025.", and System and Hosts both read srv-rig-rocky. The Compass checks source was last seen 3 Dec 03:10. VUL-79 reads the same way. Its asset page's Needs attention also lists ".NET 8 is out of support".
+    - **One out-of-support product on several servers: Couldn't check.** Each Compass-check issue in E2E Test Company is on one server only. Steve: look at production's .NET 8 (3 systems) after release, or staging's Test Company (MPUSASQLDS…), grouped by issue.
+    - **A resource check (e.g. "Storage isn't encrypted at rest"): Couldn't check.** It needs a cloud connection, and E2E Test Company has none.
+    - **A hand-edited title isn't overwritten: not tried.** Trying it would have meant editing a title I didn't create, and that edit can't be undone (the title would stay person-edited for good). The build's test covers it.
+
+    For Steve (from the build comment, not a defect): an unsupported operating system reads "Operating system is out of support".
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2373/ (01-grouped-by-issue-compass-checks, 02-vul-26-description-names-server).
+    Left in E2E Test Company: nothing.
 assignee: steve
 label:
 - bug
