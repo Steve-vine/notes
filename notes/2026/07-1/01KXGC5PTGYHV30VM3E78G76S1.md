@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-03T13:34:11.105072Z
+updated: 2026-12-03T13:42:55.355735Z
 type: project
 title: Compass
 identifier: COM
@@ -1121,6 +1121,9 @@ sprints:
 - id: s5b5ggc
   title: Tweaks and Improvements
   description: Tweaks and fixes Steve finds while testing Compass in production. Tasks are added as he finds them; no work starts until testing is finished.
+- id: sy55wsa
+  title: Security Dashboard
+  description: A security dashboard for Compass. Scope and tasks to be planned with Steve.
 assignee: steve
 priority: medium
 project_status: active
