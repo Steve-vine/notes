@@ -1,7 +1,7 @@
 ---
 id: 01M8WE8C9DKV5P7A7EW7F4MH2A
 created: 2026-12-02T22:33:28.621345Z
-updated: 2026-12-02T22:33:42.687497Z
+updated: 2026-12-03T01:28:24.079233Z
 type: task
 title: 'Vulnerability titles (3 of 4): titles from outside services keep their wording but are tidied — references moved out, repeated names and trailing full stops removed, separators made consistent'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Stacked on task 2.** Steve's choice (2 Dec): keep the scanner's words, so they still match what people see in the scanner, and only tidy them. **Never rephrase or re-case them**, so acronyms and product names stay intact.
 
