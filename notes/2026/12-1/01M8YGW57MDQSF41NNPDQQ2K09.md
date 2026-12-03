@@ -1,12 +1,17 @@
 ---
 id: 01M8YGW57MDQSF41NNPDQQ2K09
 created: 2026-12-03T17:57:42.772944Z
-updated: 2026-12-03T17:59:22.133062Z
+updated: 2026-12-03T18:00:54.074346Z
 type: task
 title: 'Password reset set-up in Admin: the staff card connection to Microsoft, the SharePoint badge photo folder matched by employee ID, and Compass''s identity address for phones (with ADR 0194)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2418
 sprint: s6a1ryb
+comments:
+- id: 01M8YH201TZ2QVE896BHBSK56P
+  author: Steve Vine
+  at: 2026-12-03T18:00:54.073829Z
+  text: 'ADR 0194 drafted as Proposed: draft PR #2425 (https://github.com/RootCause-IT/compass/pull/2425), branch docs/com-2418-adr-0194-password-reset. Docs only, with no auto-merge. When Steve accepts it, flip the status to Accepted and merge (or fold it into this task''s PR).'
 assignee: steve
 label:
 - feature
