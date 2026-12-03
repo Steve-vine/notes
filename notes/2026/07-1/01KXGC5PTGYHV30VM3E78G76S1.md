@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-03T16:33:34.455852Z
+updated: 2026-12-03T17:56:32.282791Z
 type: project
 title: Compass
 identifier: COM
@@ -1124,6 +1124,9 @@ sprints:
 - id: sy55wsa
   title: Security Dashboard
   description: A security dashboard for Compass. Scope and tasks to be planned with Steve.
+- id: s6a1ryb
+  title: Password Reset
+  description: Remote password reset for non-privileged staff (ADR 0194, Proposed). Each person collects a digital staff card in Microsoft Authenticator carrying their badge photo from SharePoint; the service desk starts a face check against it before the person chooses a new password. Opting out means a reset in person. Self-service out of hours is a later phase. Planned with Steve on 3 Dec 2026; planning only, no code until Steve says.
 assignee: steve
 priority: medium
 project_status: active
