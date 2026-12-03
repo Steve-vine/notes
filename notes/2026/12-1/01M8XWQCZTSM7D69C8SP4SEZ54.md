@@ -1,7 +1,7 @@
 ---
 id: 01M8XWQCZTSM7D69C8SP4SEZ54
 created: 2026-12-03T12:05:35.354369Z
-updated: 2026-12-03T13:00:40.479961Z
+updated: 2026-12-03T13:03:32.462963Z
 type: task
 title: 'A Linux server''s patch level counts real missing fixes: the kernel is judged by the one it runs (plus "reboot to finish" when a newer one is installed), old kernels left behind are a note not 112,839 missing fixes, and only installed packages count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -50,11 +50,25 @@ comments:
     Tested: a new test file covers an rc package ignored; the running kernel with older and newer installed; no running kernel known; one fallback kernel (no missing fixes, no note); leftovers (Ubuntu, Debian, Rocky marks); Rocky and Debian kernels; distinct-fix counting; and the CHB-24 wording. An integration test runs datadogmonitor's shape end to end. CI was green.
 
     To check: on staging after the deploy, srv-rig-ubuntu's next read shows 35 plus the Kernel fact. In production after release, datadogmonitor (now 6.8.0-151 plus the 149 fallback) shows a believable count, the fallback line and no removal note.
+- id: 01M8Y00YH0K7MNRPQ77A5Y2F4H
+  author: Steve Vine
+  at: 2026-12-03T13:03:13.952389Z
+  text: |-
+    From Testing, 3 Dec ~12:55: the fallback kernel has already raised vulnerabilities.
+
+    After the clean-up, Version match raised **14 vulnerabilities on datadogmonitor** (VUL-845 onwards), each "The linux 6.8.0 package has a known flaw". They're the same 14 fixes as on Patch level: kernel 6.8.0-151's fixes judged against the 6.8.0-149 fallback, which the server isn't running.
+
+    Add to Done when:
+    - After release, Version match's next run on datadogmonitor **closes all 14**.
+    - Because they were never really missing, they close saying so: "Closed: kernel 6.8.0-149 is a fallback the server isn't running". Not "Fixed, confirmed by Version match", which would claim a fix was installed.
+    - A person's Accepted or False positive still stands.
+    - No new ones are raised for the fallback.
+    - Test: a fallback kernel's earlier raised vulnerability closes with that reason.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: active
 ---
 **Fix-forward for COM-2398.** Independent. Found 3 Dec on production with datadogmonitor (AST-176, Ubuntu 24.04.5), after the Linux distributions source read. Priority high: the patch level, and CHB-24 on it, are meaningless as they stand.
 
