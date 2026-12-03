@@ -1,7 +1,7 @@
 ---
 id: 01M8W4YVWW4K2E78SEZAAK9DC4
 created: 2026-12-02T19:50:59.740637Z
-updated: 2026-12-03T00:21:08.851682Z
+updated: 2026-12-03T03:02:25.265086Z
 type: task
 title: 'A long name that wraps in a table is centred instead of left-aligned (e.g. Discovered ▸ Software ▸ Discarded): names that open a detail are buttons, and buttons centre their text'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,6 +18,21 @@ comments:
     - A clickable name that opens a modal or detail (Discovered ▸ Software on Awaiting, In Inventory and Discarded; Discovered ▸ Resources; an asset's Seen by card; about 60 places in all) stays left-aligned when it wraps onto two lines, like every other name.
     - One fix covers them all: the theme starts these names at the left edge (right-to-left pages read right). No screen needed changing, and the links look and behave exactly as before (same keyboard and screen-reader behaviour). A place that deliberately centres (the sign-in page's "Forgot your password?") keeps it.
     - Guards: a test fails if the fix is removed, and the screen-conventions test fails on a new clickable name drawn another way that would come back centred. Screen conventions record the rule.
+- id: 01M8WXMTQHW49WAFYR4AFR3268
+  author: Steve Vine
+  at: 2026-12-03T03:02:25.264945Z
+  text: |-
+    Pre-UAT: **Passed** (staging 89428eb1b, E2E Test Company, as E2E Admin A, window narrowed to 1000px and then 760px)
+
+    - **Discovered ▸ Software ▸ Awaiting a decision:** at 1000px, 12 names wrap onto two lines, for example "Microsoft Visual Studio Tools for Applications 2017 Hosting Support 15" and "Microsoft Visual Studio 2010 Tools for Office Runtime 10". Every one starts at the left edge on every line, like the one-line names.
+    - **In Inventory:** "Windows Server 2019 Datacenter" wraps and stays left-aligned. The linked SFT entries are left-aligned too.
+    - **Discarded:** E2E had nothing discarded, so I discarded one awaiting piece of software ("Microsoft Visual Studio Tools for Applications 2017 Hosting Support 15", reason "COM-2369 pre-UAT…"). On Discarded its name wrapped onto three lines, all left-aligned. I then restored it, and the counts are back to Awaiting 60 / Discarded 0.
+    - **Discovered ▸ Resources (Awaiting and In Inventory):** none of the real names is long enough to wrap; every clickable name starts at the left. I made srv-rig-rocky's name longer in the page only, nothing saved, to force a wrap. It went onto four lines, all left-aligned.
+    - **An asset's Seen by card** (srv-rig-rocky ▸ History): I did the same page-only trick with a long name. It wrapped onto two lines, left-aligned.
+    - **A sample of other screens** (Software assets, Vulnerabilities ▸ Unmatched, Vendors, Risks): no clickable name is centred anywhere. The only centred items are ordinary buttons ("New vendor", the filter buttons), as they should be.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2369/ (01-software-awaiting-wrapped-left, 02-software-discarded-wrapped-left, 03-resources-wrapped-left-simulated, 04-seen-by-card-wrapped-left-simulated).
+    Left in E2E Test Company: nothing. The one discard was restored straight away; both the discard and the restore show in that software's history.
 assignee: steve
 label:
 - bug
