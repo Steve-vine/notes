@@ -1,7 +1,7 @@
 ---
 id: 01M8T3NRDCHH0RJ0CHZWSCTPNR
 created: 2026-12-02T00:50:03.820785Z
-updated: 2026-12-03T00:32:04.833909Z
+updated: 2026-12-03T02:20:18.347772Z
 type: task
 title: 'Staging''s API sits at about 930 MB of its 1 GB limit after the Browser smoke: find what holds the memory before a busy moment restarts it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,24 @@ comments:
     Follow-ups worth their own tasks:
     - Polaris's vulnerabilities_list reads a company's whole register (6,169 entries for Test Company) and filters it in Python; filtering/paging on the server would remove the OOM risk entirely.
     - Generating /openapi.json once holds ~134 MB; worth knowing if production serves it publicly.
+- id: 01M8WV7Q1B99F7FVHVB2Y3WXVB
+  author: Steve Vine
+  at: 2026-12-03T02:20:18.347588Z
+  text: |-
+    Measured on staging, 3 Dec 02:20 GMT, build 89428eb1b (staging-20261203-0148), after the full Browser smoke (42/42 passed) and with another session also testing on staging at the same time.
+
+    | | Before (staging-20261202-0304) | Now |
+    |---|---|---|
+    | kubectl top after the smoke | 962Mi (94%) | 756Mi (74%) |
+    | Memory in use (anon) | 991 MB | 779 MB |
+    | Peak | 1013 MB | 836 MB (78%) |
+    | Restarts | OOMKilled 2 Dec 20:37 | none |
+
+    Done when ("below about 75% after a deploy and the Browser smoke"): met, but only just. The API settles at 74% and peaked at 78% during the smoke. That's about 210 MB more room than before, and enough that four Polaris vulnerability lists at once are much less likely to tip it over, but it isn't a large margin.
+
+    Before the smoke, with the other session's testing already sending it traffic, it read 728Mi (70%). The agent's estimate of ~480 MB at rest was measured locally with no traffic, so the two aren't directly comparable.
+
+    For Steve: if you want more headroom than this, the next steps are the server-side filtering of Polaris's vulnerability list (the 2 Dec trigger), or a 1.5 GiB limit on staging and both presets. I'd suggest the first as its own task.
 assignee: steve
 label:
 - bug
