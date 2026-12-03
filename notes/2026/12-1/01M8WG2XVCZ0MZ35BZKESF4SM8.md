@@ -1,7 +1,7 @@
 ---
 id: 01M8WG2XVCZ0MZ35BZKESF4SM8
 created: 2026-12-02T23:05:27.148257Z
-updated: 2026-12-03T04:25:42.29602Z
+updated: 2026-12-03T05:25:27.314518Z
 type: task
 title: 'Vulnerabilities ▸ Unmatched: tick several targets and place them all on one technology asset, or ignore them all with one reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -52,6 +52,10 @@ comments:
     - Couldn't check: Polaris placing or ignoring several at once. My session's Polaris connection still lists the older one-target tools, and Polaris's AI provider isn't available. Steve: ask Polaris to place two targets together.
 
     Screenshots: ~/compass-uat/sprint-136/COM-2390/
+- id: 01M8X5TQMJW3TSWB943Z2XCNKD
+  author: Steve Vine
+  at: 2026-12-03T05:25:27.314261Z
+  text: 'Pre-UAT recheck on 345dc9327: the missing confirmation is fixed by COM-2392 — Passed. Bulk Ignore ("2 targets ignored"), Stop ignoring ("3 targets back on Unmatched") and bulk Place ("N targets placed on <asset>, M vulnerabilities moved", with the added-to or nothing-new line beneath) now each show their confirmation. The window closes and the selection clears. Screenshots: ~/compass-uat/sprint-136/COM-2392/.'
 assignee: steve
 label:
 - improvement
