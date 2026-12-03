@@ -1,7 +1,7 @@
 ---
 id: 01M8WA5TGPPR8XXRDBTCQM9YSX
 created: 2026-12-02T21:22:10.582025Z
-updated: 2026-12-02T23:58:37.675512Z
+updated: 2026-12-03T02:37:10.67122Z
 type: task
 title: 'Asset page layout (5 of 7): Technology asset — Relationships, Access and History tabs take the remaining cards, so nothing from today''s page is lost'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,36 @@ comments:
     For Steve
     - Dependencies and Data assets cards have no Link action here because they never had one (dependencies are set in Edit; a data asset is mapped from its own page). A shortcut on Dependencies would be a small follow-up.
     - "Critical but no risk assessment" is still not a Needs attention row: it needs an API change.
+- id: 01M8WW6KMFKX7QX8FYBWKX4GFQ
+  author: Steve Vine
+  at: 2026-12-03T02:37:10.670959Z
+  text: |-
+    Pre-UAT: **Passed** (staging 89428eb1b, E2E Test Company, as E2E Admin A; light and dark).
+
+    Relationships
+    - AST-32 reads "Relationships 3", which is 1 risk (RSK-32) and 2 incidents (INC-46, INC-44). The tab shows Data assets (an empty line), Supports services (with Link), Recovery runbooks, Dependencies, Risks, Decisions and Incidents.
+    - On my AST-74 I linked service SVC-2 Payroll (note "COM-2378 pre-UAT link"), runbook Test Runbook, risk RSK-209 and decision DEC-10. The count rose to 4.
+    - Overview's "No recovery runbook" and "Not linked to any business service" rows went. "Runs on and supports" then shows Payroll and Test Runbook.
+    - Unlink works on each, straight away. I unlinked all four afterwards, so the count is back to 0.
+
+    Access
+    - Hand-entered asset: "Access 0" with Add access.
+    - I added a local account "COM-2378 pre-UAT admin" (account com2378-admin) and the tab reads "Access 1".
+    - The Add schedule window opens. I cancelled it, so I made no schedule and no mail was sent.
+
+    History
+    - ?tab=history on AST-71 shows "Seen by" (Add a source, Take out of Inventory) above the Audit trail.
+
+    Deep links and Needs attention
+    - ?tab=relationships, ?tab=access and ?tab=history each open their tab directly.
+    - Add access and Add schedule open the Access tab. Link runbook, Link service and "All relationships →" open the Relationships tab. Each lands with the right card in view at 1440×900.
+    - The ⋯ Delete window on AST-74 listed the access holder, service, risk and decision under "In the way" while they were linked.
+
+    Couldn't check: the reader's view, where Link and Unlink would be hidden. No non-admin E2E account can open internal Inventory: Viewer, Analyst and Access Manager all see "You need permission to view the inventory".
+
+    Left behind: AST-74 "COM-2375 pre-UAT SaaS app" with the access entry "COM-2378 pre-UAT admin". It has no links now.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2378/
 assignee: steve
 label:
 - feature
