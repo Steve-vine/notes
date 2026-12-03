@@ -1,7 +1,7 @@
 ---
 id: 01M8XR8H5JHKVV64343QA3D6YE
 created: 2026-12-03T10:47:33.810225Z
-updated: 2026-12-03T11:44:17.234302Z
+updated: 2026-12-03T16:20:34.592468Z
 type: task
 title: 'Open vulnerabilities follow their source''s current title, description, fix and CVSS unless a person edited them, once now and at every read after: VUL-208 reads "tar 6.2.1 has a known flaw" with "Upgrade tar 6.2.1 to 7.5.3"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,28 @@ comments:
     Tested: a new test file covers a stranded title and fix following, a person-edited field staying, a closed one staying, a source with no description not blanking one, and a later finding change still following. The unit suite and about 45 vulnerability, feed, cloud and server-agent integration files pass. CI was green.
 
     To check: on staging after the deploy, that an edited title or fix stays put after a feed run while the other fields follow. In production after release: VUL-208, VUL-67 and Chinwag V1's list.
+- id: 01M8YBA9N0ZT0YZFTMET522VY3
+  author: Steve Vine
+  at: 2026-12-03T16:20:34.592233Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed**
+
+    Steps, as E2E Admin A:
+    1. Imported a made-up Nessus file onto a test app server. It raised VUL-129 "COM-2399 pre-UAT follow test v1".
+    2. Details ▸ Edit: changed its Recommendation and saved.
+    3. Imported a second read of the same finding, with a new title, description, recommendation and CVSS.
+
+    Seen:
+    - History after the edit: "Recommendation: COM-2399 fix v1. → COM-2399 fix edited by a person." by E2E Admin A. Only that field changed.
+    - After the second read:
+      - The title, description and CVSS (6.5, with its new vector) followed the source.
+      - The Recommendation stayed as the person wrote it.
+      - The timeline reads "Title follows its source: was '…v1'", "CVSS follows its source: was 5.3" and "Description follows its source".
+    - VUL-117's earlier hand-edited title was also kept.
+
+    Clean-up: VUL-129 closed as False positive (pre-UAT data).
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2399/ (vul-129-after-person-edit, vul-129-history-person-edit, vul-129-after-second-read, vul-129-timeline-after-second-read).
 assignee: steve
 label:
 - bug

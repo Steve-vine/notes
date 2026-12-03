@@ -1,7 +1,7 @@
 ---
 id: 01M8XK0G0B4DX9FCT2S6H5VEHC
 created: 2026-12-03T09:15:47.595342Z
-updated: 2026-12-03T11:07:17.65604Z
+updated: 2026-12-03T16:20:30.737814Z
 type: task
 title: 'The pin at the top right of a menu tile can be seen: in the Compass menu, the Access control (New request) picker and the workflow block picker it works but is invisible'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,25 @@ comments:
     Please check: if, after release, the pin is still completely absent in your own Safari (rather than faint), something particular to that browser is involved, such as an extension. We couldn't see that from here.
 
     Tested: new kit tests (pin position, label and pressed state; drawn at 16px, bold, filled when pinned; style rules beat the button reset). The menu, workflow builder and requests suites pass. Checked in WebKit and Chromium, light and dark. Screenshots: ~/compass-uat/sprint-136/COM-2395/ (before-* from staging, after-* local). I'll check it on staging after the deploy.
+- id: 01M8YBA5WHSG0BXV6Y45Z6GDKA
+  author: Steve Vine
+  at: 2026-12-03T16:20:30.737574Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed**
+
+    Steps, as E2E Admin A, in light then dark:
+    1. Opened the Compass menu.
+    2. Opened Access control ▸ Requests ▸ New request. Pinned Joiner, then unpinned it.
+    3. Opened a workflow's block picker (WFL-7 ▸ Add ▸ Actions, not saved).
+    4. Hovered unpinned tiles in each.
+
+    Seen:
+    - Before any hover, every tile shows its pin: a muted outline when unpinned, a filled accent pin on a tinted square when pinned. Hover darkens it.
+    - New request: outline pins on Joiner, Mover and Leaver. Pinning Joiner filled its pin and added it to the pinned strip.
+    - Block picker: filled pins on the pinned blocks and outline pins on the rest, including the greyed "Run script".
+    - The same in both light and dark.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2395/ (compass-menu-light/dark, new-request-dark, new-request-pinned-light/dark, workflow-block-picker-light/dark).
 assignee: steve
 label:
 - bug
