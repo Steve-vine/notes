@@ -1,15 +1,19 @@
 ---
 id: 01M8YGY4YXRQPF7EW7NWTGFN12
 created: 2026-12-03T17:58:48.02941Z
-updated: 2026-12-03T17:58:48.02941Z
+updated: 2026-12-03T17:59:45.762479Z
 type: task
 title: 'Staff card rollout: everyone in scope is asked to collect their card or opt out, with a coverage view of who has, who hasn''t and who can''t (no badge photo or employee ID)'
-task_status: todo
-label: feature
-assignee: steve
-priority: medium
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2424
+sprint: s6a1ryb
+blocked_by:
+- 01M8YGXVPBPRV3W5TD197TQHJG
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 **On the chain** (API). Stacks on COM-2423. Sprint 138 "Password Reset". ADR 0194 §2–§3.
 

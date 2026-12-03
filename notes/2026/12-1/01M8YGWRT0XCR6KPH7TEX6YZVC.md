@@ -1,12 +1,14 @@
 ---
 id: 01M8YGWRT0XCR6KPH7TEX6YZVC
 created: 2026-12-03T17:58:02.816771Z
-updated: 2026-12-03T17:59:27.435184Z
+updated: 2026-12-03T17:59:38.195022Z
 type: task
 title: 'A staff card stays true: it''s revoked when the person leaves, their badge photo changes or their phone is lost, and they''re asked to collect a new one before it expires after 12 months'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2420
 sprint: s6a1ryb
+blocked_by:
+- 01M8YGWG2QKB3R8EC3NWXXETKD
 assignee: steve
 label:
 - feature

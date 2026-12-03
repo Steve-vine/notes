@@ -1,15 +1,17 @@
 ---
 id: 01M8YGYVPQA02PNQQAAK0T5T7P
 created: 2026-12-03T17:59:11.319909Z
-updated: 2026-12-03T17:59:11.319909Z
+updated: 2026-12-03T17:59:46.538764Z
 type: task
 title: 'Self-service password reset out of hours: a person starts the face check themselves from the identity address, with no service desk call (phase 2 of ADR 0194)'
-priority: low
-label: feature
-task_status: backlog
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2427
+blocked_by:
+- 01M8YGY4YXRQPF7EW7NWTGFN12
+assignee: steve
+label: feature
+priority: low
+task_status: backlog
 ---
 **Later phase, not in a sprint.** Steve, 3 Dec 2026: "Self-service would be a later addition". Builds on sprint 138 (COM-2418 to COM-2425). ADR 0194 §11 says this needs its own amendment before it's built, because it takes the service desk person out of the loop.
 

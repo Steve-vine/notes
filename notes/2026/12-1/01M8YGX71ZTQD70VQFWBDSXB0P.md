@@ -1,12 +1,14 @@
 ---
 id: 01M8YGX71ZTQD70VQFWBDSXB0P
 created: 2026-12-03T17:58:17.407784Z
-updated: 2026-12-03T17:59:29.871317Z
+updated: 2026-12-03T17:59:39.084403Z
 type: task
 title: 'Check identity: the service desk starts a face check from a person''s page and reads them a code, and the person proves who they are on their phone against their badge photo (privileged accounts refused)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2421
 sprint: s6a1ryb
+blocked_by:
+- 01M8YGWRT0XCR6KPH7TEX6YZVC
 assignee: steve
 label:
 - feature

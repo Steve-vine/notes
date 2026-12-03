@@ -1,7 +1,7 @@
 ---
 id: 01M8YC237NGZPW98JCH7RGB443
 created: 2026-12-03T16:33:34.453478Z
-updated: 2026-12-03T17:27:13.348032Z
+updated: 2026-12-03T17:59:59.985007Z
 type: task
 title: 'Awaiting retest reads as its own state in the User Portal and on the Fix card: the owner''s asset card doesn''t list it under Open vulnerabilities, its fix-by says the clock has stopped, and a confirmed fix names who confirmed it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,29 @@ comments:
     Tested: integration tests for a person's, Nessus's and a retest's confirmation, reopening, and fixed with no confirmation. Screen tests for the asset card's grouping, the Portal's fix-by wording and the Fix card's confirmed-by line. CI was green.
 
     To check on staging after the redeploy: my recheck in E2E Test Company.
+- id: 01M8YH0B7GXY1KQKZEEV2BDCX6
+  author: Steve Vine
+  at: 2026-12-03T17:59:59.984634Z
+  text: |-
+    Pre-UAT on staging (fcb43a762, E2E Test Company): **Passed**
+
+    Steps:
+    1. As E2E Admin A, recorded by hand VUL-137 and VUL-138 on "E2E Asset Owner's system" (owner E2E Asset Owner, High, fix by 2 Jan 2027), then Mark fixed on VUL-137 with a note.
+    2. As E2E Asset Owner in the Portal, opened the system's asset card, VUL-137's page and My vulnerabilities.
+    3. As E2E Admin A, Confirm fixed on VUL-137 with a note.
+
+    Seen:
+    - **Compass after Mark fixed:** State "Awaiting retest", with Fix by "2 Jan 2027 stopped while it awaits a retest" and "Awaiting retest: waiting for someone to check it to confirm it fixed, since 3 Dec 2026 (0 days)".
+    - **Portal asset card:**
+      - "Open vulnerabilities (1)" lists only VUL-138.
+      - A separate "Awaiting retest (1)" heading, "Marked fixed, waiting for the fix to be confirmed. Their fix-by clocks have stopped.", lists VUL-137 with "Fix-by clock stopped". It isn't under Open.
+    - **Portal VUL-137 page:** "Marked fixed on Dec 3, 2026 (0 days). Waiting for someone to check it to confirm it fixed.", with Fix by "Jan 2, 2027 stopped while it awaits a retest".
+    - **Portal My vulnerabilities:** VUL-137's Fix by reads "Jan 2, 2027 stopped" (Awaiting retest); VUL-138's reads "Jan 2, 2027" (Open).
+    - **Compass after Confirm fixed:** State "Fixed", then "Fixed, confirmed by E2E Admin A" with the note beneath it. Fix by is no longer stopped.
+
+    Clean-up: VUL-137 reopened with a reason, then Logged in error; VUL-138 Logged in error.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2417/ (01-compass-vul137-awaiting-retest, 02-portal-asset-card, 03-portal-asset-page, 04-portal-vul137-page, 05-portal-my-vulnerabilities, 06-compass-vul137-confirmed).
 assignee: steve
 label:
 - bug

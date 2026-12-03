@@ -1,12 +1,14 @@
 ---
 id: 01M8YGWG2QKB3R8EC3NWXXETKD
 created: 2026-12-03T17:57:53.879378Z
-updated: 2026-12-03T17:59:29.229435Z
+updated: 2026-12-03T17:59:37.710525Z
 type: task
 title: 'Get my staff card: each person collects a digital staff card into Microsoft Authenticator carrying their badge photo, or opts out and is reset in person only'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2419
 sprint: s6a1ryb
+blocked_by:
+- 01M8YGW57MDQSF41NNPDQQ2K09
 assignee: steve
 label:
 - feature

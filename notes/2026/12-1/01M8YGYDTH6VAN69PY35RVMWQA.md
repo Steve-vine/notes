@@ -1,15 +1,17 @@
 ---
 id: 01M8YGYDTH6VAN69PY35RVMWQA
 created: 2026-12-03T17:58:57.105196Z
-updated: 2026-12-03T17:58:57.105196Z
+updated: 2026-12-03T17:59:34.98325Z
 type: task
 title: 'Before go-live: a DPIA for the face check, the staff privacy notice, and the service desk''s password reset procedure in the Playbook'
-priority: medium
-task_status: todo
-assignee: steve
-label: chore
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2425
+sprint: s6a1ryb
+assignee: steve
+label:
+- chore
+priority: medium
+task_status: todo
 ---
 **Independent** (no code: governance content in Compass). Sprint 138 "Password Reset". ADR 0194 §10. Must be complete before staff cards are switched on in production (COM-2424's Ask everyone to collect).
 
