@@ -1,12 +1,25 @@
 ---
 id: 01M8XWQCZTSM7D69C8SP4SEZ54
 created: 2026-12-03T12:05:35.354369Z
-updated: 2026-12-03T12:09:39.266233Z
+updated: 2026-12-03T12:24:39.253608Z
 type: task
 title: 'A Linux server''s patch level counts real missing fixes: the kernel is judged by the one it runs (plus "reboot to finish" when a newer one is installed), old kernels left behind are a note not 112,839 missing fixes, and only installed packages count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2403
 sprint: s5b5ggc
+comments:
+- id: 01M8XXTA2NSV98TWEK4S48N3QZ
+  author: Steve Vine
+  at: 2026-12-03T12:24:39.25341Z
+  text: |-
+    From Testing, 3 Dec ~12:30. Steve rebooted datadogmonitor and ran `apt autoremove --purge` plus a purge of the `rc` packages. dpkg-query now shows only 6.8.0-151 (newest) and 6.8.0-149, all `ii`. Every 5.4, 5.15 and older 6.8.0 kernel is gone.
+
+    Ubuntu always keeps one previous kernel as a fallback: autoremove keeps the newest two. So:
+    - The usual case is the running kernel plus one fallback. The fallback is NOT judged for missing fixes. It can be mentioned quietly ("6.8.0-149 kept as a fallback") but never as something to remove.
+    - The "old kernels still installed: remove them" note is for MORE than one kernel older than the running one, or any kernel from an earlier release.
+    - Test that one fallback kernel gives no missing fixes and no removal note.
+
+    The server is now the normal shape, so after the next read it's a good check that today's code still counts 149's misses. COM-2403 should make that go away.
 assignee: steve
 label:
 - bug
