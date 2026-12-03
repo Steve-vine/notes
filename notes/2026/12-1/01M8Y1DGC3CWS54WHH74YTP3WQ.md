@@ -1,7 +1,7 @@
 ---
 id: 01M8Y1DGC3CWS54WHH74YTP3WQ
 created: 2026-12-03T13:27:34.019464Z
-updated: 2026-12-03T13:27:35.958226Z
+updated: 2026-12-03T13:38:58.361259Z
 type: task
 title: The owner or recorder of a vulnerability who holds the Accept right can accept it themselves, at any severity; the acceptance says it was their own
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Independent; amends ADR 0129 §4.** Decided by Steve on 3 Dec while testing sprint 136.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8Y1SM4YZ4K12VZF7VPC920P
 created: 2026-12-03T13:34:11.102599Z
-updated: 2026-12-03T13:34:14.853667Z
+updated: 2026-12-03T13:39:00.330603Z
 type: task
 title: 'A new vulnerability state, Awaiting retest: marked fixed but not yet confirmed by its source, a retest or a person; its fix-by clock stops, and Settings can flag or reopen it after a number of days'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **On the chain** (a new state, so a migration). Amends ADR 0129 §4 and §4a. Decided by Steve on 3 Dec while testing sprint 136.
 
