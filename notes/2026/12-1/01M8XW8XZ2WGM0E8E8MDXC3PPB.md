@@ -1,7 +1,7 @@
 ---
 id: 01M8XW8XZ2WGM0E8E8MDXC3PPB
 created: 2026-12-03T11:57:41.218833Z
-updated: 2026-12-03T12:30:29.928656Z
+updated: 2026-12-03T13:44:56.559552Z
 type: task
 title: 'Polaris''s missing-fixes answers come back a sensible size and never restart the API: the company''s missing fixes and one server''s details both answer, worst first, with a way to ask for more'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,11 +22,39 @@ comments:
     - The missing-fixes list (screen and Polaris) reads the kept results too, so the company-wide list doesn't re-judge every server either.
 
     Done when (add to the task's): datadogmonitor's Patch level shows within 2 seconds of opening the page on production.
+- id: 01M8Y2D9EQA2TX87CVPNENSH9S
+  author: Steve Vine
+  at: 2026-12-03T13:44:55.511346Z
+  text: |-
+    Built: PR #2413, merged to main 3 Dec (3046d25b5). Migration 1002 keeps each server's judged patch level and its missing fixes. Includes your addition: the Patch level box appears within 2 seconds.
+
+    What you'll see:
+    - **Polaris, the company's missing fixes:** the totals first (how many, by severity, known exploited, the oldest, each server's own counts), then the worst 50: known-exploited first, then severity, then longest available. It says "Showing 1 to 50 of 112,839: ask for page 2 for the next 50, or narrow it to one server, one severity or exploited only".
+    - **Polaris, one server** (e.g. datadogmonitor): its patch level as a summary (missing by severity, known exploited, the oldest) and its worst 20, pointing to the narrowed list for the rest. COM-2403's lines are kept: running kernel, Reboot to finish, old-kernel and leftover notes, undated fixes.
+    - **Other Polaris lists that could grow without limit** are capped and say "showing N of M": who is exposed, server checks, software suggestions and where software is deployed, technology assets and their discovered resources, discovered secrets, where an issue is, and unmatched findings.
+    - **Patch level card:** "Missing security fixes (N)" with the worst 20, then "Show 50 more" a page at a time. Fixes with no fix yet page the same way.
+    - **Nothing is judged when someone looks.** The card, the Server agent page, CHB-24 and Polaris all read the kept result, a page at a time.
+    - A server not yet judged goes by its last update and says "its security fixes haven't been worked out yet". Every server shows this for up to about ten minutes after the release.
+
+    When a server is judged:
+    - when its packages, build or running kernel change (within about five minutes);
+    - when the Linux distributions, Microsoft or known-exploited sources bring new or changed items, or are switched on or off;
+    - every ten minutes, for any server never judged or judged under different rules.
+
+    A release that changes the rules is caught up by itself within about ten minutes; one that doesn't change them judges nothing. Judging reuses the existing rules, including COM-2403's.
+
+    Tested: a test with many thousands of missing fixes shows the answer is capped, says how many, and offers more. Another proves viewing doesn't re-judge, and that the patch level answers in under 2 seconds. The unit suite and the feed, server agent and capped-Polaris integration files pass. CI was green.
+
+    To try in production after release:
+    - Wait about 10 minutes for the first judgement.
+    - Ask Polaris for the company's missing fixes, then for datadogmonitor's details. Both should come back capped with "ask for more", and the API logs should show no new "Started server process".
+    - Open datadogmonitor's asset: the Patch level box should appear within 2 seconds.
+    - The first judgement of datadogmonitor runs on the worker and may take about a minute. Worth watching the worker's memory while it does.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Independent.** Found 3 Dec on production. Priority high: it took the production API down twice.
 
