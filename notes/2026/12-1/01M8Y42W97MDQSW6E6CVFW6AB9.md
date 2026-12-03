@@ -1,17 +1,38 @@
 ---
 id: 01M8Y42W97MDQSW6E6CVFW6AB9
 created: 2026-12-03T14:14:11.495516Z
-updated: 2026-12-03T15:25:31.823748Z
+updated: 2026-12-03T16:29:35.918257Z
 type: task
 title: 'A Security Dashboard page in Overview for the chosen company: six headline figures across Vulnerabilities, Incidents, Secrets and the Security Feed, each opening the list it counts, and each shown only to people who can see that area'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2410
 sprint: sy55wsa
+comments:
+- id: 01M8YBTSN4A6QCS7WHTS0DJJPP
+  author: Steve Vine
+  at: 2026-12-03T16:29:35.26795Z
+  text: |-
+    Done — merged to main in PR #2418 (https://github.com/RootCause-IT/compass/pull/2418). ADR 0193 records it.
+
+    What people see:
+    - A Security Dashboard in Overview, right after the Compliance Dashboard, with a button across to it and one back. Open to everyone inside; each card shows only to someone who can see its area, and someone who can see none of the four gets a short note.
+    - Six cards for the company in the top bar, each opening the list it counts, filtered:
+      - Open incidents (P1–P4 underneath; restricted ones count, as on Incidents ▸ Overview) → the register, Open
+      - Notifications due within 24 hours or overdue (amber / red; says when the next is due) → Incidents ▸ Overview
+      - Critical & high open, with the change since 30 days ago → the register's "Critical and high"
+      - Vulnerabilities overdue, how many critical, and how many days the longest is past → the register, Overdue
+      - Secrets overdue or expired, with how many fall due in 30 days → the register, Overdue
+      - Feed items affecting us, known exploited and unread → the feed, filtered to those statuses
+    - Every number comes from the same calculation the area's own page uses, so the card and the list it opens agree.
+
+    Note: the Critical & high card first opened a new Severity choice I'd added to the register. COM-2412 points it at the register's existing "Critical and high" choice instead and removes the duplicate.
+
+    Checked: backend lint, types and integration tests (each figure compared with its area's own page), the full frontend suite (five flowchart canvas tests fail only under parallel load and pass alone). Not yet on staging; it goes with the sprint.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (a new API for the dashboard's figures). It goes first in sprint 137 "Security Dashboard", and the other dashboard tasks stack on it. Steve asked for it on 3 Dec: a Security Dashboard drawing on Vulnerabilities, Incidents, Secrets and the Security Feed. Build it after COM-2409 (the rename), or alongside it. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (idea 2 and idea 4 on the "Security Dashboard (one company)" board).
 
