@@ -1,17 +1,48 @@
 ---
 id: 01M8XYMR0R2XHQ3JSY5Y7RF135
 created: 2026-12-03T12:39:05.49627Z
-updated: 2026-12-03T12:39:20.382334Z
+updated: 2026-12-03T13:23:53.948699Z
 type: task
 title: 'CHB-14 (host firewall) and CHB-18 (minimum password length) judge Linux servers rather than "Couldn''t tell": ufw''s own enabled setting is read, and the password rules'' minimum length'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2404
 sprint: s5b5ggc
+comments:
+- id: 01M8Y16QQSGT0YME4T0BW40G11
+  author: Steve Vine
+  at: 2026-12-03T13:23:52.185426Z
+  text: |-
+    Built: PR #2411, merged to main 3 Dec 13:23 (0d0f55a1c). No migration.
+
+    What you'll see:
+    - **CHB-14 · Host firewall is on** gives Linux servers a real answer. ufw counts as on only when its own setting says enabled; its always-running service no longer decides.
+    - ufw installed but switched off **fails**: "ufw is installed but disabled". datadogmonitor will fail this way.
+    - firewalld or nftables running still passes, and so do loaded iptables rules. With ufw off but iptables rules loaded, it passes and says "N iptables rules are loaded (ufw itself is disabled)".
+    - **CHB-18 · Minimum password length** judges Linux servers against the company's minimum. It reads, in order:
+      - pwquality's minlen on its line in the password rules;
+      - else pwquality's settings files (extra files first, the main file last, the last setting winning);
+      - else pwquality's default of 8 (it never allows fewer than 6).
+      - Without pwquality, it uses pam_unix's minlen, else 6.
+    - It says what it read and where: "Minimum 8 (pwquality's default; no minlen set); at least 14 is expected". With directory sign-in in the rules it adds "directory accounts follow the directory's password policy"; the verdict is about local accounts.
+    - Debian/Ubuntu read common-password. The Red Hat family reads system-auth and password-auth, judges the weaker of the two, and names both files.
+    - A server not yet asked the new questions reads as before until its next read.
+
+    How the agent reads ufw's and pwquality's files, which it has no reader for: Compass's own fixed matching rules run on those named files only, and the server answers with which rules matched, never the file's text. The password rules files are read line by line for each module and its minlen only. Custom checks still can't use this. ADR 0187 §8 has a dated Amended block.
+
+    Calls made:
+    - Loaded iptables rules pass even with ufw off ("rules loaded", as you kept it).
+    - ufw set to yes passes whether or not its service runs.
+    - Where pwquality is in use, pam_unix's own minimum isn't combined with it.
+    - Rules held only in nftables can't be seen (osquery has no table for them); they count only when the nftables service is running, as today.
+
+    Tested: checked with the agent's own osquery 5.24.1 on staging's Ubuntu and Rocky rigs, which judge "Minimum 6 (pam_unix's default; no pam_pwquality)" and "Minimum 8 (pwquality's default; no minlen set)". The matching rules were run against test files (ufw yes/no/commented/repeated/quoted; minlen 7 to 100, a non-number, an override), and against a copy of datadogmonitor's common-password. New tests cover ufw enabled, disabled, and not installed with nftables running; minlen on the line, in the settings file, and the default; pam_unix only; and directory sign-in. CI was green.
+
+    To check: on staging after the deploy, CHB-18 on the two rig servers shows those notes. CHB-14 there still reads "No service manager (systemd) to ask", because they're containers. In production after release, datadogmonitor fails CHB-14 ("ufw is installed but disabled") and CHB-18 shows "Minimum 8 (pwquality's default; no minlen set)" with the directory accounts note.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (agent questions and judging only). Found 3 Dec on production with datadogmonitor (AST-176, Ubuntu 24.04.5).
 
