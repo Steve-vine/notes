@@ -1,0 +1,36 @@
+---
+id: 01M8Y43NQ9PDPFHPRZ4M3DX6PA
+created: 2026-12-03T14:14:37.545265Z
+updated: 2026-12-03T14:14:37.545265Z
+type: task
+title: 'Vulnerabilities and Incidents panels on the Security Dashboard: open by severity, open and overdue over 90 days, and the most exposed systems; where open incidents are, incidents by category, and notifications, reviews and corrective actions'
+task_status: todo
+priority: medium
+assignee: steve
+label: feature
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2412
+---
+**Independent of the chain** (screen only: it reads figures Vulnerabilities and Incidents already produce; no migration, no API change). It stacks on COM-2410 for the page. Sprint 137 "Security Dashboard", planned with Steve on 3 Dec. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (idea 4, the Vulnerabilities and Incidents panels).
+
+## What people see
+Below "Needs attention now", one panel per area in a two-across grid (one across on a phone). Each panel shows only to people who can see that area, and ends with "Open Vulnerabilities →" or "Open Incidents →".
+
+- **Vulnerabilities**
+  - Open count, then **open by severity** as one bar with critical / high / medium / low chips.
+  - **Open and overdue over 90 days**: two lines, from the nightly history Vulnerabilities already keeps.
+  - **Most exposed systems**: the top 3 systems by critical and high open, each opening that system's vulnerabilities.
+- **Incidents**
+  - Open count and how many are waiting for triage.
+  - **Where open incidents are**: a count at each stage (Reported, Investigating, Contained, Eradicated, Recovered, In review). Each count opens the register filtered to that stage.
+  - **Reported by category, 6 months**: stacked monthly bars.
+  - Three small figures: notifications on time / late, reviews overdue, and corrective actions open of total.
+
+**Assumption (my call):** the panels follow the period switch (COM-2413) where a figure depends on a period; until that lands, they use 90 days for Vulnerabilities and 6 months for Incidents, matching each area's own overview.
+
+## Notes (technical)
+- Reuse `GET /vulnerability-figures` and `GET /incidents/overview`, or the per-area blocks in COM-2410's response if they already carry them. Either way, no new endpoint here.
+- Charts: `@mantine/charts` (already used in vulnerabilities/OverviewTab and incidents/IncidentOverview), so they match those pages. Lift shared bits rather than copying them.
+- Panel component in the kit if a second dashboard panel shape repeats (Secrets and Feed in COM-2414 use it too).
+
+**Done when:** on staging in E2E Test Company both panels show figures matching the Vulnerabilities and Incidents overview tabs, and each link and stage count opens the right filtered list. A test account without Incidents sees only the Vulnerabilities panel, filling the row. At 390px wide the panels stack. The Browser smoke is green.

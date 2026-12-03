@@ -1,0 +1,36 @@
+---
+id: 01M8Y43956FTAHSXWQRTWTH900
+created: 2026-12-03T14:14:24.678735Z
+updated: 2026-12-03T14:14:24.678735Z
+type: task
+title: 'The Security Dashboard''s "Needs attention now": one list across Vulnerabilities, Incidents, Secrets and the Security Feed, most urgent first, each line saying why it''s here and offering the one thing to do next'
+assignee: steve
+label: feature
+task_status: todo
+priority: medium
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2411
+---
+**On the chain** (it adds to the dashboard's API). Stacks on COM-2410. Sprint 137 "Security Dashboard", planned with Steve on 3 Dec. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (idea 1 and idea 5).
+
+## Why
+The headline figures say how much needs doing. This list says what to do first, across all four areas, so nobody has to compare deadlines on four pages.
+
+## What people see
+- A **Needs attention now** panel under the headline figures. It shows the first 7 items, with "All N →" opening the full list on the same page.
+- Each line has the area (Incident / Vulnerability / Secret / Security feed), its severity or state, its title (which opens it), a line saying **why it's here** ("Regulator notification due in 6 hours", "12 days past its fix-by date", "Expired 2 days ago") and **one action** that opens the right place ("Record notification", "Triage", "Confirm or rule out", "Record rotation", "Review").
+- **What qualifies** (proposed; Steve to confirm the list):
+  - Incidents: a notification due within 24 hours or overdue; P1 or P2 open; waiting for triage; review overdue.
+  - Security feed: a known-exploited, or critical, item that possibly affects us and isn't yet confirmed or ruled out.
+  - Vulnerabilities: critical or high past fix-by; an acceptance ending within 7 days.
+  - Secrets: expired; overdue; owner left; due within 7 days.
+- **Order** (proposed): anything overdue or past a deadline first, soonest deadline first. Then by severity (critical/P1 down), then oldest first.
+- **Permissions:** a line shows only for an area you can see. Restricted incidents you can't open aren't named; a closing line says "+N restricted incidents you can't open".
+- Nothing needing attention: "Nothing needs attention right now."
+
+## Notes (technical)
+- Build the list server-side in the dashboard API. Each area contributes items with a common shape (area, ref, title, reason, deadline, severity rank, action key and link), so the ordering is decided in one place and tested.
+- Keep the rules as named constants per area (thresholds of 24 h and 7 days), and record them in the ADR started by COM-2410.
+- Integration tests: the ordering across areas; permission filtering per area; restricted incidents counted but not named.
+
+**Done when:** on staging in E2E Test Company, with a P1 incident whose notification is due today, an expired secret, an overdue critical vulnerability and a known-exploited feed match, all four appear in deadline order, and each action opens the right page. A test account without Secrets sees no secret line. An incident the account can't open shows only in the "+N restricted" line. The Browser smoke is green.
