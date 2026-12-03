@@ -1,7 +1,7 @@
 ---
 id: 01M8W5J6WFNAB6RMWPWVNME24J
 created: 2026-12-02T20:01:33.583374Z
-updated: 2026-12-03T00:36:52.802371Z
+updated: 2026-12-03T02:58:57.448104Z
 type: task
 title: 'Inventory ▸ Technology gets a Vulnerabilities column: a pill for the most severe open vulnerability on each asset (Critical, High, Medium, Low), linking to them'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,24 @@ comments:
     - The list reads it in one query however many assets there are (a test pins this).
 
     For Steve: Informational counts as the lowest severity, so an asset with only informational open ones shows a grey "Informational" pill and counts under "Any open", matching the asset page and Vulnerabilities screen. Say if you'd rather it showed nothing.
+- id: 01M8WXEFS8RA0P7DNT7AD62M90
+  author: Steve Vine
+  at: 2026-12-03T02:58:57.447928Z
+  text: |-
+    Pre-UAT: **Passed** (staging 89428eb1b, E2E Test Company, as E2E Admin A; E2E Admin B to accept one)
+
+    - **Pills:** E2E UAT4 1777 second host (open Critical, Medium and Low) shows a dark red "Critical · 1"; hovering reads "Open: 1 critical · 1 medium · 1 low". E2E UAT4 1777 app-cluster (only Medium) shows "Medium · 1". srv-rig-ubuntu shows "Critical · 2": its fixed one and its false positive aren't counted. Assets with nothing open show an empty cell. The three "E2E pre-UAT 1757" hosts have only fixed ones and show nothing. test-admin.e2e-uat4.example has only a logged-in-error one and shows nothing.
+    - **Accepted only:** I made "COM-2370 pre-UAT accepted-only host" (AST-76) and recorded one Low on it (VUL-105). The list showed "Low · 1" straight away. E2E Admin B accepted it, and the cell went empty.
+    - **Click:** srv-rig-ubuntu's pill opens Vulnerabilities ▸ Register filtered to System srv-rig-ubuntu, State Open (37), which is 39 minus the fixed one and the false positive.
+    - **Sort:** Critical first, more of them first (3, 2, 1, 1), then High (2, 1…), Medium, Low, then the assets with none.
+    - **Filter:** Critical gives 4 assets, High or above 8, Any open 12, None 18. 12 + 18 = the 30 production assets. The choice is kept in the address, and after a reload the button still reads "High or above" with the same 8 rows.
+    - **Polaris** (staging connector, read-only): the technology asset list returns open_vulnerabilities for each asset (most severe, how many of that severity, and open in all: srv-rig-rocky Critical / 3 / 35). Filtering on critical returns the same 4 assets as the screen.
+    - Nothing else on the list changed. With 32 assets the page loads as quickly as before.
+
+    For Steve (from the build comment, not a defect): Informational counts as the lowest severity and shows a grey pill.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2370/ (01-list-column, 02-hover-critical-and-low, 03-filter-high-or-above-after-reload, 04-pill-opens-register-filtered, 05-accepted-only-empty-cell).
+    Left in E2E Test Company: technology asset AST-76 "COM-2370 pre-UAT accepted-only host" and its accepted VUL-105 "COM-2370 pre-UAT accepted-only".
 assignee: steve
 label:
 - feature
