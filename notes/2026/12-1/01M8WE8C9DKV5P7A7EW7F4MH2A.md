@@ -1,7 +1,7 @@
 ---
 id: 01M8WE8C9DKV5P7A7EW7F4MH2A
 created: 2026-12-02T22:33:28.621345Z
-updated: 2026-12-03T03:31:06.243125Z
+updated: 2026-12-03T04:45:13.804162Z
 type: task
 title: 'Vulnerability titles (3 of 4): titles from outside services keep their wording but are tidied — references moved out, repeated names and trailing full stops removed, separators made consistent'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,41 @@ comments:
     - An AWS package finding now reads as just the package name ("linux-image-aws"). That follows "keep their words, only tidy" literally, but the title no longer says what's wrong. If you'd like "linux-image-aws has a known flaw" for these, that's a small fix-forward.
     - Advisory IDs like "(USN-6543-1)" and "MS17-010:" stay in the title. Only CVEs, rule or control IDs and plugin IDs move out, and only from the ends.
     - A feed's preview still shows records before the tidy.
+- id: 01M8X3H2PCZZFJVNJAG75XXN0M
+  author: Steve Vine
+  at: 2026-12-03T04:45:13.80397Z
+  text: |-
+    Pre-UAT: **Passed** for Nessus. **Couldn't check** AWS, Security Hub (RDS.10), Azure and Aikido. Staging 86be8f538, E2E Test Company, as E2E Admin A.
+
+    **What I did:** wrote a Nessus file "COM-2387 pre-UAT title tidy scan" with one made-up host, preuat-tidy-01.e2e.example (192.0.2.61), and eight plugins. I uploaded it in Vulnerabilities, Import, Nessus file. The host waited on Unmatched, and I placed it on "COM-2384 pre-UAT app server".
+
+    | Nessus said | Compass's title | References |
+    |---|---|---|
+    | Debian DSA-5678-1 : openssl - security update | Debian DSA-5678-1 – openssl – security update | Plugin 990101, CVE-2024-2511 |
+    | SSL Certificate Cannot Be Trusted. | SSL Certificate Cannot Be Trusted | Plugin 990102 |
+    | Apache 2.4.x < 2.4.60 Multiple Vulnerabilities (CVE-2024-38475) | Apache 2.4.x < 2.4.60 Multiple Vulnerabilities | Plugin 990103, the CVE |
+    | lodash:  Prototype Pollution  (CVE-2019-10744) | lodash – Prototype Pollution | Plugin 990104, the CVE |
+    | CVE-2024-6387 · CVE-2024-6409 - openssh-server, openssh-server | openssh-server | Plugin 990105, both CVEs |
+    | MS17-010: Security Update for Microsoft Windows SMB Server (4013389) (ETERNALBLUE) | MS17-010 – Security Update for … (ETERNALBLUE) | Plugin 990106 |
+    | CVE-2024-3094 | CVE-2024-3094 (nothing else left, so the first reference) | Plugin 990107, the CVE |
+    | Ubuntu 22.04 LTS : libxml2 vulnerabilities (USN-6543-1). | Ubuntu 22.04 LTS – libxml2 vulnerabilities (USN-6543-1) | Plugin 990108 |
+
+    - **Nessus titles changed only by the tidy:** passed. Nothing was reworded or re-cased; the advisory IDs stayed in the title. (01, 03, 04)
+    - **Source's title shown:** passed. Each vulnerability's page shows Nessus's original wording. VUL-115, for example, shows "Source's title: CVE-2024-6387 · CVE-2024-6409 - openssh-server, openssh-server". (05) The exception is VUL-114, which shows none because Nessus's wording differed only by the full stop.
+    - **Next read follows, a hand edit doesn't:** passed. I hand-edited VUL-117's title to "COM-2387 pre-UAT hand-edited: libxml2 is out of date". Then I imported a second read of the same host, in which plugin 990104 had become "lodash:  Prototype Pollution in zipObjectDeep  (CVE-2019-10744)". After it:
+      - VUL-118 read "lodash – Prototype Pollution in zipObjectDeep";
+      - VUL-117 kept its hand-edited title, with Nessus's wording as Source's title. (06, 07)
+    - **AWS titles (CVE lists, repeated package names), "RDS.10 …", Aikido:** Couldn't check. E2E Test Company has no cloud or Collection feed connection. Steve: look at an AWS package finding and an RDS.10 finding after the next cloud read on staging or production, and an Aikido feed vulnerability.
+
+    One wording thing for Steve:
+    - Vulnerabilities, Unmatched: opening a target's findings says "What Nessus reported, as it said it." The list below it now shows the tidied titles, not Nessus's own words. (03-unmatched-findings.png)
+
+    Screenshots and both .nessus files: ~/compass-uat/sprint-136/COM-2387/.
+
+    Test data left:
+    - target preuat-tidy-01.e2e.example, placed on "COM-2384 pre-UAT app server" (an existing asset, left in place);
+    - VUL-114 to VUL-121 on that asset;
+    - two Nessus imports: "COM-2387 pre-UAT title tidy scan" and "… (second read)".
 assignee: steve
 label:
 - improvement
