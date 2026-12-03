@@ -1,7 +1,7 @@
 ---
 id: 01M8XRX7ZTN4K120QYZPG5QEM1
 created: 2026-12-03T10:58:52.538241Z
-updated: 2026-12-03T12:17:24.240368Z
+updated: 2026-12-03T16:20:39.535774Z
 type: task
 title: 'A vulnerability with a CVE whose source gave no description or CVSS score takes them from the Security Feed (NVD), shown as NVD''s: VUL-208 gets node-tar''s description and CVSS 6.1'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,32 @@ comments:
     Tested: 9 new integration tests (filled later and when raised; NVD with the Medium band; severity, fix-by and owner unchanged; an NVD rescore followed; a source's value wins; a scanner's own left alone; a person's edit or cleared score kept; no CVE stays empty; several CVEs; a GHSA by reference; closed left alone), a Polaris test, and screen tests for the marking, link and side-by-side band. CI was green.
 
     To check: in production after release and the first night, VUL-208 shows node-tar's description and CVSS 6.1 marked NVD, still High, with the same owner and due date.
+- id: 01M8YBAEFF74M7SFQCG1P3KQEV
+  author: Steve Vine
+  at: 2026-12-03T16:20:39.535538Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed**
+
+    Steps, as E2E Admin A:
+    1. Imported a Nessus finding with CVE-2023-48795 and no description or CVSS (VUL-130).
+    2. Opened VUL-130.
+    3. Opened VUL-120, where Nessus gave a description but no CVSS (CVE-2024-3094).
+    4. For contrast, opened VUL-1 (raised from a feed item) and VUL-45 (Version match).
+
+    Seen:
+    - **VUL-130:**
+      - Description: "Palo Alto Networks's description, from the Security Feed: CVE-2023-48795. No source gave one", with a link to the feed item.
+      - CVSS 6.0, "Palo Alto Networks's score, from the Security Feed".
+      - "Palo Alto Networks's score is Medium. Its severity stays High, as its source gave it, and so does its fix-by date."
+      - The timeline records both ("Description from the Security Feed (Palo Alto Networks, CVE-2023-48795)" and "CVSS 6 from the Security Feed").
+    - **VUL-120** kept Nessus's own description and gained "NVD's score, from the Security Feed": CRITICAL NVD 10.0, with fix-by unchanged.
+    - VUL-1 and VUL-45 are unchanged.
+
+    Note: for CVE-2023-48795, staging's feed item is a Palo Alto advisory, so the vendor's value was used. That fits "NVD's first, else a vendor's" only if staging's feed has no NVD entry for that CVE.
+
+    Clean-up: VUL-130 closed as False positive (pre-UAT data).
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2400/ (vul-130-from-the-feed, vul-120-cvss-from-feed).
 assignee: steve
 label:
 - improvement

@@ -1,7 +1,7 @@
 ---
 id: 01M8Y1DGC3CWS54WHH74YTP3WQ
 created: 2026-12-03T13:27:34.019464Z
-updated: 2026-12-03T15:14:06.03845Z
+updated: 2026-12-03T16:20:46.37308Z
 type: task
 title: The owner or recorder of a vulnerability who holds the Accept right can accept it themselves, at any severity; the acceptance says it was their own
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,34 @@ comments:
     Tested: an owner with the right at High and at Critical; the recorder with the right; an owner without the right refused; a second person not marked as self; the self-accepted filter and count; an owner who asked and then accepted; bulk acceptance; Polaris accepting a recorder's own. Screen tests cover the vulnerabilities pages, activity and the Portal. CI was green.
 
     To check on staging (my pre-UAT): an owner with the right accepts their own at High and Critical and sees "Accepted by <name>, its owner"; an owner without the right only sees Ask for acceptance; a recorder with the right accepts one.
+- id: 01M8YBAN55N5B7FAC4HEMDFY8Z
+  author: Steve Vine
+  at: 2026-12-03T16:20:46.372744Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed** (one case couldn't be checked)
+
+    Steps:
+    1. Admin ▸ Roles: only Admin holds Accept vulnerabilities (E2E Admin A and B). Analyst, Viewer and the portal account don't.
+    2. As E2E Admin A, recorded VUL-131 (High) and VUL-132 (Critical) by hand, owned by E2E Admin A, and accepted each with a reason and a review date.
+    3. Recorded VUL-133 (High), changed its owner to E2E Admin B, and accepted it as its recorder, E2E Admin A.
+    4. Register: turned on "Self-accepted only".
+    5. As E2E Asset Owner in the Portal, opened their own Open VUL-134.
+
+    Seen:
+    - **High:** the Accept window said "You own VUL-131, so the acceptance will read "Accepted by you, its owner"". Afterwards the Fix card read "Accepted by E2E Admin A, its owner", and History read "Accepted by: — → Its owner".
+    - **Critical (VUL-132):** the same.
+    - **Recorder:** "You recorded VUL-133, so the acceptance will read "Accepted by you, who recorded it"". The card read "Accepted by E2E Admin A, who recorded it", with owner E2E Admin B.
+    - **Register:**
+      - With State Open, the switch read "Self-accepted only (0)".
+      - Turning it on moved State to "Accepted (3)" and the switch to "Self-accepted only (3)".
+      - It listed exactly VUL-131, 132 and 133. VUL-105, accepted by someone else, was left out.
+    - **Portal owner without the right:** only "Mark fixed" and "Ask for it to be accepted", with no Accept.
+
+    Couldn't check: an owner signed in to Compass itself (not the Portal) without the right. On staging only Admin holds it, and E2E Analyst can't see vulnerabilities at all, so the Portal owner was the only such case.
+
+    Clean-up: VUL-131 to 134 reopened with a reason, then Logged in error.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2407/ (admin-roles, accept-own-high-dialog, vul-131-accepted-own-high, vul-132-accepted-own-critical, vul-133-accepted-by-recorder, register-before-switch, register-self-accepted-on, portal-owner-ask-for-acceptance-only).
 assignee: steve
 label:
 - improvement
