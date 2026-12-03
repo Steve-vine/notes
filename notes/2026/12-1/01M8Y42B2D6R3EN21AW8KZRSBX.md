@@ -1,15 +1,17 @@
 ---
 id: 01M8Y42B2D6R3EN21AW8KZRSBX
 created: 2026-12-03T14:13:53.869175Z
-updated: 2026-12-03T14:13:53.869175Z
+updated: 2026-12-03T14:15:30.258054Z
 type: task
 title: Overview's Dashboard is renamed Compliance Dashboard everywhere it's named (menu, page header, trail, Polaris), keeping its address so links, emails and pins still work
-task_status: todo
-label: improvement
-assignee: steve
-priority: medium
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2409
+sprint: sy55wsa
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 **Independent** (screen and wording only: no migration, no API change). Steve asked for it on 3 Dec when planning sprint 137 "Security Dashboard": today's Dashboard is about compliance, and the new Security Dashboard sits beside it. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (the "Overview menu: two dashboards" board).
 

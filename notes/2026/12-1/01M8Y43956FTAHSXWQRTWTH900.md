@@ -1,15 +1,17 @@
 ---
 id: 01M8Y43956FTAHSXWQRTWTH900
 created: 2026-12-03T14:14:24.678735Z
-updated: 2026-12-03T14:14:24.678735Z
+updated: 2026-12-03T14:15:31.555595Z
 type: task
 title: 'The Security Dashboard''s "Needs attention now": one list across Vulnerabilities, Incidents, Secrets and the Security Feed, most urgent first, each line saying why it''s here and offering the one thing to do next'
-assignee: steve
-label: feature
-task_status: todo
-priority: medium
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2411
+sprint: sy55wsa
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 **On the chain** (it adds to the dashboard's API). Stacks on COM-2410. Sprint 137 "Security Dashboard", planned with Steve on 3 Dec. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (idea 1 and idea 5).
 

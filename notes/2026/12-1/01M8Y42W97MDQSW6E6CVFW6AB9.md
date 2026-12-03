@@ -1,15 +1,17 @@
 ---
 id: 01M8Y42W97MDQSW6E6CVFW6AB9
 created: 2026-12-03T14:14:11.495516Z
-updated: 2026-12-03T14:14:11.495516Z
+updated: 2026-12-03T14:15:30.906111Z
 type: task
 title: 'A Security Dashboard page in Overview for the chosen company: six headline figures across Vulnerabilities, Incidents, Secrets and the Security Feed, each opening the list it counts, and each shown only to people who can see that area'
-label: feature
-priority: medium
-assignee: steve
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2410
+sprint: sy55wsa
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 **On the chain** (a new API for the dashboard's figures). It goes first in sprint 137 "Security Dashboard", and the other dashboard tasks stack on it. Steve asked for it on 3 Dec: a Security Dashboard drawing on Vulnerabilities, Incidents, Secrets and the Security Feed. Build it after COM-2409 (the rename), or alongside it. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (idea 2 and idea 4 on the "Security Dashboard (one company)" board).
 
