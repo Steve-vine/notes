@@ -1,17 +1,38 @@
 ---
 id: 01M8YRP0F26DMJ34AH2G67ZFC9
 created: 2026-12-03T20:14:09.890995Z
-updated: 2026-12-03T20:14:22.477501Z
+updated: 2026-12-03T21:31:38.264049Z
 type: task
 title: The Security Dashboard's cards show a change from the first night kept ("since 4 Dec") until the history reaches back to the start of the chosen period, so Incidents, Secrets and the Feed show a change after two nights rather than after 7 or 30 days
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2428
 sprint: sy55wsa
+comments:
+- id: 01M8YX3TJEJ9JNBTQWA9D1BQN3
+  author: Steve Vine
+  at: 2026-12-03T21:31:36.910763Z
+  text: |-
+    Merged to main in PR #2428 (4e1dbb01b) and on staging since 21:12 (99fcbe150). Deploy and Browser smoke are green.
+
+    What people see:
+    - **While the nightly history is shorter than the chosen period**, the Open incidents, Notifications due, Secrets overdue or expired and Feed items affecting us cards compare with the first night kept. The change says so, e.g. "−2 since 3 Dec", and hovering reads "Compared with 3 Dec 2026".
+    - **Once the history covers the period**, they compare with its start, as before, with no date on the change.
+    - **The two Vulnerabilities cards** are unchanged, because they have their own longer history.
+    - **Before any earlier night is kept**, including today, the history's first day, the cards show no change.
+
+    ADR 0193 §10 has a dated amendment, and the IA brief is updated. No change to the API's shape. Tests: an integration test for the first-night comparison and for "nothing on the first day", plus a screen test for the label.
+
+    Pre-UAT on staging, 3 Dec: **Couldn't check yet.** The history began tonight (3 Dec), so there's no earlier night to compare with. Staging correctly shows no change today.
+
+    For you on Fri 4 Dec, after the 3 Dec 23:45 run, E2E Test Company, 30-day view:
+    - The four Incidents, Secrets and Feed cards show a change labelled "since 3 Dec".
+    - Critical & high still says "since 30 days ago".
+    - The Incidents, Secrets and Feed panels draw a line from 3 Dec (COM-2416).
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (no migration; the dashboard's response keeps its shape). Fix-forward from the COM-2416 pre-UAT pass on staging, 3 Dec.
 
