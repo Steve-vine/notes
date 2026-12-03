@@ -1,7 +1,7 @@
 ---
 id: 01M8Y063ENRPDANMWZ7XT5GCRZ
 created: 2026-12-03T13:06:02.837565Z
-updated: 2026-12-03T13:33:50.293961Z
+updated: 2026-12-03T16:33:11.727168Z
 type: task
 title: A Version match vulnerability raised from a package that's no longer judged (a fallback or old kernel, a leftover or removed package) closes saying why, not "Fixed, confirmed by Version match"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,6 +37,27 @@ comments:
     Tested: unit tests for each reason, a real fix, and a mix. Integration tests: the fallback closes with its reason, adds 0 to the fixed figure, raises nothing new, and reopens when it becomes the running kernel, while a person's Accepted and False positive stand; an old kernel closes with its reason; an rc package closes, reopens when reinstalled, then a real fix closes it as Fixed and counts. CI was green.
 
     To check: in production after release, datadogmonitor's 14 (VUL-845 onwards) close with the fallback reason and the Overview's fixed count doesn't rise by 14.
+- id: 01M8YC1D1FQ7BBCB699WNX37CR
+  author: Steve Vine
+  at: 2026-12-03T16:33:11.726974Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed** for a real fix and reopening; **Couldn't check** the "Closed: …" path
+
+    Steps:
+    1. 16:11: installed libxml2's fix on srv-rig-ubuntu (held-package up), then Read now. Version match ran at 16:20.
+    2. 16:21: held it back again (held-package down), then Read now. Version match ran at 16:31.
+
+    Seen:
+    - After the fix, all 25 libxml2 Version match vulnerabilities went to Fixed. VUL-35's history reads "Fixed, confirmed by Version match: it no longer sees it."
+    - The Overview's fixed figure went from 0 to 25, and open from 120 to 94. The server's missing fixes went from 35 to 9.
+    - After holding it back, the same 25 VUL numbers reopened ("Reopened: seen again by Version match"), keeping their first-seen and fix-by dates, and missing fixes went back to 35.
+    - After a Read now, a vulnerability changes about 10 minutes later: up to 5 minutes for the next check-in, then a 5-minute wait before Version match runs.
+
+    Couldn't check: closing as False positive with "Closed: …". The test servers have no fallback or old kernels and no removed packages, and nothing on staging has such a reason.
+
+    For you to look at in production after release: datadogmonitor's 14 (VUL-845 onwards) close with "Closed: kernel 6.8.0-149 is a fallback the server isn't running", and the Overview's fixed count doesn't rise by 14.
+
+    Files: ~/compass-uat/sprint-136/COM-2405/ (02-held-package-up-fixed.txt, 03-held-package-down-reopened.txt, figures-before.txt, held-package-log.txt).
 assignee: steve
 label:
 - bug

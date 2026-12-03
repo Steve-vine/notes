@@ -1,7 +1,7 @@
 ---
 id: 01M8XW8XZ2WGM0E8E8MDXC3PPB
 created: 2026-12-03T11:57:41.218833Z
-updated: 2026-12-03T13:44:56.559552Z
+updated: 2026-12-03T16:33:03.428203Z
 type: task
 title: 'Polaris''s missing-fixes answers come back a sensible size and never restart the API: the company''s missing fixes and one server''s details both answer, worst first, with a way to ask for more'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -50,6 +50,29 @@ comments:
     - Ask Polaris for the company's missing fixes, then for datadogmonitor's details. Both should come back capped with "ask for more", and the API logs should show no new "Started server process".
     - Open datadogmonitor's asset: the Patch level box should appear within 2 seconds.
     - The first judgement of datadogmonitor runs on the worker and may take about a minute. Worth watching the worker's memory while it does.
+- id: 01M8YC14Y4S0W8YG9M46WZ05ZZ
+  author: Steve Vine
+  at: 2026-12-03T16:33:03.427961Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed**
+
+    **Polaris** (through Polaris on staging):
+    - Company missing fixes gives the totals first: 67 fixes, by severity, each server's counts and the oldest.
+    - Then 50 rows ending "Showing 1 to 50 of 67: ask for page 2 for the next 17, or narrow it to one server, one severity or exploited only."
+    - Page 2 ends "Showing 51 to 67 of 67: the last page."
+    - Narrowed to srv-rig-ubuntu, it gives 35.
+    - One server's details give a summary and "Showing the worst 20 of 35 missing fixes: for the rest, a page at a time, use … server_name 'srv-rig-ubuntu'."
+    - The API had 0 restarts from 16:02 to 16:32 UTC.
+
+    **Screen** (E2E Admin A), from opening each server's Security tab to the Patch level box filled in:
+    - Ubuntu 0.89 s (the patch-level answer itself 232 ms), Rocky 0.75 s, the Windows server 1.56 s.
+    - Ubuntu shows "Missing security fixes (35)", "Showing the worst 20 of 35." and "Show 15 more"; pressing it lists all 35. "No fix available yet (68)" shows "Show 48 more".
+    - No "haven't been worked out yet" anywhere.
+    - No test server has more than 70, so a literal "Show 50 more" didn't appear; the button names what's left.
+
+    Watch: the staging connector's copy of Polaris's tool list didn't yet show the new paging and narrowing options, though Compass accepted them. If Polaris in claude.ai doesn't offer "page 2" after release, reconnecting the Compass connector should refresh it.
+
+    Files: ~/compass-uat/sprint-136/COM-2401/ (polaris-missing-fixes.txt, kubectl-baseline.txt, kubectl-after.txt, patch-level-ubuntu-worst-20.png, patch-level-rocky.png).
 assignee: steve
 label:
 - bug

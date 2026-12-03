@@ -1,7 +1,7 @@
 ---
 id: 01M8XYMR0R2XHQ3JSY5Y7RF135
 created: 2026-12-03T12:39:05.49627Z
-updated: 2026-12-03T13:23:53.948699Z
+updated: 2026-12-03T16:33:06.626236Z
 type: task
 title: 'CHB-14 (host firewall) and CHB-18 (minimum password length) judge Linux servers rather than "Couldn''t tell": ufw''s own enabled setting is read, and the password rules'' minimum length'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,6 +38,22 @@ comments:
     Tested: checked with the agent's own osquery 5.24.1 on staging's Ubuntu and Rocky rigs, which judge "Minimum 6 (pam_unix's default; no pam_pwquality)" and "Minimum 8 (pwquality's default; no minlen set)". The matching rules were run against test files (ufw yes/no/commented/repeated/quoted; minlen 7 to 100, a non-number, an override), and against a copy of datadogmonitor's common-password. New tests cover ufw enabled, disabled, and not installed with nftables running; minlen on the line, in the settings file, and the default; pam_unix only; and directory sign-in. CI was green.
 
     To check: on staging after the deploy, CHB-18 on the two rig servers shows those notes. CHB-14 there still reads "No service manager (systemd) to ask", because they're containers. In production after release, datadogmonitor fails CHB-14 ("ufw is installed but disabled") and CHB-18 shows "Minimum 8 (pwquality's default; no minlen set)" with the directory accounts note.
+- id: 01M8YC1822FCBFVM1YQSTBNWJH
+  author: Steve Vine
+  at: 2026-12-03T16:33:06.625989Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed** (staging half)
+
+    Steps: Read now on both test servers. Rocky's previous read was 10:45, before this build.
+
+    Seen:
+    - Ubuntu CHB-18: "Minimum 6 (pam_unix's default; no pam_pwquality); at least 14 is expected".
+    - Rocky CHB-18: "Minimum 8 (pwquality's default; no minlen set; from system-auth and password-auth); at least 14 is expected".
+    - CHB-14 on both: "No service manager (systemd) to ask", as expected for containers.
+
+    For you to look at in production after release: datadogmonitor's CHB-14 fails "ufw is installed but disabled", and CHB-18 reads "Minimum 8 (pwquality's default; no minlen set)" with the directory accounts note.
+
+    File: ~/compass-uat/sprint-136/COM-2404/rig-configuration-checks.txt.
 assignee: steve
 label:
 - bug

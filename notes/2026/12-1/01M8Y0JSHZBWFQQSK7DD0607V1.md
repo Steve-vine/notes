@@ -1,7 +1,7 @@
 ---
 id: 01M8Y0JSHZBWFQQSK7DD0607V1
 created: 2026-12-03T13:12:58.68753Z
-updated: 2026-12-03T13:57:37.17422Z
+updated: 2026-12-03T16:33:18.487311Z
 type: task
 title: 'Wherever vulnerabilities are listed by title, the CVE or reference sits beside it as on the register, and a package''s title keeps its full version: "The linux 6.8.0-149 package has a known flaw · CVE-2024-14040"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,32 @@ comments:
     Tested: screen tests for the asset card (one CVE, "+2", the hover list, a check reference, none), the Needs attention rows, both portal lists and the Security Feed raised list. Backend tests cover the full-version title, an open one following, and an edited title staying. CI was green.
 
     To check: on staging after the deploy, a server's Version match vulnerabilities show the full version with a different CVE beside each (titles change only after the next Version match run), plus the Needs attention rows, the portal lists and a Security Feed item's raised list.
+- id: 01M8YC1KMQM245HW20SN4V0A3G
+  author: Steve Vine
+  at: 2026-12-03T16:33:18.487071Z
+  text: |-
+    Pre-UAT on staging (7aa8d8413, E2E Test Company): **Passed**
+
+    Steps:
+    1. As E2E Admin A, opened:
+       - srv-rig-ubuntu ▸ Security tab ▸ Vulnerabilities;
+       - the asset Overview ▸ Needs attention;
+       - a Security Feed item's "Raised from this item";
+       - the register.
+    2. Recorded VUL-134 by hand on E2E Asset Owner's system.
+    3. As E2E Asset Owner in the Portal, opened My vulnerabilities and their asset's card.
+    4. Listed the Version match titles on both test servers through Polaris.
+
+    Seen:
+    - **Security tab:** e.g. "VUL-35 The libxml2 2.9.14+dfsg-1.3ubuntu3 package has a known flaw  CVE-2025-49796". Configuration rows show CHB-17, CHB-18, CHB-31 and CHC-28 beside them.
+    - **Needs attention:** "VUL-35 · The libxml2 2.9.14+dfsg-1.3ubuntu3 package has a known flaw  CVE-2025-49796".
+    - **Feed item:** "VUL-1 … Microsoft SQL Server Remote Code Execution Vulnerability  CVE-2026-54118".
+    - **Portal:** both My vulnerabilities and the asset card show "… CVE-2023-48795".
+    - **Titles:** full versions with no CVE: "The glibc 2.39-0ubuntu8.9 …", "The icu 74.2-1ubuntu3.1 …", "The cyrus-sasl2 2.1.28+dfsg1-5ubuntu3.1 …", and on Rocky "The curl-minimal, libcurl-minimal 7.76.1-43.el9 …".
+    - **History:** VUL-37 shows the old title replaced at the first run after the deploy: "Title follows its source: was 'The libxml2 2.9.14+dfsg package has a known flaw'".
+    - No row with several CVEs was on an asset card here, so "+N" wasn't seen on screen; the screen tests cover it.
+
+    Files: ~/compass-uat/sprint-136/COM-2406/ (asset-security-tab-ubuntu.png, asset-overview-needs-attention.png, security-feed-raised-from-this-item.png, portal-my-vulnerabilities.png, portal-owner-asset-card.png, version-match-titles.txt).
 assignee: steve
 label:
 - bug
