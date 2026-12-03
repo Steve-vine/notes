@@ -1,7 +1,7 @@
 ---
 id: 01M8WA2DM8NK1FYGT995TJYXV2
 created: 2026-12-02T21:20:19.080456Z
-updated: 2026-12-02T22:18:31.389981Z
+updated: 2026-12-03T02:36:25.576504Z
 type: task
 title: 'Asset page layout (1 of 7): the asset pages take the Vendor page''s tabbed layout — header facts and ⋯ menu, fact cards, URL-backed tabs — plus a new shared Needs attention card'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,23 @@ comments:
     - Look at an asset page and /dev/kit in light and dark (colours are the theme's own; a test bans fixed colours).
 
     Survey of every card on today's three pages, with the task that places it: kept for tasks 2–7.
+- id: 01M8WW57K8TZYKWVS77KVQYQ6P
+  author: Steve Vine
+  at: 2026-12-03T02:36:25.576327Z
+  text: |-
+    Pre-UAT: **Passed** (staging 89428eb1b, E2E Test Company, as E2E Admin A; light and dark).
+
+    - Technology asset pages take the new layout: ref, kind and status dot in the header; facts row; tabs kept in the address (?tab=…); a tab you can't see lands on Overview.
+    - ⋯ menu (Admin A): on a live asset it offers Mark offline, Mark deprecated, Decommission…, Delete… (and Delete as a duplicate… when something is in the way). On a decommissioned one it offers only Reopen…, Delete…, Delete as a duplicate….
+    - Delete… on my test asset (AST-74) with an access entry, a service, a risk and a decision linked: the window listed each under "In the way" with Remove, and Delete stayed off. On AST-71, with nothing in the way, Delete was on. I cancelled both.
+    - Decommission… and Reopen… (with a reason and "Goes back to") work from the menu. The reopening shows in Lifecycle with its reason.
+    - Needs attention card is at the top of Overview, with its TO DO / HIGH / FAIL / COULDN'T TELL rows and one action each. It's hidden on a decommissioned asset. It looks right in light and dark.
+    - Never confirmed accurate → Confirm works: the row goes and Last verified fills in.
+    - I only checked the Technology page here. The Data and Software pages belong to COM-2379 / COM-2380.
+    - Couldn't check the reader's view (rows without buttons, no ⋯): none of the E2E test accounts except the admins can open Inventory on the internal pages. Viewer, Analyst and Access Manager all get "You need permission to view the inventory".
+    - For Steve (noted, not a defect): "Never confirmed accurate" shows on almost every E2E asset.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2374/ (also see COM-2375).
 assignee: steve
 label:
 - feature
