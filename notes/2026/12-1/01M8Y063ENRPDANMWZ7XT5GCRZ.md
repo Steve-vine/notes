@@ -1,7 +1,7 @@
 ---
 id: 01M8Y063ENRPDANMWZ7XT5GCRZ
 created: 2026-12-03T13:06:02.837565Z
-updated: 2026-12-03T13:06:07.33653Z
+updated: 2026-12-03T13:06:43.836368Z
 type: task
 title: A Version match vulnerability raised from a package that's no longer judged (a fallback or old kernel, a leftover or removed package) closes saying why, not "Fixed, confirmed by Version match"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Fix-forward for COM-2403** (merged, PR #2410). Independent. Found 3 Dec on production with datadogmonitor (AST-176).
 
