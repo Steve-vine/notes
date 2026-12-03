@@ -1,17 +1,37 @@
 ---
 id: 01M8XK0G0B4DX9FCT2S6H5VEHC
 created: 2026-12-03T09:15:47.595342Z
-updated: 2026-12-03T10:36:46.920556Z
+updated: 2026-12-03T11:07:17.65604Z
 type: task
 title: 'The pin at the top right of a menu tile can be seen: in the Compass menu, the Access control (New request) picker and the workflow block picker it works but is invisible'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2395
 sprint: s5b5ggc
+comments:
+- id: 01M8XSCM0A7CPH2H2FWNV62QR1
+  author: Steve Vine
+  at: 2026-12-03T11:07:16.362427Z
+  text: |-
+    Built: PR #2403, merged to main 3 Dec 11:06 (63c571745). Screen only, no migration.
+
+    What you'll see:
+    - Every pinnable tile shows its pin before you point at it: in the Compass menu, Access control's New request picker and the workflow block picker.
+    - Not pinned: an outline pin in the muted colour. It's now drawn as heavily as the other small icons; before, it was a hairline.
+    - Pinned: a filled pin in the accent colour, on its tinted square.
+    - On the tile for the page you're on, which is already tinted, the pinned square is a shade stronger, so it no longer disappears.
+    - Pointing at the pin darkens it, including when it's pinned (that didn't change on hover before).
+    - It looks the same in light and dark mode. All three menus share the one pin, so later pickers get it too.
+
+    Cause: on staging, in both Safari's engine and Chrome, light and dark, the pin was in fact painted. Nothing covered it and nothing overrode it. It was simply a 15px one-pixel outline in muted grey in the corner, and on the current-page tile the pinned square was the same tint as the tile. The pin's colour also only beat the toolkit's button reset because of the order the stylesheets load in, so the pin's rules are now written to win outright.
+
+    Please check: if, after release, the pin is still completely absent in your own Safari (rather than faint), something particular to that browser is involved, such as an extension. We couldn't see that from here.
+
+    Tested: new kit tests (pin position, label and pressed state; drawn at 16px, bold, filled when pinned; style rules beat the button reset). The menu, workflow builder and requests suites pass. Checked in WebKit and Chromium, light and dark. Screenshots: ~/compass-uat/sprint-136/COM-2395/ (before-* from staging, after-* local). I'll check it on staging after the deploy.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent**: screen only. Raised by Steve while testing, 3 Dec.
 
