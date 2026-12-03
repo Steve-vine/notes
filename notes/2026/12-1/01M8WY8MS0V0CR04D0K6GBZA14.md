@@ -1,7 +1,7 @@
 ---
 id: 01M8WY8MS0V0CR04D0K6GBZA14
 created: 2026-12-03T03:13:14.52883Z
-updated: 2026-12-03T03:28:46.126786Z
+updated: 2026-12-03T03:56:12.818174Z
 type: task
 title: A technology asset's "Last seen" fact shows when an agent server joined, not when it last reported
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,17 @@ comments:
     Tests: a new vitest (a server that joined 28 Nov and was read 3 Dec shows 3 Dec); the asset page (54) and the Seen by card's related tests pass; tsc, eslint, prettier clean.
 
     Still to check: on staging once the next deploy carries it, srv-rig-ubuntu's Last seen should match its Seen by card. I'll add the pre-UAT result here.
+- id: 01M8X0QAMJ4DJNMTJ7MC5ZYRY7
+  author: Steve Vine
+  at: 2026-12-03T03:56:12.818011Z
+  text: |-
+    Pre-UAT: **Passed**. Staging 86be8f538 (frontend staging-20261203-0336), E2E Test Company, as E2E Admin A, 3 Dec 03:56 GMT.
+
+    - srv-rig-ubuntu (AST-69): the header's Last seen now reads "3 Dec 2026 · Server agent". Before the fix it read 28 Nov 2026, the day it joined.
+    - Its History tab's Seen by card reads "Server agent · srv-rig-ubuntu · last read 3 Dec 2026". The two now match.
+    - Screenshots: ~/compass-uat/sprint-136/COM-2391/ (01 header, 02 Seen by).
+
+    Seen, not part of this task: in the Overview's IP addresses, 10.42.0.18 still reads "From Server agent: srv-rig-ubuntu, last seen 28 Nov 2026". That line probably has the same cause, taking the agent entry's join date rather than its last read. It could be a small follow-up if Steve wants that line to agree too.
 assignee: steve
 label:
 - bug
