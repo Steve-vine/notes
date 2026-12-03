@@ -1,7 +1,7 @@
 ---
 id: 01M8XW8XZ2WGM0E8E8MDXC3PPB
 created: 2026-12-03T11:57:41.218833Z
-updated: 2026-12-03T11:57:53.570918Z
+updated: 2026-12-03T12:09:40.653428Z
 type: task
 title: 'Polaris''s missing-fixes answers come back a sensible size and never restart the API: the company''s missing fixes and one server''s details both answer, worst first, with a way to ask for more'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: backlog
+task_status: active
 ---
 **Independent.** Found 3 Dec on production. Priority high: it took the production API down twice.
 

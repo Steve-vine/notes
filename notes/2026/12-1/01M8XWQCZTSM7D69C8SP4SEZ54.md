@@ -1,7 +1,7 @@
 ---
 id: 01M8XWQCZTSM7D69C8SP4SEZ54
 created: 2026-12-03T12:05:35.354369Z
-updated: 2026-12-03T12:05:37.342189Z
+updated: 2026-12-03T12:09:39.266233Z
 type: task
 title: 'A Linux server''s patch level counts real missing fixes: the kernel is judged by the one it runs (plus "reboot to finish" when a newer one is installed), old kernels left behind are a note not 112,839 missing fixes, and only installed packages count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: backlog
+task_status: active
 ---
 **Fix-forward for COM-2398.** Independent. Found 3 Dec on production with datadogmonitor (AST-176, Ubuntu 24.04.5), after the Linux distributions source read. Priority high: the patch level, and CHB-24 on it, are meaningless as they stand.
 
