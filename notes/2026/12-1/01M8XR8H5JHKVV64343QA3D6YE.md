@@ -1,7 +1,7 @@
 ---
 id: 01M8XR8H5JHKVV64343QA3D6YE
 created: 2026-12-03T10:47:33.810225Z
-updated: 2026-12-03T11:00:18.115752Z
+updated: 2026-12-03T11:00:55.081929Z
 type: task
 title: 'Open vulnerabilities follow their source''s current title, description, fix and CVSS unless a person edited them, once now and at every read after: VUL-208 reads "tar 6.2.1 has a known flaw" with "Upgrade tar 6.2.1 to 7.5.3"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent**; may need a one-off step after release. Found 3 Dec on production after v0.34.0. Follows COM-2386 and COM-2387. Companion: COM-2400 (fill description and CVSS from the Security Feed when the source gives none).
 
