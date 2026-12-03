@@ -1,17 +1,44 @@
 ---
 id: 01M8XR8H5JHKVV64343QA3D6YE
 created: 2026-12-03T10:47:33.810225Z
-updated: 2026-12-03T11:00:55.081929Z
+updated: 2026-12-03T11:44:17.234302Z
 type: task
 title: 'Open vulnerabilities follow their source''s current title, description, fix and CVSS unless a person edited them, once now and at every read after: VUL-208 reads "tar 6.2.1 has a known flaw" with "Upgrade tar 6.2.1 to 7.5.3"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2399
 sprint: s5b5ggc
+comments:
+- id: 01M8XVGBSMT4KDEKXMS4JMPRZ4
+  author: Steve Vine
+  at: 2026-12-03T11:44:16.180187Z
+  text: |-
+    Built: PR #2407, merged to main 3 Dec 11:42 (6430ae3d5). No migration.
+
+    What you'll see:
+    - An open or accepted vulnerability a source brought in takes the source's current title, description, how to fix it and CVSS score (with its vector), at every read of any source and again each night.
+    - VUL-208 and the other titles stranded under v0.33 follow their finding: "tar 6.2.1 has a known flaw", with "Upgrade tar 6.2.1 to 7.5.3". Vulnerabilities raised before a source started sending a fix now get it.
+    - A field a person edited (on screen or through Polaris) keeps the person's value. This is judged field by field from the vulnerability's activity log, so its other fields still follow.
+    - Fixed, False positive and Logged in error keep what they closed with. A vulnerability recorded by hand keeps the person's words.
+    - Several sources: the title comes from the source it was first raised from. Description, fix and CVSS come from that source when it gives one, otherwise from another. A source that gives none never blanks another's value.
+    - The timeline shows each change as Compass's: "Title follows its source: was 'CVE-2026-23745'", "Description follows its source", "How to fix it follows its source", "CVSS follows its source: was 7.5". The CVE stays in references. Severity is as before.
+    - A Compass follow-up that happens while a person does something else (placing a target, say) is never logged as that person's edit.
+
+    Timing after release: the Aikido feeds fix their vulnerabilities at their next read. Everything else (Nessus uploads that may never come again, targets no longer reported) is brought into line by a new nightly job at 00:25 UTC, "Bringing open vulnerabilities into line with what their sources say now".
+
+    For you to decide:
+    - The timeline says "How to fix it" (your words), but the vulnerability page labels that field "Recommendation". Should they match?
+    - Saving the edit form sends every field. If the CVSS vector works out to a different score than the source gave, saving it counts as a person's CVSS edit, and CVSS stops following.
+
+    Also: the earlier title-following rule (COM-2386, only when the old title still matched) is replaced by this one. ADR 0129 has a dated Amended block.
+
+    Tested: a new test file covers a stranded title and fix following, a person-edited field staying, a closed one staying, a source with no description not blanking one, and a later finding change still following. The unit suite and about 45 vulnerability, feed, cloud and server-agent integration files pass. CI was green.
+
+    To check: on staging after the deploy, that an edited title or fix stays put after a feed run while the other fields follow. In production after release: VUL-208, VUL-67 and Chinwag V1's list.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent**; may need a one-off step after release. Found 3 Dec on production after v0.34.0. Follows COM-2386 and COM-2387. Companion: COM-2400 (fill description and CVSS from the Security Feed when the source gives none).
 
