@@ -1,7 +1,7 @@
 ---
 id: 01M8XK0G0B4DX9FCT2S6H5VEHC
 created: 2026-12-03T09:15:47.595342Z
-updated: 2026-12-03T10:34:52.513252Z
+updated: 2026-12-03T10:36:46.920556Z
 type: task
 title: 'The pin at the top right of a menu tile can be seen: in the Compass menu, the Access control (New request) picker and the workflow block picker it works but is invisible'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent**: screen only. Raised by Steve while testing, 3 Dec.
 
