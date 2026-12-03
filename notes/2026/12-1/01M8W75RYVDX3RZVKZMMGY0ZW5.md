@@ -1,7 +1,7 @@
 ---
 id: 01M8W75RYVDX3RZVKZMMGY0ZW5
 created: 2026-12-02T20:29:43.259777Z
-updated: 2026-12-02T22:51:42.982448Z
+updated: 2026-12-03T03:11:09.340206Z
 type: task
 title: 'Read now on an agent-reported technology asset: a button at the top of its page asks just that server for a fresh read at its next check-in'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,24 @@ comments:
     - The company-wide Read now on the server agent's settings is unchanged.
 
     Tested: integration tests on real Postgres (only that server asked, request cleared on read, History line, hand-entered asset refused, viewer can't press, silent server flagged, Polaris by reference and name), plus unit and screen tests.
+- id: 01M8WY4TGW7G65S0VX0TWKZQ9C
+  author: Steve Vine
+  at: 2026-12-03T03:11:09.340057Z
+  text: |-
+    Pre-UAT: **Passed**, except two steps I **Couldn't check**: Polaris, and someone without the right (staging 89428eb1b, E2E Test Company, as E2E Admin A)
+
+    - **Button:** srv-rig-ubuntu (AST-69) has Read now in its page header, beside Confirm accurate and Edit.
+    - **Waiting state:** I pressed it at 03:05:39. It turned into a greyed "Asked - at next check-in" that can't be pressed.
+    - **The read arrives:** with the page left open and no reload, the button went back to "Read now" at 03:10:23, about 4 min 45 s later. The server agent list shows srv-rig-ubuntu last read at 03:10:10. Seen by now says "last read 3 Dec 2026".
+    - **Only that server:** srv-rig-rocky checked in at 03:10:01 but wasn't read; its last read stayed at 02:50, from an earlier Read now on it at 02:45 by someone else. mpwxautomate isn't reporting.
+    - **History:** "asked srv-rig-ubuntu to read now, at its next check-in", 3 Dec 03:05, by e2e-admin-a.
+    - **Silent server:** mpwxautomate.moneypenny.local (AST-71, last check-in 30 Nov) shows "Last checked in 2 days ago. It will be read when it next checks in." beside the button. I didn't press it.
+    - **Hand-entered asset:** AST-76 (hand-entered) has no Read now button.
+    - **Someone without the right: Couldn't check.** On staging only admin accounts can open Inventory, so there was no non-admin page to look at. The build's tests cover a viewer.
+    - **Polaris: Couldn't check.** My staging connector doesn't list a tool to ask one server to read now; its tool list is probably cached from before this deploy. Steve: in a fresh Polaris session on staging, ask it to have AST-70 read now.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2372/ (01-read-now-in-header, 02-asked-at-next-check-in, 03-silent-server-note, 04-read-arrived-history).
+    Left in E2E Test Company: one Read now request on srv-rig-ubuntu, already met.
 assignee: steve
 label:
 - feature
