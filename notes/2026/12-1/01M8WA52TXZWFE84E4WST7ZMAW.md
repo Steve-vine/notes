@@ -1,7 +1,7 @@
 ---
 id: 01M8WA52TXZWFE84E4WST7ZMAW
 created: 2026-12-02T21:21:46.333477Z
-updated: 2026-12-02T22:47:20.345698Z
+updated: 2026-12-03T02:36:40.654322Z
 type: task
 title: 'Asset page layout (2 of 7): Technology asset — new header, facts row and tabs, and the Overview tab (Needs attention, Specification, Hosting and access, Runs on and supports, Security health, Lifecycle)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,46 @@ comments:
     - Read now (COM-2372) goes in the header once that lands.
     - "Critical but no risk assessment" row: the page has no way to know whether a risk assessment exists without an API change, so it's left out.
     - The cards later tabs take (Software, Security, Relationships, Access, Seen by) stay below Overview until COM-2381 / 2377 / 2378 move them.
+- id: 01M8WW5PAE22NYRSTZXYKJCGEX
+  author: Steve Vine
+  at: 2026-12-03T02:36:40.654084Z
+  text: |-
+    Pre-UAT: **Passed** (staging 89428eb1b, E2E Test Company, as E2E Admin A; light and dark, at 1440, 1280 and 1024 wide). Two small observations below.
+
+    Agent-reported server: AST-71 mpwxautomate (Windows) and AST-69 srv-rig-ubuntu.
+    - Header: "System · Virtual" and the Live dot, then the description. Buttons: Read now (COM-2372, with "Last checked in 2 days ago…"), Confirm accurate, Edit, ⋯.
+    - Facts row: Environment, Criticality, Classification ("Not classified"), Vulnerabilities (HIGH pill, "4 open"), RTO / RPO, Owner, Last seen (29 Nov 2026, "Server agent"). Matches the design.
+    - Needs attention on AST-71 (13 rows), in order: 4 vulnerabilities (View opens the vulnerability), 3 FAIL checks (View check opens Security at Configuration checks), ".NET 8 is out of support" (View opens Software), then the TO DOs: access, recertification, runbook, service, never confirmed.
+    - On AST-69 the extra rows appear too: 5 top vulnerabilities, "10 more high / 15 more medium / 7 more low vulnerabilities" (See all opens Security, which lists all 37), and the COULDN'T TELL checks.
+    - Specification: tiles for OS (with "Extended support"), processor, memory and IP addresses. Then OS version, Build, Make, Model, Form, Serial, OS installed, Last started, Agent, the IP list, and the Entra ID device at its foot.
+    - Hosting and access, and Runs on and supports with "All relationships →", both shown.
+    - Side column: Security health has the four lines, each opening its tab. Lifecycle shows Status and since, Support "Out of support · .NET 8 (SFT-32), ended 10 Nov 2026" with "Own support: Not recorded" under it, then Last verified, Review interval and Next review.
+
+    Hand-entered SaaS (I made AST-74 "COM-2375 pre-UAT SaaS app": Application, SaaS, form N/A, Critical).
+    - Header: "Application · Not applicable", plus Confirm accurate, Edit, Start a risk assessment (critical only; it opens the window, which I cancelled), ⋯.
+    - Tabs: Overview, Software 0 (shown because I'm an editor), Relationships, Access, History. No Security tab.
+    - Needs attention: the four TO DOs and Never confirmed. Each action works (see COM-2378). Link runbook and Link service rows disappear once linked.
+    - No empty cards, except the observation below.
+
+    Other checks
+    - Needs-completing asset (AST-53): a "NEEDS COMPLETING" pill in the header and a row "Added while recording a vulnerability, needs completing · Mark as complete". There's no banner. I didn't press it, because it isn't my data.
+    - Edit opens the edit window.
+    - At 1024 wide the facts wrap onto two rows and the side column stays beside Overview. Nothing truncates.
+    - The owner portal's technology page (E2E Asset Owner, AST-31) still has its old single-column layout.
+
+    Observations (minor, for Steve to judge)
+    1. On the SaaS asset, Specification holds only "Form: Not applicable", so it's a near-empty card. This follows the rule "show what was entered", but it reads empty.
+    2. Environment "Non-Production" breaks at the hyphen onto two lines in the facts row ("Non-" / "Production") at every width, so the card is taller than its neighbours.
+    3. The Entra ID device section also shows on the Linux server (AST-69), with Windows wording. Unchanged from before, not new.
+    4. AST-71 is a discovered VM, yet its Own support reads "Not recorded", not N/A. That belongs to COM-2367, possibly because it was discovered before that change.
+    - Not built, as the build comment says: the "Critical but no risk assessment" row (AST-74 is critical and shows none).
+
+    Couldn't check:
+    - WAITING rows (Update / Discard): no E2E asset has a waiting value now.
+    - AI impact Reassess: no AI system in E2E Test Company.
+    - The reader's view: no non-admin test account can open internal Inventory.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2375/
 assignee: steve
 label:
 - feature

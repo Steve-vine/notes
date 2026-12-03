@@ -1,7 +1,7 @@
 ---
 id: 01M8WA6R6593KAXB8JC8NS8XNH
 created: 2026-12-02T21:22:40.965748Z
-updated: 2026-12-02T23:05:07.052448Z
+updated: 2026-12-03T02:36:54.518112Z
 type: task
 title: 'Asset page layout (3 of 7): Technology asset — Software tab: everything installed, register entries and discovered alike, with filter chips by support and a search'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,27 @@ comments:
     For Steve to check
     - Chips filter by the support pill a row shows, so an unregistered row can count under both "Out of support" and "Not in Software register" (chips don't add up to All).
     - The tab's out-of-support count can be higher than Needs attention / Security health, which count register entries only (what feeds the asset's support). If you'd rather the chips count register entries only, it's a small change.
+- id: 01M8WW63VPGAQAPRM7HT6MQ58S
+  author: Steve Vine
+  at: 2026-12-03T02:36:54.517872Z
+  text: |-
+    Pre-UAT: **Passed** (staging 89428eb1b, E2E Test Company, as E2E Admin A; light and dark).
+
+    Agent-reported server AST-71 (mpwxautomate, 46 pieces of software)
+    - The Software tab reads "Software 46". The chips are All 46, Out of support 1, Supported 2, Support not recorded 43, Not in Software register 43. Each chip shows the right rows (1 / 2 / 43 / 43 / 46).
+    - The chosen chip stays in the address (?software=out…) and survives a reload.
+    - Filter: "Visual C++" gives 6 rows. The search stays in the address and survives a reload, and the chip counts follow the search.
+    - Rows in the register (SFT-32 .NET 8, SFT-31, SFT-33) show their ref, a DISCOVERED badge, "Found by discovery · version · server", publisher, support pill, licences and Record licences. They have no Edit or Remove, because discovery manages them.
+    - Rows not in the register have no ref and a Discovered badge. Each links to Inventory ▸ Discovered ▸ Software, filtered to this server and that name.
+    - Overview's ".NET 8 is out of support" row (View) and Security health's "Software support" line both open the Software tab.
+
+    Hand-entered asset (my AST-74)
+    - With no software the tab reads "Software 0", with Add software and "No software recorded". This tab shows only for editors.
+    - Add software: I picked SFT-24 "E2E 1736 SQL Server 2014" and the row appeared, OUT OF SUPPORT, licences 1. The chips became All 1 / Out of support 1. Overview gained a TO DO "E2E 1736 SQL Server 2014 is out of support" (View opens Software). Security health read "Software support: 1 out of support", and Lifecycle Support read OUT OF SUPPORT.
+    - Edit count: I changed it from 1 to 3 and saved, and the row shows 3.
+    - With the asset decommissioned, the tab is read-only except Remove. Remove asks for a reason ("AST-74 is decommissioned: say why…"). Removing it emptied the list, and the Software tab disappeared, as expected for a decommissioned asset with no software. After Reopen the tab shows "Software 0" again and Support reads "Not recorded · no support of its own (N/A) and no software installed".
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2381/
 assignee: steve
 label:
 - feature
