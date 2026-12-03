@@ -1,7 +1,7 @@
 ---
 id: 01M8XWQCZTSM7D69C8SP4SEZ54
 created: 2026-12-03T12:05:35.354369Z
-updated: 2026-12-03T12:24:39.253608Z
+updated: 2026-12-03T13:00:40.479961Z
 type: task
 title: 'A Linux server''s patch level counts real missing fixes: the kernel is judged by the one it runs (plus "reboot to finish" when a newer one is installed), old kernels left behind are a note not 112,839 missing fixes, and only installed packages count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,11 +20,41 @@ comments:
     - Test that one fallback kernel gives no missing fixes and no removal note.
 
     The server is now the normal shape, so after the next read it's a good check that today's code still counts 149's misses. COM-2403 should make that go away.
+- id: 01M8XZW550FQ8W53TV2D5A9YCY
+  author: Steve Vine
+  at: 2026-12-03T13:00:36.896343Z
+  text: |-
+    Built: PR #2410, merged to main 3 Dec 12:59 (df9af18d5). No migration. Includes your 3 Dec addition about the fallback kernel.
+
+    What you'll see:
+    - **Only installed packages count.** The agent now reads each Debian/Ubuntu package's status. A package removed with only its settings left ("rc") isn't judged, and isn't suggested in Discovered ▸ Software.
+    - **The kernel is judged by the one the server runs.** The agent reads the running kernel, and the Patch level card shows it as Kernel (e.g. 6.8.0-149-generic).
+    - **Reboot to finish:** a newer kernel installed but not running shows "Reboot to finish: kernel 6.8.0-151 is installed but 6.8.0-149 is running." Its fixes still count as missing until the reboot. CHB-24 adds the same line.
+    - **Old kernels are never missing fixes.** One older kernel from the current release is the normal fallback: it's mentioned quietly ("Kernel 6.8.0-149 is kept as a fallback"), never judged, and never something to remove. More than one older kernel, or any from an earlier release, shows "76 old kernels are still installed (oldest 5.4.0-42, from Ubuntu 20.04): remove them with apt autoremove --purge" (dnf remove --oldinstallonly on the Red Hat family).
+    - **Packages left over from an earlier release** (version marked for an older Ubuntu, Debian or Red Hat release) are listed in a fold-out, "Left over from an earlier release (N)", and not judged against the current release's fixes.
+    - **Each missing fix counts once,** however many packages lack it. A kernel fix missing from two kernel packages is one row, "linux, linux-signed". The patch level, CHB-24 and the missing-fixes list all count this way.
+    - **"Released N days ago" uses the distribution's own notice** (USN, DSA, RHSA). Where none is held, the fix reads "release date not known"; the patch level says how many, and those don't count as late. The CVE's date is never used instead.
+    - Polaris's patch-level answer gives the same: count, undated fixes, running kernel, reboot line, notes and leftovers.
+    - The same rules apply to Debian and to the Red Hat family's side-by-side kernels.
+
+    Decisions:
+    - "One per advisory" is counted as one per CVE on the server, not one per USN. Grouping by USN would have folded srv-rig-ubuntu's 35 into about a dozen.
+    - When a server doesn't say which kernel it runs (an answer from before this release, or a cloud's package list), the newest installed kernel is judged.
+    - Leftovers are caught only when the version carries a release mark. An unmarked package from an older release is still judged as current.
+    - "From Ubuntu 20.04" comes from a small table of each release's kernel series. An unlisted series (for example an HWE kernel) just omits it.
+    - Version match vulnerabilities raised from old kernels' packages close at the server's next read.
+    - ADR 0188 §4 has a dated Amended block.
+
+    srv-rig-ubuntu on staging, worked out against staging's data: still 35 missing, Behind, oldest 673 days (libxml2). Two fixes (icu, cyrus-sasl2) have no Ubuntu notice of their own, so they read "release date not known", and CHB-24 counts 33 rather than 35 as past the company's days.
+
+    Tested: a new test file covers an rc package ignored; the running kernel with older and newer installed; no running kernel known; one fallback kernel (no missing fixes, no note); leftovers (Ubuntu, Debian, Rocky marks); Rocky and Debian kernels; distinct-fix counting; and the CHB-24 wording. An integration test runs datadogmonitor's shape end to end. CI was green.
+
+    To check: on staging after the deploy, srv-rig-ubuntu's next read shows 35 plus the Kernel fact. In production after release, datadogmonitor (now 6.8.0-151 plus the 149 fallback) shows a believable count, the fallback line and no removal note.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Fix-forward for COM-2398.** Independent. Found 3 Dec on production with datadogmonitor (AST-176, Ubuntu 24.04.5), after the Linux distributions source read. Priority high: the patch level, and CHB-24 on it, are meaningless as they stand.
 
