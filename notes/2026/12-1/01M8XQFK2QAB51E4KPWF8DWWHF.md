@@ -1,7 +1,7 @@
 ---
 id: 01M8XQFK2QAB51E4KPWF8DWWHF
 created: 2026-12-03T10:33:56.567443Z
-updated: 2026-12-03T10:34:00.859994Z
+updated: 2026-12-03T10:34:52.543574Z
 type: task
 title: An Ubuntu 24.04 server's patch level names the security fixes it's missing, rather than "its release isn't covered by the distribution data" and judging by the last update alone
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Independent; may be configuration only.** Found 3 Dec on production with the first Linux server, datadogmonitor (AST-176, Ubuntu 24.04.5 LTS "Noble Numbat").
 
