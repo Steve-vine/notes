@@ -1,17 +1,33 @@
 ---
 id: 01M8WE7RTCKZ895SV1CFJQ9MKK
 created: 2026-12-02T22:33:08.684061Z
-updated: 2026-12-02T23:32:08.491405Z
+updated: 2026-12-03T00:45:16.005924Z
 type: task
 title: 'Vulnerability titles (1 of 4): one naming standard — the title names the problem in sentence case, with no system, reference or full stop; references get their own field beside it; the source''s own title is kept'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2385
 sprint: s5b5ggc
+comments:
+- id: 01M8WNSNCBTN7CMDBVQYEE5RPH
+  author: Steve Vine
+  at: 2026-12-03T00:45:15.018813Z
+  text: |-
+    Merged to main, 3 Dec ~00:50 GMT: PR #2394. Migration 0993_vulnerability_references; the API now gives a vulnerability's references and the source's title. No titles have changed yet (that's COM-2386/2387/2388).
+    What you now see:
+    - Beside each vulnerability's title in the Register, its references: the check, the scanner's rule or control, the plugin, and the CVEs. This works in the flat list and in Group by issue, where a grouped issue reads as its title with its references beside it.
+    - On a vulnerability's page, the references sit under the title, and a CVE opens its NVD entry. The CVEs line has moved there from the Details card.
+    - "Source's title" shows under the title when a source worded the problem differently, on the vulnerability's page and the portal's.
+    - The Register's search finds a vulnerability by any reference (CHB-13, RDS.10, a plugin number, a CVE) or by a source's own title.
+    - Recording or editing a vulnerability has an "Other references" field. A CVE typed there joins its CVEs. The CSV export has an "Other references" column.
+    - Polaris shows and searches references and the source's titles, can record and edit references, and states the title standard when it records or edits a title.
+    - Existing records were filled in where the source had a reference: server checks' CHB/CHC, Nessus plugins, Security Hub controls, Google Cloud categories and Collection feeds' issue. Each sighting keeps the source's own title.
+    - The standard is written into the brief (Screen conventions, "A vulnerability's title") and an ADR 0129 amendment: the title names the problem, in sentence case, with no system name, no reference and no trailing full stop.
+    Choices made: references a scanner reports are added and kept, while a hand-recorded vulnerability's references change only by hand. Azure assessment keys and AWS resource ARNs aren't treated as references, because they identify a finding rather than name a check.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **Parent of the titles series.** Likely **on the chain**: references become a field of their own, shown and searched in the API. Decided by Steve, 2 Dec, testing production: *keep outside services' wording but tidy it* (option a), and don't rewrite it.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M8WE844R79MRTSCFVAAYRZ6Q
 created: 2026-12-02T22:33:20.28013Z
-updated: 2026-12-02T22:33:41.300651Z
+updated: 2026-12-03T00:45:16.915165Z
 type: task
 title: 'Vulnerability titles (2 of 4): titles Compass writes itself follow the standard — server agent and custom checks drop the "(CHB-13)" suffix, version-match and Security Feed titles name the product''s flaw, and the cloud and Collection fallbacks read as problems'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Stacked on COM-2385** (the standard and the references field). The Compass checks source is COM-2373, which follows the same standard.
 
