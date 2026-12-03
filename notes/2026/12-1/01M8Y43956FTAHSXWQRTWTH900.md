@@ -1,7 +1,7 @@
 ---
 id: 01M8Y43956FTAHSXWQRTWTH900
 created: 2026-12-03T14:14:24.678735Z
-updated: 2026-12-03T14:15:31.555595Z
+updated: 2026-12-03T14:58:23.68807Z
 type: task
 title: 'The Security Dashboard''s "Needs attention now": one list across Vulnerabilities, Incidents, Secrets and the Security Feed, most urgent first, each line saying why it''s here and offering the one thing to do next'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,12 +21,12 @@ The headline figures say how much needs doing. This list says what to do first, 
 ## What people see
 - A **Needs attention now** panel under the headline figures. It shows the first 7 items, with "All N →" opening the full list on the same page.
 - Each line has the area (Incident / Vulnerability / Secret / Security feed), its severity or state, its title (which opens it), a line saying **why it's here** ("Regulator notification due in 6 hours", "12 days past its fix-by date", "Expired 2 days ago") and **one action** that opens the right place ("Record notification", "Triage", "Confirm or rule out", "Record rotation", "Review").
-- **What qualifies** (proposed; Steve to confirm the list):
+- **What qualifies** (confirmed by Steve, 3 Dec):
   - Incidents: a notification due within 24 hours or overdue; P1 or P2 open; waiting for triage; review overdue.
   - Security feed: a known-exploited, or critical, item that possibly affects us and isn't yet confirmed or ruled out.
   - Vulnerabilities: critical or high past fix-by; an acceptance ending within 7 days.
   - Secrets: expired; overdue; owner left; due within 7 days.
-- **Order** (proposed): anything overdue or past a deadline first, soonest deadline first. Then by severity (critical/P1 down), then oldest first.
+- **Order** (confirmed by Steve, 3 Dec): anything overdue or past a deadline first, soonest deadline first. Then by severity (critical/P1 down), then oldest first.
 - **Permissions:** a line shows only for an area you can see. Restricted incidents you can't open aren't named; a closing line says "+N restricted incidents you can't open".
 - Nothing needing attention: "Nothing needs attention right now."
 
