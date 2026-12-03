@@ -1,7 +1,7 @@
 ---
 id: 01M8TDHEQV7HB2F17H6F88JHRA
 created: 2026-12-02T03:42:28.60366Z
-updated: 2026-12-03T03:04:54.519267Z
+updated: 2026-12-03T03:05:05.481881Z
 type: task
 title: 'Small wording: a feed preview''s sample table shows proper column headings (not "target_kind"), and Delete user says "1 role", not "1 roles"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,7 +26,7 @@ comments:
   author: Steve Vine
   at: 2026-12-03T03:04:54.51912Z
   text: |-
-    Pre-UAT: **Passed** (staging 89428eb1b, as E2E Admin A)
+    Pre-UAT: **Passed**, except one step I **Couldn't check**: a Vulnerabilities feed's headings (staging 89428eb1b, as E2E Admin A)
 
     - **Feed preview headings:** on Integrations ▸ E2E test CRM database (read, UAT 132) ▸ Feeds ▸ CRM_TEST users (UAT 134) ▸ Preview, the summary reads "3 items read, 3 mapped. It would make 3 already open, 3 updated." The sample table's headings are The service's ID, Name, Kind, Category, Facts and Status: Inventory's own words, with no underscores. Nothing was saved.
     - **A Vulnerabilities feed's headings (Target, Kind of target, Issue…): Couldn't check.** E2E Test Company has no Vulnerabilities feed. The ones that exist (Nessus, GitHub) read Moneypenny's real accounts, so I didn't preview them. Steve: open the preview of GitHub ▸ Dependabot alerts (or Nessus ▸ Findings) and check the headings read Target, Kind of target, Issue, Title, Severity….
