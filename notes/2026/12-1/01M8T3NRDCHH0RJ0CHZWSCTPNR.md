@@ -1,17 +1,39 @@
 ---
 id: 01M8T3NRDCHH0RJ0CHZWSCTPNR
 created: 2026-12-02T00:50:03.820785Z
-updated: 2026-12-02T23:06:45.540114Z
+updated: 2026-12-03T00:32:04.833909Z
 type: task
 title: 'Staging''s API sits at about 930 MB of its 1 GB limit after the Browser smoke: find what holds the memory before a busy moment restarts it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2359
 sprint: s5b5ggc
+comments:
+- id: 01M8WN1GJM95KGV2M1C69B7K0V
+  author: Steve Vine
+  at: 2026-12-03T00:32:03.668653Z
+  text: |-
+    Merged: PR #2393 (6560f4046), 3 Dec 00:31. No migration; the API's published description is byte-identical.
+
+    What was wrong (measured on staging, build staging-20261202-0304): not a leak and not growth per request, but what the API builds when it starts. Straight after a restart, with no request served, it already sat at 723 MB (67% of its 1 GiB). After the Browser smoke it was 991 MB (94%), reached early and then flat. Four Polaris vulnerabilities_list calls on 2 Dec tipped it over (OOMKilled 20:37).
+
+    Cause and fix (Compass's own code; no limit changed):
+    - Every one of the ~2,200 routes was built three times (area router, /api/v1, the app); two copies were never used. Routes are now built once, on first use, by FastAPI's own step, so behaviour is unchanged. A test fails if a new route module brings the three copies back.
+    - The Anthropic and OpenAI libraries (~3,000 modules) now load only the first time they're needed (listing a provider's models in Admin), not in every API process.
+
+    Measured locally: API at rest 724 → 483 MB; after serving every simple GET route three times, 15 at once, 791 → 585 MB; app load 26 s → 17 s.
+
+    What people now see: nothing different on screen; the API starts with about a third less memory, so a busy moment is much less likely to restart it, and it's ready ~9 s sooner after a deploy. Polaris's provider settings still check a key and list models.
+
+    Still to check (Done when): after tonight's staging deploy and Browser smoke, the API should read about 70% of its limit (estimate, not yet measured). I'll check with kubectl top after the smoke and add the figure here. If it reads above 75%, the fallback is a 1.5 GiB limit.
+
+    Follow-ups worth their own tasks:
+    - Polaris's vulnerabilities_list reads a company's whole register (6,169 entries for Test Company) and filters it in Python; filtering/paging on the server would remove the OOM risk entirely.
+    - Generating /openapi.json once holds ~134 MB; worth knowing if production serves it publicly.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Independent**. Found 2 Dec 00:50 after deploying sprint 136 to staging (958a8994e). The deploy and Browser smoke were green and nothing had restarted, but `kubectl top` showed **compass-api at 928Mi of its 1Gi limit** just after the smoke's traffic (Beat 359Mi of 512Mi, fine). After sprint 85 the API idled at ~434Mi (COM-1284). Production's API was OOMKilled on 1 Dec previewing feeds (COM-2357, now moved to the worker), so the API has little headroom.
 
