@@ -1,7 +1,7 @@
 ---
 id: 01M8XQFAK0CZXZ3EXW67AR99K8
 created: 2026-12-03T10:33:47.872413Z
-updated: 2026-12-03T10:34:52.5353Z
+updated: 2026-12-03T11:04:49.849696Z
 type: task
 title: 'An Ubuntu or Debian server''s own packages stay out of Discovered ▸ Software: only software someone added (datadog-agent, amagent…) is suggested, not hundreds of fonts, libraries and tools Ubuntu supplies'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (likely screen and matching only, no migration). Found 3 Dec on production with the first Linux server, datadogmonitor (AST-176, Ubuntu 24.04.5).
 
