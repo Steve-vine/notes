@@ -1,7 +1,7 @@
 ---
 id: 01M8W5PJ0JCHWAK3G2NH46TR39
 created: 2026-12-02T20:03:56.05097Z
-updated: 2026-12-03T01:44:13.666513Z
+updated: 2026-12-03T02:59:07.947732Z
 type: task
 title: 'Choose which columns a list shows: a Columns control on Inventory ▸ Technology (first), saved per person and following them to any browser'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,24 @@ comments:
     - Below about 992px wide, the list still drops Kind, Environment, Location, Support, RTO, Last verified and Discovered by whatever is ticked, as before. A 13–14" laptop is wider than that.
     - Old links that added columns through the address are now ignored: columns come from the person's saved choice.
     - Other lists that would benefit most, in order: Vulnerabilities register, Software assets, Discovered ▸ Resources, Vendors, Risks, and custom registers' Entries tab (which has its own columns setting that could move onto this).
+- id: 01M8WXET1BPZTJVRDB5KSMDK6X
+  author: Steve Vine
+  at: 2026-12-03T02:59:07.947517Z
+  text: |-
+    Pre-UAT: **Passed** (staging 89428eb1b, E2E Test Company, as E2E Admin A and E2E Admin B)
+
+    - **The control:** a "Columns: Standard" button sits at the right-hand end of the filter row, beside the count. It lists all 20 columns with tick boxes. Name is ticked and greyed out, so it can't be unticked.
+    - **Hide at once:** Form is off by default (the build comment explains why), so I ticked it on first. It appeared at once and the button read "17 of 20". Then I unticked Form, Location and RTO one by one. Each column left the table the moment I unticked it, with no reload, and the button read "14 of 20" in the accent colour.
+    - **Sort, then hide:** I sorted by RTO (the address showed sort=rto, and the 4-hour assets came first), then hid RTO. The sort dropped back to the list's own order (Name).
+    - **Filter on a hidden column:** with Location hidden, Location = "COM-2332 pre-UAT Wrexham HQ" still filters to its one asset (E2E pre-UAT COM-1790 empty asset), and the button keeps showing the location.
+    - **Another browser:** I closed the browser and signed in again as Admin A in a fresh session with nothing stored locally. Same 14 columns, "14 of 20".
+    - **Another account:** E2E Admin B still sees the standard set, "Columns: Standard", with Location and RTO there.
+    - **Reset to default:** back as Admin A, Reset to default brought Location and RTO back. Form went off again, as the default has it. The button reads "Standard", Reset greys out, and it's still Standard after a reload. Admin A is back on the default. I didn't change Admin B's columns.
+
+    For Steve (from the build comment, not defects): Form is off by default; old links that added columns through the address are now ignored.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2371/ (01-hidden-form-location-rto, 02-filter-on-hidden-location, 03-fresh-browser-same-choice, 04-admin-b-standard-columns, 05-reset-to-default-after-reload).
+    Left in E2E Test Company: nothing.
 assignee: steve
 label:
 - feature
