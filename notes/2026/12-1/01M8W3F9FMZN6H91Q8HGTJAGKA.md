@@ -1,7 +1,7 @@
 ---
 id: 01M8W3F9FMZN6H91Q8HGTJAGKA
 created: 2026-12-02T19:25:00.78876Z
-updated: 2026-12-02T22:19:59.525399Z
+updated: 2026-12-03T02:51:10.926458Z
 type: task
 title: 'Discovered servers read "Not recorded" for support: software discovery finds on a server doesn''t count as installed on it, and a discovered VM or cloud server''s own support isn''t set to N/A'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,21 @@ comments:
     - Software counted only as "part of" another entry still doesn't count, matching that entry's Deployed on list.
     - Most of the "Not recorded" was the support sentence and Polaris's read ignoring discovered entries; the page already listed them.
     - AST-170 reports Windows Server 2019 Standard but is filed under SFT-1 Datacenter: that's COM-2366, now being built.
+- id: 01M8WX086ESYZTHVCGR6HQX1GE
+  author: Steve Vine
+  at: 2026-12-03T02:51:10.926195Z
+  text: |-
+    Pre-UAT: **Passed, except** the cloud-instance step, which I couldn't check. Staging 89428eb1b, E2E Test Company, as E2E Admin A. 3 Dec 02:45–02:50.
+
+    About AST-71 reading "Own support: Not recorded" (raised by the previous pre-UAT group): **not a defect.** Per the build comment, N/A reaches an existing discovered VM at the next read. AST-71 (mpwxautomate, Steve's real VM) last checked in on 30 Nov, and COM-2367 only reached staging with this build at about 01:55 on 3 Dec. The other agent servers in the company had last been read at 00:19, before the deploy, so nothing had read since. I pressed Read now on srv-rig-rocky (AST-70). Its read at 02:50 ran the company-wide pass, and AST-71 now reads **"Own support: N/A"**. Its History has, by Compass at 02:50: "Own support set to N/A: mpwxautomate.moneypenny.local is a virtual machine, so the software installed on it decides", "Support not applicable: No → Yes". So the rule applies to existing VMs too, at the first read in their company after the deploy. AST-71 didn't need a read of its own.
+
+    Done when
+    - Agent-added Windows VM with its OS in the register: **Passed.** AST-71's Software tab lists Windows Server Datacenter 2019 (SFT-33), .NET 8 (SFT-32) and .NET 10 (SFT-31), each with the Discovered badge and "Found by discovery · version · server". Specification shows the OS with "Extended support". The overall Support is Out of support because .NET 8 is the worst; the line under it names ".NET 8 (SFT-32), ended 10 Nov 2026".
+    - Discovered server reads Out of support: **Passed**, through discovered .NET 8, not the OS. Staging has no discovered server on an out-of-support OS to try that exact case.
+    - Cloud instance added from Discovered ▸ Resources gets own support N/A: **Couldn't check.** E2E Test Company has no cloud connections. Steve: in production, make an EC2 / Azure VM / GCP instance into an asset and check its Lifecycle reads "Own support: N/A".
+    - Technology tab's support filter and Polaris agree: **Passed.** Polaris's list with support Out of support returns AST-71 (with AST-36 and AST-37), reason ".NET 8 (SFT-32), ended 2026-11-10". Its asset read lists all three discovered entries under installed software, marked found by discovery.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2367/
 assignee: steve
 label:
 - bug

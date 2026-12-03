@@ -1,7 +1,7 @@
 ---
 id: 01M8WA6CS9BX7V6XC0YKZX0M50
 created: 2026-12-02T21:22:29.289375Z
-updated: 2026-12-03T00:22:03.016808Z
+updated: 2026-12-03T02:51:01.626845Z
 type: task
 title: 'Asset page layout (7 of 7): Software asset page on the same design — facts row, Needs attention, and Overview / Deployed on / Relationships / History tabs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,43 @@ comments:
     - "Out of support" / "Support ends" rows only show while the software is installed somewhere: installed nowhere it puts nothing at risk. The facts row still says Out of support. "Support dates not recorded" shows either way.
     - "Support ends …" uses the date support stops altogether (extended support's end if there is one); a mainstream end alone doesn't raise a row.
     - Matched to discovery reads Yes / No, with no link to Discovered ▸ Software.
+- id: 01M8WWZZ3TWW8W1DQPJF128CMF
+  author: Steve Vine
+  at: 2026-12-03T02:51:01.626628Z
+  text: |-
+    Pre-UAT: **Passed**, except the reader's view, which I couldn't check (below). Staging 89428eb1b, E2E Test Company, as E2E Admin A, and E2E Asset Owner for the portal. 3 Dec ~02:45.
+
+    Deployed and out of support: SFT-32 .NET 8 (found by discovery on AST-71)
+    - Header: "SFT-32 · Infrastructure software · 8", .NET 8; Confirm accurate, Edit, ⋯ (holds only Delete…).
+    - Facts: Support "Out of support", "Ended 10 Nov 2026"; Deployment Deployed, "On 1 live technology asset"; Licences "1 used"; Licence model and Annual cost "Not recorded"; Owner.
+    - Needs attention: "Out of support since 10 Nov 2026" (its Deployed on button opens the tab) and Never confirmed accurate.
+    - Details: Matched to discovery "Yes". Lifecycle: mainstream end 10 Nov 2026 with "Support dates: endoflife.date", then the review facts.
+    - Deployed on tab: Ref / Name / Kind / Environment / **Version found** / Licences. AST-71 shows the Discovered badge, its "from … cannot be removed by hand" line, and version 8.0.33.
+
+    Not deployed: SFT-28 Windows 11 Pro 24H2 (out of support)
+    - Header "Operating system · Pro · 24H2". Support Out of support, Ended 13 Oct 2026. Deployment "Not deployed". Licences "Not recorded".
+    - No Needs attention at all: no out-of-support row while installed nowhere, and no confirm row.
+    - Next review reads "Paused while not deployed".
+    - Deployed on tab: "Not installed on any technology asset, so it isn't checked for vulnerabilities…".
+
+    My own entry, SFT-53 "COM-2380 pre-UAT licensed app" (Enterprise 5, 1 per-user licence, £1,200, owner E2E Asset Owner, installed on my AST-75 using 2)
+    - Licences "2 used of 1" with the Over-allocated pill. Licence model Per user. Annual cost £1,200.00.
+    - Needs attention: Support dates not recorded (Edit), "Over-allocated: 2 used of 1" (Edit), Never confirmed accurate.
+    - Notes on Overview. The Licensing and cost card is gone.
+    - Deployed on has no Version found column when no row has one.
+
+    - Relationships: Risks, Supports services, Decisions, each with its Link. History: the audit trail.
+    - Light and dark both read cleanly.
+    - Every card from the old page has one home, as the COM-2374 survey lists.
+    - Owner portal (as E2E Asset Owner): the software page still works in its old layout (Record, Lifecycle card, Licensing and cost with the Over-allocated pill, Deployed on without a Version found column, Notes).
+
+    Small things for Steve, not failures
+    - The title repeats the version (and the edition) already in the line above it: ".NET 8" under "Infrastructure software · 8"; "COM-2380 pre-UAT licensed app Enterprise 5" under "Business application · Enterprise · 5". That's how the task describes the header.
+    - Relationships shows no number when it's 0, while the data asset page shows "0".
+
+    Couldn't check: the reader's view (rows without buttons). On staging only the admin accounts can open Inventory.
+
+    Screenshots: ~/compass-uat/sprint-136/COM-2380/
 assignee: steve
 label:
 - feature
