@@ -1,17 +1,35 @@
 ---
 id: 01M8Y44V4RD3FSXTVKBKDQ88FT
 created: 2026-12-03T14:15:15.864284Z
-updated: 2026-12-03T17:18:45.900577Z
+updated: 2026-12-03T19:21:08.404826Z
 type: task
 title: 'The Security Dashboard can show all companies at once: one row per company you can see, worst first, with the same headline figures, each company opening its own dashboard'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2415
 sprint: sy55wsa
+comments:
+- id: 01M8YNMXCAQ63280XNWCEDZRGZ
+  author: Steve Vine
+  at: 2026-12-03T19:21:08.234688Z
+  text: |-
+    Merged to main in PR #2424 (9ca01ede7). Not on staging yet; it goes there with the rest of sprint 137.
+
+    What's there: a "This company / All companies" switch on the Security Dashboard.
+    - All companies shows one row per active company, worst first by how much needs attention.
+    - Each row carries that company's own dashboard figures: needs attention, open P1/P2, notifications due, critical & high open, vulnerabilities overdue, secrets overdue or expired, and known exploited.
+    - Columns sort, and figures needing action are tinted.
+    - Clicking a company's name opens its own dashboard.
+    - A figure from an area the reader can't see shows as a dash. Archived companies aren't listed.
+    - The 7/30/90 period switch shows only for "This company".
+
+    My call against the task note, which asked for grouped per-area queries: each row is worked out by the same code as that company's own dashboard, so the two can never disagree. It's still one request from the screen. It measured about a quarter of a second for 13 companies, and a test fails if the work per company grows.
+
+    Pre-UAT pass on staging to follow.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (a new cross-company API). Stacks on COM-2414. Raised while planning on 3 Dec; Steve kept it in sprint 137 the same day. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (idea 7, the "All companies" board).
 
