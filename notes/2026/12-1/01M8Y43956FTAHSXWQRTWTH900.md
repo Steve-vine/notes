@@ -1,17 +1,32 @@
 ---
 id: 01M8Y43956FTAHSXWQRTWTH900
 created: 2026-12-03T14:14:24.678735Z
-updated: 2026-12-03T15:54:46.742767Z
+updated: 2026-12-03T18:30:30.156697Z
 type: task
 title: 'The Security Dashboard''s "Needs attention now": one list across Vulnerabilities, Incidents, Secrets and the Security Feed, most urgent first, each line saying why it''s here and offering the one thing to do next'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2411
 sprint: sy55wsa
+comments:
+- id: 01M8YJR5Z54C59GEBC06TX7HMS
+  author: Steve Vine
+  at: 2026-12-03T18:30:29.604961Z
+  text: |-
+    Merged to main in PR #2419 (9c7e4fbb1). Not on staging yet; it goes there with the rest of sprint 137.
+
+    What's there: the Security Dashboard's "Needs attention now", one list covering Vulnerabilities, Incidents, Secrets and the Security Feed.
+    - Most urgent first, using the qualifying rules and order you confirmed.
+    - Each line says why it's there and offers the one thing to do.
+    - Items from an area the reader can't open aren't listed. The list says how many are hidden, and the count still includes them.
+
+    CI note: backend tests failed twice, on two tests that don't touch the dashboard (a package download and a numbering race). The third run was green.
+
+    Pre-UAT pass on staging to follow.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (it adds to the dashboard's API). Stacks on COM-2410. Sprint 137 "Security Dashboard", planned with Steve on 3 Dec. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (idea 1 and idea 5).
 
