@@ -1,7 +1,7 @@
 ---
 id: 01M8WY8MS0V0CR04D0K6GBZA14
 created: 2026-12-03T03:13:14.52883Z
-updated: 2026-12-03T03:56:12.818174Z
+updated: 2026-12-03T09:11:03.064804Z
 type: task
 title: A technology asset's "Last seen" fact shows when an agent server joined, not when it last reported
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,7 +34,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Fix-forward for COM-2375. Found in sprint 136's round-2 pre-UAT pass on staging (89428eb1b), 3 Dec.
 

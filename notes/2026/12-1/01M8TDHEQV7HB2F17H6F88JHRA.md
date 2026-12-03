@@ -1,7 +1,7 @@
 ---
 id: 01M8TDHEQV7HB2F17H6F88JHRA
 created: 2026-12-02T03:42:28.60366Z
-updated: 2026-12-03T03:05:05.481881Z
+updated: 2026-12-03T09:11:02.88294Z
 type: task
 title: 'Small wording: a feed preview''s sample table shows proper column headings (not "target_kind"), and Delete user says "1 role", not "1 roles"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,7 +40,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (screen only). Noticed in sprint 136's last pre-UAT pass on staging (2bcb6e1c2), 2 Dec.
 

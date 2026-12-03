@@ -1,7 +1,7 @@
 ---
 id: 01M8WC3VZF15K5HHWJ8Y1DKR90
 created: 2026-12-02T21:56:03.695305Z
-updated: 2026-12-03T04:25:54.904386Z
+updated: 2026-12-03T09:11:03.005778Z
 type: task
 title: Matching rules take a wildcard for repositories and container images (chinwag-v2/*, Api.LiveChat*), and can place cloud accounts and resources by name, so a few rules place a whole product's findings now and in future
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -47,7 +47,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 **Likely on the chain**: the API's rule shape gains a cloud-resource match. The wildcard alone is matching logic only. Asked for by Steve while testing production, 2 Dec.
 

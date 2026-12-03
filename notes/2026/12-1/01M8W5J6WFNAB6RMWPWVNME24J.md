@@ -1,7 +1,7 @@
 ---
 id: 01M8W5J6WFNAB6RMWPWVNME24J
 created: 2026-12-02T20:01:33.583374Z
-updated: 2026-12-03T02:58:57.448104Z
+updated: 2026-12-03T09:11:02.928676Z
 type: task
 title: 'Inventory ▸ Technology gets a Vulnerabilities column: a pill for the most severe open vulnerability on each asset (Critical, High, Medium, Low), linking to them'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -48,7 +48,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (likely screen + list response only; worked out, not stored, so no migration expected). Asked for by Steve while testing production, 2 Dec.
 

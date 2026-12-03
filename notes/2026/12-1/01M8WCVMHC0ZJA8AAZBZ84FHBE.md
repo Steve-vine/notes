@@ -1,7 +1,7 @@
 ---
 id: 01M8WCVMHC0ZJA8AAZBZ84FHBE
 created: 2026-12-02T22:09:02.508749Z
-updated: 2026-12-03T04:25:15.664972Z
+updated: 2026-12-03T09:11:03.018391Z
 type: task
 title: 'Vulnerabilities ▸ Unmatched: "Place on a system" reads "Place on Technology asset", and the placing and rule windows say technology asset, not system'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: review
+task_status: done
 ---
 **Independent** (wording only, screen). Asked for by Steve while testing production, 2 Dec.
 

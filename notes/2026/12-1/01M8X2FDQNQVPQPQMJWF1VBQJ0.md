@@ -1,7 +1,7 @@
 ---
 id: 01M8X2FDQNQVPQPQMJWF1VBQJ0
 created: 2026-12-03T04:26:50.997541Z
-updated: 2026-12-03T05:25:25.263935Z
+updated: 2026-12-03T09:11:03.071358Z
 type: task
 title: 'Vulnerabilities ▸ Unmatched: placing, ignoring or un-ignoring several targets at once shows its confirmation (fix-forward for COM-2390)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Fix-forward for COM-2390**, found in Claude's pre-UAT pass on staging 86be8f538 (3 Dec). Independent: screen only, no migration or API change.
 
