@@ -1,17 +1,45 @@
 ---
 id: 01M8XRX7ZTN4K120QYZPG5QEM1
 created: 2026-12-03T10:58:52.538241Z
-updated: 2026-12-03T11:26:19.006353Z
+updated: 2026-12-03T12:17:24.240368Z
 type: task
 title: 'A vulnerability with a CVE whose source gave no description or CVSS score takes them from the Security Feed (NVD), shown as NVD''s: VUL-208 gets node-tar''s description and CVSS 6.1'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2400
 sprint: s5b5ggc
+comments:
+- id: 01M8XXCZCWKHRFMV9TYPD61WK7
+  author: Steve Vine
+  at: 2026-12-03T12:17:22.332667Z
+  text: |-
+    Built: PR #2409, merged to main 3 Dec 12:16. Migration 1001 records which values a vulnerability took from the Security Feed. Builds on COM-2399.
+
+    What you'll see:
+    - A vulnerability whose sources gave no description takes the Security Feed's summary for its CVE (or an advisory the feed holds, such as a GHSA). Likewise its CVSS score and vector when no source gave one: NVD's first, otherwise a vendor's.
+    - Under the description and score: "NVD's description, from the Security Feed: CVE-2026-23745. No source gave one." The CVE opens the Security Feed item (plain text in the User Portal).
+    - Several CVEs: it takes the highest-scoring one's and adds "It also names CVE-…, CVE-…", each linked.
+    - Severity and fix-by stay the source's. Where NVD's score falls in another band, both show side by side in the header and on the Fix card ("High  NVD 6.1 Medium"). Under the score: "NVD's score is Medium. Its severity stays High, as its source gave it, and so does its fix-by date."
+    - When a source starts giving its own description or score, that replaces the feed's at the next read. A person's edit is never replaced, even when they emptied the field.
+    - It fills when a vulnerability is raised, at every source read, when the Security Feed learns of or rescores the CVE, and nightly at 00:25 UTC. The first night after release fills every open or accepted vulnerability raised before.
+    - The timeline notes it as Compass's: "Description from the Security Feed (NVD, CVE-…)", "CVSS 6.1 from the Security Feed (NVD, CVE-…)".
+    - A scanner's own issue with no CVE (AIKIDO-2026-…) stays empty. One whose scanner described and scored it (Nessus) is unchanged. Hand-recorded and closed vulnerabilities are left alone.
+    - Polaris says where a vulnerability's description and CVSS came from, and that the severity stays the source's when the bands differ.
+
+    Decisions:
+    - "NVD (all published CVEs)" shows as "NVD".
+    - Only references shaped like advisory IDs (GHSA-…, RHSA-…) are looked up. Rejected CVEs give nothing.
+    - A summary NVD rewords reaches vulnerabilities at the nightly catch-up. New items and rescores arrive right after the feed read.
+    - The "from NVD" marking is on the vulnerability page. The register list shows the score beside the severity as before.
+    - ADR 0129 has a dated Amended block.
+
+    Tested: 9 new integration tests (filled later and when raised; NVD with the Medium band; severity, fix-by and owner unchanged; an NVD rescore followed; a source's value wins; a scanner's own left alone; a person's edit or cleared score kept; no CVE stays empty; several CVEs; a GHSA by reference; closed left alone), a Polaris test, and screen tests for the marking, link and side-by-side band. CI was green.
+
+    To check: in production after release and the first night, VUL-208 shows node-tar's description and CVSS 6.1 marked NVD, still High, with the same owner and due date.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent.** Found 3 Dec on production. Companion to COM-2399 (details follow their source).
 
