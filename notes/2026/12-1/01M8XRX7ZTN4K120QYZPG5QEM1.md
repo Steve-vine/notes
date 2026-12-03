@@ -1,15 +1,17 @@
 ---
 id: 01M8XRX7ZTN4K120QYZPG5QEM1
 created: 2026-12-03T10:58:52.538241Z
-updated: 2026-12-03T10:58:52.538241Z
+updated: 2026-12-03T10:58:56.241815Z
 type: task
 title: 'A vulnerability with a CVE whose source gave no description or CVSS score takes them from the Security Feed (NVD), shown as NVD''s: VUL-208 gets node-tar''s description and CVSS 6.1'
-label: improvement
-task_status: backlog
-priority: medium
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2400
+sprint: s5b5ggc
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: backlog
 ---
 **Independent.** Found 3 Dec on production. Companion to COM-2399 (details follow their source).
 
