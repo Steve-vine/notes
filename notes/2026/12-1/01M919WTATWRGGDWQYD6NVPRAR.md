@@ -1,12 +1,17 @@
 ---
 id: 01M919WTATWRGGDWQYD6NVPRAR
 created: 2026-12-04T19:53:27.642922Z
-updated: 2026-12-04T19:54:05.458806Z
+updated: 2026-12-04T19:54:21.661577Z
 type: task
 title: 'Vulnerabilities Overview: the unmatched line says how many targets hold the findings, matching the Unmatched tab''s count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2435
 sprint: s5b5ggc
+comments:
+- id: 01M919YF2XDZWCKTSW36GFFVH5
+  author: Steve Vine
+  at: 2026-12-04T19:54:21.661358Z
+  text: 'Wording change agreed with the building session (4 Dec): Compass''s house rule is no em dashes in new screen text, so the second clause becomes its own sentence. The line reads "45,521 findings on 505 targets aren''t on a technology asset yet. They aren''t counted below until they''re placed." Pre-UAT checks against this wording.'
 assignee: steve
 label:
 - improvement
