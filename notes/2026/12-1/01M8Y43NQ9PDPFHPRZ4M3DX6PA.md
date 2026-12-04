@@ -1,7 +1,7 @@
 ---
 id: 01M8Y43NQ9PDPFHPRZ4M3DX6PA
 created: 2026-12-03T14:14:37.545265Z
-updated: 2026-12-03T20:14:45.017061Z
+updated: 2026-12-04T15:21:16.197578Z
 type: task
 title: 'Vulnerabilities and Incidents panels on the Security Dashboard: open by severity, open and overdue over 90 days, and the most exposed systems; where open incidents are, incidents by category, and notifications, reviews and corrective actions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,7 +37,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent of the chain** (screen only: it reads figures Vulnerabilities and Incidents already produce; no migration, no API change). It stacks on COM-2410 for the page. Sprint 137 "Security Dashboard", planned with Steve on 3 Dec. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (idea 4, the Vulnerabilities and Incidents panels).
 

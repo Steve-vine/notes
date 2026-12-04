@@ -1,7 +1,7 @@
 ---
 id: 01M8Y42B2D6R3EN21AW8KZRSBX
 created: 2026-12-03T14:13:53.869175Z
-updated: 2026-12-03T20:14:33.219847Z
+updated: 2026-12-04T15:21:16.161651Z
 type: task
 title: Overview's Dashboard is renamed Compliance Dashboard everywhere it's named (menu, page header, trail, Polaris), keeping its address so links, emails and pins still work, and its Vulnerabilities tile goes (vulnerabilities move to the Security Dashboard)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,7 +40,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screen and wording only: no migration, no API change). Steve asked for it on 3 Dec when planning sprint 137 "Security Dashboard": today's Dashboard is about compliance, and the new Security Dashboard sits beside it. Steve also decided on 3 Dec that the Vulnerabilities tile comes off the Compliance Dashboard, because the Security Dashboard covers vulnerabilities (COM-2410, COM-2412). Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (the "Overview menu: two dashboards" board).
 

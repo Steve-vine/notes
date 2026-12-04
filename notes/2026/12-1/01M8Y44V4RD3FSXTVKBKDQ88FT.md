@@ -1,7 +1,7 @@
 ---
 id: 01M8Y44V4RD3FSXTVKBKDQ88FT
 created: 2026-12-03T14:15:15.864284Z
-updated: 2026-12-03T20:14:56.269754Z
+updated: 2026-12-04T15:21:16.230956Z
 type: task
 title: 'The Security Dashboard can show all companies at once: one row per company you can see, worst first, with the same headline figures, each company opening its own dashboard'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,7 +43,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 **On the chain** (a new cross-company API). Stacks on COM-2414. Raised while planning on 3 Dec; Steve kept it in sprint 137 the same day. Mock-up: https://claude.ai/artifact/2NBMf8HvVJDY9bbxbtWzVG (idea 7, the "All companies" board).
 
