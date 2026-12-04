@@ -1,7 +1,7 @@
 ---
 id: 01M8XYMR0R2XHQ3JSY5Y7RF135
 created: 2026-12-03T12:39:05.49627Z
-updated: 2026-12-03T16:33:06.626236Z
+updated: 2026-12-04T15:21:25.280116Z
 type: task
 title: 'CHB-14 (host firewall) and CHB-18 (minimum password length) judge Linux servers rather than "Couldn''t tell": ufw''s own enabled setting is read, and the password rules'' minimum length'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -58,7 +58,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (agent questions and judging only). Found 3 Dec on production with datadogmonitor (AST-176, Ubuntu 24.04.5).
 

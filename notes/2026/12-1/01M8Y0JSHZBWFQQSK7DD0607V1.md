@@ -1,7 +1,7 @@
 ---
 id: 01M8Y0JSHZBWFQQSK7DD0607V1
 created: 2026-12-03T13:12:58.68753Z
-updated: 2026-12-03T16:33:18.487311Z
+updated: 2026-12-04T15:21:25.292964Z
 type: task
 title: 'Wherever vulnerabilities are listed by title, the CVE or reference sits beside it as on the register, and a package''s title keeps its full version: "The linux 6.8.0-149 package has a known flaw · CVE-2024-14040"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -63,7 +63,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (screens and titles). Found 3 Dec on production with datadogmonitor (AST-176).
 

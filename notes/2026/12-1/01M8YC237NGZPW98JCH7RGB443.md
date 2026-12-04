@@ -1,7 +1,7 @@
 ---
 id: 01M8YC237NGZPW98JCH7RGB443
 created: 2026-12-03T16:33:34.453478Z
-updated: 2026-12-03T17:59:59.985007Z
+updated: 2026-12-04T15:21:25.314922Z
 type: task
 title: 'Awaiting retest reads as its own state in the User Portal and on the Fix card: the owner''s asset card doesn''t list it under Open vulnerabilities, its fix-by says the clock has stopped, and a confirmed fix names who confirmed it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -55,7 +55,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Fix-forward for COM-2408** (merged, PR #2416). Independent (screens and the portal's answers, no migration). Found in Claude's pre-UAT on staging, 3 Dec (7aa8d8413, E2E Test Company).
 
