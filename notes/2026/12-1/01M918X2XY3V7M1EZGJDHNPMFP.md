@@ -1,17 +1,33 @@
 ---
 id: 01M918X2XY3V7M1EZGJDHNPMFP
 created: 2026-12-04T19:36:07.870299Z
-updated: 2026-12-04T19:36:25.913761Z
+updated: 2026-12-04T22:24:03.660102Z
 type: task
 title: Pointers to the old Inventory ▸ Settings for cloud accounts lead to the right integration tile's Configure tab
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2434
 sprint: s5b5ggc
+comments:
+- id: 01M91JGDNA2E6ATX5W9WY6B5WH
+  author: Steve Vine
+  at: 2026-12-04T22:23:58.63398Z
+  text: |-
+    Built and merged: PR #2429 (a143ce52e), 4 Dec 22:23 UTC. No migration.
+
+    What people now see:
+    - AWS, Azure and Google Cloud tiles' Status tab: a read that didn't finish says "Read now on the account's row, on this tile's Configure tab, to try again." (it used to send people to Inventory ▸ Settings).
+    - Inventory ▸ Discovered with nothing waiting, for an Inventory admin: "Connections are set up on their integrations, under Admin ▸ Integrations", with "Admin ▸ Integrations" linking there. Others still see only "Nothing is awaiting a decision."
+    - Polaris's connection list gives each connection and organisation its own place: the tile's Configure tab (where Read now, Test and Edit are). AWS, Azure and Google Cloud go to their own tiles; directory servers to the Active Directory tile, or the Microsoft tile when they come from Entra ID alone. Polaris no longer hands out /inventory/settings, and its description says where each connection is set up.
+    - Wording about review intervals still points at Inventory ▸ Settings, where they still live.
+
+    Notes: Polaris's single settings link is replaced by a link per connection. The Discovered empty state links to the Admin ▸ Integrations gallery rather than one tile, since it covers every kind of connection. Developer-only code comments still mention Inventory ▸ Settings; none reach the screen, Polaris or the API description. Every other "tab=settings" link is another area's own Settings tab, so they're unchanged.
+
+    Pre-UAT on staging after deploy: a failed cloud read's Status text names the Configure tab; Discovered empty state links to Admin ▸ Integrations; Polaris's connection links open the right tile's Configure tab.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **From Steve's testing on production, 4 Dec**, while connecting the AWS account "Production".
 
