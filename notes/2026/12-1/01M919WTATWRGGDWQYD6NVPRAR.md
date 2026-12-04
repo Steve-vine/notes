@@ -1,7 +1,7 @@
 ---
 id: 01M919WTATWRGGDWQYD6NVPRAR
 created: 2026-12-04T19:53:27.642922Z
-updated: 2026-12-04T20:37:40.634922Z
+updated: 2026-12-04T23:20:18.478739Z
 type: task
 title: 'Vulnerabilities Overview: the unmatched line says how many targets hold the findings, matching the Unmatched tab''s count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,14 @@ comments:
     Notes: the Unmatched tab already labels its list "N targets", so it and its badge are unchanged. Polaris's figures tool gives no unmatched count, so it's unchanged; Polaris reads the same summary as the screen, so they can't disagree.
 
     Pre-UAT on staging after deploy: Overview target count equals the Unmatched badge; separators shown.
+- id: 01M91NQJ9E88FABVXFT249JQJ9
+  author: Steve Vine
+  at: 2026-12-04T23:20:18.478537Z
+  text: |-
+    Pre-UAT on staging a143ce52e (4 Dec): **Passed.**
+    Steps (E2E Admin A, E2E Test Company): Vulnerabilities ▸ Overview; Unmatched tab; Polaris unmatched and ignored lists; then, in the browser only, substituted counts of 45,521 / 505 and 12 / 1 to see the wording.
+    Seen: "1 finding on 1 target isn't on a technology asset yet. They aren't counted below until they're placed.", linking to the Unmatched tab; the tab's badge reads 1 and its list "1 target", so they agree. Substituted: "45,521 findings on 505 targets aren't on a technology asset yet…" and "12 findings on 1 target aren't…". Polaris: "1 finding on 1 target isn't…", ignored "0 findings on 0 targets are ignored"; Test Company read "77,040 findings on 790 targets…".
+    Screenshots: ~/compass-uat/sprint-136/COM-2435/overview-line.png, unmatched-tab.png, separators-simulated.png
 assignee: steve
 label:
 - improvement

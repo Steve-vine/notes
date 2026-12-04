@@ -1,7 +1,7 @@
 ---
 id: 01M918X2XY3V7M1EZGJDHNPMFP
 created: 2026-12-04T19:36:07.870299Z
-updated: 2026-12-04T22:24:03.660102Z
+updated: 2026-12-04T23:20:22.679785Z
 type: task
 title: Pointers to the old Inventory ▸ Settings for cloud accounts lead to the right integration tile's Configure tab
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,15 @@ comments:
     Notes: Polaris's single settings link is replaced by a link per connection. The Discovered empty state links to the Admin ▸ Integrations gallery rather than one tile, since it covers every kind of connection. Developer-only code comments still mention Inventory ▸ Settings; none reach the screen, Polaris or the API description. Every other "tab=settings" link is another area's own Settings tab, so they're unchanged.
 
     Pre-UAT on staging after deploy: a failed cloud read's Status text names the Configure tab; Discovered empty state links to Admin ▸ Integrations; Polaris's connection links open the right tile's Configure tab.
+- id: 01M91NQPCQ5RW8FBH504M786E4
+  author: Steve Vine
+  at: 2026-12-04T23:20:22.679571Z
+  text: |-
+    Pre-UAT on staging a143ce52e (4 Dec): **Passed.**
+    Steps (E2E Admin A): AWS/Azure/Google Cloud tiles' Status tab (no unfinished read on staging, so the AWS account's last read was shown as unfinished in the browser only); Inventory ▸ Discovered with an empty list (browser only); Polaris's connection list (read-only, Test Company, as E2E has no connections); opened each link.
+    Seen: AWS Status "The last read, started 4 Dec 2026, 17:00, didn't finish. Read now on the account's row, on this tile's Configure tab, to try again." Discovered empty: "Nothing is awaiting a decision. … Connections are set up on their integrations, under Admin ▸ Integrations." linking to Admin ▸ Integrations. Polaris gives each connection its own place: AWS account and organisation → AWS tile's Configure tab, Azure subscription and tenant → Azure's, directory servers → Active Directory's; no /inventory/settings anywhere. Each link opens its tile on Configure, on the right card.
+    Minor, not a failure: the link carries no company, so the accounts card shows whichever company is picked in the top bar.
+    Screenshots: ~/compass-uat/sprint-136/COM-2434/aws-status-unfinished-simulated.png, discovered-empty-simulated.png, aws-configure.png
 assignee: steve
 label:
 - bug

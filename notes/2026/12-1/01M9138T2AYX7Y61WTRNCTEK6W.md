@@ -1,7 +1,7 @@
 ---
 id: 01M9138T2AYX7Y61WTRNCTEK6W
 created: 2026-12-04T17:57:40.554413Z
-updated: 2026-12-04T20:17:45.977995Z
+updated: 2026-12-04T23:20:26.679697Z
 type: task
 title: A discovery rule on a tag with no value matches nothing; it should match the tag with any value
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,15 @@ comments:
     Notes: the cause was "no value" saved as an empty value and compared exactly; tags themselves were fine on AWS, Azure and GCP. A rule can no longer match only an empty-valued tag. Polaris's "rule like these" prefers a shared tag with a value over an empty one. The PR also moved DOMPurify to 3.5.1 (advisory GHSA-hrxw-jjj6-2g2j published today broke every PR's dependency scan).
 
     Pre-UAT on staging after deploy: a key-only rule previews and files every resource with the key; adding a value narrows it.
+- id: 01M91NQT9Q7HR7TMKQZQPP4E1V
+  author: Steve Vine
+  at: 2026-12-04T23:20:26.679472Z
+  text: |-
+    Pre-UAT on staging a143ce52e (4 Dec): **Partly couldn't check** (preview Passed; Apply and later filing not checked).
+    Steps: E2E Test Company has no tagged cloud resources, so Polaris's read-only rule preview was used against Test Company's AWS data (no rule saved); E2E Admin A opened Discovered ▸ Rules ▸ New rule, typed a tag, closed without saving.
+    Seen (would file): Name alone 21; Name = cluster-envstaginguk-ekscluster 1; kubernetes.io/cluster/cluster-envstaginguk-ekscluster alone 6; same key = owned 6; = OWNED 0; aws:eks:cluster-name alone 9; = cluster-envstaginguk-ekscluster 5. A key alone matches any value, a value narrows it, capitals count. Form hint: "Matched exactly, capitals included. Leave it empty to match the tag with any value."
+    Couldn't check: Apply and filing on later reads (need a saved rule on a real connection). **Steve:** after release, save a key-only rule (e.g. kubernetes.io/cluster/<cluster>) on production and check it files the same resources at the next read.
+    Screenshot: ~/compass-uat/sprint-136/COM-2433/rule-form-hint.png
 assignee: steve
 label:
 - bug
