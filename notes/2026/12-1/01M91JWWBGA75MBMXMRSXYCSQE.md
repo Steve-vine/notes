@@ -1,15 +1,19 @@
 ---
 id: 01M91JWWBGA75MBMXMRSXYCSQE
 created: 2026-12-04T22:30:46.896035Z
-updated: 2026-12-04T22:30:46.896035Z
+updated: 2026-12-04T22:31:20.878618Z
 type: task
 title: The Vulnerabilities register pages, with filtering, sorting and its counts done by the server
-priority: high
-task_status: todo
-label: improvement
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2438
+sprint: s5b5ggc
+blocked_by:
+- 01M91JWF348K745JQ1T9YENPDH
+assignee: steve
+label:
+- improvement
+priority: high
+task_status: todo
 ---
 **From Steve, 4 Dec.** The Vulnerabilities register is long enough on production (the AWS account added about 65,000 findings) to slow the screen. It should page with the standard page bar.
 

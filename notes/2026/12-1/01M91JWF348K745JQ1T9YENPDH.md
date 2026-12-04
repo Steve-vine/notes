@@ -1,15 +1,17 @@
 ---
 id: 01M91JWF348K745JQ1T9YENPDH
 created: 2026-12-04T22:30:33.316634Z
-updated: 2026-12-04T22:30:33.316634Z
+updated: 2026-12-04T22:31:15.651102Z
 type: task
 title: One standard page bar, frozen at the bottom of the screen, first used on the Security feed
-priority: high
-assignee: steve
-task_status: todo
-label: improvement
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2437
+sprint: s5b5ggc
+assignee: steve
+label:
+- improvement
+priority: high
+task_status: todo
 ---
 **From Steve, 4 Dec.** The Vulnerabilities list is long enough to slow the screen, and Inventory won't be far behind. Steve wants paging like the Security feed's, but with the bar **frozen at the bottom of the screen**, and made the **standard page bar for every list**. This task builds the bar and puts it on the Security feed. The others (separate tasks) use it.
 

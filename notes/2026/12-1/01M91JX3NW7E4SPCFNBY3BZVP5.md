@@ -1,15 +1,19 @@
 ---
 id: 01M91JX3NW7E4SPCFNBY3BZVP5
 created: 2026-12-04T22:30:54.396119Z
-updated: 2026-12-04T22:30:54.396119Z
+updated: 2026-12-04T22:31:21.842729Z
 type: task
 title: Vulnerabilities ▸ Unmatched pages, and shows every target instead of stopping silently at 5,000
-assignee: steve
-label: improvement
-priority: medium
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2439
+sprint: s5b5ggc
+blocked_by:
+- 01M91JWF348K745JQ1T9YENPDH
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 **From Steve, 4 Dec.** Part of paging every long list with the standard page bar.
 
