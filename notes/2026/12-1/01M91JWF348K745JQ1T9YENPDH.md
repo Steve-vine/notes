@@ -1,17 +1,40 @@
 ---
 id: 01M91JWF348K745JQ1T9YENPDH
 created: 2026-12-04T22:30:33.316634Z
-updated: 2026-12-04T22:31:56.220178Z
+updated: 2026-12-04T22:58:21.456652Z
 type: task
 title: One standard page bar, frozen at the bottom of the screen, first used on the Security feed
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2437
 sprint: s5b5ggc
+comments:
+- id: 01M91MFBCMB920C1Z4KWVMNMVB
+  author: Steve Vine
+  at: 2026-12-04T22:58:20.692293Z
+  text: |-
+    Built and merged: PR #2436 (6d80583fa), 4 Dec 22:57 UTC. No migration, no API change.
+
+    What people now see:
+    - A list that pages has one bar at the bottom of the screen: the rows scroll, the bar stays put, just above the Polaris window when that's open.
+    - It shows the count ("1–50 of 45,521", thousands separators; "0 of 0", or the list's own words, when nothing's found), "← Previous" and "Next →" (greyed at either end), compact page numbers (1 … 4 5 6 … 911) with the current one highlighted, and "Per page" 50 / 100 / 200 / 500, starting at 50.
+    - The per-page choice is remembered for each person, per list; choosing a size goes back to page 1.
+    - The page is kept in the address (link, refresh, Back land on the same rows). A filter, search or sort change goes back to page 1; moving page brings the rows back to the top.
+    - One page only: just the count. Keyboard and screen-reader labels ("Previous page", "Next page", "Page 5", "Per page").
+    - Security feed: the view switch, filters and column headers stay put, only the items scroll; the bar replaces the old page numbers and the "{total} items" count. "3 unread" stays in the filter row.
+    - Screen conventions: a new "The page bar" entry; a sample on /dev/kit.
+
+    Notes and choices:
+    - **Steve to decide:** the per-page choice is kept in the person's browser (per person and list), so it doesn't follow them to another machine. Following the person, as pinned pages and chosen columns do, needs a small server change; it can be its own task if wanted.
+    - The Security feed offers 50 / 100 / 200 (its server returns at most 200 at a time); 500 would be a one-line server change.
+    - "Per page" stays visible on a single page when a smaller size would give more pages, so someone at 500 can get back to 50.
+    - The older "Showing x of y / per page" control on other lists is left for COM-2441, which moves every list onto the bar.
+
+    Pre-UAT on staging after deploy: the feed's bar stays fixed while items scroll (and above an open Polaris window); Previous, Next, a page number and Per page work; page in the address; a filter goes back to page 1; per-page remembered after reload.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 **From Steve, 4 Dec.** The Vulnerabilities list is long enough to slow the screen, and Inventory won't be far behind. Steve wants paging like the Security feed's, but with the bar **frozen at the bottom of the screen**, and made the **standard page bar for every list**. This task builds the bar and puts it on the Security feed. The others (separate tasks) use it.
 
