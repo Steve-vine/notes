@@ -1,7 +1,7 @@
 ---
 id: 01M919WTATWRGGDWQYD6NVPRAR
 created: 2026-12-04T19:53:27.642922Z
-updated: 2026-12-04T19:53:32.397333Z
+updated: 2026-12-04T19:54:05.458806Z
 type: task
 title: 'Vulnerabilities Overview: the unmatched line says how many targets hold the findings, matching the Unmatched tab''s count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: backlog
+task_status: active
 ---
 **From Steve's testing on production, 4 Dec.**
 
