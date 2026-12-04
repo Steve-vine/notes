@@ -1,7 +1,7 @@
 ---
 id: 01M90T9FAMAHHW59VXNYCDV406
 created: 2026-12-04T15:20:45.140989Z
-updated: 2026-12-04T21:52:47.291175Z
+updated: 2026-12-04T23:20:51.404451Z
 type: task
 title: The Active Directory card warns when its default new-starter OU doesn't sync to Entra ID, and says which roles fall back to it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,16 @@ comments:
     **Steve to check:** the card is install-wide, so anyone who manages integrations sees role names from every company. Confirm that's fine.
 
     Pre-UAT on staging after deploy: mark a managed OU Not synced and make it the default → red warning naming roles; Show all; picker pills; AD tile Needs attention; synced default clears it; unknown → amber, no tile problem.
+- id: 01M91NRJEC0W9TZ1VMGWMJWPAR
+  author: Steve Vine
+  at: 2026-12-04T23:20:51.4042Z
+  text: |-
+    Pre-UAT on staging a143ce52e (4 Dec): **Passed.**
+    Steps (E2E Admin A, then E2E Admin B): Active Directory card ▸ Default OU for new starters (MyBusiness ▸ Users, Not known yet), with and without the test no-OU role; opened the picker and closed it unchanged; marked the OU Not synced and looked at the card, Admin ▸ Integrations ▸ Core and the AD Status tab; set it Synced, then back to learned.
+    Seen: Not known yet: amber "Compass can't tell yet whether Users syncs to Entra ID. If it doesn't, anyone placed here loses their cloud account (mailbox, licences, sign-in). 1 role falls back to it: E2E UAT 2431 No OU." and no tile problem. Not synced: red "Users doesn't sync to Entra ID: anyone placed here loses their cloud account (mailbox, licences, sign-in). 1 role falls back to it: E2E UAT 2431 No OU."; "Show the role" lists it linked to its page, with "Name an OU on a role to stop it falling back here, or choose a default that syncs." The tile reads NEEDS ATTENTION and the Status tab's Health says "The default OU for new starters, Users, doesn't sync to Entra ID: … 1 role falls back to it." The picker shows a pill on each OU ("Users · NOT KNOWN YET"). Synced: warning gone; Status "Nothing needs attention."
+    Not checkable: the over-ten "… and N more / Show all N roles" form (staging has one fallback role).
+    Restored: the OU's sync state back to learned; the default OU was never changed.
+    Screenshots: ~/compass-uat/sprint-136/COM-2432/default-ou-unknown-amber.png, picker-pills.png, default-ou-red-warning.png, show-roles.png, integrations-ad-tile.png, ad-status-tab.png, synced-default-clears.png
 assignee: steve
 label:
 - improvement
