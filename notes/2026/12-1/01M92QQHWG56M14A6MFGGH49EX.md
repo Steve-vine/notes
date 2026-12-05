@@ -1,7 +1,7 @@
 ---
 id: 01M92QQHWG56M14A6MFGGH49EX
 created: 2026-12-05T09:14:29.648995Z
-updated: 2026-12-05T11:36:05.736412Z
+updated: 2026-12-05T13:39:20.01668Z
 type: task
 title: Vendors, Access, Incidents, Data subject requests, Secrets, Trust centre, Contracts and DDQ lists use the standard filter bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,20 @@ comments:
     - Recertification has no "Required" list filter (only in the schedule window), so nothing moved there. The views don't carry the old chips' coloured dots.
 
     Pre-UAT on staging: every screen in light/dark, Vendors More filters on a narrow window, Incidents' Occurred periods with real dates, the Vendors tabs' header actions.
+- id: 01M936WFTGSQ2PR62E52W18J1X
+  author: Steve Vine
+  at: 2026-12-05T13:39:20.01646Z
+  text: |-
+    Pre-UAT on staging 850b3a4af (5 Dec, E2E Admin A): PASSED.
+
+    - Vendors: views, then search, State, Compliance, Criticality, Risk tier and More filters (3) for Access, Department and Flag. At 1100 px, Department IT joins the row and it wraps cleanly; "4 of 4 vendors match". It survives refresh and Back. Clear filters removes Department from the row. Requests: Status and Kind, with Awaiting my approval in the result bar. The header button follows the tab (Request vendor, Add assessment, Add rule set, Add rule, Add area).
+    - Access Control: Users, Groups, Devices, Directory roles and Shared mailboxes give the count in words ("3,509 groups", "397 groups match" for "Intune"), and the search survives refresh. Requests has status views, search, Kind and Mode. Role matrix and Reports are as described; Recertification has Add schedule in the header. Validation's search and Group go into the address.
+    - Incidents: "Occurred: Any ▾" with last 7/30/90 days and 12 months. Counts were checked against the rows' dates (55 / 180 / 208 / 208). An old ?from=2026-11-01&to=2026-11-10 link shows "Occurred 1 Nov 2026 to 10 Nov 2026" and the right 33. Export in the header; Show triaged out in the result bar.
+    - DSR, Secrets, Trust centre, Contracts and DDQ match the PR comment. DDQ Library has Import from spreadsheet in the header; Trust centre Activity has Export CSV in the header and the When dropdown.
+    - Light and dark fine.
+
+    Missing count → COM-2457 item 6: the Disclosures views (Disclosures log | Requests to disclose) have no counts.
+    Screenshots: ~/compass-uat/sprint-136/COM-2449/ (63).
 assignee: steve
 label:
 - improvement

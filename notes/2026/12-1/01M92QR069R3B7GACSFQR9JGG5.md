@@ -1,7 +1,7 @@
 ---
 id: 01M92QR069R3B7GACSFQR9JGG5
 created: 2026-12-05T09:14:44.29777Z
-updated: 2026-12-05T12:24:45.634134Z
+updated: 2026-12-05T13:39:28.923601Z
 type: task
 title: Every remaining list, and the lists in windows and cards, use the standard filter bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,39 @@ comments:
     - The Library's centred search stays as it was (a browsing page, not a table).
 
     Pre-UAT on staging: light/dark on every screen. Especially the audit header with tab actions beside status actions, the Event log's When, the Evidence Collection Overview bulk bar and Content's bulk bar.
+- id: 01M936WRGV3Q5836SFQV4Z1022
+  author: Steve Vine
+  at: 2026-12-05T13:39:28.923287Z
+  text: |-
+    Pre-UAT on staging 850b3a4af (5 Dec, E2E Admin A, portal as E2E Asset Owner): PASSED apart from small defects logged as COM-2457.
+
+    Passed:
+    - Content: search, Type, Kind, Status, Domain (Tested once Type is Runbook). Bulk bar "2 selected · Generate PDFs (2) · Export as (2) · Delete (2) · Clear selection". The Delete window listed the two documents and was cancelled. Back and refresh keep the filters.
+    - Audit header (AUD-1, Requests): Export · Import from spreadsheet · Add request · Move to Fieldwork · Edit · Cancel audit. At 1100 px the buttons wrap onto their own line without overlap. Requests' bulk bar opens "Change 2 requests" (cancelled). Findings has Import and Add a finding in the header.
+    - Event log When: Any time, Today, last 7/30/90 days (?when=…), and refresh keeps it. An old link with since/until still filters to those days.
+    - Evidence Collection Overview: "3 selected · Do something with them · Clear selection"; the menu offers Collect now, Switch off/on and Ask Polaris (closed). More filters (2) wraps at 1100 px.
+    - Link existing evidence: one row with More filters (3) holding Framework, Control and Added. Added → In the last 30 days gives 185 pieces.
+    - Evidence Register: five filters, and "Classify 2…" opens (cancelled). Archived | Deletion log is row 1.
+    - Everything else matches the PR comment: Playbook, Audits, Attestations, Workflows and runs, Scripts, Review, Server agent, Activity, Integrations, Notifications, Locations, Business services, Search, the DDQ questions card. Back and refresh keep filters on every screen tried.
+    - Portal: Vendors' More filters (2) for Department and Flag, kept in the address; My actions has type views and the switches.
+    - Light and dark fine.
+
+    Defects → COM-2457:
+    - Admin ▸ Files: "Check files exist" is in the result bar.
+    - An asset's Software tab: "Add software" is in the views row.
+    - Event log: an old link's range reads as raw dates ("2026-12-01"), and the Event log has no result bar.
+    - Evidence ▸ By framework: a line sits between the result bar and the table.
+    - A 10–14 px gap between the result bar and the table on Scripts, workflow runs, an audit's Requests and Findings, Server agent and the DDQ questions card.
+    - Content's search hint is clipped at 1100 px; Link existing's Added shows no Clear filters.
+
+    Observations for Steve:
+    - Two accent buttons side by side in the audit header (Add request, Move to Fieldwork).
+    - Who reads what has both Download CSV and Export.
+    - Evidence Register's page tick gives "50 selected" with no "Select all 315".
+    - Content and Portal Vendors say "N … match" without "of N".
+
+    Couldn't check: Portal Requests' and Recertifications' views (the portal test account has none). Steve should look with an account that has portal requests or recertifications.
+    Screenshots: ~/compass-uat/sprint-136/COM-2450/ (131).
 assignee: steve
 label:
 - improvement

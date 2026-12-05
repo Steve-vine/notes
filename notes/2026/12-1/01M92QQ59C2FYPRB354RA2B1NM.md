@@ -1,7 +1,7 @@
 ---
 id: 01M92QQ59C2FYPRB354RA2B1NM
 created: 2026-12-05T09:14:16.748062Z
-updated: 2026-12-05T11:22:50.766593Z
+updated: 2026-12-05T13:39:14.563314Z
 type: task
 title: Posture lists use the standard filter bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,25 @@ comments:
     - "N of M match" appears only where the total is honest. Where the server already narrows the list (queue Domain/Framework/Tier, Risks' service and switches), it says "N controls match" or "N risks".
 
     Pre-UAT on staging: light/dark on every screen, narrow-window wrapping (Gaps, queue, Entries), the As at date picker.
+- id: 01M936WAG3DBN8CCJBW00B1YQK
+  author: Steve Vine
+  at: 2026-12-05T13:39:14.562924Z
+  text: |-
+    Pre-UAT on staging 850b3a4af (5 Dec, E2E Admin A): PASSED.
+
+    - Gaps, Risks, Exceptions, Continuity, Assessments, Compliance, Initiatives, SAP Schedule (list and timeline), SAP Coverage, Registers, a register's Entries, Risk assessments and Actions all show views, then filters, then the result bar with switches. No chip row, checkbox or action is left in a filter row.
+    - Gaps: search "E2E" plus Tier Essential → ?q=E2E&tier=essential, "206 of 213 gaps match", Clear filters. Refresh and open-a-gap-then-Back keep the filters. At 1100 px the row stays on one line.
+    - Assessments: More filters (1) holds Initiative. The narrow queue beside an open control wraps its views to three lines, which reads acceptably.
+    - Entries: Export, Import and Add entry in the register's header; Columns at the far right. As at 1 Dec → ?as_at=2026-12-01, "As at 1 Dec 2026 ×" and the "Showing the register as it stood on 1 December 2026 · Back to today" banner; it survives refresh. Fine at 1100 px.
+    - Compliance: choosing a framework as Measure adds "CIS Controls level IG3 · working towards" and removes Tier; the gauge's legend stays.
+    - SAP: List | Timeline | Calendar is row 1; Timeline swaps in "Show other Compass reviews".
+    - Light and dark fine on every screen.
+
+    Observations for Steve (not defects):
+    - Gaps' default "All open" view shows Status "New, In progress +2" as a set filter with ×, without Clear filters (the view sets the status).
+    - Assessments' search says "Filter by ref or title" where others say "Search…".
+    - Owner reads "All" on Entries but "Anyone" elsewhere.
+    Screenshots: ~/compass-uat/sprint-136/COM-2448/ (41).
 assignee: steve
 label:
 - improvement
