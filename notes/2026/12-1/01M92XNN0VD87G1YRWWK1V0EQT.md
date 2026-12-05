@@ -1,15 +1,17 @@
 ---
 id: 01M92XNN0VD87G1YRWWK1V0EQT
 created: 2026-12-05T10:58:18.77987Z
-updated: 2026-12-05T10:58:18.77987Z
+updated: 2026-12-05T10:58:51.684936Z
 type: task
 title: 'Connecting an Azure tenant fails: Azure won''t assign a custom role with a data action to a management group'
-priority: high
-assignee: steve
-label: bug
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2452
+sprint: s5b5ggc
+assignee: steve
+label:
+- bug
+priority: high
+task_status: active
 ---
 **Found by Steve, 5 Dec, setting up Azure on production** (Admin ▸ Integrations ▸ Azure ▸ Configure ▸ Azure tenants ▸ Connect a tenant). The role was created; the second command Compass gives then fails:
 
