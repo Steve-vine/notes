@@ -1,7 +1,7 @@
 ---
 id: 01M92QR069R3B7GACSFQR9JGG5
 created: 2026-12-05T09:14:44.29777Z
-updated: 2026-12-05T11:13:15.728187Z
+updated: 2026-12-05T12:24:45.634134Z
 type: task
 title: Every remaining list, and the lists in windows and cards, use the standard filter bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,37 @@ number: 2450
 sprint: s5b5ggc
 blocked_by:
 - 01M92QP7VRMSKYS7HTRF3RCF99
+comments:
+- id: 01M932KX8NQQQQSJVS8P5GJM82
+  author: Steve Vine
+  at: 2026-12-05T12:24:44.565246Z
+  text: |-
+    Built and merged: PR #2451 (squash 850b3a4af). Frontend only, no migration. It includes the retirement step: the old quick-filter chips are gone, and the conventions test now fails any new hand-made filter area, search box or bulk bar.
+
+    What people now see:
+    - Playbook: Content has search plus Type, Kind, Status, Domain, Tested. Its bulk row (Generate PDFs, Export PDFs, Export as, Download, Delete) is the result bar's bulk bar. Its filters live in the address only (Back, the trail and shared links bring them back; no longer remembered for the session). Controls has search, Domain, Framework, with Show disabled as a switch. Domains and Frameworks have their switches in the result bar. Decisions has search and Status. The Library's type chips are views. A framework's Coverage tab "N selected" card is now the bulk bar.
+    - Evidence and Audit: Evidence Register has five filters in row 2, with "Classify N…" in the bulk bar. Archived | Deletion log is row 1, and Include archived is a switch. Audits has Status, Kind, Framework, Year. On an audit, Import, Export and Add moved to the audit's own header, and Requests' selection uses the bulk bar. Link existing evidence is one row with More filters; its two Added date boxes became one Added dropdown.
+    - Attestations: "Compliance by" is row 1; Only with overdue is a switch; Who reads what has Show and Reading group; Download CSV is in the page header.
+    - Automation: Workflows and runs use filter buttons. Scripts' chips are views, with Unpublished changes a switch. Evidence Collection Overview's batch bar is the bulk bar, with More filters. Review's "What to review" is row 1. Server agent has Show archived as a switch, with New custom check in the page header.
+    - Logs: Activity has Entity and Action with "<Company> only" as a switch. Event log has search, Type, About, Company and a When dropdown (Today, last 7/30/90 days) replacing the date boxes; old links with dates still work.
+    - Integrations: Installed / All are views, with Kind / Category in row 2. Notifications: Unread only is a switch, kept in the address.
+    - Locations and Business services have search and filters in row 2. Admin ▸ Files has Company and Attached to, kept in the address. The backup compare has views, with Put back… in the bulk bar.
+    - Portal: Vendors has Department and Flag behind More filters. Actions' and Recertifications' chips and Requests' status are views. Search shows its count in the result bar.
+    - Windows and record pages: an asset's Software tab support chips are views. The DDQ questions card and a contract review's clause assigning use the bulk bar. Add controls, the access request window and Connected assistants use the standard search.
+
+    Decisions for Steve:
+    - ChipLinks stays: the Compliance gauge's legend uses it to lead to a list, not to filter one.
+    - Lists with no filter area are unchanged: group members, membership rules, a report's answer, the DSR disclosure window, Trust Centre questionnaires, check items, capture items, the deletion log.
+    - Wording: bulk bars say "N selected" everywhere. Requests' bulk button reads "Change…" and clauses' reads "Assign…". A count with no total reads "1 document matches".
+    - Link existing's Added filter is fixed choices (30 days, 90 days, 12 months, over 12 months): a custom from–to range can no longer be entered. Say if you need that back.
+    - The Library's centred search stays as it was (a browsing page, not a table).
+
+    Pre-UAT on staging: light/dark on every screen. Especially the audit header with tab actions beside status actions, the Event log's When, the Evidence Collection Overview bulk bar and Content's bulk bar.
 assignee: steve
 label:
 - improvement
 priority: low
-task_status: active
+task_status: review
 ---
 **From Steve, 5 Dec.** This is the last of the rollout of the standard filter bar from COM-2446. The design, the rules and Steve's four decisions are on COM-2446 (design: https://claude.ai/code/artifact/a76eb7fb-a3f6-4d35-a179-dbae5d1f6834). When it's done, no list in Compass should have a hand-made filter area.
 
