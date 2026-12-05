@@ -1,7 +1,7 @@
 ---
 id: 01M91JXP4TCHR9BT459KQJXG42
 created: 2026-12-04T22:31:13.306191Z
-updated: 2026-12-04T22:31:22.246352Z
+updated: 2026-12-05T00:20:09.867285Z
 type: task
 title: Every list that pages today uses the standard page bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: todo
+task_status: active
 ---
 **From Steve, 4 Dec:** "freeze the feed screen one so this becomes a standard paging bar that can be used on all lists". Once the standard page bar exists, move every list that already pages onto it, so paging looks and behaves the same everywhere. This one is for consistency, not performance.
 

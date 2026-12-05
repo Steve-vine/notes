@@ -1,7 +1,7 @@
 ---
 id: 01M91JXDSBV7TDR6GQY6333R41
 created: 2026-12-04T22:31:04.747284Z
-updated: 2026-12-04T22:58:29.695745Z
+updated: 2026-12-05T00:19:50.967109Z
 type: task
 title: Inventory's Technology, Software and Data tabs page with the server filtering and sorting, and Discovered loses its 500 limit
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,30 @@ number: 2440
 sprint: s5b5ggc
 blocked_by:
 - 01M91JWF348K745JQ1T9YENPDH
+comments:
+- id: 01M91S4J0CWWSGB38RG2Z2M44Q
+  author: Steve Vine
+  at: 2026-12-05T00:19:49.90028Z
+  text: |-
+    Built and merged: PR #2439 (f104e831e), 5 Dec. No migration.
+
+    What people now see:
+    - Technology, Data and Software each show one page at a time with the standard page bar frozen at the foot (count, Previous, page numbers, Next, Per page 50 / 100 / 200 / 500). The count moved into the bar ("1–50 of 1,234"); the "N technology assets" line above the rows is gone, per the screen conventions.
+    - Every filter, the search and every column sort work across the whole register; the Environment, Controlled data and Support chips count across everything. Any filter, search or sort change goes back to page 1.
+    - Page, filters, sort and search are in the address, so opening an asset and coming back lands on the same rows. Tab counts come from a small counts read; registers are never loaded whole.
+    - Kept working: the Vulnerabilities column and filter, the Info pills (Updates, Agent out of date), Discovered by pills / filter / sort, each person's chosen columns, and Software resting on Deployed with "N not deployed hidden".
+    - Discovered pages and sorts on the server: the 500 limit and its "Showing the first…" warning are gone, every resource reachable. A selection covers the rows on screen and clears on a page, filter or sort change. A link naming a resource (from Vulnerabilities ▸ Unmatched) opens it even when it isn't on the page in view.
+    - Polaris's technology, software and data asset lists answer 50 at a time with a total: "Showing 1 to 50 of 167: ask for page 2 for the next 50, or narrow it…".
+
+    Notes: the paged reads sit beside the existing whole lists, so other places that pick an asset (DSR, Recertification, Software rules, Add several, delete checks, Runbook cards, the portal, the inventory summary, Polaris's lookups) are unchanged and never silently get page 1. An asset's "Add a source" picker now asks Discovered for up to 2,000 (was 500): still a ceiling, worth a follow-up only if a company ever has more than 2,000 awaiting. No Discovered bulk action takes "everything matching", so no "Select all N" was added.
+    Speed (20,000 assets in a test company): default Technology page 16 ms in the database, ~70–115 ms per request; page 300 22 ms; search and name sort ~90–115 ms. Filtering or sorting on values Compass works out (support and the like) is the slow path, ~1.3 s over 16,000 assets. No new index.
+
+    Pre-UAT on staging after deploy: each tab pages with "1–50 of N", Per page 500, counts agree; filters and sorts right across pages and back to page 1; open an asset from page 3 and come back to the same place; Discovered with >500 has no "Showing the first", last page reachable, selection clears on page change, Unmatched's resource link opens; Polaris technology list says "ask for page 2".
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **From Steve, 4 Dec.** "The inventory register won't be far behind" the Vulnerabilities list in slowing down. Page it with the standard page bar.
 
