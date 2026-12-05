@@ -1,7 +1,7 @@
 ---
 id: 01M91JX3NW7E4SPCFNBY3BZVP5
 created: 2026-12-04T22:30:54.396119Z
-updated: 2026-12-04T22:58:29.15013Z
+updated: 2026-12-05T00:20:40.069196Z
 type: task
 title: Vulnerabilities ▸ Unmatched pages, and shows every target instead of stopping silently at 5,000
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,33 @@ number: 2439
 sprint: s5b5ggc
 blocked_by:
 - 01M91JWF348K745JQ1T9YENPDH
+comments:
+- id: 01M91S629T8QT6P648DD0NEJNN
+  author: Steve Vine
+  at: 2026-12-05T00:20:39.353542Z
+  text: |-
+    Built and merged: PR #2437 (2cf2381e6), 4 Dec 23:43 UTC. No migration.
+
+    What people now see:
+    - Unmatched (Waiting and Ignored) pages with the standard page bar frozen at the bottom: "1–50 of 505", Previous / Next, page numbers, Per page 50 / 100 / 200 / 500.
+    - No silent ceiling: the old hidden stop at 5,000 targets is gone; every target is reachable.
+    - Filters, the words filter (name, other names, address, the address Compass matches on; capitals ignored), and the Target / Source / Findings / First seen sorts work across every target, done by the server. "Most findings first" stays the default. A new Kind filter (Host, Repository, Image, Cloud resource…), as the tab had none.
+    - The page is in the address (its own key, so it doesn't clash with the Register's paging).
+    - Placing, ignoring, saving a rule or making an asset from a target keeps you on the page and refreshes; an emptied page steps back to the last page there is.
+    - Selecting several to place or ignore works within the page ("Select all" ticks that page). The tab's count, the Overview's "N findings on M targets…" line, and COM-2436's "why it's unmatched" note are unchanged.
+    - Polaris's Unmatched list shows the 100 targets with most findings and says "showing 100 of N" with the true total; placing or ignoring by name finds a target however far down it is.
+
+    Notes and choices:
+    - No "Select all N that match": bulk place/ignore takes a list of chosen targets (up to 5,000), not filters. The task allowed this.
+    - **Steve to say:** the bar reads "1–50 of 505", without the word "targets" the task's example had (the count line above the rows is gone, per the bar's rule). Adding a noun would be a small change to the shared bar.
+    - Speed: 20,000 targets for one company, whole request ~60 ms; default sort 22 ms in the database. Counting and paging in the database; existing indexes suffice.
+
+    Pre-UAT on staging after deploy: paging, Per page, filters and sorts with the totals right; last row on the last page placed or ignored steps back a page; tab badge and Overview line still agree; Polaris says "showing 100 of N".
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **From Steve, 4 Dec.** Part of paging every long list with the standard page bar.
 
