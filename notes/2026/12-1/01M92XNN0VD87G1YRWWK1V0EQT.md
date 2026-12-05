@@ -1,7 +1,7 @@
 ---
 id: 01M92XNN0VD87G1YRWWK1V0EQT
 created: 2026-12-05T10:58:18.77987Z
-updated: 2026-12-05T11:49:32.860126Z
+updated: 2026-12-05T13:11:45.889932Z
 type: task
 title: 'Connecting an Azure tenant fails: Azure won''t assign a custom role with a data action to a management group'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,6 +39,20 @@ comments:
     Moneypenny Test: the same, but step 3 uses create (nothing exists yet).
 
     Pre-UAT on staging: the Set up window's two roles and commands; orange text in light/dark. Nothing has run against real Azure; the end-to-end connect is Steve's step on production after a release.
+- id: 01M935A0F1T2MJ7J3DVJBQBC5T
+  author: Steve Vine
+  at: 2026-12-05T13:11:45.889688Z
+  text: |-
+    Pre-UAT on staging 850b3a4af (5 Dec, E2E Admin A): PASSED. The orange Key Vault warnings are COULDN'T CHECK.
+
+    - Connect a tenant (E2E, made-up directory ID, cancelled, nothing saved): the steps appear as soon as the ID is typed. Discovery role: Download the role file, "1. Create the role", "Or, if the role is already there from an earlier file, update it", "2. Create the app registration" (create-for-rbac at the management group). Then "Key Vault secrets, for Secrets": Download the Key Vault role file, "3. Create the Key Vault role", "Or, if it is already there, update it", "4. Give it to the tenant's app on each subscription".
+    - Downloaded files: compass-discovery-role.json has 28 actions, no Key Vault action, "DataActions": [], scope = the management group. compass-key-vault-role.json has only vaults/read, plus the one data action secrets/readMetadata/action.
+    - Wording matches docs/azure/README.md.
+    - Test Company's real "Legacy" tenant (read only): Set up fills step 4 in for PayAsGo2 with the app's ID. The Key Vault file lists the 7 listed subscriptions and leaves out the 2 no longer listed. Azure ▸ Status reads "Nothing needs attention".
+
+    Couldn't check: the orange "Key Vault secrets can't be read" states. Steve should see them on production with Secrets on and a subscription read with the tenant's app before the second role is given.
+    Nits: the Key Vault update line words it differently from the discovery one; Azure's Overview "What Compass reads" doesn't mention Key Vault secrets' names and dates.
+    Screenshots: ~/compass-uat/sprint-136/COM-2452/ (01–08).
 assignee: steve
 label:
 - bug

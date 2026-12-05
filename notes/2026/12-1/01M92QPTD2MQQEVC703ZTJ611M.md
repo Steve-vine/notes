@@ -1,7 +1,7 @@
 ---
 id: 01M92QPTD2MQQEVC703ZTJ611M
 created: 2026-12-05T09:14:05.60221Z
-updated: 2026-12-05T11:52:12.600712Z
+updated: 2026-12-05T13:11:40.337375Z
 type: task
 title: Inventory and the Security feed use the standard filter bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,23 @@ comments:
     - Published/Updated read "Any" (was "Any time"). The unread count moved from a button into the result bar's words.
 
     Pre-UAT on staging: light/dark, wide and narrow windows (Discovered and the feed especially), Export CSV from the header and "Mark all N as read" with real data.
+- id: 01M9359V1HMECWJQEJECB1PHQC
+  author: Steve Vine
+  at: 2026-12-05T13:11:40.337126Z
+  text: |-
+    Pre-UAT on staging 850b3a4af (5 Dec, E2E Admin A): PASSED, with one layout issue and nits logged as COM-2456.
+
+    - Technology: All 36 · Production 34 · Non-production 2. Row 2: Kind, Status, Support, Vulnerabilities, Location, then More filters (7). "34 production technology assets", Columns at the far right. Form = Virtual → "1 production technology asset matches", and the views update. Import CSV and New technology asset are in the header. Dark and 1100 px fine.
+    - Data and Software: views, search, dropdowns and counts correct; dark and narrow fine.
+    - Discovered ▸ Resources matches the board. E2E "Resources 3 | Software 46 | Awaiting a decision 3 · In Inventory 3 · Discarded 0 · Rules 0". Test Company shows Runs and "221 resources awaiting a decision". Bulk bar: Add to Inventory / Add to an existing asset / Discard / Always do this…; Add to Inventory opened and closed.
+    - Discovered ▸ Software: "46 pieces of software, 278 operating-system packages hidden", with the two switches; bulk bar Add each to Software / Match all to an entry / Discard / Make a rule from these.
+    - Security feed: Export CSV in the header. Row 2: search, Published, Severity, Score, Exploitation, Likelihood, More filters (6). "3,310 items, 3,303 unread · Mark all as read", with the switches. Source Microsoft → "3,183 items match", and the CSV has 3,183 rows. Bulk bar: 1 selected → Mark 1 as read; page tick → Select all 3,183 → "Mark all 3,183 as read" (not pressed). Mark 1 as read works, and the Feed badge drops by one. At 1100 px row 2 wraps cleanly.
+
+    Issue → COM-2456: on Discovered ▸ Software, Polaris's saved suggestions panel sits between the result bar and the table (and the bulk bar touches its heading).
+    Nits → COM-2456: the feed's search placeholder is clipped; Clear filters leaves "Form All" in the row; a chosen row's "PART OF ONE" pill loses its background.
+    Left as is: the feed's views have no counts, and the filtered feed count has no "of 3,310".
+    Test data left: one feed item (CVE-2026-118227) marked read by E2E Admin A.
+    Screenshots: ~/compass-uat/sprint-136/COM-2447/ (01–24).
 assignee: steve
 label:
 - improvement

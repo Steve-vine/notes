@@ -1,7 +1,7 @@
 ---
 id: 01M92M54NWWRRW5QTP5DPYJ7XJ
 created: 2026-12-05T08:12:00.572943Z
-updated: 2026-12-05T09:45:50.60743Z
+updated: 2026-12-05T13:11:26.636669Z
 type: task
 title: The "I understand, move it anyway" tick clears whenever the sync-scope warning goes away
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,21 @@ comments:
     Tests: Vitest covers tick → warning goes → returns → unticked; tick → person, role or OU changes while the warning stays → unticked; and raising blocked until ticked again. With the clearing switched off, 6 tests fail, so they catch this bug.
 
     Pre-UAT on staging (E2E Test Company) follows the batch deploy.
+- id: 01M9359DNCBD9APWXDWYPSPY94
+  author: Steve Vine
+  at: 2026-12-05T13:11:26.636466Z
+  text: |-
+    Pre-UAT on staging 850b3a4af (5 Dec, as E2E Admin A, E2E Test Company): COULDN'T CHECK.
+
+    Staging can't produce the red sync-scope warning, so the tick never appears:
+    - Admin ▸ Integrations ▸ Active Directory: 90 OUs Synced to Entra ID, 364 Not known yet, 0 Not synced. The red warning needs a synced account moved into a Not synced OU.
+    - E2E Test Company has one business role (E2E Starter). In Move someone for Compass Test, the only primary role on offer is the one he already holds, so nothing changes and no warning shows.
+    - No open mover request exists to amend (all 206 are Rejected, Executed or Cancelled).
+
+    For Steve to check (on a company with an OU marked Not synced): Move someone to a role whose new starters go in that OU → red warning → tick it. Switch back → warning goes. Switch to the role again → the box is unticked and Submit is blocked. Repeat in a role's Add people and Remove windows.
+
+    Side note: after cancelling Move someone without submitting, leaving the page raised the browser's "leave site?" prompt once.
+    Screenshots: ~/compass-uat/sprint-136/COM-2445/ (01–08).
 assignee: steve
 label:
 - bug

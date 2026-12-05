@@ -1,7 +1,7 @@
 ---
 id: 01M92QP7VRMSKYS7HTRF3RCF99
 created: 2026-12-05T09:13:46.616511Z
-updated: 2026-12-05T11:13:01.843926Z
+updated: 2026-12-05T13:11:33.239408Z
 type: task
 title: The standard filter bar (views, filters, result bar), first on Vulnerabilities Register and Unmatched
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,24 @@ comments:
     The conventions brief has a new "The filter bar" section. The conventions test now fails any new hand-made filter area; screens not yet moved are on an allowlist that 2447–2450 shrink.
 
     Look and spacing in light and dark, a narrow window, and the multi-value counts are for pre-UAT on staging.
+- id: 01M9359M3QQ1PVSCHH9Z5PG085
+  author: Steve Vine
+  at: 2026-12-05T13:11:33.239189Z
+  text: |-
+    Pre-UAT on staging 850b3a4af (5 Dec, E2E Admin A): PASSED, apart from one defect logged as COM-2454.
+
+    Passed:
+    - Register: views "Open 130 · Awaiting retest 0 · Fixed 5 · Accepted 1 · False positive 3 · All 139". Row 2: 280 px search, Severity, Kind, System, Source, Owner, More filters (1) → Age. Clear filters appears once anything is set. Export CSV, Import and Record a vulnerability are in the page header.
+    - Several values at once: E2E Critical + High → "61 of 130 open vulnerabilities match"; view, page bar and CSV all 61. Test Company (read only) Medium + Low + High → "8,970 of 9,113"; all agree.
+    - Age "30 to 90 days" from More filters works. Filters survive refresh, and opening VUL-1 then Back.
+    - Bulk bar in place: "2 selected" gives Assign owner / Comment / Mark fixed / False positive / Accept / Raise one risk. The page tick gives "50 selected Select all 121" → "All 121 selected". The Mark fixed window opened and was cancelled.
+    - Unmatched (Test Company, read only): "Waiting 791 · Ignored 0", Source and Kind; "791 targets waiting to be matched to a system"; Kind Cloud resource → "446 of 791". E2E: a chosen row gives Place on Technology asset… / Ignore… (cancelled).
+    - The result bar meets the table with no gap; dark fine; at 1100 px row 2 wraps cleanly.
+
+    Defect → COM-2454: with Group by issue on, the total counts closed vulnerabilities in an issue that has open ones ("132 open vulnerabilities, in 114 issues" vs 130).
+    Nits → COM-2456: Clear filters leaves "Age All" in the row; multi-choice reads in click order; "·" missing before "Select all"; Ignore window grammar.
+    Left as is: Unmatched's Source and Kind options show no counts (the Register's do).
+    Screenshots: ~/compass-uat/sprint-136/COM-2446/ (00–21).
 assignee: steve
 label:
 - improvement
