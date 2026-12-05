@@ -1,17 +1,44 @@
 ---
 id: 01M92QP7VRMSKYS7HTRF3RCF99
 created: 2026-12-05T09:13:46.616511Z
-updated: 2026-12-05T09:24:44.845523Z
+updated: 2026-12-05T11:13:01.843926Z
 type: task
 title: The standard filter bar (views, filters, result bar), first on Vulnerabilities Register and Unmatched
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2446
 sprint: s5b5ggc
+comments:
+- id: 01M92YGJJQD68QVE9FWHZ2QM0M
+  author: Steve Vine
+  at: 2026-12-05T11:13:01.007842Z
+  text: |-
+    Built and merged: PR #2445 (squash cd60b60c8). The server change (several values per filter) is on the chain, but there's no migration. It was held up only by CI's withdrawn SQL Server image, fixed in COM-2451.
+
+    What people now see on Vulnerabilities ▸ Register and Unmatched:
+    - State is a row of views with counts: Open · Awaiting retest · Fixed · Accepted · False positive · All (Logged in error appears when that switch is on). On Unmatched, Waiting / Ignored are views with counts.
+    - One filter row: a 280 px search, then dropdowns reading "Severity All ▾". A set dropdown turns to the accent colour with a × to clear it, and each option shows how many it would give.
+    - Several Severities, Kinds, Systems or Sources can be chosen at once, shown as "Critical, High +1". Totals, page bar, Export CSV and bulk "Select all" all follow them.
+    - Age sits behind "More filters (1)". "Clear filters" appears once anything is set.
+    - A result bar under the filters: "6,309 open vulnerabilities", or "42 of 6,309 open vulnerabilities match, in 12 issues". Overdue only, Self-accepted only and Logged in error sit on the right, then a divider, then Group by issue.
+    - Choosing rows turns that bar into the bulk bar in place: "3 selected · Select all 42", the actions, Clear selection. Unmatched works the same way: "791 targets waiting to be matched to a system".
+    - Export CSV is in the page header, left of Import. The page bar at the bottom shows only the position ("1–50 of 42").
+    - Polaris can ask for several severities, kinds, systems or sources at once, and can filter by source.
+
+    Decisions for Steve (can be overruled):
+    - "All" is the last State view, and its count is the shown states added up.
+    - "Show logged in error" is renamed "Logged in error", among the narrowing switches.
+    - Clear filters clears row 2, the search, Overdue only, Self-accepted only and any narrowing a link set. It leaves the view, Logged in error and Group by issue alone.
+    - Wording: "N selected" (was "N chosen"); "Select all 42" (was "Select all 42 that match").
+    - Speed: choosing a source makes the facets about 3× faster on 65k rows (1.45 s → 430 ms). Several values cost the same as one, and the new filters use indexes.
+
+    The conventions brief has a new "The filter bar" section. The conventions test now fails any new hand-made filter area; screens not yet moved are on an allowlist that 2447–2450 shrink.
+
+    Look and spacing in light and dark, a narrow window, and the multi-value counts are for pre-UAT on staging.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 **From Steve, 5 Dec.** The filter area at the top of lists looks and behaves differently from screen to screen. Steve drew one standard layout. **Design:** https://claude.ai/code/artifact/a76eb7fb-a3f6-4d35-a179-dbae5d1f6834 ("Compass list filters"). It has an anatomy board plus Discovered, Register and Unmatched redrawn in it. This task builds the standard bar and applies it to the **Vulnerabilities Register and Unmatched**. Four follow-on tasks roll it out to every other list.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M92QR069R3B7GACSFQR9JGG5
 created: 2026-12-05T09:14:44.29777Z
-updated: 2026-12-05T09:14:56.668682Z
+updated: 2026-12-05T11:13:15.728187Z
 type: task
 title: Every remaining list, and the lists in windows and cards, use the standard filter bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: todo
+task_status: active
 ---
 **From Steve, 5 Dec.** This is the last of the rollout of the standard filter bar from COM-2446. The design, the rules and Steve's four decisions are on COM-2446 (design: https://claude.ai/code/artifact/a76eb7fb-a3f6-4d35-a179-dbae5d1f6834). When it's done, no list in Compass should have a hand-made filter area.
 
