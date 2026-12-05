@@ -1,7 +1,7 @@
 ---
 id: 01M921GR6WAX4KBP6BXQXWCC2B
 created: 2026-12-05T02:46:18.076784Z
-updated: 2026-12-05T03:24:13.266903Z
+updated: 2026-12-05T03:59:21.544722Z
 type: task
 title: Vulnerabilities ▸ Unmatched opens and refilters quickly on a company with tens of thousands of findings
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,17 @@ comments:
     **Steve to know:** each source read touches every finding it sees, and until the database tidies up afterwards (normally within minutes) a count falls back to one full pass: still half of today's two (locally 60–115 ms vs 100–224 ms). Removing that entirely would mean keeping a count on each target, which touches many write paths; not done.
 
     Pre-UAT on staging after deploy: time Unmatched's first open and each filter and sort on Test Company (target under 1 s); tab count and Overview line under 1 s; totals as before (791 targets). Repeat a few minutes later if a source read has just run.
+- id: 01M925PGY83M8EVGC9YNRSH7JN
+  author: Steve Vine
+  at: 2026-12-05T03:59:21.544525Z
+  text: |-
+    Pre-UAT on staging 1ce6ecd41 (5 Dec): **Passed.**
+    Steps (E2E Admin A; Test Company read only): Overview, then Unmatched; fresh load; each column sort both ways; Per page 100/200/500/50; pages 2 and 16; each Kind and Source; words filter ("chinwag", "i-0", nothing-matching, cleared); Ignored and back. Times from the browser's network timings, plus a second sample at 03:58.
+    Seen: totals as before: badge "Unmatched 791", Overview "79,518 findings on 791 targets aren't on a technology asset yet.", bar "1–50 of 791"; Kind and Source counts each sum to 791; Ignored "0 of 0".
+    Speed (was 2.4–5.8 s list, ~2 s count): first open list 103 ms server / 462 ms click-to-rows, count 80 ms; Overview count 88–143 ms; tab from Overview 62 ms; each sort 45–65 ms (103–154 ms to rows); Per page 44–72 ms; pages 44–46 ms; Kind and Source filters 26–59 ms; words filter 19–63 ms; Ignored 23 ms; second sample 17–71 ms for every call.
+    Not caught: the short slow window right after a source read (last AWS read 00:37 UTC, three hours earlier). Steve: open Unmatched just after an AWS read to see it.
+    Minor: changing Kind on page 16 sent one extra page-16 request before page 1 (both <30 ms; landed on page 1).
+    Screenshots: ~/compass-uat/sprint-136/COM-2443/testco-overview-line.png, testco-unmatched-scrolled.png
 assignee: steve
 label:
 - bug
