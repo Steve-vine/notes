@@ -1,15 +1,19 @@
 ---
 id: 01M92QPTD2MQQEVC703ZTJ611M
 created: 2026-12-05T09:14:05.60221Z
-updated: 2026-12-05T09:14:05.60221Z
+updated: 2026-12-05T09:14:53.131588Z
 type: task
 title: Inventory and the Security feed use the standard filter bar
-priority: medium
-task_status: todo
-assignee: steve
-label: improvement
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2447
+sprint: s5b5ggc
+blocked_by:
+- 01M92QP7VRMSKYS7HTRF3RCF99
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 **From Steve, 5 Dec.** This rolls out the standard filter bar from COM-2446 to these screens. The design, the rules and Steve's four decisions are on COM-2446; the design is https://claude.ai/code/artifact/a76eb7fb-a3f6-4d35-a179-dbae5d1f6834, whose Discovered board shows Inventory.
 

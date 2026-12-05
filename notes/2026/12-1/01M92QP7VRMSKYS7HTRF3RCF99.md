@@ -1,15 +1,17 @@
 ---
 id: 01M92QP7VRMSKYS7HTRF3RCF99
 created: 2026-12-05T09:13:46.616511Z
-updated: 2026-12-05T09:13:46.616511Z
+updated: 2026-12-05T09:14:49.142338Z
 type: task
 title: The standard filter bar (views, filters, result bar), first on Vulnerabilities Register and Unmatched
-task_status: todo
-label: improvement
-assignee: steve
-priority: high
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2446
+sprint: s5b5ggc
+assignee: steve
+label:
+- improvement
+priority: high
+task_status: todo
 ---
 **From Steve, 5 Dec.** The filter area at the top of lists looks and behaves differently from screen to screen. Steve drew one standard layout. **Design:** https://claude.ai/code/artifact/a76eb7fb-a3f6-4d35-a179-dbae5d1f6834 ("Compass list filters"). It has an anatomy board plus Discovered, Register and Unmatched redrawn in it. This task builds the standard bar and applies it to the **Vulnerabilities Register and Unmatched**. Four follow-on tasks roll it out to every other list.
 
