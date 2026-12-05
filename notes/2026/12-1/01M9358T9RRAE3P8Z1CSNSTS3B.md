@@ -1,17 +1,37 @@
 ---
 id: 01M9358T9RRAE3P8Z1CSNSTS3B
 created: 2026-12-05T13:11:06.80826Z
-updated: 2026-12-05T13:11:17.838969Z
+updated: 2026-12-05T13:51:37.200416Z
 type: task
 title: Filter-bar finishing touches found in pre-UAT (Discovered Software's Polaris panel, Clear filters, small wording)
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2456
 sprint: s5b5ggc
+comments:
+- id: 01M937JYWXE6F2EGANF9CJFVJ1
+  author: Steve Vine
+  at: 2026-12-05T13:51:36.349869Z
+  text: |-
+    Built and merged: PR #2454 (squash 841a0ef05). Frontend only, no migration. Every check green.
+
+    What people now see:
+    1. Discovered ▸ Software: Polaris's suggested rules sit under the views, above the filters. The result bar is the table's top edge again, and the bulk bar no longer touches the panel. The panel is capped at 40% of the window and scrolls on its own past that.
+    2. Clear filters, on every list: a filter added from More filters goes back behind More filters (no more "Age All" or "Form All").
+    3. Multi-choice filters, on every list, read in the list's order ("High, Medium +1"), whatever order they were clicked; the address keeps that order.
+    4. Bulk bar, on every list: "50 selected · Select all 121".
+    5. Security feed search: "Search words, CVE or advisory id", which fits the box. Quoted phrases still work.
+    6. Unmatched ▸ Ignore with one target: "Its 1 finding stays… It can be brought back"; several still read "Their N findings stay". The Place on Technology asset window got the same fix.
+    7. The "PART OF ONE" pill: the "chosen" row was really the row under the pointer, and a light grey pill matched the hover grey exactly. Fixed in the theme, so every light grey pill on a hovered row keeps a slightly stronger grey, app-wide, in light and dark.
+
+    Both kit rules (2, 3) are added to the IA brief's filter-bar section.
+    Not changed: on Discovered ▸ Software, the "Showing the first N of M" notice still sits between the result bar and the table (not in this task).
+
+    Pre-UAT: after the next staging deploy, light and dark.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **Fix-forward on COM-2446/2447**, found in pre-UAT on staging 850b3a4af (5 Dec).
 
