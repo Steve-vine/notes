@@ -1,17 +1,34 @@
 ---
 id: 01M92M54NWWRRW5QTP5DPYJ7XJ
 created: 2026-12-05T08:12:00.572943Z
-updated: 2026-12-05T09:24:43.947457Z
+updated: 2026-12-05T09:45:50.60743Z
 type: task
 title: The "I understand, move it anyway" tick clears whenever the sync-scope warning goes away
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2445
 sprint: s5b5ggc
+comments:
+- id: 01M92SGXRTJ0QZJ06G8HF7SVRB
+  author: Steve Vine
+  at: 2026-12-05T09:45:49.594143Z
+  text: |-
+    Built and merged: PR #2444 (squash 6ac229692), frontend only, no migration. Every check green first time.
+
+    What people now see:
+    - The "I understand, move it anyway" tick clears as soon as the red warning goes away, and whenever what it warns about changes (a different person, primary role or target OU). Each time the warning appears it starts unticked, and the request can't be raised until it's ticked again, even for exactly the same move as before.
+    - Applies on Move someone and on a business role's Add people and Remove windows. In Remove, changing the "New primary role" counts as a change.
+    - New: correcting a move before approving (Edit details) and Amend & validate now show the sync warning for the corrected primary role, with the tick unticked. Before this, those editors had no tick, but the server asked for one when a correction left sync scope, so that correction could never be saved.
+    - While the primary is still the one the request was raised with, the requester's tick stands ("Raised with "I understand, move it anyway" ticked."). If the approver changes the primary, their tick clears. If they change it back, the requester's original tick applies again, because it's the move the requester confirmed.
+    - Add people: picking another person reloads what the change does, so the tick clears after each person is added. That's stricter than needed, but safe.
+
+    Tests: Vitest covers tick → warning goes → returns → unticked; tick → person, role or OU changes while the warning stays → unticked; and raising blocked until ticked again. With the clearing switched off, 6 tests fail, so they catch this bug.
+
+    Pre-UAT on staging (E2E Test Company) follows the batch deploy.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Fix-forward on COM-2430**, found in pre-UAT on staging (a143ce52e). Steve decided 5 Dec: make the tick clear.
 
