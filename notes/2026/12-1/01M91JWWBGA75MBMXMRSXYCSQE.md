@@ -1,7 +1,7 @@
 ---
 id: 01M91JWWBGA75MBMXMRSXYCSQE
 created: 2026-12-04T22:30:46.896035Z
-updated: 2026-12-05T00:59:47.676221Z
+updated: 2026-12-05T02:47:00.316869Z
 type: task
 title: The Vulnerabilities register pages, with filtering, sorting and its counts done by the server
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,17 @@ comments:
     - With "Select all that match", Polaris isn't told which rows are chosen; with rows or issues chosen it's told their references.
 
     Pre-UAT on staging after deploy: register opens quickly; Per page, Next, Back to the same page; each filter count equals the bar total once chosen; every column sort, plain and by issue; header box → "Select all N that match" → bulk Comment, preview says N; Export CSV holds every match; Overview figures match the views they link to.
+- id: 01M921J1EW2JSDAKTWS1MEDEYP
+  author: Steve Vine
+  at: 2026-12-05T02:47:00.31661Z
+  text: |-
+    Pre-UAT on staging 1a762fd52 (5 Dec): **Passed** (one sort fault logged as COM-2444).
+    Steps (E2E Admin A): Test Company (read only): Register open timed; filters and their counts; every column sort both ways, plain and By issue; page 3 with filters + sort → open a vulnerability → Back; Export CSV ×3; header box ("Select all" offer only); Overview figures vs their Register views; Polaris vulnerabilities list. E2E Test Company: header box → "Select all 130 that match" → bulk Comment.
+    Seen: "1–50 of 6,309" in ~0.6 s; By issue ~0.3 s, "1–50 of 3,173 issues". Filter counts equalled the bar total every time (High 4,500; Medium 1,682; Critical 93; Overdue 5,063; system bstr-staging 3,133, whose severities summed to 3,133…); each filter from page 3 → page 1. Sorts right on page 1 and the last page ("6,301–6,309 of 6,309"; "3,151–3,173 of 3,173 issues"). Back returned to the same address and rows. CSV rows matched totals (93, 3,133, 6,309). "All 50 on this page are chosen. Select all 6,309 that match"; choice survives paging, clears on a filter change. Overview figures matched (Open 6309, Critical and high 4593). E2E: "130 chosen", preview "This changes 130 vulnerabilities.", ~0.15 s, all 130 carry the comment; Back to "101–130 of 130".
+    Fault: plain-view Owner sort reads the same both ways (Unassigned always last); By issue reverses. Fix-forward COM-2444.
+    Note: Overview figures have no thousands separators (as before).
+    Screenshots: ~/compass-uat/sprint-136/COM-2438/ (opened-vuln, testco-register-p4-scrolled, testco-select-page, e2e-select-all-130, e2e-bulk-comment-*, e2e-comment-on-vuln).png
+    Left: comment "UAT COM-2438: bulk comment on all 130 that match (pre-UAT, 5 Dec)" on E2E's 130 open vulnerabilities.
 assignee: steve
 label:
 - improvement
