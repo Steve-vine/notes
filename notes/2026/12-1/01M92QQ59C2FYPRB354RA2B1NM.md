@@ -1,7 +1,7 @@
 ---
 id: 01M92QQ59C2FYPRB354RA2B1NM
 created: 2026-12-05T09:14:16.748062Z
-updated: 2026-12-05T10:38:21.367818Z
+updated: 2026-12-05T11:22:50.766593Z
 type: task
 title: Posture lists use the standard filter bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,37 @@ number: 2448
 sprint: s5b5ggc
 blocked_by:
 - 01M92QP7VRMSKYS7HTRF3RCF99
+comments:
+- id: 01M92Z2HJAJTCY5D0VZJ99GWCK
+  author: Steve Vine
+  at: 2026-12-05T11:22:49.801621Z
+  text: |-
+    Built and merged: PR #2447 (squash 09ede2a66). Frontend only, no migration.
+
+    What people now see:
+    - Risks: status chips are views. There's a new search (ref or title) plus Business service. The result bar reads "5 risks" / "2 of 5 risks match" with Owned by me and Exception to a control. The summary cards stay above.
+    - Gaps: status views; search, Domain, Tier, Owner, Status (several at once); count and Owned by me in the result bar.
+    - Exceptions: state views; Domain, Owner, Approver and Clear filters. Export CSV stays in the page header.
+    - Continuity: Service/Function, Flag and Owner in one row; Only flagged and the systems count in the result bar.
+    - Assessments queue: status views, on the full list and in the narrow queue beside an open control. The row has search, Domain, Framework, Tier, Maturity. Initiative sits behind More filters (1) and shows in the row once set, by a link or an initiative's Assess button. Owned by me and Excepted are switches.
+    - Compliance: Period is the views; Measure, the framework's level and Tier form the filter row.
+    - Initiatives and the Registers list: My initiatives, Active only and Archived are switches beside the count.
+    - SAP Schedule: List / Timeline / Calendar is row 1. Below it come search, Type, Status, Owner. The result bar has Overdue only, Older done entries (list only) and Owned by me, then Show other Compass reviews (timeline and calendar only, moved from beside the legend).
+    - SAP Coverage: All / Has activity / No activity with counts is row 1. Framework is a filter (always has a value; × goes back to the first). The result bar reads "N requirements" with not-applicable hidden and the level.
+    - A register's Entries: Export, Import and Add entry are in the register's header while Entries is open. One filter per field: five in the row, the rest behind More filters. "As at Today" is a dropdown (a past day shows with × to go back). Incomplete, Archived and Only entries for <company> are switches. Columns is at the far right.
+    - Risk assessments: Kind and Status, count in the result bar. Actions: type chips are views; My actions, Upcoming only, Overdue only and This company only are switches.
+
+    Decisions for Steve:
+    - SAP's List / Timeline / Calendar is row 1 because it's the Schedule's only view group and decides what's below. The IA brief now says so.
+    - Entries header order: Export, Import, Add entry, then Print, Mark as reviewed, Archive. That puts two filled buttons side by side; say if you'd like a different order.
+    - "N of M match" appears only where the total is honest. Where the server already narrows the list (queue Domain/Framework/Tier, Risks' service and switches), it says "N controls match" or "N risks".
+
+    Pre-UAT on staging: light/dark on every screen, narrow-window wrapping (Gaps, queue, Entries), the As at date picker.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **From Steve, 5 Dec.** This rolls out the standard filter bar from COM-2446 to the posture screens. The design, the rules and Steve's four decisions are on COM-2446 (design: https://claude.ai/code/artifact/a76eb7fb-a3f6-4d35-a179-dbae5d1f6834).
 
