@@ -1,7 +1,7 @@
 ---
 id: 01M9138T2AYX7Y61WTRNCTEK6W
 created: 2026-12-04T17:57:40.554413Z
-updated: 2026-12-04T23:20:26.679697Z
+updated: 2026-12-05T09:12:28.033097Z
 type: task
 title: A discovery rule on a tag with no value matches nothing; it should match the tag with any value
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,7 +38,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **From Steve's testing on production, 4 Dec**, while setting up rules for the new AWS account "Production" (826764636751).
 

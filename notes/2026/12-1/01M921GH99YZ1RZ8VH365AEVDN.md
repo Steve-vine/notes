@@ -1,7 +1,7 @@
 ---
 id: 01M921GH99YZ1RZ8VH365AEVDN
 created: 2026-12-05T02:46:10.98542Z
-updated: 2026-12-05T03:59:16.255179Z
+updated: 2026-12-05T09:12:28.177981Z
 type: task
 title: A report's answer keeps its page bar frozen at the bottom of the screen, like Users
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,7 +36,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Fix-forward from COM-2441's pre-UAT (staging 1a762fd52, 5 Dec).**
 

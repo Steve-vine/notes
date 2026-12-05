@@ -1,7 +1,7 @@
 ---
 id: 01M90T9FAMAHHW59VXNYCDV406
 created: 2026-12-04T15:20:45.140989Z
-updated: 2026-12-04T23:20:51.404451Z
+updated: 2026-12-05T09:12:28.017193Z
 type: task
 title: The Active Directory card warns when its default new-starter OU doesn't sync to Entra ID, and says which roles fall back to it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,7 +43,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **From Steve's testing on production, 4 Dec (ACR-42).**
 

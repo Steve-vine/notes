@@ -1,7 +1,7 @@
 ---
 id: 01M921GR6WAX4KBP6BXQXWCC2B
 created: 2026-12-05T02:46:18.076784Z
-updated: 2026-12-05T03:59:21.544722Z
+updated: 2026-12-05T09:12:28.194303Z
 type: task
 title: Vulnerabilities ▸ Unmatched opens and refilters quickly on a company with tens of thousands of findings
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,7 +41,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Fix-forward from COM-2439's pre-UAT (staging 1a762fd52, 5 Dec).**
 

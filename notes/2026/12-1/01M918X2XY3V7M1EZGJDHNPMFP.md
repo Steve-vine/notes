@@ -1,7 +1,7 @@
 ---
 id: 01M918X2XY3V7M1EZGJDHNPMFP
 created: 2026-12-04T19:36:07.870299Z
-updated: 2026-12-04T23:20:22.679785Z
+updated: 2026-12-05T09:12:28.050248Z
 type: task
 title: Pointers to the old Inventory ▸ Settings for cloud accounts lead to the right integration tile's Configure tab
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,7 +36,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **From Steve's testing on production, 4 Dec**, while connecting the AWS account "Production".
 

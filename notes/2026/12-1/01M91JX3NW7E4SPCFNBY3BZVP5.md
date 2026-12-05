@@ -1,7 +1,7 @@
 ---
 id: 01M91JX3NW7E4SPCFNBY3BZVP5
 created: 2026-12-04T22:30:54.396119Z
-updated: 2026-12-05T02:47:05.067893Z
+updated: 2026-12-05T09:12:28.131296Z
 type: task
 title: Vulnerabilities ▸ Unmatched pages, and shows every target instead of stopping silently at 5,000
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,7 +45,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **From Steve, 4 Dec.** Part of paging every long list with the standard page bar.
 

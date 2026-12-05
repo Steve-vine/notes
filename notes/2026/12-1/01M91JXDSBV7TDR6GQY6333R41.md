@@ -1,7 +1,7 @@
 ---
 id: 01M91JXDSBV7TDR6GQY6333R41
 created: 2026-12-04T22:31:04.747284Z
-updated: 2026-12-05T02:47:11.044171Z
+updated: 2026-12-05T09:12:28.146636Z
 type: task
 title: Inventory's Technology, Software and Data tabs page with the server filtering and sorting, and Discovered loses its 500 limit
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **From Steve, 4 Dec.** "The inventory register won't be far behind" the Vulnerabilities list in slowing down. Page it with the standard page bar.
 
