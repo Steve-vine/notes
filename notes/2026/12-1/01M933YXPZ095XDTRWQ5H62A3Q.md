@@ -1,7 +1,7 @@
 ---
 id: 01M933YXPZ095XDTRWQ5H62A3Q
 created: 2026-12-05T12:48:14.04782Z
-updated: 2026-12-05T13:15:50.672031Z
+updated: 2026-12-05T14:53:33.654523Z
 type: task
 title: On a phone, the Gaps list's frozen column header covers the first gap, so it can't be tapped
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,10 @@ comments:
     Verified in real Chromium at 390×844 against staging's API with this build: the failing smoke test and a new one pass (phone spec 6/6). Tests: a new Browser smoke check, "the long lists keep their first row clear of their head on a phone" (Gaps, Risks, Assessments, Vulnerabilities, Technology, Vendors: room under the header, header above the first row, a tap lands on the row), plus a frame unit test. The conventions brief gained "The rows always keep room".
 
     Pre-UAT: the Browser smoke after the next staging deploy.
+- id: 01M93B4D2PVDT24NY5MB9WEJH1
+  author: Steve Vine
+  at: 2026-12-05T14:53:33.654354Z
+  text: 'Pre-UAT on staging 37dca109a (5 Dec 14:53): PASSED. The Browser smoke after the deploy is fully green (journeys 13/13, smoke 43/43, run 47531137988). That includes "the top bar fits a phone for admin a" (the four-steps-deep walk through Gaps that failed on 850b3a4af) and the new "the long lists keep their first row clear of their head on a phone" (Gaps, Risks, Assessments, Vulnerabilities, Technology, Vendors at 390 px).'
 assignee: steve
 label:
 - bug
