@@ -1,17 +1,38 @@
 ---
 id: 01M936W4QSC79S2D5Y3PTJG8HS
 created: 2026-12-05T13:39:08.665326Z
-updated: 2026-12-05T13:39:34.756238Z
+updated: 2026-12-05T14:29:07.005008Z
 type: task
 title: Filter-bar finishing touches, round 2 (page actions out of filter rows, Event log dates, result bar meets the table)
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2457
 sprint: s5b5ggc
+comments:
+- id: 01M939QKTABJA14YKZNQ815RBQ
+  author: Steve Vine
+  at: 2026-12-05T14:29:05.994825Z
+  text: |-
+    Built and merged: PR #2455 (squash 37dca109a). Frontend only, no migration. The first run was blocked by the security scan (a pattern built from a variable in the new conventions test); that was rewritten, and it was then green.
+
+    What people now see:
+    1. Admin ▸ Files: "Check files exist" is in the page header while the Files tab is open ("There are no files to check." when there are none).
+    2. An asset's Software tab: the list sits in an "Installed software" card with Add software in its heading, as on the asset's other tabs.
+    3. Event log: an old link's dates read "1 Nov 2026 to 30 Nov 2026" (or "Since …" / "Until …"), as on Incidents. There's a result bar worded like Activity's: "Every event in Compass", or "Events that match these filters" (neither log is counted on the server, so words, not a number).
+    4. Evidence ▸ By framework: "… · at IG3 · Open the framework" follows the count in the result bar, so the bar sits on the table.
+    5. The result bar meets the table with no gap on Scripts, a workflow's runs, an audit's Requests and Findings, Server agent and the DDQ questions card.
+    6. DSR ▸ Disclosures: both views carry a count of what each list holds (excluding logged in error), matching its "of N". The old "Requests to disclose (3)" counted only open ones; say if you want that back.
+    7. Content: the search hint is "Search name, summary or tag", which fits.
+    8. Link existing evidence: Clear filters appears once anything is set, Added included.
+    Extra: Inventory ▸ Discovered ▸ Software's "Showing the first N" notice is now in the result bar ("· showing the first N: narrow the list to see the rest").
+
+    The conventions test now fails on a button in a list's filter rows (beside the views, in the filter row, or in the result bar outside its bulk area). The IA brief's filter-bar section notes it.
+
+    Pre-UAT: after the next staging deploy, light and dark.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **Fix-forward on COM-2449/2450**, found in pre-UAT on staging 850b3a4af (5 Dec).
 
