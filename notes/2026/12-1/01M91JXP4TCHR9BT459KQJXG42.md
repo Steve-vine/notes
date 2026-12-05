@@ -1,7 +1,7 @@
 ---
 id: 01M91JXP4TCHR9BT459KQJXG42
 created: 2026-12-04T22:31:13.306191Z
-updated: 2026-12-05T01:17:59.937593Z
+updated: 2026-12-05T02:47:19.093879Z
 type: task
 title: Every list that pages today uses the standard page bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,17 @@ comments:
     - PageSizeControl retired. The bar gained two additive options (COM-2438's noun, this task's "more than" mode).
 
     Pre-UAT on staging after deploy: click through every list above, including the windows and cards; Activity and Event log read "of more than" and Next stops on the last page.
+- id: 01M921JKSNV2ENDZSK0CN9KDD4
+  author: Steve Vine
+  at: 2026-12-05T02:47:19.093675Z
+  text: |-
+    Pre-UAT on staging 1a762fd52 (5 Dec): **Failed on one list (fix-forward COM-2442); Couldn't check a backup's records; everything else Passed.**
+    Steps (E2E Admin A): Access Control Users, Groups, Devices, Directory roles, Shared mailboxes; group "All Active Employees" members window; Activity (Entity filters) and Event log; Admin ▸ Files (company filter) and Backups; Attestations ▸ Compliance by person (E2E, Test Company read only); Audit ▸ Evidence Register (Status filter), Archived, Deletion log; Access ▸ Reports ▸ "Inactive users" answer (not run); INS.10 ▸ Add evidence ▸ Link existing (cancelled); CHB-1 items on its page and its card on IDM.13; CHC-2's 6 Nov capture (210 items).
+    Seen: Access lists' bar fixed at the bottom (Users 1,596; Groups 3,510; Devices 2,074; Directory roles 152; Shared mailboxes 268), Per page 50/100/200/500, search → page 1. Group members "1–50 of 990", page 20 "951–990" Next greyed, bar at the window's foot. Activity "1–50 of more than 50" … "2,001–2,050 of more than 2,050"; Entity Assessment ends "1,001–1,022 of 1,022" Next greyed. Event log "of more than …" then "301–315 of 315". Files "1–50 of 101", last "101–101 of 101", company filter "1–37 of 37". Attestations E2E "0 of 0", Test Company "1–2 of 2". Evidence Register "1–50 of 313", last "301–313 of 313", 200 remembered; Archived "1–10 of 10"; Deletion log "1–5 of 5". Link existing "1–50 of 184" at the window foot, filter from page 2 "1–8 of 8". CHB-1 "1–50 of 163" on its page and on its card. Capture "1–50 of 210", page 5 "201–210".
+    Failed: a report's answer ("Inactive users", 193 rows: "1–50 of 193", paging works) has the bar below the last row, scrolling with the list, not frozen at the bottom of the screen like Users. Fix-forward COM-2442.
+    Couldn't check: an opened backup's records (staging's only backups are Deleted; taking one is staging-wide). Steve: take a backup and open its records.
+    Seen, outside this task: the Assessments screen's failing-items list under a check still shows 20 rows and "and 143 more — see all on Evidence Collection" (with an em dash); not one of the named lists.
+    Screenshots: ~/compass-uat/sprint-136/COM-2441/ (access-report-answer-bar-not-frozen is the failure, plus 16 others).
 assignee: steve
 label:
 - improvement

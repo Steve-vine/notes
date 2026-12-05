@@ -1,7 +1,7 @@
 ---
 id: 01M91JX3NW7E4SPCFNBY3BZVP5
 created: 2026-12-04T22:30:54.396119Z
-updated: 2026-12-05T00:20:40.069196Z
+updated: 2026-12-05T02:47:05.067893Z
 type: task
 title: Vulnerabilities ▸ Unmatched pages, and shows every target instead of stopping silently at 5,000
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,16 @@ comments:
     - Speed: 20,000 targets for one company, whole request ~60 ms; default sort 22 ms in the database. Counting and paging in the database; existing indexes suffice.
 
     Pre-UAT on staging after deploy: paging, Per page, filters and sorts with the totals right; last row on the last page placed or ignored steps back a page; tab badge and Overview line still agree; Polaris says "showing 100 of N".
+- id: 01M921J63BYD4T0ZK86EASWB2A
+  author: Steve Vine
+  at: 2026-12-05T02:47:05.067632Z
+  text: |-
+    Pre-UAT on staging 1a762fd52 (5 Dec): **Passed, except one part Couldn't check; slow on a large company (fix-forward COM-2443).**
+    Steps (E2E Admin A): Test Company (read only) Unmatched ▸ Waiting: badge vs Overview line; Kind, Source, words filter from page 3; every sort both ways; every Per page, last page, refresh. Polaris unmatched list. E2E: Waiting and Ignored.
+    Seen: "1–50 of 791"; badge 791; Overview "79,518 findings on 791 targets"; Kind and Source breakdowns each sum to 791. Filters → page 1; "staging"/"STAGING" both 54. Target, Source, Findings, First seen sort right both ways. Per page 50/100/200/500; at 200 page 4 "601–791 of 791", Next greyed; refresh keeps page and size. Polaris "showing 100 of 791 targets, most findings first".
+    Slow: on Test Company the list takes 2.4–5.8 s, ~6 s on first open and after every filter or sort; the summary ~2 s. Logged as COM-2443 (high) to bring it under 1 s.
+    Couldn't check: stepping back a page after placing/ignoring the last row on the last page (E2E has one Waiting target and nothing Ignored). Steve: try it on a company with more than 50 targets.
+    Screenshots: ~/compass-uat/sprint-136/COM-2439/testco-unmatched-last-page-scrolled.png, e2e-ignored.png
 assignee: steve
 label:
 - improvement

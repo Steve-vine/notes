@@ -1,7 +1,7 @@
 ---
 id: 01M91JXDSBV7TDR6GQY6333R41
 created: 2026-12-04T22:31:04.747284Z
-updated: 2026-12-05T00:19:50.967109Z
+updated: 2026-12-05T02:47:11.044171Z
 type: task
 title: Inventory's Technology, Software and Data tabs page with the server filtering and sorting, and Discovered loses its 500 limit
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,16 @@ comments:
     Speed (20,000 assets in a test company): default Technology page 16 ms in the database, ~70–115 ms per request; page 300 22 ms; search and name sort ~90–115 ms. Filtering or sorting on values Compass works out (support and the like) is the slow path, ~1.3 s over 16,000 assets. No new index.
 
     Pre-UAT on staging after deploy: each tab pages with "1–50 of N", Per page 500, counts agree; filters and sorts right across pages and back to page 1; open an asset from page 3 and come back to the same place; Discovered with >500 has no "Showing the first", last page reachable, selection clears on page change, Unmatched's resource link opens; Polaris technology list says "ask for page 2".
+- id: 01M921JBY4Z8EFYQC1JVPPJ3DQ
+  author: Steve Vine
+  at: 2026-12-05T02:47:11.043791Z
+  text: |-
+    Pre-UAT on staging 1a762fd52 (5 Dec): **Passed for what staging can show; Couldn't check page 2+ on Technology/Software/Data and Polaris's "ask for page 2".**
+    Steps (E2E Admin A): Inventory Technology/Software/Data in Test Company, E2E and Demo: chips vs tab counts, filters, sorts, open an asset and Back. Test Company (read only) Discovered: paged to the end, filters/sorts from page 2, opened a resource, ticked rows and changed page. Unmatched's "Add to Inventory" link.
+    Seen: no staging company has more than 50 assets (Test 10/0/4, E2E 36/4/19, Demo 17/8/7), so page 2 never appears. E2E Technology chips All 36 / Production 34 / Non-production 2, follow each filter; Name sort both ways; open with filter + sort → Back to the same address. Software and Data chips agree with tab badges. Discovered "1–50 of 221", no "Showing the first…"; breakdowns sum to 221; page 5 "201–221 of 221", Next greyed. "2 selected" clears on page change. Found in PayAsGo2 108; opening a resource on page 2 opens the drawer, closing keeps "51–100 of 108". "Add to Inventory" opens that resource's drawer.
+    Note (predates this): E2E Technology's Support "Out of support" filter shows 35 because it counts Not recorded too, while Polaris says 3; the old screen used the same rule.
+    Couldn't check: page 2+ on Technology/Software/Data and Polaris's "ask for page 2". Steve: look on production (167 technology assets).
+    Screenshots: ~/compass-uat/sprint-136/COM-2440/ (testco-discovered-opened-from-p2, testco-discovered-resource-drawer, testco-unmatched-link-opens-resource, testco-discovered-p3-scrolled, e2e-technology-out-of-support-filter-wrong).png
 assignee: steve
 label:
 - improvement
