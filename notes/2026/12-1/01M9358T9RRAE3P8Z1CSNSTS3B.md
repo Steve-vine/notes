@@ -1,7 +1,7 @@
 ---
 id: 01M9358T9RRAE3P8Z1CSNSTS3B
 created: 2026-12-05T13:11:06.80826Z
-updated: 2026-12-05T15:13:52.069974Z
+updated: 2026-12-05T15:14:09.189611Z
 type: task
 title: Filter-bar finishing touches found in pre-UAT (Discovered Software's Polaris panel, Clear filters, small wording)
 project: 01KXGC5PTGYHV30VM3E78G76S1
