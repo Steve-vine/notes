@@ -1,15 +1,17 @@
 ---
 id: 01M93586G3ENVWXFRKXY3C44S4
 created: 2026-12-05T13:10:46.531509Z
-updated: 2026-12-05T13:10:46.531509Z
+updated: 2026-12-05T13:11:01.729135Z
 type: task
 title: Vulnerabilities ▸ Register grouped by issue counts closed vulnerabilities too, so its total disagrees with the Open view
-priority: medium
-assignee: steve
-label: bug
-task_status: active
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2454
+sprint: s5b5ggc
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: active
 ---
 **Fix-forward on COM-2446**, found in pre-UAT on staging 850b3a4af (5 Dec).
 
