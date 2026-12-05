@@ -1,17 +1,49 @@
 ---
 id: 01M92XNN0VD87G1YRWWK1V0EQT
 created: 2026-12-05T10:58:18.77987Z
-updated: 2026-12-05T10:58:51.684936Z
+updated: 2026-12-05T11:49:32.860126Z
 type: task
 title: 'Connecting an Azure tenant fails: Azure won''t assign a custom role with a data action to a management group'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2452
 sprint: s5b5ggc
+comments:
+- id: 01M930KCDKM6T4Q0YCZ1754GP4
+  author: Steve Vine
+  at: 2026-12-05T11:49:30.162815Z
+  text: |-
+    Built and merged: PR #2450 (squash 654e8b67a). No migration; all checks green first time.
+
+    What people now see:
+    - Connecting an Azure tenant works. The tenant's role ("Compass Discovery Reader", given once at the management group) has no data action and no Key Vault access, so Azure assigns it. Listing subscriptions, discovery and Defender vulnerabilities work for every subscription switched on with the tenant's app.
+    - Key Vault secrets' names and dates come from a second, small role, "Compass Key Vault Metadata Reader". It lists vaults and reads each secret's metadata, never a value, and is given to the tenant's app on each subscription. Azure's built-in Key Vault Reader isn't used.
+    - The tenant's Set up window shows both roles, each with "Create the role" and "Or, if the role is already there from an earlier file, update it", so a half-done tenant can be finished.
+    - Once subscriptions are listed, the Key Vault role file names them. Each subscription read with the tenant's app gets its own "Give it to the tenant's app on <name>" command with the app ID filled in.
+    - Until a subscription has that role (with Secrets on), its row under Azure tenants says in orange that Key Vault secrets can't be read there, with a copyable command. Secrets ▸ Discovered shows the same plain line. The Azure tile's Status gains a Secrets column, shown only when a read fell short. Discovery and vulnerabilities carry on.
+    - A subscription connected on its own keeps its single role, unchanged.
+    - docs/azure/README.md explains the two roles and why, ships compass-key-vault-role.json, and covers finishing a tenant set up from the older file. ADR 0103 §9 has a dated Amended block (two roles for a tenant): Steve may want to read it.
+
+    Decisions:
+    - The tenant role also drops vaults/read, so Key Vault lives entirely in the second role (one clear refusal instead of one per vault).
+    - The Key Vault role file names every listed subscription, so switching one on later needs only the assignment command.
+    - A test holds every role Compass offers to Azure's rule (no data action on a management-group role); the old role fails it.
+
+    Steps for Steve, Moneypenny Production (after a release; it has the old role at root and an unassigned app compass-discovery):
+    1. Sign in to az / Cloud Shell with elevated access at the root (Entra ID ▸ Properties ▸ Access management for Azure resources = Yes).
+    2. Compass: Admin ▸ Integrations ▸ Azure ▸ Configure ▸ Azure tenants ▸ Connect a tenant; name + directory ID.
+    3. Download the role file, then run UPDATE (not create): az role definition update --role-definition @compass-discovery-role.json. Check: az role definition list --name "Compass Discovery Reader" --query "[0].permissions[0].dataActions" prints [].
+    4. Rerun the app command from the window (az ad sp create-for-rbac --name compass-discovery --role "Compass Discovery Reader" --scopes /providers/Microsoft.Management/managementGroups/<directory-id> --years 1). It reuses the app, makes a new secret and adds the assignment, printing tenant / appId / password once.
+    5. Enter appId + password, Connect tenant, then List subscriptions (that's the test). If it lists nothing, wait 5 to 10 min and list again.
+    6. Switch each subscription on for its company with "The tenant's app", or leave it off with a reason.
+    7. Only if Azure ▸ Features ▸ Secrets is on: Set up on the tenant ▸ Download the Key Vault role file ▸ az role definition create --role-definition @compass-key-vault-role.json, then run each "Give it to the tenant's app on <subscription>" command. Warnings clear after the next clean read. For a new subscription later: re-download, az role definition update, then its assign command.
+    Moneypenny Test: the same, but step 3 uses create (nothing exists yet).
+
+    Pre-UAT on staging: the Set up window's two roles and commands; orange text in light/dark. Nothing has run against real Azure; the end-to-end connect is Steve's step on production after a release.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found by Steve, 5 Dec, setting up Azure on production** (Admin ▸ Integrations ▸ Azure ▸ Configure ▸ Azure tenants ▸ Connect a tenant). The role was created; the second command Compass gives then fails:
 
