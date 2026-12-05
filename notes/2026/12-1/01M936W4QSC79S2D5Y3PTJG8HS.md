@@ -1,7 +1,7 @@
 ---
 id: 01M936W4QSC79S2D5Y3PTJG8HS
 created: 2026-12-05T13:39:08.665326Z
-updated: 2026-12-05T14:29:07.005008Z
+updated: 2026-12-05T15:13:57.091277Z
 type: task
 title: Filter-bar finishing touches, round 2 (page actions out of filter rows, Event log dates, result bar meets the table)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,22 @@ comments:
     The conventions test now fails on a button in a list's filter rows (beside the views, in the filter row, or in the result bar outside its bulk area). The IA brief's filter-bar section notes it.
 
     Pre-UAT: after the next staging deploy, light and dark.
+- id: 01M93C9QV38X78C68QATYBZJT4
+  author: Steve Vine
+  at: 2026-12-05T15:13:57.09109Z
+  text: |-
+    Pre-UAT on staging 37dca109a (5 Dec, E2E Admin A): PASSED, all eight plus the extra, light and dark.
+    1. Admin ▸ Files: "Check files exist" is in the page header (not pressed).
+    2. AST-37 ▸ Software: an "Installed software" card with Add software in its heading.
+    3. Event log: the old ?since=2026-12-01&until=2026-12-02 link reads "When 1 Dec 2026 to 2 Dec 2026", with the result bar "Events that match these filters" ("Every event in Compass" with none set); 0 px gap.
+    4. By framework: "153 framework controls · CIS Controls v8.1 · at IG3 · Open the framework" in the result bar; 0 px gap.
+    5. The result bar meets the table at 0 px, measured in both themes, on Scripts, a workflow's runs (CHC-2), AUD-1 Requests and Findings, Server agent and the DDQ-9 questions card.
+    6. DSR Disclosures: both views carry counts ("Disclosures log 0 | Requests to disclose 0"). Couldn't check a count above 0: no staging company has any disclosures.
+    7. Content's hint "Search name, summary or tag" fits at 1100 px.
+    8. Link existing evidence: Clear filters appears once Added is set and puts it back behind More filters.
+    Extra: Test Company's Discovered ▸ Software reads "695 pieces of software · showing the first 500: narrow the list to see the rest" in the result bar; 0 px gap.
+    At 1100 px nothing overlaps or runs off the edge.
+    Screenshots: ~/compass-uat/sprint-136/COM-2457/recheck-*.
 assignee: steve
 label:
 - bug

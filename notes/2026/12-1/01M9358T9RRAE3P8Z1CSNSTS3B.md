@@ -1,7 +1,7 @@
 ---
 id: 01M9358T9RRAE3P8Z1CSNSTS3B
 created: 2026-12-05T13:11:06.80826Z
-updated: 2026-12-05T13:51:37.200416Z
+updated: 2026-12-05T15:13:52.069974Z
 type: task
 title: Filter-bar finishing touches found in pre-UAT (Discovered Software's Polaris panel, Clear filters, small wording)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,19 @@ comments:
     Not changed: on Discovered ▸ Software, the "Showing the first N of M" notice still sits between the result bar and the table (not in this task).
 
     Pre-UAT: after the next staging deploy, light and dark.
+- id: 01M93C9JY5Y1J3QKJ9G7KYG8SS
+  author: Steve Vine
+  at: 2026-12-05T15:13:52.069794Z
+  text: |-
+    Pre-UAT on staging 37dca109a (5 Dec, E2E Admin A): PASSED, all seven, light and dark.
+    1. Discovered ▸ Software: Polaris's panel is under the views, above the filters; the result bar meets the table (0 px); the bulk bar no longer touches the panel.
+    2. Clear filters takes Age (Vulnerabilities, ?age=30-90) and Form (Technology) back behind More filters.
+    3. Picking Low then Critical reads "Severity Critical, Low"; the address is severity=critical,low.
+    4. "50 selected · Select all 130".
+    5. Feed search hint "Search words, CVE or advisory id" fits (about 252 of 280 px).
+    6. Unmatched Ignore with one target: "Its 1 finding stays out of the register… It can be brought back"; Place reads "Its 1 finding becomes…". Both cancelled.
+    7. "PART OF ONE" keeps its own grey on a hovered or ticked row in light and dark (subtle but visible).
+    Screenshots: ~/compass-uat/sprint-136/COM-2456/recheck-*.
 assignee: steve
 label:
 - bug

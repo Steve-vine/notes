@@ -1,7 +1,7 @@
 ---
 id: 01M93586G3ENVWXFRKXY3C44S4
 created: 2026-12-05T13:10:46.531509Z
-updated: 2026-12-05T13:48:17.372165Z
+updated: 2026-12-05T15:13:48.916008Z
 type: task
 title: Vulnerabilities ▸ Register grouped by issue counts closed vulnerabilities too, so its total disagrees with the Open view
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,16 @@ comments:
     Tests: a real-Postgres integration test (an issue with one open and one fixed vulnerability; grouped = plain for Open, Fixed, Awaiting retest and All, and with severity and system filters), plus a screen test.
 
     Pre-UAT: after the next staging deploy.
+- id: 01M93C9FVM8B3QJ2Y01Q4K3J4N
+  author: Steve Vine
+  at: 2026-12-05T15:13:48.91586Z
+  text: |-
+    Pre-UAT on staging 37dca109a (5 Dec, E2E Admin A; Test Company read only): PASSED.
+    Grouped vs plain agree in every view tried:
+    - E2E: Open 130 ("130 open vulnerabilities, in 114 issues"), Fixed 5 (3 issues), All 139 (119 issues), Open Critical + High 61 ("61 of 130 … match, in 54 issues"). All / Fixed / Accepted / False positive with Critical + High also agree (66, 3, 1, 3).
+    - Test Company: Open 10,193 (5,115 issues), Fixed 223, All 10,416, Open Critical + High 5,159 of 10,193; each equals the plain list.
+    - CVE-2023-48795 reads "3 of 3" in Open and, opened, lists only its 3 open vulnerabilities; under All it reads "3 of 4" and adds the False positive. CHB-34 reads "1 of 1" in Open and "1 of 2" under All (adds the Fixed one).
+    Light and dark fine. Screenshots: ~/compass-uat/sprint-136/COM-2454/recheck-*.
 assignee: steve
 label:
 - bug
