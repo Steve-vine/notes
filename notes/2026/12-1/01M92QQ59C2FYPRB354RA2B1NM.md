@@ -1,7 +1,7 @@
 ---
 id: 01M92QQ59C2FYPRB354RA2B1NM
 created: 2026-12-05T09:14:16.748062Z
-updated: 2026-12-05T09:14:53.448164Z
+updated: 2026-12-05T10:38:21.367818Z
 type: task
 title: Posture lists use the standard filter bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **From Steve, 5 Dec.** This rolls out the standard filter bar from COM-2446 to the posture screens. The design, the rules and Steve's four decisions are on COM-2446 (design: https://claude.ai/code/artifact/a76eb7fb-a3f6-4d35-a179-dbae5d1f6834).
 
