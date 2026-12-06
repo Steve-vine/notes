@@ -1,7 +1,7 @@
 ---
 id: 01M958WVBZ9H2ZSYCPVCD4AM5S
 created: 2026-12-06T08:52:57.855114Z
-updated: 2026-12-06T11:46:06.70991Z
+updated: 2026-12-06T22:10:11.062187Z
 type: task
 title: Connecting AWS is a step-by-step wizard that knows what's done, for an account and for an organisation, and can be run again to change it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -56,7 +56,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **From Steve, 6 Dec.** This is the follow-up to the Azure set-up wizard (the task this is blocked by). Connect an AWS account, and an AWS organisation, through the same full-page, context-aware wizard, so both clouds set up the same way. The design is on the Azure task: a stepper like `access/ReportWizardPage.tsx`; each step shows Done / Needs attention / Not started / Can't check yet; running it again opens at the first step that needs you; any step can be revisited.
 

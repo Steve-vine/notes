@@ -1,7 +1,7 @@
 ---
 id: 01M936W4QSC79S2D5Y3PTJG8HS
 created: 2026-12-05T13:39:08.665326Z
-updated: 2026-12-05T15:13:57.091277Z
+updated: 2026-12-06T22:10:11.028658Z
 type: task
 title: Filter-bar finishing touches, round 2 (page actions out of filter rows, Event log dates, result bar meets the table)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -48,7 +48,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Fix-forward on COM-2449/2450**, found in pre-UAT on staging 850b3a4af (5 Dec).
 

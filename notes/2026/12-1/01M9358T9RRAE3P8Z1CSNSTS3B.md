@@ -1,7 +1,7 @@
 ---
 id: 01M9358T9RRAE3P8Z1CSNSTS3B
 created: 2026-12-05T13:11:06.80826Z
-updated: 2026-12-05T15:14:09.189611Z
+updated: 2026-12-06T22:10:11.014602Z
 type: task
 title: Filter-bar finishing touches found in pre-UAT (Discovered Software's Polaris panel, Clear filters, small wording)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Fix-forward on COM-2446/2447**, found in pre-UAT on staging 850b3a4af (5 Dec).
 

@@ -1,7 +1,7 @@
 ---
 id: 01M95JT4Y7M6MXSDEPGK0YF1W3
 created: 2026-12-06T11:46:15.111671Z
-updated: 2026-12-06T12:50:23.842558Z
+updated: 2026-12-06T22:10:11.142479Z
 type: task
 title: The cloud set-up wizards' trail reads "Integrations › Azure/AWS › …" however the page is opened, and AWS's refused-key message reads once, in plain words
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Fix-forward on COM-2458 / COM-2459**, found in Claude's pre-UAT on staging (6 Dec, main 50ad402cc).
 

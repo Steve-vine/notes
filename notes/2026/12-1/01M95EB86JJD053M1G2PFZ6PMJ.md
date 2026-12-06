@@ -1,7 +1,7 @@
 ---
 id: 01M95EB86JJD053M1G2PFZ6PMJ
 created: 2026-12-06T10:28:12.626819Z
-updated: 2026-12-06T11:43:41.801585Z
+updated: 2026-12-06T22:10:11.130538Z
 type: task
 title: Microsoft 365's integration page loses its "What we use it for" tab, which no longer does anything, and says where Microsoft 365 evidence comes from instead
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,7 +41,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: review
+task_status: done
 ---
 **From Steve, 6 Dec**, while reviewing whether "What we use it for" is still useful.
 

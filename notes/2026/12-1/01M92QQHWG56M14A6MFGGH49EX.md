@@ -1,7 +1,7 @@
 ---
 id: 01M92QQHWG56M14A6MFGGH49EX
 created: 2026-12-05T09:14:29.648995Z
-updated: 2026-12-05T13:39:20.01668Z
+updated: 2026-12-06T22:10:10.926598Z
 type: task
 title: Vendors, Access, Incidents, Data subject requests, Secrets, Trust centre, Contracts and DDQ lists use the standard filter bar
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -51,7 +51,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **From Steve, 5 Dec.** This rolls out the standard filter bar from COM-2446 to these screens. The design, the rules and Steve's four decisions are on COM-2446 (design: https://claude.ai/code/artifact/a76eb7fb-a3f6-4d35-a179-dbae5d1f6834).
 

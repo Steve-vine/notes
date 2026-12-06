@@ -1,7 +1,7 @@
 ---
 id: 01M92M54NWWRRW5QTP5DPYJ7XJ
 created: 2026-12-05T08:12:00.572943Z
-updated: 2026-12-05T13:11:26.636669Z
+updated: 2026-12-06T22:10:10.720858Z
 type: task
 title: The "I understand, move it anyway" tick clears whenever the sync-scope warning goes away
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,7 +43,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Fix-forward on COM-2430**, found in pre-UAT on staging (a143ce52e). Steve decided 5 Dec: make the tick clear.
 

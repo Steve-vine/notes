@@ -1,7 +1,7 @@
 ---
 id: 01M933YXPZ095XDTRWQ5H62A3Q
 created: 2026-12-05T12:48:14.04782Z
-updated: 2026-12-05T14:53:33.654523Z
+updated: 2026-12-06T22:10:10.987123Z
 type: task
 title: On a phone, the Gaps list's frozen column header covers the first gap, so it can't be tapped
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,7 +35,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Fix-forward on the filter-bar series (COM-2446–2450)**, found by the Browser smoke after deploying 850b3a4af to staging (5 Dec 12:46, run 47519713155).
 

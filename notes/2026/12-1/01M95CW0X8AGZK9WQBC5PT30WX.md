@@ -1,7 +1,7 @@
 ---
 id: 01M95CW0X8AGZK9WQBC5PT30WX
 created: 2026-12-06T10:02:25.064442Z
-updated: 2026-12-06T11:43:49.251142Z
+updated: 2026-12-06T22:10:11.09714Z
 type: task
 title: The Azure cards no longer blame the Key Vault role for a subscription Compass hasn't read yet
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,7 +38,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Fix-forward on COM-2452/2458**, from Steve on production (6 Dec 08:56, comment on COM-2458).
 

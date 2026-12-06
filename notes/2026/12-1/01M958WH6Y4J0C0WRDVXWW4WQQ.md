@@ -1,7 +1,7 @@
 ---
 id: 01M958WH6Y4J0C0WRDVXWW4WQQ
 created: 2026-12-06T08:52:47.45432Z
-updated: 2026-12-06T11:45:59.809972Z
+updated: 2026-12-06T22:10:11.044803Z
 type: task
 title: Connecting Azure is a step-by-step wizard that knows what's done, for a tenant and for a single subscription, and can be run again to change it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -58,7 +58,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: review
+task_status: done
 ---
 **From Steve, 6 Dec**, setting up the Moneypenny Production tenant on production v0.36.0. Today everything sits in one set-up window, and the steps can be done in an order that fails. Steve hit two failures this way:
 - the tenant role at a management group (fixed in COM-2452);
