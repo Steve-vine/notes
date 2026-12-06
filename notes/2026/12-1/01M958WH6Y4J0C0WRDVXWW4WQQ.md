@@ -1,7 +1,7 @@
 ---
 id: 01M958WH6Y4J0C0WRDVXWW4WQQ
 created: 2026-12-06T08:52:47.45432Z
-updated: 2026-12-06T10:01:36.567944Z
+updated: 2026-12-06T11:45:59.809972Z
 type: task
 title: Connecting Azure is a step-by-step wizard that knows what's done, for a tenant and for a single subscription, and can be run again to change it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,6 +39,21 @@ comments:
     - The Browser smoke now opens the Connect a tenant page (read only).
 
     Pre-UAT on staging: the wizard for the smoke accounts, light and dark. Real Azure (expired secret, role behind, firewalled or access-policy vaults, a new tenant through to a real listing) is Steve's on production after a release.
+- id: 01M95JSP012KWJ8E2V9JDYMRH7
+  author: Steve Vine
+  at: 2026-12-06T11:45:59.809725Z
+  text: |-
+    Pre-UAT on staging (main 50ad402cc), E2E Test Company as E2E Admin B: **Passed**, with one minor defect (fixed forward in a new task). A real Azure connection is Couldn't check.
+    - Old windows gone: Connect a tenant and Add subscription open full pages (/admin/integrations/azure/tenants/new, …/subscriptions/new). The cards keep their lists; rows have Read now, Set up and Remove (a tenant also List subscriptions and Switch on / Leave off); a broken row offers "Fix it in set-up".
+    - Tenant: 7 steps with state pills. Back/Next work, Next waits for the name and directory ID, every step opens from the list, and ?step= survives a refresh.
+    - Key Vault secrets is Locked on a new tenant: "Switch at least one subscription on with the tenant's app first, at Subscriptions…". No download and no `<subscription-id>` anywhere. On Test Company's real tenant (read only) it unlocks, and the downloaded role file lists 7 real subscription scopes, no placeholder.
+    - Subscription: 5 steps; "added for E2E Test Company, the company chosen in the top bar"; the Role step offers its own file once the ID is entered.
+    - Re-run: Test Company's tenant opens at Subscriptions, Needs attention ("6 new subscriptions since the last listing, not read"), steps 1–4 Done. A healthy subscription opens at Features and finish with everything Done. A test subscription saved in E2E with made-up IDs went to App and secret, Needs attention ("Azure does not know directory…"), with the renew command; Set up reopened it at step 3. Removed afterwards.
+    - Light and dark, 1440 and 1100 px: nothing clipped. The header matches the report wizard. No new em dashes (the ones on screen are older messages).
+    - **Defect (minor, also COM-2459):** opened directly (new tab, bookmark, an action's link), a wizard page's trail reads "Integration › New Azure tenant" instead of "Integrations › Azure › New Azure tenant". Logged as a fix-forward task.
+    Couldn't check (production): a tenant connected for real through to a listing, and the role-behind, expired-secret and Key Vault states.
+    Left in E2E: SEC-228 (retired automatically when the test subscription was removed).
+    Screenshots: ~/compass-uat/sprint-136/COM-2458/
 assignee: steve
 label:
 - improvement
