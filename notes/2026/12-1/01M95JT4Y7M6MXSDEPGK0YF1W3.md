@@ -1,7 +1,7 @@
 ---
 id: 01M95JT4Y7M6MXSDEPGK0YF1W3
 created: 2026-12-06T11:46:15.111671Z
-updated: 2026-12-06T12:23:56.146284Z
+updated: 2026-12-06T12:50:23.842558Z
 type: task
 title: The cloud set-up wizards' trail reads "Integrations › Azure/AWS › …" however the page is opened, and AWS's refused-key message reads once, in plain words
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,21 @@ comments:
     Left alone: other older AWS messages that still say "Admin ▸ Integrations ▸ AWS" or carry an em dash (Compass's own key, no key saved). Worth tidying the same way one day.
 
     Pre-UAT on staging: each address's trail in a fresh tab, light and dark. A really refused key needs real AWS.
+- id: 01M95PFKF204D7H19ZCC9HA7FA
+  author: Steve Vine
+  at: 2026-12-06T12:50:23.842416Z
+  text: |-
+    Pre-UAT on staging (main 1470e1e01, smoke 13/13 + 43/43), E2E Test Company as E2E Admin B: **Passed** (the set-up addresses and a real refused key are Couldn't check here).
+    - Each address opened fresh in its own page load, not clicked through:
+      - /admin/integrations/azure/tenants/new → "Integrations › Azure › New Azure tenant"
+      - …/azure/subscriptions/new → "Integrations › Azure › New Azure subscription"
+      - …/aws/accounts/new → "Integrations › AWS › New AWS account"
+      - …/aws/organisations/new → "Integrations › AWS › New AWS organisation"
+      In each, Integrations links to /admin/integrations, and Azure or AWS to that tile's Configure tab.
+    - The AWS wizard headers have no company line above the title, matching Azure's. The account wizard's first step names the company ("…to read for E2E Test Company…").
+    - Dark mode looks right (screenshot).
+    Couldn't check: the four set-up addresses (E2E has no saved Azure or AWS record; Vitest covers all eight), and the refused-key message showing once, which needs a really deleted or inactive AWS key.
+    Screenshot: ~/compass-uat/sprint-136/COM-2466/aws-account-new-direct-dark.png
 assignee: steve
 label:
 - bug
