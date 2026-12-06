@@ -1,0 +1,79 @@
+---
+id: 01M958WH6Y4J0C0WRDVXWW4WQQ
+created: 2026-12-06T08:52:47.45432Z
+updated: 2026-12-06T08:53:01.53385Z
+type: task
+title: Connecting Azure is a step-by-step wizard that knows what's done, for a tenant and for a single subscription, and can be run again to change it
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2458
+sprint: s5b5ggc
+assignee: steve
+label:
+- improvement
+priority: high
+task_status: todo
+---
+**From Steve, 6 Dec**, setting up the Moneypenny Production tenant on production v0.36.0. Today everything sits in one set-up window, and the steps can be done in an order that fails. Steve hit two failures this way:
+- the tenant role at a management group (fixed in COM-2452);
+- then the Key Vault role file offered before any subscription was listed, so it still held `<subscription-id>` and Azure rejected it ("InvalidSubscriptionId … '<subscription-id>' is malformed").
+
+Steve's words: "this process needs some sort of setup wizard, similar to the one used when creating reports, with steps rather than everything on one screen. You should be able to run and re-run the wizard to make changes, it should be context aware, knowing what steps have been completed and what the current state of each step is."
+
+## What people see
+**A full-page wizard, like the report wizard** (`access/ReportWizardPage.tsx`: a stepper with Back and Next). It opens from Admin ▸ Integrations ▸ Azure: **Connect a tenant**, or **Set up** on a tenant that exists already (and the same for a single subscription).
+
+**Every step shows its state:**
+- **Done**;
+- **Needs attention**, with what and why;
+- **Not started**;
+- **Can't check yet**, for a step Compass can only prove at a later step.
+
+**Running it again** opens at the first step that needs attention, or at the summary if all is well. Any step can be revisited to change it. Things that need you later also link straight into the right step: an expired secret, a role that's behind after an upgrade, a new subscription, a subscription whose Key Vaults can't be read.
+
+### Tenant steps
+1. **Tenant:** name and directory ID. Shows whether it's saved and connected.
+2. **Before you start:** turn on elevated access (Entra ID ▸ Properties ▸ Access management for Azure resources), and who may do this. Compass can't check it: a reminder only. Step 7 reminds you to turn it off.
+3. **Discovery role:**
+   - Download the file; run **create** the first time, or **update** if the role exists.
+   - Can't check until step 4 connects.
+   - After that, if reads show the role is behind (kinds it couldn't read after a Compass upgrade), the step shows **Needs attention** and offers the update command.
+4. **App and secret:**
+   - Run the app command; paste the application ID and the secret; **Test**.
+   - Shows signed in, refused (with Azure's reason in plain words), or secret expired.
+   - Renewing a secret is done here, with the renew command shown.
+5. **Subscriptions:**
+   - **List subscriptions.**
+   - For each: switch on (company, environment, sign in with the tenant's app or its own) or leave off with a reason.
+   - Shows how many are listed, on, off, and new since the last listing.
+6. **Key Vault secrets (optional):**
+   - **Locked until at least one subscription is switched on with the tenant's app**, so the role file always names real subscriptions and never carries `<subscription-id>`.
+   - Download the Key Vault role file; **create**, or **update** when subscriptions have been added since (the file's assignable scopes must grow); then run the **assign** command per subscription.
+   - Each subscription shows: reading, role missing, or vault unreachable (firewall or private endpoint). The vault-on-access-policies case is explained.
+7. **Features and finish:**
+   - Vulnerabilities (Defender plans in use) and Secrets on or off.
+   - A summary of what's read and anything still needing attention.
+   - "Turn elevated access off now."
+
+### Single-subscription steps
+The same frame, shorter:
+1. the subscription ID;
+2. the subscription's role (create or update);
+3. app and secret, then Test;
+4. company and environment;
+5. features and finish.
+
+The single-subscription role keeps its own data action, so there's no separate Key Vault step.
+
+## Notes
+- Compass can only prove what it can test. Steps before a successful sign-in are "Can't check yet" until the Test in the app-and-secret step, which proves the role and the app together.
+- Per-step state comes from what Compass already knows: the tenant record, the listing, each connection's health and last read (including the role-behind and Key Vault-missing signals `_wanting_key_vault_role` uses). Expose that as one "set-up state" read per tenant or subscription, if that's cleaner than piecing it together in the browser. If you add that read, it's an API change and joins the chain.
+- **The old set-up windows go** (`inventory/AzureTenantsCard.tsx`, `AzureSubscriptionsCard.tsx` set-up modals). The cards keep their lists and gain "Set up", which opens the wizard.
+- Update `docs/azure/README.md` to follow the wizard's steps.
+- The AWS account and organisation wizard follows in its own task, so build the stepper frame and step-state pill reusably.
+
+## Done when
+- On staging, a tenant and a single subscription can each be connected start to finish through the wizard.
+- The Key Vault step is locked until subscriptions are switched on, and its file then names them.
+- Re-running opens at the right step, and each step's state is right for: fresh, connected, role behind, secret expired, new subscription, and Key Vault role missing.
+- The old windows are gone and the guide matches.
+- Vitest covers the steps and their states; integration tests cover the set-up state read, if one is added.
