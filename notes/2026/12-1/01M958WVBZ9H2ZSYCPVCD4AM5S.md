@@ -1,7 +1,7 @@
 ---
 id: 01M958WVBZ9H2ZSYCPVCD4AM5S
 created: 2026-12-06T08:52:57.855114Z
-updated: 2026-12-06T10:21:02.2155Z
+updated: 2026-12-06T11:46:06.70991Z
 type: task
 title: Connecting AWS is a step-by-step wizard that knows what's done, for an account and for an organisation, and can be run again to change it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,23 @@ comments:
     - Both new pages are in the Browser smoke's read-only crawl.
 
     Pre-UAT on staging: the pages, their states and the old windows being gone, in E2E Test Company. Connecting a real AWS account or organisation needs real AWS, so that part is for Steve.
+- id: 01M95JSWQN1T7EKSQ1RJJFZ3M8
+  author: Steve Vine
+  at: 2026-12-06T11:46:06.709688Z
+  text: |-
+    Pre-UAT on staging (main 50ad402cc), E2E Test Company as E2E Admin B: **Passed**, with the same minor trail defect as COM-2458 and a small wording point (both fixed forward in a new task). A real AWS connection is Couldn't check.
+    - Old windows gone: Add account and Connect an organisation open full pages. Account rows have Read now, Set up and Remove; organisation rows List accounts, Set up and Remove. No Edit, Set up and test, Connect, Sign-in, Switch on or Leave off windows.
+    - Account: 6 steps. Choosing "A role that trusts Compass" renames steps 3–4 to "The role's stack" and "Role and Test"; before saving, both are Locked ("Save the role at How Compass signs in first: the stack needs the external ID Compass makes for it.").
+    - Organisation: 6 steps ("A user in each account", or "The member role" through a role).
+    - Pills, Back/Next and opening steps from the list all work; Next waits while the next step is Locked; ?step= survives a refresh and a direct open.
+    - Test account saved in E2E (000000000123): through a role it showed its external ID and stack command, and Set up reopened it at step 4. Switched to its own user with a made-up key, Access key and Test went to Needs attention ("AWS rejected the access key…") with "In the Secrets register as SEC-227, 0 days old, due for rotation 6 Mar 2027". Removed afterwards.
+    - Re-run on Test Company (read only): the Staging account opens at Features and finish with everything Done; the org-admin organisation opens at Switch accounts on, Needs attention ("17 new accounts, not read").
+    - Light and dark, 1440 and 1100 px: fine. The AWS pages carry a small company line above the title that Azure's don't (cosmetic).
+    - **Defect (minor):** opened directly, the trail reads "Integration › …" instead of "Integrations › AWS › …".
+    - **Wording:** the key-refused message is older text with an em dash, still says "Replace it under Admin ▸ Integrations ▸ AWS" (where you already are), and shows twice on the step.
+    Couldn't check (production): each sign-in route against real AWS, an organisation listed and its accounts reading, a policy behind after an upgrade, a key near its rotation date.
+    Left in E2E: SEC-227 (retired automatically when the test account was removed).
+    Screenshots: ~/compass-uat/sprint-136/COM-2459/
 assignee: steve
 label:
 - improvement
