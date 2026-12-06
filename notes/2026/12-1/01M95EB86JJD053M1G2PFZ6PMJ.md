@@ -1,17 +1,35 @@
 ---
 id: 01M95EB86JJD053M1G2PFZ6PMJ
 created: 2026-12-06T10:28:12.626819Z
-updated: 2026-12-06T10:28:26.339113Z
+updated: 2026-12-06T11:04:10.436886Z
 type: task
 title: Microsoft 365's integration page loses its "What we use it for" tab, which no longer does anything, and says where Microsoft 365 evidence comes from instead
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2464
 sprint: s5b5ggc
+comments:
+- id: 01M95GD2KZ1QRY5YBXZJEC5GX0
+  author: Steve Vine
+  at: 2026-12-06T11:04:09.599813Z
+  text: |-
+    Built and merged: PR #2461 (squash 50ad402cc). No migration; one API change (schema.d.ts regenerated): the "what each connection is used for" read gains `evidence_for`. Every check green first time.
+
+    What people now see:
+    - Microsoft 365's integration page has no What we use it for tab; an old link to it opens Overview.
+    - Overview ends with a "Microsoft 365 evidence" section: "Microsoft 365 evidence is collected through a Microsoft Graph Collection integration, not this connection." Then either "<Company> collects it through <name>", each name linking to that integration's What we use it for tab, or, with none, **Set one up** (Collection ▸ new).
+    - While any check on the install still reads through the old connection, a yellow note says how many and how to move them (Evidence Collection, flagged "Reads through Access Control's connection: re-create", then Re-create).
+    - AWS, Azure, Active Directory and every Collection integration keep the tab.
+    - Polaris lists Microsoft 365 only while checks still read through it, and points at the company's Graph integration(s), or at setting one up, instead of the removed tab. Each Graph integration is marked as carrying Microsoft 365 evidence.
+    - Ticks already saved on the old connection are kept but not shown; Re-create still offers them to the integration a check moves to.
+
+    Decision for Steve: Compass recognises a Graph Collection integration as Microsoft 365's source when its address is on the same host Access Control's own Microsoft 365 connection reads (taken from the existing core setting, so no service name is written into collection code). One integration pointed at a proxy or a sovereign cloud (e.g. graph.microsoft.us) wouldn't be recognised. ADR 0154 has an Amended block.
+
+    Pre-UAT on staging: no tab and the note (with and without a Graph integration) in E2E Test Company; the other tiles keep their tab; light and dark.
 assignee: steve
 label:
 - improvement
 priority: low
-task_status: active
+task_status: review
 ---
 **From Steve, 6 Dec**, while reviewing whether "What we use it for" is still useful.
 
