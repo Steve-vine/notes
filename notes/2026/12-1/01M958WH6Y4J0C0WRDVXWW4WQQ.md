@@ -1,12 +1,20 @@
 ---
 id: 01M958WH6Y4J0C0WRDVXWW4WQQ
 created: 2026-12-06T08:52:47.45432Z
-updated: 2026-12-06T08:53:34.838035Z
+updated: 2026-12-06T08:56:58.46332Z
 type: task
 title: Connecting Azure is a step-by-step wizard that knows what's done, for a tenant and for a single subscription, and can be run again to change it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2458
 sprint: s5b5ggc
+comments:
+- id: 01M95946AZ5P5R85122W8DXKBK
+  author: Steve Vine
+  at: 2026-12-06T08:56:58.463159Z
+  text: |-
+    From production, 6 Dec 08:56 (Steve): after finishing every step, each of the three tenant subscriptions (CSP SoftCat, MP Marketing Data, MP resource pool) showed: "Key Vault secrets can't be read here until the tenant's app has the Compass Key Vault Metadata Reader role on this subscription… If the role was made before this subscription was listed, update it from Set up first."
+
+    None of them had been read yet (last read empty). _wanting_key_vault_role counts a subscription with NO Key Vault read yet the same as one REFUSED for want of the role, so the warning blames the role before Compass has tried. In the wizard, "not read yet" must be Can't check yet (offer Read now), and "refused" must be Needs attention, naming the vaults. Any message that stays on the cards should make the same distinction.
 assignee: steve
 label:
 - improvement
