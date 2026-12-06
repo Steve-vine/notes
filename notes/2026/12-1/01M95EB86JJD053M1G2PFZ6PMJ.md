@@ -1,7 +1,7 @@
 ---
 id: 01M95EB86JJD053M1G2PFZ6PMJ
 created: 2026-12-06T10:28:12.626819Z
-updated: 2026-12-06T11:04:10.436886Z
+updated: 2026-12-06T11:43:41.801585Z
 type: task
 title: Microsoft 365's integration page loses its "What we use it for" tab, which no longer does anything, and says where Microsoft 365 evidence comes from instead
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,18 @@ comments:
     Decision for Steve: Compass recognises a Graph Collection integration as Microsoft 365's source when its address is on the same host Access Control's own Microsoft 365 connection reads (taken from the existing core setting, so no service name is written into collection code). One integration pointed at a proxy or a sovereign cloud (e.g. graph.microsoft.us) wouldn't be recognised. ADR 0154 has an Amended block.
 
     Pre-UAT on staging: no tab and the note (with and without a Graph integration) in E2E Test Company; the other tiles keep their tab; light and dark.
+- id: 01M95JNF793924SZSYN33K45X1
+  author: Steve Vine
+  at: 2026-12-06T11:43:41.801407Z
+  text: |-
+    Pre-UAT on staging (main 50ad402cc), E2E Test Company as E2E Admin B: **Passed** (the "has one" case is Couldn't check).
+    - Admin ▸ Integrations ▸ Microsoft 365 has Overview, Configure, Features and Status, and no What we use it for tab. /admin/integrations/microsoft?tab=uses opens on Overview.
+    - Overview ends with "Microsoft 365 evidence": "Microsoft 365 evidence is collected through a Microsoft Graph Collection integration, not this connection." and "E2E Test Company has no Microsoft Graph Collection integration yet. Set one up". Set one up opens Add a Collection integration.
+    - No yellow "still read through the old connection" note, which is correct: no check in E2E reads through it.
+    - AWS, Azure, Active Directory and a Collection integration (Datadog) still have the What we use it for tab.
+    - Light and dark at 1440 and 1100 px: readable, nothing clipped.
+    Couldn't check: the "has one" case (staging has no Graph Collection integration, and adding one would show to every company). On production, Moneypenny's Microsoft 365 Overview should say "Moneypenny collects it through <name>", each name linking to its What we use it for tab, plus the yellow count while the old check remains.
+    Screenshots: ~/compass-uat/sprint-136/COM-2464/
 assignee: steve
 label:
 - improvement

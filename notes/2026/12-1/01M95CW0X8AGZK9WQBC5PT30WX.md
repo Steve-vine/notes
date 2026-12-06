@@ -1,7 +1,7 @@
 ---
 id: 01M95CW0X8AGZK9WQBC5PT30WX
 created: 2026-12-06T10:02:25.064442Z
-updated: 2026-12-06T10:38:37.555936Z
+updated: 2026-12-06T11:43:49.251142Z
 type: task
 title: The Azure cards no longer blame the Key Vault role for a subscription Compass hasn't read yet
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,16 @@ comments:
     Notes: Secrets ▸ Discovered and the tile already showed only failed reads, so the tenant card was the only screen with the bug; the other two gained the link. No Read now beside "not read yet" (there's no Key Vault read-now today). Polaris doesn't report Key Vault state, so it's unchanged.
 
     Pre-UAT on staging: the grey and orange lines and the link, light and dark. Real Azure (a newly switched-on subscription showing "not read yet" until its first pass) is Steve's on production after a release.
+- id: 01M95JNPG36ACGF9DZYJJHB7AM
+  author: Steve Vine
+  at: 2026-12-06T11:43:49.250956Z
+  text: |-
+    Pre-UAT on staging (main 50ad402cc): **Passed for what staging shows; the grey and orange lines are Couldn't check.**
+    - The Azure tenants card, Secrets ▸ Discovered and the Azure tile's Status all open without errors, light and dark, 1100 px included.
+    - Test Company's tenant (read only) lists 9 subscriptions. PayAsGo2 is on with the tenant's app and has no Key Vault line, which matches its data (neither "not read yet" nor refused for the role). New, undecided subscriptions correctly show no Key Vault line.
+    - No staging company (Demo, E2E, Moneypenny, Test Company) has a subscription not yet read or refused for the role, so neither line can show here.
+    Couldn't check (production): a subscription newly switched on with the tenant's app should show the grey "Key Vault secrets not read yet: read with the next pass." until its first pass, with no orange warning anywhere. One refused for the role should show the orange line with Set up Key Vault, opening the wizard at its Key Vault step.
+    Screenshots: ~/compass-uat/sprint-136/COM-2462/
 assignee: steve
 label:
 - bug

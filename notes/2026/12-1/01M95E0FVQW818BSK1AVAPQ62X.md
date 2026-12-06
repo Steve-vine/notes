@@ -1,7 +1,7 @@
 ---
 id: 01M95E0FVQW818BSK1AVAPQ62X
 created: 2026-12-06T10:22:20.023495Z
-updated: 2026-12-06T10:48:23.881585Z
+updated: 2026-12-06T11:43:54.1512Z
 type: task
 title: Secrets ▸ Discovered only suggests "looks like SEC-n" when something distinctive matches, not one generic word such as "access", "credentials" or "agent"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,17 @@ comments:
     - ADR 0141 §7 has a dated amendment.
 
     Couldn't check: that the three wrong suggestions have gone from Moneypenny's Discovered. That's on production after a release. Staging has no real stored copies, so pre-UAT can only confirm nothing broke.
+- id: 01M95JNV978HP8G96JZHDY49GZ
+  author: Steve Vine
+  at: 2026-12-06T11:43:54.150957Z
+  text: |-
+    Pre-UAT on staging (main 50ad402cc): **Passed for what staging shows; the three production cases are Couldn't check.**
+    - Secrets ▸ Discovered opens in E2E (nothing discovered) and in Test Company (52 stored copies from GitHub Actions; read only), light and dark, 1100 px.
+    - Test Company's only suggestions: ten AWS key copies (AWS_ACCESS_KEY_ID ×4, AWS_SECRET_ACCESS_KEY and variants) → "Looks like SEC-34 · org-admin: Compass's AWS access key". No other copy (DOCKER_PASSWORD, SONAR_TOKEN, TEST_PASSWORD, DD_RUM_*…) gets a suggestion, so none rests on a lone generic word.
+    - Worth Steve's eye (as designed, not a defect): the SEC-34 suggestions share the vendor word "AWS", which the new rule counts as distinctive. They're probably wrong, though: these are AWS keys in other repos, and one secret is offered for ten copies. If that pattern is common on production, "AWS" alone may need not to be enough.
+    - Seen in passing, not from this task: at 1100 px the Discovered table scrolls sideways inside its own box to reach Add to a secret and Discard.
+    Couldn't check (production): Moneypenny's Discovered should no longer suggest SEC-18 for huggingface-access-token, SEC-6 for deepgram-credentials or SEC-11 for production-datadog-agent, while genuine matches (Cloudflare, GitHub) remain.
+    Screenshots: ~/compass-uat/sprint-136/COM-2463/
 assignee: steve
 label:
 - bug
