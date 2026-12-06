@@ -1,7 +1,7 @@
 ---
 id: 01M95E0FVQW818BSK1AVAPQ62X
 created: 2026-12-06T10:22:20.023495Z
-updated: 2026-12-06T10:22:24.504148Z
+updated: 2026-12-06T10:22:37.844843Z
 type: task
 title: Secrets ▸ Discovered only suggests "looks like SEC-n" when something distinctive matches, not one generic word such as "access", "credentials" or "agent"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: todo
+task_status: active
 ---
 **From production v0.36.0, 6 Dec (Steve)**, after Azure Key Vault and AWS Secrets Manager were first read for Moneypenny (147 stored copies).
 
