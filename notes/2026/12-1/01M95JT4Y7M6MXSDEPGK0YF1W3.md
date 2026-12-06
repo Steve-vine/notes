@@ -1,17 +1,33 @@
 ---
 id: 01M95JT4Y7M6MXSDEPGK0YF1W3
 created: 2026-12-06T11:46:15.111671Z
-updated: 2026-12-06T11:46:18.785316Z
+updated: 2026-12-06T12:23:56.146284Z
 type: task
 title: The cloud set-up wizards' trail reads "Integrations › Azure/AWS › …" however the page is opened, and AWS's refused-key message reads once, in plain words
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2466
 sprint: s5b5ggc
+comments:
+- id: 01M95MZ47RNTV1YNM0G0M6KK1T
+  author: Steve Vine
+  at: 2026-12-06T12:23:55.384376Z
+  text: |-
+    Built and merged: PR #2462 (squash 1470e1e01). No migration, no API change (message text only). Every check green first time.
+
+    What people now see:
+    - All eight cloud set-up wizard addresses (Azure tenant and subscription, AWS account and organisation, each new and set-up) show the full trail however they're opened: "Integrations › Azure › …" or "Integrations › AWS › …". Integrations goes to the Integrations page, and Azure or AWS to that tile's Configure tab. No other page's trail changes.
+    - A refused AWS key is said once, in the step's top alert: "AWS rejected the access key ending …0001: it may have been deleted or made inactive. Make a new key in AWS, paste it below and press Save the key and Test." The organisation wizard's sign-in step had the same double message and gets the same fix ("…Save the key and list accounts"). A Test failure the step doesn't explain (AWS unreachable) still shows under the buttons.
+    - Elsewhere (AWS card, Status, Polaris, event log) the message drops the em dash and the "Admin ▸ Integrations ▸ AWS" pointer, and ends "…save it under Set up".
+    - The AWS wizard headers match Azure's: no company line on a new page; a small grey "AWS account · 123456789012" or "AWS organisation · management account …" on a set-up page. The organisation wizard's first step now names the company it connects from, as the account wizard does.
+
+    Left alone: other older AWS messages that still say "Admin ▸ Integrations ▸ AWS" or carry an em dash (Compass's own key, no key saved). Worth tidying the same way one day.
+
+    Pre-UAT on staging: each address's trail in a fresh tab, light and dark. A really refused key needs real AWS.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **Fix-forward on COM-2458 / COM-2459**, found in Claude's pre-UAT on staging (6 Dec, main 50ad402cc).
 
