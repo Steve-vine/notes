@@ -1,7 +1,7 @@
 ---
 id: 01M958WH6Y4J0C0WRDVXWW4WQQ
 created: 2026-12-06T08:52:47.45432Z
-updated: 2026-12-06T08:56:58.46332Z
+updated: 2026-12-06T10:01:36.567944Z
 type: task
 title: Connecting Azure is a step-by-step wizard that knows what's done, for a tenant and for a single subscription, and can be run again to change it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,11 +15,35 @@ comments:
     From production, 6 Dec 08:56 (Steve): after finishing every step, each of the three tenant subscriptions (CSP SoftCat, MP Marketing Data, MP resource pool) showed: "Key Vault secrets can't be read here until the tenant's app has the Compass Key Vault Metadata Reader role on this subscription… If the role was made before this subscription was listed, update it from Set up first."
 
     None of them had been read yet (last read empty). _wanting_key_vault_role counts a subscription with NO Key Vault read yet the same as one REFUSED for want of the role, so the warning blames the role before Compass has tried. In the wizard, "not read yet" must be Can't check yet (offer Read now), and "refused" must be Needs attention, naming the vaults. Any message that stays on the cards should make the same distinction.
+- id: 01M95CTGFW83SBVBDT8EP939Y6
+  author: Steve Vine
+  at: 2026-12-06T10:01:35.484173Z
+  text: |-
+    Built and merged: PR #2456 (squash 8aca1ef2a). No migration; every check green first time.
+
+    What people now see:
+    - Connect a tenant and Add subscription open a full-page wizard like the report wizard, with the steps down the left. Tenant: Tenant, Before you start, Discovery role, App and secret, Subscriptions, Key Vault secrets (optional), Features and finish. Subscription: Subscription, Role, App and secret, Company and environment, Features and finish.
+    - Each step reads Done, Needs attention, Not started or Can't check yet; a step needing attention says why at the top.
+    - Set up on a tenant or subscription reopens at the first step needing attention, or at the summary when all is well. Any step can be opened from the list.
+    - Key Vault secrets stays locked until at least one subscription is switched on with the tenant's app; until then no Key Vault role file is offered, so it can't carry `<subscription-id>`.
+    - Things that need you later open the right step: an expired secret → App and secret (renew command with the app ID filled in); a role behind the file → the role step (listing what couldn't be read); a new subscription → Subscriptions; Key Vault unreadable → Key Vault secrets, with each subscription's command and state (Reading, Role missing, Vault not reachable, Vault on access policies, Not read yet).
+    - Nothing is saved until Save and test, which saves the tenant (and lists its subscriptions) or the subscription; the wizard carries on as that record's own.
+    - Finish: the Vulnerabilities and Secrets switches, what each subscription's last read found (Defender plans included), anything still needing attention linked to its step, and for a tenant "Turn elevated access off now".
+    - The tenant and subscription cards keep their lists and buttons and gain Set up; the old set-up windows are gone. docs/azure/README.md follows the wizard; ADR 0103 has an Amended 2026-12-06 block.
+
+    Decisions for Steve:
+    - A subscription's company is fixed: to read it for another company, remove it and add it again (the wizard says so).
+    - A subscription read with its tenant's app shows "covered by the tenant" on its Role and App steps, with "Open the tenant's set-up"; it can still be given an app of its own.
+    - Compass can't see whether the Key Vault role file names every subscription, so a subscription with the role missing tells you to update the role, then assign it.
+    - Before you start stays "Can't check yet" until the tenant connects (Compass can't see elevated access), then reads Done.
+    - The Browser smoke now opens the Connect a tenant page (read only).
+
+    Pre-UAT on staging: the wizard for the smoke accounts, light and dark. Real Azure (expired secret, role behind, firewalled or access-policy vaults, a new tenant through to a real listing) is Steve's on production after a release.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 **From Steve, 6 Dec**, setting up the Moneypenny Production tenant on production v0.36.0. Today everything sits in one set-up window, and the steps can be done in an order that fails. Steve hit two failures this way:
 - the tenant role at a management group (fixed in COM-2452);
