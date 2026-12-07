@@ -1,9 +1,9 @@
 ---
 id: 01M97W2G4TM7E4RSREGJ87TT8M
 created: 2026-12-07T09:06:34.778299Z
-updated: 2026-12-07T09:11:07.657313Z
+updated: 2026-12-07T09:11:50.927285Z
 type: task
-title: In request - Kora migration documentation
+title: Info request - Kora migration documentation
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
 number: 3
 order: 3.0
