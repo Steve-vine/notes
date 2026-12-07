@@ -1,11 +1,12 @@
 ---
 id: 01M97VYT4PHJ3WNN82WYZ2Z3W0
 created: 2026-12-07T09:04:33.942349Z
-updated: 2026-12-07T09:05:16.849734Z
+updated: 2026-12-07T09:11:07.64296Z
 type: task
 title: Info request - AI Receptionist
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
 number: 2
+order: 2.0
 comments:
 - id: 01M97VZK1RDTC9SY7WCS43YAG7
   author: Steve Vine
