@@ -1,7 +1,7 @@
 ---
 id: 01M97VYT4PHJ3WNN82WYZ2Z3W0
 created: 2026-12-07T09:04:33.942349Z
-updated: 2026-12-07T09:33:12.588414Z
+updated: 2026-12-07T11:23:00.96914Z
 type: task
 title: Info request - AI Receptionist
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
@@ -25,4 +25,4 @@ task_status: active
 ---
 - [ ] When was the first client onboarded to AI Receptionist?
 
-- [ ] Provide a system architecture and data flow diagram.
+- [x] Provide a system architecture and data flow diagram.
