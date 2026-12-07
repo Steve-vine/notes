@@ -73,47 +73,6 @@ taxonomies:
     colour: '#669c35'
     is_done: true
     hidden: false
-- id: assignee
-  name: Assignee
-  multi: false
-  allow_user_values: false
-  scope:
-  - task
-  - project
-  - initiative
-  values:
-  - id: steve
-    label: Steve Vine
-    order: 1
-    colour: '#006d8f'
-    is_default: true
-    initials: SV
-    is_me: true
-  - id: deb
-    label: Deb Wharton
-    order: 2
-    colour: '#fffc41'
-    initials: DW
-  - id: john
-    label: Jon Passey
-    order: 3
-    colour: '#669c35'
-    initials: JP
-  - id: neil
-    label: Meil Brambles
-    order: 4
-    colour: '#874efe'
-    initials: NB
-  - id: joe
-    label: Joe Newton
-    order: 5
-    colour: '#00a3d7'
-    initials: JN
-  - id: paul
-    label: Paul Catterall
-    order: 6
-    colour: '#d58400'
-    initials: PC
 - id: label
   name: Label
   multi: true
@@ -858,3 +817,48 @@ taxonomies:
     label: MSG
     order: 2
     colour: '#f5ec00'
+- id: assignee
+  name: Assignee
+  multi: false
+  allow_user_values: false
+  scope:
+  - task
+  - project
+  - initiative
+  values:
+  - id: steve
+    label: Steve Vine
+    order: 1
+    colour: '#006d8f'
+    is_default: true
+    initials: SV
+    is_me: true
+  - id: deb
+    label: Deb Wharton
+    order: 2
+    colour: '#fffc41'
+    initials: DW
+  - id: john
+    label: Jon Passey
+    order: 3
+    colour: '#669c35'
+    initials: JP
+  - id: neil
+    label: Meil Brambles
+    order: 4
+    colour: '#874efe'
+    initials: NB
+  - id: joe
+    label: Joe Newton
+    order: 5
+    colour: '#00a3d7'
+    initials: JN
+  - id: paul
+    label: Paul Catterall
+    order: 6
+    colour: '#d58400'
+    initials: PC
+  - id: pmakdisse
+    label: Paulo Makdisse
+    order: 7
+    colour: '#ff4013'
