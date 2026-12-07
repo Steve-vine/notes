@@ -1,7 +1,7 @@
 ---
 id: 01M97W2G4TM7E4RSREGJ87TT8M
 created: 2026-12-07T09:06:34.778299Z
-updated: 2026-12-07T09:11:50.927285Z
+updated: 2026-12-07T09:33:16.257511Z
 type: task
 title: Info request - Kora migration documentation
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
@@ -13,7 +13,8 @@ comments:
   at: 2026-12-07T09:09:36.626346Z
   text: Asked John Owens if he has anything.
 assignee: steve
-company: null
+company:
+- moneypenny
 priority: medium
 scope: null
 task_status: active
