@@ -1,16 +1,21 @@
 ---
 id: 01M97W2G4TM7E4RSREGJ87TT8M
 created: 2026-12-07T09:06:34.778299Z
-updated: 2026-12-07T09:06:34.778299Z
+updated: 2026-12-07T09:09:36.626958Z
 type: task
 title: In request - Kora migration documentation
-assignee: steve
-priority: medium
-task_status: todo
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
 number: 3
+comments:
+- id: 01M97W81QJEFYDW5FTFH9M3XE7
+  author: Steve Vine
+  at: 2026-12-07T09:09:36.626346Z
+  text: Asked John Owens if he has anything.
+assignee: steve
 company: null
+priority: medium
 scope: null
+task_status: todo
 ---
 - [ ] Any existing documentation relating to the Rita-to-Kora migration
 
