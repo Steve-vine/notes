@@ -1,16 +1,17 @@
 ---
 id: 01M97V9FEZ7DT23HKG72DWQ5JK
 created: 2026-12-07T08:52:54.879345Z
-updated: 2026-12-07T08:52:54.879345Z
+updated: 2026-12-07T08:53:00.953625Z
 type: task
 title: Call to go over AI Receptionist and Kora migration
-assignee: steve
-priority: medium
-task_status: backlog
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
 number: 1
+order: 1.0
+assignee: steve
 company: null
+priority: medium
 scope: null
+task_status: active
 ---
 Meeting contents:
 
