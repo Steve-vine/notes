@@ -1,7 +1,7 @@
 ---
 id: 01M982CGEYJPMZ62PPSVFCW9TQ
 created: 2026-12-07T10:56:54.238247Z
-updated: 2026-12-07T10:57:06.232168Z
+updated: 2026-12-07T11:25:38.010839Z
 type: task
 title: Screen share - Deployment
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
@@ -11,7 +11,7 @@ company:
 - msg
 priority: medium
 scope: null
-task_status: backlog
+task_status: active
 ---
 1) Screenshot showing or RSM to observe via screenshare which user can develop changes
 
