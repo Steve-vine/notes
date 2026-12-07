@@ -848,6 +848,7 @@ taxonomies:
   multi: true
   allow_user_values: false
   scope: any
+  show_on_task_cards: true
   values:
   - id: moneypenny
     label: Moneypenny
