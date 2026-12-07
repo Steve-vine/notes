@@ -1,11 +1,16 @@
 ---
 id: 01M982CGEYJPMZ62PPSVFCW9TQ
 created: 2026-12-07T10:56:54.238247Z
-updated: 2026-12-07T11:25:45.510546Z
+updated: 2026-12-07T11:26:12.742422Z
 type: task
 title: Screen share - Deployment
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
 number: 18
+comments:
+- id: 01M98425R68BR9K4CD6JK3PRTC
+  author: Steve Vine
+  at: 2026-12-07T11:26:12.741113Z
+  text: Requested from Paulo
 assignee: pmakdisse
 company:
 - msg
