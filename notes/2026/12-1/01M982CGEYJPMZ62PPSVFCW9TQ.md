@@ -1,14 +1,14 @@
 ---
 id: 01M982CGEYJPMZ62PPSVFCW9TQ
 created: 2026-12-07T10:56:54.238247Z
-updated: 2026-12-07T10:56:54.238247Z
+updated: 2026-12-07T10:57:06.232168Z
 type: task
-title: Screen share - Deployment (copy)
+title: Screen share - Deployment
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
 number: 18
 assignee: steve
 company:
-- moneypenny
+- msg
 priority: medium
 scope: null
 task_status: backlog
