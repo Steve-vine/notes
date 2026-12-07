@@ -1,7 +1,7 @@
 ---
 id: 01M97XTTBP5AHMC4KWYMJFFQM9
 created: 2026-12-07T09:37:20.246371Z
-updated: 2026-12-07T09:37:30.283539Z
+updated: 2026-12-07T12:06:36.323061Z
 type: task
 title: Evidence request - Privileged accounts
 project: 01M97V5HP3TT3ZAXR5FEFMPG45
@@ -11,7 +11,7 @@ company:
 - moneypenny
 priority: medium
 scope: null
-task_status: backlog
+task_status: todo
 ---
 Screenshot showing 
 
