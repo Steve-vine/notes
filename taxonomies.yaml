@@ -839,7 +839,7 @@ taxonomies:
     colour: '#fffc41'
     initials: DW
   - id: john
-    label: Jon Passey
+    label: John Passey
     order: 3
     colour: '#669c35'
     initials: JP
@@ -863,3 +863,8 @@ taxonomies:
     order: 7
     colour: '#ff4013'
     initials: PM
+  - id: jowens
+    label: John Owens
+    order: 8
+    colour: '#561029'
+    initials: JO
