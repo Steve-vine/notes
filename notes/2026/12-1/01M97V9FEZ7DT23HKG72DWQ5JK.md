@@ -1,0 +1,18 @@
+---
+id: 01M97V9FEZ7DT23HKG72DWQ5JK
+created: 2026-12-07T08:52:54.879345Z
+updated: 2026-12-07T08:52:54.879345Z
+type: task
+title: Call to go over AI Receptionist and Kora migration
+assignee: steve
+priority: medium
+task_status: backlog
+project: 01M97V5HP3TT3ZAXR5FEFMPG45
+number: 1
+company: null
+scope: null
+---
+Meeting contents:
+
+- AI Receptionist (Chinwag) – To understand the new service, its interaction with existing applications, billing arrangements and associated controls.
+- Rita-to-Kora migration – To understand the phased migration approach, validation procedures and impact on customer billing across the UK and US, including a walkthrough of an example customer migration.
