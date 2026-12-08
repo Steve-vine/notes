@@ -1,0 +1,102 @@
+---
+id: 01M9B3GC0Y0HX08SEWF2WQRX9P
+created: 2026-12-08T15:14:12.638419Z
+updated: 2026-12-08T15:14:15.533529Z
+type: task
+title: 'Exception rules on built-in checks: "except any account in group X" (or named like svc_*, in an OU, a server in Test…) with a reason and review date, applied afresh at every run so new matches are excepted automatically'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2472
+sprint: sb9n123
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
+---
+Steve, 8 Dec, using production. Builds on COM-2471 (manual exceptions on a check's items).
+
+## Why
+Some failing items are failing by design: service accounts don't have MFA, a test server doesn't run Defender, and so on. Excepting them one by one (COM-2471) means the check turns Non-compliant again every time a new one is created. Steve wants a **rule** instead: "except any account that is a member of group X", or one whose name matches a pattern, applied afresh at every run.
+
+## What people see
+
+**Exception rules**, per company:
+- On a built-in check's page, an **Exception rules** section lists the rules that apply to it, with **Add rule**.
+- The **Built-in Checks** tab lists every rule across checks.
+
+**Adding or editing a rule:**
+- **Name**, e.g. "Service accounts".
+- **Applies to:** one or more built-in checks that list the same kind of item. For example, one "Service accounts" rule can cover both Everyone has MFA (CHB-1) and No dormant accounts (CHB-4).
+- **Conditions:** an item matches when **all** conditions match. Where one condition lists several values, **any** of them will do. The conditions on offer depend on the kind of item:
+  - **Accounts** (CHB-1, CHB-4):
+    - is a member of a group, Entra or on-premises AD, **including nested membership**
+    - name, or address, matches: starts with / ends with / contains / matches pattern (regular expression), ignoring case
+    - is in an on-premises AD OU, including the OUs under it
+    - kind: member / guest / shared mailbox
+    - synced from on-premises AD, or cloud only
+    - department or job title is
+    - has no licence
+  - **Servers** (CHB-13 to CHB-35, the server configuration checks and agent coverage):
+    - name matches (same options as above)
+    - is in an AD OU
+    - operating system
+    - its Inventory record's environment (e.g. Test, Development) or criticality
+  - **Cloud and technology assets** (CHB-7 to CHB-10):
+    - name matches
+    - kind
+    - environment
+    - criticality
+    - hosting / cloud account
+- **Reason:** required. The form prompts for the compensating control, e.g. "Service accounts can only sign in from the data centre range (CA policy X)".
+- **Review by:** required. Same rules and lapsing as a manual exception in COM-2471: the "Review due" pill and action 30 days before, and on the date an unreviewed rule stops applying until it's marked reviewed.
+- **Preview** before saving. For each chosen check it shows how many items the rule would except right now, and lists them. It warns when a rule would except more than a fifth of a check's items, or every failing item.
+
+**On the check:**
+- An item a rule matches shows an **Excepted by rule** pill naming the rule. Clicking it shows:
+  - the rule's conditions
+  - its reason and review date
+  - who made it
+  - a link to the rule
+- An item matched by a rule **and** excepted by hand shows both. Either alone is enough to except it.
+- Rules apply afresh at every run:
+  - A new account added to the group is excepted at the next run, with nothing for anyone to do.
+  - An account that leaves the group is judged again.
+- Counting is the same as COM-2471: excepted items are neither passing nor failing, and the check's summary says "N excepted (M by rule)".
+
+**Evidence:** each filed capture lists:
+- every rule that applied: its conditions as words, its reason, review date, who made it and who last reviewed it
+- the items each rule excepted at that run
+
+An auditor sees the rule and exactly what it caught.
+
+**Not offered on** the checks below. A manual exception (COM-2471) is still possible on each, one item at a time:
+- CHB-3 Admins have MFA, CHB-5 Leavers are disabled and CHB-6 Top admin roles are few. Excepting privileged or departed accounts should be a deliberate, individual decision, never automatic.
+- CHB-11 Vulnerabilities are fixed on time: the Vulnerabilities register already has Accept (with review) and False positive.
+- CHB-12 Secrets are rotated on time: handled in the Secrets register.
+- CHB-2 Conditional Access requires MFA: it already has expected exclusions with a reason.
+
+**Who:** the same right as manual exceptions (COM-2471). Creating, editing, reviewing and deleting a rule are all in the activity log, with the before and after conditions.
+
+## Done when
+- [ ] A rule "member of group X" on CHB-1 excepts every account in X (nested included). An account added to X later is excepted at the next run, and one removed is judged again.
+- [ ] Name-pattern rules work for starts with, ends with, contains and regular expression, ignoring case. An invalid regular expression is refused on save with a plain message.
+- [ ] OU, kind, synced/cloud, department/job title and no-licence conditions work for accounts. Name, OU, OS, environment and criticality work for servers. Name, kind, environment, criticality and hosting work for assets. Each has a test.
+- [ ] Several conditions all have to match. Several values in one condition: any will do.
+- [ ] One rule can apply to several checks of the same item kind. A check of a different kind can't be chosen.
+- [ ] Preview shows the count and items per check before saving, with the over-a-fifth and all-failing warnings.
+- [ ] Matched items show "Excepted by rule: <name>". The pill opens the rule's details. Items both manually and rule-excepted show both.
+- [ ] Review date: Review due 30 days before, with an action. On the date an unreviewed rule stops applying (its items are judged again) until Mark reviewed. (Tests use a frozen clock.)
+- [ ] Filed evidence lists each applied rule (conditions in words, reason, review date, who) and the items it excepted.
+- [ ] Rules can't be added to CHB-2, 3, 5, 6, 11 or 12. The check page says why in one line.
+- [ ] Every create, edit, review and delete is in the activity log with before and after. Someone without the right can see rules but can't change them (an API test proves this).
+- [ ] Polaris can list a check's rules and say which rule excepted an item.
+
+## Notes (implementation)
+- **On the chain:** new table and API. **After COM-2471**, sharing its exception plumbing (excepted = moved to `CheckOutcome.excluded`, the pill, the modal, lapsing, the action source).
+- Suggested: `CheckExceptionRule` (company, name, item kind, check keys[], conditions JSON, reason, review_by, created/reviewed by/at). Conditions are data, not code. Evaluate after each check's evaluate, against the failing items only.
+- Reuse what exists where you can:
+  - the discovery-rule matchers that already file servers by OU and by name
+  - nested group membership from the directory mirror
+  - an AD OU from the account's `ad_details` distinguished name
+  - kind "shared mailbox" from COM-2468
+- Regex: compile on save and refuse an invalid one. Run with a time limit, or use a safe engine (re2-style) if one is available. A rule's pattern is user input.
