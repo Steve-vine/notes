@@ -1,12 +1,17 @@
 ---
 id: 01M9B3GC0Y0HX08SEWF2WQRX9P
 created: 2026-12-08T15:14:12.638419Z
-updated: 2026-12-08T15:40:38.940765Z
+updated: 2026-12-08T15:57:39.234398Z
 type: task
 title: 'Exception rules on built-in checks: "except any account in group X" (or named like svc_*, in an OU, a server in Test…) with a reason and review date, applied afresh at every run so new matches are excepted automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2472
 sprint: sb9n123
+comments:
+- id: 01M9B5ZXH24M1G2GNJMCDPKW2S
+  author: Steve Vine
+  at: 2026-12-08T15:57:39.234219Z
+  text: 'Steve confirmed, 8 Dec: the suggestions in this task are agreed as written. That covers the conditions for each kind of item, leaving rules off CHB-2, 3, 5, 6, 11 and 12, and the reason prompting for the compensating control. Build to the spec as it stands.'
 assignee: steve
 label:
 - feature
