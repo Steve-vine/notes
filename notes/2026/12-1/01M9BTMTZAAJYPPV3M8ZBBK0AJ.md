@@ -1,7 +1,7 @@
 ---
 id: 01M9BTMTZAAJYPPV3M8ZBBK0AJ
 created: 2026-12-08T21:58:36.26619Z
-updated: 2026-12-08T21:58:40.509292Z
+updated: 2026-12-08T21:59:21.997923Z
 type: task
 title: 'New Posture Dashboard in Overview: for now, one panel listing every failing check for the company, each linking to the check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 8 Dec, using production. He wants a new dashboard called Posture. For now its only element is a list of every failing check, each one linking to the check itself. More panels will follow later.
 
