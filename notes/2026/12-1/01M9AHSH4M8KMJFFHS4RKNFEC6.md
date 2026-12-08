@@ -1,17 +1,33 @@
 ---
 id: 01M9AHSH4M8KMJFFHS4RKNFEC6
 created: 2026-12-08T10:04:38.420227Z
-updated: 2026-12-08T14:24:37.424271Z
+updated: 2026-12-08T15:15:13.98565Z
 type: task
 title: No dormant accounts (CHB-4) counts on-premises AD logons and guests, shows each sign-in date, and the Inactive users report agrees with it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2468
 sprint: sb9n123
+comments:
+- id: 01M9B3J7CPAHTT44WMGX51NMEV
+  author: Steve Vine
+  at: 2026-12-08T15:15:13.430776Z
+  text: |-
+    Merged to main in PR #2464 (8 Dec, 15:07). It will reach staging with the rest of sprint 139's current tasks.
+
+    What changed:
+    - No dormant accounts now judges each account on the latest of three sign-ins: interactive, non-interactive and on-premises AD logon. AD's date can lag by up to 14 days, so its column reads "approx.".
+    - Guests are judged as well as members.
+    - An enabled shared mailbox is judged; one with sign-in blocked is left out.
+    - An account that neither Entra nor AD has read is left out. It never counts as dormant.
+    - Each listed account shows Kind, the three dates and Days inactive, on the check's page and in its Export CSV. A date that was never read says Unknown.
+    - With Active Directory alone (no Entra), the check judges on AD logons.
+    - The Inactive users report uses the same rule, so it lists exactly the check's accounts, with the same columns.
+    - ADR 0132 has an amendment recording this.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in real use on production (8 Dec): CHB-4 lists 180 of 1,230 enabled accounts as dormant. It reads Entra sign-ins only, judges members only, shows each account with no dates, and the Inactive users report uses a different rule from the check (interactive sign-ins only), so the two give different answers.
 
