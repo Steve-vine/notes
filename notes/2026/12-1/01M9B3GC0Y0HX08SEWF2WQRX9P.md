@@ -1,7 +1,7 @@
 ---
 id: 01M9B3GC0Y0HX08SEWF2WQRX9P
 created: 2026-12-08T15:14:12.638419Z
-updated: 2026-12-08T17:33:46.161449Z
+updated: 2026-12-08T18:19:17.993828Z
 type: task
 title: 'Exception rules on built-in checks: "except any account in group X" (or named like svc_*, in an OU, a server in Test…) with a reason and review date, applied afresh at every run so new matches are excepted automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,50 @@ comments:
     There is no Built-in Checks tab any more (it went with COM-1899), so every rule is listed on the new Exception rules tab instead.
 
     Also fixed in this PR: CI found a race in how Compass sets up a page's route the first time it's used, which had been there since COM-2359 on 3 Dec. Two requests arriving at the same moment could get an error, for example just after a restart. They now both get the page.
+- id: 01M9BE3939F24GM0Z4KWE1CXQP
+  author: Steve Vine
+  at: 2026-12-08T18:19:17.993614Z
+  text: |-
+    Pre-UAT, 8 Dec, staging 499401fdd, E2E Test Company, as E2E Admin A: **Failed**. There's one defect, now logged as **COM-2474** and being fixed forward in PR #2468. Everything else passed.
+
+    Steps and what I saw:
+    - A check's page shows an Exception rules section. Software in support (CHB-10) reads "No exception rules yet." with Add rule.
+    - I chose Add rule on No dormant accounts (CHB-4):
+      - Applies to was already set to CHB-4. It offers only CHB-1 and CHB-4, the account checks.
+      - The account conditions on offer are: Is a member of, Name, Address, Is in the OU, Kind, Comes from, Department, Job title and Has no licence.
+    - I named the rule "Pre-UAT Billing accounts", with the condition Name starts with "billing", typed in lower case.
+      - Preview: "would except 3 of 181 failing (1,282 judged)". The accounts were Billing Storage, BillingVN and Billing Storage Test, so case was ignored.
+      - Add rule stayed disabled until there was a reason. The reason box prompts for the compensating control.
+    - After saving, the check read "(3 excepted (3 by rule), 178 still failing)".
+      - Each of the three showed "Excepted by rule: Pre-UAT Billing accounts".
+      - Billing Storage Test, which I had also excepted by hand (COM-2471), showed both pills.
+    - The rule pill opens the rule's window, showing:
+      - "Name starts with "billing""
+      - the reason
+      - Review by 8 Dec 2027, EXCEPTED
+      - Made by E2E Admin A
+      - Open the rule, which goes to Evidence Collection ▸ Exception rules
+    - The **Exception rules** tab lists the rule: its conditions in words, Applies to CHB-4, its review date and Excepting 3. Its window offers Mark reviewed, Change and Delete rule.
+    - A servers rule on CHB-17 and CHB-24:
+      - The tab's Add rule offers Accounts / Servers / Cloud and technology assets. Servers lists CHB-13 to CHB-27… and its conditions are Name, Is in the OU, Operating system, Inventory environment and Inventory criticality.
+      - The pattern "srv-rig-(" was refused in plain words: "isn't a pattern Compass can read: missing ), unterminated subpattern".
+      - The pattern ^srv-rig-(rocky|ubuntu)$ previewed 1 of 2 on CHB-17 and 2 of 2 on CHB-24. It showed both warnings, "more than a fifth" and "every failing item". I cancelled it without saving.
+    - Admins have MFA (CHB-3) says "Exception rules aren't offered here: excepting a privileged account is a deliberate decision, one account at a time." It has no Add rule.
+    - Filed evidence: saving filed a new result. It lists the rule with its conditions in words, reason, review date and who made it, and the items it excepted at that run: Billing Storage, Billing Storage Test and BillingVN.
+    - Delete rule asks first ("Its checks run again at once and judge what it excepted. The activity log keeps it."). After deleting, the three were judged again. Cleanup is done: CHB-4 is back to 181 failing with no rules, exceptions or notes.
+
+    **Defect (COM-2474):** Export CSV still read **Excepted: no** for Billing Storage and BillingVN, which were excepted only by the rule. The check and the evidence count them as excepted. The fix fills Excepted from the rule too and adds an Excepted by rule column.
+    **Nit (same task):** the preview warning read "…a fifth of Administrators hold only allowed members's items". It now reads "…a fifth of the items on <check>".
+
+    Not checked in the browser:
+    - membership following a group at the next run
+    - Review due and lapsing
+    - the viewer's read-only view
+    - Polaris
+
+    The integration tests (frozen clock, nested groups, a user without the right) and the MCP tool tests cover these.
+
+    Screenshots: ~/compass-uat/sb9n123/COM-2472/
 assignee: steve
 label:
 - feature
