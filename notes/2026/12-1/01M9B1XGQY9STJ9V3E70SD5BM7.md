@@ -1,7 +1,7 @@
 ---
 id: 01M9B1XGQY9STJ9V3E70SD5BM7
 created: 2026-12-08T14:46:26.30241Z
-updated: 2026-12-08T15:55:37.208932Z
+updated: 2026-12-08T18:18:58.583483Z
 type: task
 title: A check's item list shows the Note column only when an item in it has a note
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,6 +15,18 @@ comments:
     Merged to main in PR #2465 (8 Dec). It will reach staging with the rest of sprint 139's current tasks.
 
     What changed: a built-in check's item list shows the Note column only when an item on the current list has a note. Otherwise the column is gone, so there's no empty column inviting someone to fill it in. The same goes for the check's card on a control and its own page, on desktop and phone. Export CSV keeps its Note column as before.
+- id: 01M9BE2P4QZP8W3AB65HKA5CMY
+  author: Steve Vine
+  at: 2026-12-08T18:18:58.583249Z
+  text: |-
+    Pre-UAT, 8 Dec, staging 499401fdd, E2E Test Company, as E2E Admin A: **Passed**.
+
+    - Software in support (CHB-10): all 35 items have a note, and the Note column shows.
+    - No dormant accounts (CHB-4): no item has a note, and there's no Note column.
+
+    Couldn't check: a check where only some items have a note, which should show "—" for those without one. No E2E check has that mix. The unit test covers it.
+
+    Screenshots: ~/compass-uat/sb9n123/COM-2470/
 assignee: steve
 label:
 - improvement

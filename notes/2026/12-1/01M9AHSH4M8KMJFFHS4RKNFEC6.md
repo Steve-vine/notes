@@ -1,7 +1,7 @@
 ---
 id: 01M9AHSH4M8KMJFFHS4RKNFEC6
 created: 2026-12-08T10:04:38.420227Z
-updated: 2026-12-08T15:15:13.98565Z
+updated: 2026-12-08T18:18:56.538975Z
 type: task
 title: No dormant accounts (CHB-4) counts on-premises AD logons and guests, shows each sign-in date, and the Inactive users report agrees with it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,20 @@ comments:
     - With Active Directory alone (no Entra), the check judges on AD logons.
     - The Inactive users report uses the same rule, so it lists exactly the check's accounts, with the same columns.
     - ADR 0132 has an amendment recording this.
+- id: 01M9BE2M4TRNFJ162HPSACC4YS
+  author: Steve Vine
+  at: 2026-12-08T18:18:56.538812Z
+  text: |-
+    Pre-UAT, 8 Dec, staging 499401fdd, E2E Test Company, as E2E Admin A: **Passed** (one observation).
+
+    Steps and what I saw:
+    - On No dormant accounts (CHB-4) I pressed Run now on the new build. It now lists 181 of 1,282 enabled accounts. The columns are Kind, Last interactive sign-in, Last non-interactive sign-in, Last AD logon (approx.) and Days inactive. Values seen include "Never", "Not in AD" and Shared mailbox.
+    - The Inactive users report lists the same 181.
+    - Observation, not a defect: the report shows every empty date as "Unknown", as all reports do. The check says "Never" or "Not in AD" where they apply. For example, Bottomline reads "Never" on the check and "Unknown" in the report.
+
+    Couldn't check: whether the count matches production. Staging can't see that. Steve, compare CHB-4's count with the Inactive users report on production after the release.
+
+    Screenshots: ~/compass-uat/sb9n123/COM-2468/
 assignee: steve
 label:
 - improvement
