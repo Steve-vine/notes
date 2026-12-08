@@ -1,17 +1,34 @@
 ---
 id: 01M9BDTME9RD8V5C7RASC9NGAM
 created: 2026-12-08T18:14:34.69796Z
-updated: 2026-12-08T18:14:36.279371Z
+updated: 2026-12-08T19:25:48.796123Z
 type: task
 title: 'A check''s CSV export says "Excepted: no" for an item a rule excepts — show rule exceptions in the export (and fix "members''s" in the rule preview)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2474
 sprint: sb9n123
+comments:
+- id: 01M9BHX19FCDZ4TVEXJW5FS74Z
+  author: Steve Vine
+  at: 2026-12-08T19:25:47.695612Z
+  text: |-
+    Merged to main in PR #2468 (8 Dec, 19:01) and deployed to staging a13998b02. The Browser smoke passed.
+
+    What changed:
+    - A check's Export CSV now reads **Excepted: yes** for an item an exception rule excepts, as the check itself counts it.
+    - A new **Excepted by rule** column names the rules. Exception reason and Review by are still those of the item's own exception.
+    - The rule preview's warning reads "…more than a fifth of the items on <check> (n of m)", with no more "members's".
+
+    Pre-UAT, staging a13998b02, E2E Test Company, as E2E Admin A: **Passed**.
+    - I added a rule "Name starts with billing" on No dormant accounts (CHB-4). It excepted 3.
+    - Export CSV listed Billing Storage, Billing Storage Test and BillingVN as Excepted = yes, with "Pre-UAT COM-2474 check" under Excepted by rule. Every other row read no, with that column empty.
+    - I deleted the rule, and the check is back to 181 failing.
+    - The warning wording is covered by the updated test (no E2E check needed a fresh preview).
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in Claude's pre-UAT of COM-2472 on staging, 8 Dec (E2E Test Company, CHB-4 · No dormant accounts).
 

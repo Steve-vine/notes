@@ -1,7 +1,7 @@
 ---
 id: 01M9B3GC0Y0HX08SEWF2WQRX9P
 created: 2026-12-08T15:14:12.638419Z
-updated: 2026-12-08T18:19:17.993828Z
+updated: 2026-12-08T19:25:50.640231Z
 type: task
 title: 'Exception rules on built-in checks: "except any account in group X" (or named like svc_*, in an OU, a server in Test…) with a reason and review date, applied afresh at every run so new matches are excepted automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -78,6 +78,10 @@ comments:
     The integration tests (frozen clock, nested groups, a user without the right) and the MCP tool tests cover these.
 
     Screenshots: ~/compass-uat/sb9n123/COM-2472/
+- id: 01M9BHX45G2ZXN58A02RQRZFYQ
+  author: Steve Vine
+  at: 2026-12-08T19:25:50.639945Z
+  text: 'Pre-UAT update, 8 Dec 19:25: COM-2474 is fixed forward and on staging a13998b02, with the Browser smoke green. I rechecked the export: an item excepted by a rule now reads Excepted = yes and names the rule. With that, COM-2472 **passes** pre-UAT.'
 assignee: steve
 label:
 - feature
