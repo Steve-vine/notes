@@ -1,0 +1,45 @@
+---
+id: 01M9BRQ1RA2P6FNKD2HQN9CD83
+created: 2026-12-08T21:24:51.594059Z
+updated: 2026-12-08T21:24:58.613532Z
+type: task
+title: Every built-in check that lists accounts shows a Kind column (Member, Guest, Shared mailbox), and CHB-2's exclusions show Group or Directory role for what isn't an account
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2477
+sprint: sb9n123
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
+---
+Steve, 8 Dec, using production. COM-2468 added a **Kind** column to No dormant accounts (CHB-4), which makes it easy to see which listed accounts are shared mailboxes or guests. Steve wants it on every check that lists accounts.
+
+## What people see
+A **Kind** column on each of these checks' item lists, with the same values and wording as CHB-4: **Member**, **Guest**, **Shared mailbox**.
+- **CHB-1** Everyone has MFA registered
+- **CHB-2** Conditional Access requires MFA. Its items are whatever is left out of the MFA policy, so Kind also reads **Group** or **Directory role** for an excluded group or role.
+- **CHB-3** Admins have MFA
+- **CHB-5** Leavers are disabled
+- **CHB-6** Top admin roles are few
+- **Guests must use MFA** (COM-2476), when it lands
+
+Kind is also included:
+- in Export CSV
+- in the evidence each run files, as the run found it (filed evidence keeps the Kind it had at the time)
+- in Polaris's check answers
+
+The column sits after the name and address and before the Note column. Note still appears only when some item has one (COM-2470). The exception columns from COM-2471 and COM-2472 are unchanged.
+
+## Done when
+- [ ] CHB-1, 2, 3, 5 and 6 show Kind for each item: Member, Guest or Shared mailbox for accounts, and Group or Directory role on CHB-2. Each is tested.
+- [ ] A shared mailbox reads "Shared mailbox" on every one of these checks exactly as it does on CHB-4 (same rule, shared code).
+- [ ] Export CSV, filed evidence and Polaris answers include Kind.
+- [ ] CHB-4 is unchanged.
+- [ ] COM-2476's check shows Kind too: whichever of the two tasks lands second adds it.
+- [ ] On production after release, CHB-1's Kind column reads correctly for a known shared mailbox and a known member.
+
+## Notes (implementation)
+- Independent if the items' extra columns are already open-ended (CHB-4 carries Kind as a column value on each item, `core/checks/directory.py` `_dormant_item`, ~line 365). If adding them needs an API or schema change, it goes on the chain.
+- Better than five copies: work out Kind once for any directory-account item (`USER` kind), using the same function as CHB-4 (`dormancy.KIND_LABELS`, with shared mailbox from the Exchange data), and add it where check items are built or viewed. Group and role items on CHB-2 (`GROUP`, `ROLE` kinds, ~line 264) map to "Group" and "Directory role".
+- `app/frontend/src/checks/CheckItemsTable.tsx` already renders CHB-4's extra columns. Confirm it picks Kind up for the others with no per-check code.
