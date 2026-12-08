@@ -1,7 +1,7 @@
 ---
 id: 01M9B3GC0Y0HX08SEWF2WQRX9P
 created: 2026-12-08T15:14:12.638419Z
-updated: 2026-12-08T15:14:15.533529Z
+updated: 2026-12-08T15:40:38.940765Z
 type: task
 title: 'Exception rules on built-in checks: "except any account in group X" (or named like svc_*, in an OU, a server in Test…) with a reason and review date, applied afresh at every run so new matches are excepted automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 8 Dec, using production. Builds on COM-2471 (manual exceptions on a check's items).
 
