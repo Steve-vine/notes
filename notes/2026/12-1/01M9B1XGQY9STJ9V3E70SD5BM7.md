@@ -1,0 +1,30 @@
+---
+id: 01M9B1XGQY9STJ9V3E70SD5BM7
+created: 2026-12-08T14:46:26.30241Z
+updated: 2026-12-08T14:46:30.396147Z
+type: task
+title: A check's item list shows the Note column only when an item in it has a note
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2470
+sprint: sb9n123
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
+---
+Found in real use on production (8 Dec): every built-in check's item list has a **Note** column, which reads as something a person should fill in. It's written by Compass alone, to say why one item is listed differently from the rest (for example "has a method registered that policy won't accept" on the MFA check, or how many days past due a secret is). Most checks never write one (CHB-4, for example), so the column is a row of dashes.
+
+## What changes
+- The Note column appears only when at least one item in the list being shown has a note. If none do, there's no column header and no dashes.
+- The same goes for the phone layout: no empty note line under an item.
+- The column header stays "Note". The exceptions task logged alongside this one adds its own separate column and pill, so the two never share a column.
+
+## Done when
+- [ ] On a check where no listed item has a note (e.g. CHB-4 today), the list has no Note column.
+- [ ] On a check where at least one item has a note (e.g. an MFA check with someone holding a method policy won't accept), the column shows, with "—" for items without one.
+- [ ] A vitest covers both cases, on desktop and phone layouts.
+
+## Notes (implementation)
+- Independent task: frontend only. `app/frontend/src/checks/CheckItemsTable.tsx` (used by `BuiltInCheckRow.tsx` and `CheckDetailPage.tsx`). Decide on the items being shown, not the whole result.
+- Overlaps with COM-2468, which adds per-item columns to CHB-4's list. Whichever lands second rebases.
