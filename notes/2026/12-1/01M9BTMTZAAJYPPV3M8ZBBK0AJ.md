@@ -1,17 +1,25 @@
 ---
 id: 01M9BTMTZAAJYPPV3M8ZBBK0AJ
 created: 2026-12-08T21:58:36.26619Z
-updated: 2026-12-08T21:59:21.997923Z
+updated: 2026-12-08T22:45:41.009678Z
 type: task
 title: 'New Posture Dashboard in Overview: for now, one panel listing every failing check for the company, each linking to the check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2480
 sprint: sb9n123
+comments:
+- id: 01M9BXB1GHNQT9744C97T1S4H1
+  author: Steve Vine
+  at: 2026-12-08T22:45:41.009495Z
+  text: |-
+    Merged as PR #2474 (frontend only, no API change). New page: Overview ▸ Posture Dashboard, after Security Dashboard, open to everyone, pinnable and in Find a page. Its first panel, Failing checks · N, lists every enabled Non-compliant check: its ID and name (the row opens the check), what it found, Failing since, its controls, and whether it raises a gap (with the open gap's ID). It opens longest-failing first and every column sorts. View all opens All checks at Non-compliant, the same list, so the counts match. With nothing failing it shows a green tick and "No failing checks". Someone who can't see Evidence Collection gets no panel, just "There's nothing on this dashboard your role can see yet." The Browser smoke now opens the dashboard for every account whose menu shows it.
+
+    One limit: "Failing since" is the date of the check's latest finding, not the day it first failed (a built-in check's date resets when what it finds changes; a collected check's is its latest capture), so it reads "Non-compliant since its latest finding". COM-2481 makes it the true first-failed date. Goes to staging with the rest of this batch; pre-UAT follows.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 8 Dec, using production. He wants a new dashboard called Posture. For now its only element is a list of every failing check, each one linking to the check itself. More panels will follow later.
 
