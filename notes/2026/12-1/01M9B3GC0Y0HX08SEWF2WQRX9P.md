@@ -1,7 +1,7 @@
 ---
 id: 01M9B3GC0Y0HX08SEWF2WQRX9P
 created: 2026-12-08T15:14:12.638419Z
-updated: 2026-12-08T15:57:39.234398Z
+updated: 2026-12-08T17:33:46.161449Z
 type: task
 title: 'Exception rules on built-in checks: "except any account in group X" (or named like svc_*, in an OU, a server in Test…) with a reason and review date, applied afresh at every run so new matches are excepted automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,33 @@ comments:
   author: Steve Vine
   at: 2026-12-08T15:57:39.234219Z
   text: 'Steve confirmed, 8 Dec: the suggestions in this task are agreed as written. That covers the conditions for each kind of item, leaving rules off CHB-2, 3, 5, 6, 11 and 12, and the reason prompting for the compensating control. Build to the spec as it stands.'
+- id: 01M9BBFV2Z4QPWSXVQCVN0FX3N
+  author: Steve Vine
+  at: 2026-12-08T17:33:43.903708Z
+  text: |-
+    Merged to main in PR #2467 (8 Dec). It will reach staging with the rest of sprint 139.
+
+    What changed: someone with the right to switch checks on or off can add an exception rule on a check's page, or on the new Exception rules tab of Evidence Collection.
+
+    - A rule has a name, the checks it covers (all of one kind of item), conditions, a reason and a review date.
+    - The conditions offered depend on the kind of item, as in this task: accounts, servers, or cloud and technology assets. All conditions must hold, and any value of one will do.
+    - Preview shows, for each check, what the rule would except right now. It warns when that's more than a fifth of a check's items, or every failing item. A rule can only be saved after a preview.
+    - Rules apply afresh at every run, to failing items only. An item a rule excepts shows "Excepted by rule: <name>", which opens the rule.
+    - A check's summary reads "N excepted (M by rule)".
+    - Filed evidence lists each rule and what it caught.
+    - Review due comes 30 days before the date, with an action. On the date an unreviewed rule stops applying until it's marked reviewed.
+    - Every change is in the activity log, with the conditions before and after.
+    - Rules aren't offered on CHB-2, 3, 5, 6, 11 or 12, and the check's page says why.
+    - Polaris lists a check's rules and says which rule excepted an item.
+
+    There is no Built-in Checks tab any more (it went with COM-1899), so every rule is listed on the new Exception rules tab instead.
+
+    Also fixed in this PR: CI found a race in how Compass sets up a page's route the first time it's used, which had been there since COM-2359 on 3 Dec. Two requests arriving at the same moment could get an error, for example just after a restart. They now both get the page.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 8 Dec, using production. Builds on COM-2471 (manual exceptions on a check's items).
 
