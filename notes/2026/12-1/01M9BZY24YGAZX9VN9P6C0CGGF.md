@@ -1,17 +1,22 @@
 ---
 id: 01M9BZY24YGAZX9VN9P6C0CGGF
 created: 2026-12-08T23:31:01.406148Z
-updated: 2026-12-08T23:31:03.434143Z
+updated: 2026-12-08T23:47:10.620603Z
 type: task
 title: 'A check''s own columns can''t be hidden: the choice isn''t saved and the column comes back (fix-forward, COM-2479)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2482
 sprint: sb9n123
+comments:
+- id: 01M9C0VMMW1MAD0BX8MCCQ7WZN
+  author: Steve Vine
+  at: 2026-12-08T23:47:10.620459Z
+  text: 'Merged as PR #2476 (independent: frontend only). Each of a check''s own columns is now saved by a name the server accepts (e.g. "fact-last-non-interactive-sign-in"), and so is the list itself. That also covers a collected check, whose key has a colon. Hiding the column the list is sorted by still lets the sort go. A new test pins every column and list name to the server''s rules. Goes to staging next; pre-UAT follows.'
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in pre-UAT of COM-2479 on staging (8 Dec, 23:29, E2E Admin A, No dormant accounts, CHB-4).
 
