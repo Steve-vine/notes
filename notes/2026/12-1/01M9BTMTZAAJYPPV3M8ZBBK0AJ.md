@@ -1,7 +1,7 @@
 ---
 id: 01M9BTMTZAAJYPPV3M8ZBBK0AJ
 created: 2026-12-08T21:58:36.26619Z
-updated: 2026-12-08T22:45:41.009678Z
+updated: 2026-12-08T23:35:54.756011Z
 type: task
 title: 'New Posture Dashboard in Overview: for now, one panel listing every failing check for the company, each linking to the check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,6 +15,20 @@ comments:
     Merged as PR #2474 (frontend only, no API change). New page: Overview ▸ Posture Dashboard, after Security Dashboard, open to everyone, pinnable and in Find a page. Its first panel, Failing checks · N, lists every enabled Non-compliant check: its ID and name (the row opens the check), what it found, Failing since, its controls, and whether it raises a gap (with the open gap's ID). It opens longest-failing first and every column sorts. View all opens All checks at Non-compliant, the same list, so the counts match. With nothing failing it shows a green tick and "No failing checks". Someone who can't see Evidence Collection gets no panel, just "There's nothing on this dashboard your role can see yet." The Browser smoke now opens the dashboard for every account whose menu shows it.
 
     One limit: "Failing since" is the date of the check's latest finding, not the day it first failed (a built-in check's date resets when what it finds changes; a collected check's is its latest capture), so it reads "Non-compliant since its latest finding". COM-2481 makes it the true first-failed date. Goes to staging with the rest of this batch; pre-UAT follows.
+- id: 01M9C070M319PCSS0HBZ6RPHP0
+  author: Steve Vine
+  at: 2026-12-08T23:35:54.75578Z
+  text: |-
+    Pre-UAT: Passed. Staging ba2a75e94, E2E Test Company, 8 Dec 23:34–23:36. The Browser smoke's new dashboard pass was green for every account too.
+    As E2E Admin A:
+    - Menu ▸ Overview lists Compliance Dashboard, Security Dashboard, then Posture Dashboard with "Failing checks and other posture signals at a glance."
+    - /posture-dashboard shows "Failing checks · 15", oldest first (CHB-31, 28 Nov … CHB-4, 8 Dec). Each row shows what was found, Failing since, its controls and Raises a gap, with the gap's ID where one is open (e.g. CHB-17 GAP-236).
+    - View all opens All checks at Non-compliant: "15 of 42 checks match", the same 15 checks.
+    - Sort by Check orders by ID (CHB-1, 3, 4, 6, 10…).
+    - Clicking anywhere in CHB-4's row opens No dormant accounts, with the trail "Posture Dashboard › No dormant accounts".
+    As E2E Vendor Admin (no Evidence Collection): the page shows "There's nothing on this dashboard your role can see yet." No panel, no error.
+    Not checked here: a check leaving the list on its next passing run (no check could be made to pass on staging without changing real settings); the list is All checks' Non-compliant set, which already follows each run. "Failing since" is still the latest finding's date until COM-2481.
+    Screenshots: ~/compass-uat/sb9n123/COM-2480/.
 assignee: steve
 label:
 - feature

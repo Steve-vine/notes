@@ -1,7 +1,7 @@
 ---
 id: 01M9BR1FAJG450NA8P9ZN6N3WC
 created: 2026-12-08T21:13:04.59456Z
-updated: 2026-12-08T21:55:51.495004Z
+updated: 2026-12-08T23:35:48.301839Z
 type: task
 title: 'No dormant accounts (CHB-4): an account held only in on-premises AD shows its Entra sign-ins as "Not in Entra", not "Unknown"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,14 @@ comments:
   author: Steve Vine
   at: 2026-12-08T21:55:51.494779Z
   text: 'Merged as PR #2469. On No dormant accounts, an account held only in on-premises AD now reads Not in Entra in its Entra sign-in columns. Before, it read Never. An account Entra holds but hasn''t been read yet still reads Unknown. Covered by test_dormancy.py. The Inactive users report''s sign-in columns are dates, so it is unchanged. Goes to staging with the rest of this batch; pre-UAT follows.'
+- id: 01M9C06TADJS2TXYDVQWHTF4MF
+  author: Steve Vine
+  at: 2026-12-08T23:35:48.301626Z
+  text: |-
+    Pre-UAT: Passed. Staging ba2a75e94, E2E Test Company, E2E Admin A, 8 Dec 23:36.
+    Steps: opened No dormant accounts (CHB-4) after its 23:28 result, searched "healthmailbox", exported CSV with that search, and checked the evidence piece filed with that result.
+    Seen: all 28 HealthMailbox accounts (AD only) read "Not in Entra" in both Entra sign-in columns, on screen and in the CSV. The evidence piece filed at 23:28:50 is that same result. Across all 181 items the only non-date values in those columns are "Never" and "Not in Entra"; none reads "Unknown".
+    Steve to check on production after release: the HealthMailbox accounts read "Not in Entra" (from CHB-4's first new result after the release).
 assignee: steve
 label:
 - bug
