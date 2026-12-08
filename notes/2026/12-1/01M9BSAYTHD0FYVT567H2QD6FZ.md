@@ -1,17 +1,30 @@
 ---
 id: 01M9BSAYTHD0FYVT567H2QD6FZ
 created: 2026-12-08T21:35:43.953439Z
-updated: 2026-12-08T21:56:06.374822Z
+updated: 2026-12-08T23:00:45.970848Z
 type: task
 title: 'A check''s item list is the standard list view: the filter bar (search across Item and Detail, Kind, Exception), sortable columns, the Columns button, the bulk-action bar and the page bar'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2479
 sprint: sb9n123
+comments:
+- id: 01M9BY6N8J6GKAW5KEMW5YNWY9
+  author: Steve Vine
+  at: 2026-12-08T23:00:45.970683Z
+  text: |-
+    Merged as PR #2475 (on the chain: new list options on a check, and one new address for Select all; no migration). A check's own page now lists its items as the standard list view:
+    - Search across Item and Detail. A Kind filter on checks with a Kind column; an Exception filter (Not excepted, Excepted, Review due, Lapsed, By a rule) on Compass's own checks. Each option shows its count, and Clear filters appears once something is set.
+    - "181 items", or "12 of 181 items match" when narrowed; the Columns button, saved per person per check.
+    - Every column sorts across all the items, not just the page shown. Dates and numbers sort by value; Never and — go last.
+    - Ticking items turns the bar into the bulk-action bar with Create exception. With the whole page ticked, "Select all N" takes every match on every page.
+    - Export CSV exports what the list shows, filtered and sorted.
+    - Filters and sort are kept in the address, and any change goes back to page 1.
+    A check's card on a control's Evidence tab gets the cut-down form (search, Kind, count, sort, bulk bar), each card keeping its own filters. Tested on the server and on screen. Goes to staging with the rest of this batch; pre-UAT follows.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 8 Dec, using production. CHB-4 lists 181 accounts across four pages, and there's no way to find one, narrow the list to the shared mailboxes or guests, or sort it. Steve: "it should be the standard list view already used elsewhere, with filters, sortable columns etc."
 
