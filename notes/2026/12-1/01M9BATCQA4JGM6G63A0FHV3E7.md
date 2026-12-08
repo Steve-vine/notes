@@ -1,0 +1,33 @@
+---
+id: 01M9BATCQA4JGM6G63A0FHV3E7
+created: 2026-12-08T17:22:01.0661Z
+updated: 2026-12-08T17:22:01.0661Z
+type: task
+title: 'Secrets register: a long-lived secret''s Age reads "25 d  Long-lived" on one line, not the number stacked over the "d"'
+task_status: todo
+label: bug
+priority: medium
+assignee: steve
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2473
+---
+Steve, 8 Dec, using production. Backlog (no sprint), not passed to the sprint 139 coding session.
+
+## What's wrong
+In the Secrets register, a secret marked long-lived shows a **Long-lived** pill in its Age column. When it does, the age itself wraps: "25" sits over "d", with the pill centred vertically beside them, instead of "25 d  Long-lived" on one line. Secrets without the pill look fine.
+
+## What should happen
+- The age always reads on one line: "25 d", never split between the number and the unit.
+- The pill sits beside it on the same line. If the column really is too narrow for both, the **pill** moves under the age as a whole, never splitting the age.
+- The pill is never truncated (screen conventions: a pill never truncates).
+
+## Done when
+- [ ] On the Secrets register, at the usual desktop widths, a long-lived secret's Age shows "25 d" and the Long-lived pill on one line.
+- [ ] At no width is the age split between number and unit.
+- [ ] Phone layout checked too.
+- [ ] A vitest or layout check covers the Age cell with the pill.
+
+## Notes (implementation)
+- Independent, frontend only. `app/frontend/src/pages/SecretsPage.tsx`, the Age `<Table.Td>` (~line 320). It's a `Group gap={6} wrap="nowrap"` holding `<Text size="sm">{ageLabel(s.age_days)}</Text>` and the Badge. The Text has no `white-space: nowrap`, so the narrow column breaks "25 d" at its space.
+- Likely fix: `style={{ whiteSpace: 'nowrap' }}` on the age Text and `flex-shrink: 0` on the badge, and/or a min width on the Age column. Allowing the Group to wrap would let the pill drop below as a whole. Check the column's width in the table layout.
+- The Discovered tab's Long-lived badge (`secrets/DiscoveredTab.tsx` ~443) sits under the title, not in an age cell, so it isn't affected. Glance at it anyway.

@@ -1,11 +1,11 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-08T15:14:12.640813Z
+updated: 2026-12-08T17:22:01.068754Z
 type: project
 title: Compass
 identifier: COM
-next_task_number: 2473
+next_task_number: 2474
 roadmap:
 - id: rboze66
   title: Internal POC
