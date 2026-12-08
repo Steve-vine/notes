@@ -1,12 +1,22 @@
 ---
 id: 01M95HSR3PNWP23SWHMCB0WFSQ
 created: 2026-12-06T11:28:33.398878Z
-updated: 2026-12-08T14:17:27.0667Z
+updated: 2026-12-08T14:25:25.407405Z
 type: task
 title: A decommissioned asset no longer counts as sharing an IP address (or serial number) with a live one
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2465
 sprint: sb9n123
+comments:
+- id: 01M9B0Q1CZFQQB1VGYEXCZJ6RM
+  author: Steve Vine
+  at: 2026-12-08T14:25:25.407239Z
+  text: |-
+    PR #2463 (auto-merge on): https://github.com/RootCause-IT/compass/pull/2463
+
+    A decommissioned asset no longer counts as sharing with a live one. That covers the IP "also on" flag beside each address, the serial number "also on" flag, Inventory ▸ Technology's Shares an IP address filter, and the form's as-you-type checks for an IP address and a serial number. A decommissioned asset's own page still names the live asset that holds its address or serial now. Reopening it brings the flags back. Polaris reads the same lists, so it follows the same rule. The top-bar address search still finds decommissioned assets, which is deliberate: that is history.
+
+    Test: test_a_decommissioned_asset_shares_nothing_with_a_live_one_until_reopened covers the IP address, the serial number, the filter, both form checks, the decommissioned asset's own page, and reopening. 53 related integration tests pass locally.
 assignee: steve
 label:
 - bug
