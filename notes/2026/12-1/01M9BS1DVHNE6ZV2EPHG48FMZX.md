@@ -1,12 +1,17 @@
 ---
 id: 01M9BS1DVHNE6ZV2EPHG48FMZX
 created: 2026-12-08T21:30:31.665189Z
-updated: 2026-12-08T21:55:44.492597Z
+updated: 2026-12-08T21:55:56.939177Z
 type: task
 title: 'Evidence Collection: All checks comes before Review in the tabs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2478
 sprint: sb9n123
+comments:
+- id: 01M9BTFZCBZD3D0TSBK94QT2CP
+  author: Steve Vine
+  at: 2026-12-08T21:55:56.938901Z
+  text: 'Merged as PR #2472. Evidence Collection''s tabs now read Overview · All checks · Review · Server agent · Exception rules · Settings. Overview is still the default, and ?tab=checks and ?tab=review links still work. The tab-order test is updated. The Browser smoke opens these tabs by address, not by position, so it needed no change. Goes to staging with the rest of this batch; pre-UAT follows.'
 assignee: steve
 label:
 - improvement

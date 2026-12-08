@@ -1,12 +1,17 @@
 ---
 id: 01M9BATCQA4JGM6G63A0FHV3E7
 created: 2026-12-08T17:22:01.0661Z
-updated: 2026-12-08T21:55:41.562511Z
+updated: 2026-12-08T21:55:55.292847Z
 type: task
 title: 'Secrets register: a long-lived secret''s Age reads "25 d  Long-lived" on one line, not the number stacked over the "d"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2473
 sprint: sb9n123
+comments:
+- id: 01M9BTFXRWYNBN4NJ0G54KEA94
+  author: Steve Vine
+  at: 2026-12-08T21:55:55.292635Z
+  text: 'Merged as PR #2471. In the Secrets register''s Age cell, the age no longer wraps between number and unit, and the Long-lived pill no longer shrinks, so "25 d  Long-lived" stays on one line. Covered by SecretsPage.test.tsx. Desktop and phone widths get checked in pre-UAT on staging.'
 assignee: steve
 label:
 - bug

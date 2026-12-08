@@ -1,12 +1,17 @@
 ---
 id: 01M9BR1FAJG450NA8P9ZN6N3WC
 created: 2026-12-08T21:13:04.59456Z
-updated: 2026-12-08T21:55:34.566841Z
+updated: 2026-12-08T21:55:51.495004Z
 type: task
 title: 'No dormant accounts (CHB-4): an account held only in on-premises AD shows its Entra sign-ins as "Not in Entra", not "Unknown"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2475
 sprint: sb9n123
+comments:
+- id: 01M9BTFT26EC0M169TCEB9KWZA
+  author: Steve Vine
+  at: 2026-12-08T21:55:51.494779Z
+  text: 'Merged as PR #2469. On No dormant accounts, an account held only in on-premises AD now reads Not in Entra in its Entra sign-in columns. Before, it read Never. An account Entra holds but hasn''t been read yet still reads Unknown. Covered by test_dormancy.py. The Inactive users report''s sign-in columns are dates, so it is unchanged. Goes to staging with the rest of this batch; pre-UAT follows.'
 assignee: steve
 label:
 - bug

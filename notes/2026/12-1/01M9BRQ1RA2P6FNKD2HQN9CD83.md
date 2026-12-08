@@ -1,12 +1,17 @@
 ---
 id: 01M9BRQ1RA2P6FNKD2HQN9CD83
 created: 2026-12-08T21:24:51.594059Z
-updated: 2026-12-08T21:55:38.414723Z
+updated: 2026-12-08T21:55:53.78972Z
 type: task
 title: Every built-in check that lists accounts shows a Kind column (Member, Guest, Shared mailbox), and CHB-2's exclusions show Group or Directory role for what isn't an account
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2477
 sprint: sb9n123
+comments:
+- id: 01M9BTFW9X6Z0XXJQ2W8X8ZCQZ
+  author: Steve Vine
+  at: 2026-12-08T21:55:53.789555Z
+  text: 'Merged as PR #2470. CHB-1, 2, 3, 5 and 6 show a Kind column first among their columns: Member, Guest or Shared mailbox, using the shared rule No dormant accounts uses. On CHB-2 an excluded group reads Group and a role reads Directory role. CHB-4 is unchanged. Kind is in Export CSV, in the filed evidence (as the run found it) and in Polaris''s check answers, since all of them carry any item column. No API change was needed. Each check is tested. Guests must use MFA (COM-2476, PR #2473) shows Kind too. Goes to staging with the rest of this batch; pre-UAT follows.'
 assignee: steve
 label:
 - improvement
