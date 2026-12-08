@@ -1,7 +1,7 @@
 ---
 id: 01M9AHSH4M8KMJFFHS4RKNFEC6
 created: 2026-12-08T10:04:38.420227Z
-updated: 2026-12-08T10:04:42.664219Z
+updated: 2026-12-08T14:24:37.424271Z
 type: task
 title: No dormant accounts (CHB-4) counts on-premises AD logons and guests, shows each sign-in date, and the Inactive users report agrees with it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found in real use on production (8 Dec): CHB-4 lists 180 of 1,230 enabled accounts as dormant. It reads Entra sign-ins only, judges members only, shows each account with no dates, and the Inactive users report uses a different rule from the check (interactive sign-ins only), so the two give different answers.
 
