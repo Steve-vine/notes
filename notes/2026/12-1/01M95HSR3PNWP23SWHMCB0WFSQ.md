@@ -1,12 +1,12 @@
 ---
 id: 01M95HSR3PNWP23SWHMCB0WFSQ
 created: 2026-12-06T11:28:33.398878Z
-updated: 2026-12-06T11:28:36.897321Z
+updated: 2026-12-08T09:45:09.203398Z
 type: task
 title: A decommissioned asset no longer counts as sharing an IP address (or serial number) with a live one
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2465
-sprint: s5b5ggc
+sprint: sb9n123
 assignee: steve
 label:
 - bug
