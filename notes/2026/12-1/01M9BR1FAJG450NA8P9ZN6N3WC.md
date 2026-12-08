@@ -1,7 +1,7 @@
 ---
 id: 01M9BR1FAJG450NA8P9ZN6N3WC
 created: 2026-12-08T21:13:04.59456Z
-updated: 2026-12-08T21:13:19.335443Z
+updated: 2026-12-08T21:55:34.566841Z
 type: task
 title: 'No dormant accounts (CHB-4): an account held only in on-premises AD shows its Entra sign-ins as "Not in Entra", not "Unknown"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 8 Dec, checking COM-2468 on production after the release. Fix forward for COM-2468.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M9BS1DVHNE6ZV2EPHG48FMZX
 created: 2026-12-08T21:30:31.665189Z
-updated: 2026-12-08T21:32:27.898155Z
+updated: 2026-12-08T21:55:44.492597Z
 type: task
 title: 'Evidence Collection: All checks comes before Review in the tabs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 8 Dec, using production.
 
