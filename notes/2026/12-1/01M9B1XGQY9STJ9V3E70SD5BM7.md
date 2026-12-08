@@ -1,17 +1,25 @@
 ---
 id: 01M9B1XGQY9STJ9V3E70SD5BM7
 created: 2026-12-08T14:46:26.30241Z
-updated: 2026-12-08T14:47:14.410786Z
+updated: 2026-12-08T15:55:37.208932Z
 type: task
 title: A check's item list shows the Note column only when an item in it has a note
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2470
 sprint: sb9n123
+comments:
+- id: 01M9B5W2GKK4ZFMWDCNKSC8QBB
+  author: Steve Vine
+  at: 2026-12-08T15:55:33.266954Z
+  text: |-
+    Merged to main in PR #2465 (8 Dec). It will reach staging with the rest of sprint 139's current tasks.
+
+    What changed: a built-in check's item list shows the Note column only when an item on the current list has a note. Otherwise the column is gone, so there's no empty column inviting someone to fill it in. The same goes for the check's card on a control and its own page, on desktop and phone. Export CSV keeps its Note column as before.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in real use on production (8 Dec): every built-in check's item list has a **Note** column, which reads as something a person should fill in. It's written by Compass alone, to say why one item is listed differently from the rest (for example "has a method registered that policy won't accept" on the MFA check, or how many days past due a secret is). Most checks never write one (CHB-4, for example), so the column is a row of dashes.
 
