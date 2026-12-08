@@ -1,0 +1,35 @@
+---
+id: 01M9BR1FAJG450NA8P9ZN6N3WC
+created: 2026-12-08T21:13:04.59456Z
+updated: 2026-12-08T21:13:19.335443Z
+type: task
+title: 'No dormant accounts (CHB-4): an account held only in on-premises AD shows its Entra sign-ins as "Not in Entra", not "Unknown"'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2475
+sprint: sb9n123
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: active
+---
+Steve, 8 Dec, checking COM-2468 on production after the release. Fix forward for COM-2468.
+
+## What's wrong
+CHB-4 now judges accounts held only in on-premises AD. Production lists 28 Exchange "HealthMailbox-…" accounts like this. Their **Last interactive sign-in** and **Last non-interactive sign-in** read **Unknown**. "Unknown" means Compass hasn't been able to read the date yet, which isn't true here: these accounts aren't in Entra at all, so there's no Entra sign-in to read. The AD column already handles the same case for cloud-only accounts, which read "Not in AD".
+
+## What should happen
+- An account that isn't in Entra shows **Not in Entra** in both Entra sign-in columns, on screen, in the filed evidence and in Export CSV.
+- An account that is in Entra but not yet read by the sign-in sweep still shows **Unknown**.
+- An account in Entra that has never signed in still shows **Never**.
+
+## Done when
+- [ ] On CHB-4, an AD-only account's two Entra sign-in columns read "Not in Entra". A test covers AD-only, in-Entra-unread, in-Entra-never and in-Entra-with-a-date.
+- [ ] Filed evidence and Export CSV say the same.
+- [ ] On production after release, the HealthMailbox accounts read "Not in Entra".
+- [ ] Inactive users report: if its Last sign-in / Last non-interactive sign-in columns can show "Not in Entra" for an AD-only account without a new field type, do the same there. If not, say so in the PR and leave the report as it is (it shows Unknown for any null date).
+
+## Notes (implementation)
+- Independent: no migration and no API change. The items' column values are text.
+- `app/backend/src/compass_api/core/checks/directory.py`, `_sign_in()` (~line 349) returns "Unknown" whenever `sign_in_observed_at` is None. Check first whether the account is in Entra at all (it has an Entra/Graph id, e.g. `graph_id is None` → "Not in Entra"), mirroring `_ad_logon()`'s `ad_object_guid` test for "Not in AD".
+- Evidence already filed keeps "Unknown". Only new runs change, so there's no backfill.
