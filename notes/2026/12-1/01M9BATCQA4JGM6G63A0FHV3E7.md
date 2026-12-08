@@ -1,7 +1,7 @@
 ---
 id: 01M9BATCQA4JGM6G63A0FHV3E7
 created: 2026-12-08T17:22:01.0661Z
-updated: 2026-12-08T21:12:25.675603Z
+updated: 2026-12-08T21:32:24.834026Z
 type: task
 title: 'Secrets register: a long-lived secret''s Age reads "25 d  Long-lived" on one line, not the number stacked over the "d"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 8 Dec, using production. Backlog (no sprint), not passed to the sprint 139 coding session.
 
