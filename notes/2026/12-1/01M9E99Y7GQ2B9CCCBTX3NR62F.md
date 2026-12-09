@@ -1,17 +1,49 @@
 ---
 id: 01M9E99Y7GQ2B9CCCBTX3NR62F
 created: 2026-12-09T20:53:16.656319Z
-updated: 2026-12-09T20:54:38.717203Z
+updated: 2026-12-09T22:48:02.140428Z
 type: task
 title: 'Vulnerabilities matching: matches are kept and checked first, then rules, then IP address together with a name or alias (or an attached cloud/agent record); everything else waits on Unmatched with one-click "Match with AST-n …" suggestions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2484
 sprint: sb9n123
+comments:
+- id: 01M9EFVYTCWEPNF91DG0MKADGT
+  author: Steve Vine
+  at: 2026-12-09T22:47:58.540821Z
+  text: |-
+    Pre-UAT: **Passed** on staging 40d10d6b5, with the Browser smoke green. Signed in as e2e-admin-a in E2E Test Company. Screenshots are in ~/compass-uat/sb9n123/COM-2484/.
+
+    Set-up: four assets, AST-81 to AST-84.
+    - AST-81 PREUAT-2484-HOST1: own name only.
+    - AST-82: alias preuat-2484-aliased.
+    - AST-83: IP 192.0.2.84.
+    - AST-84 preuat-2484-both: IP 192.0.2.85.
+    Then I imported a Nessus file with 5 hosts.
+
+    1. The import preview said "New vulnerabilities 2, waiting on Unmatched 8". Only preuat-2484-both matched automatically, because its IP address and its name both fit AST-84 (placed "ip_and_name"). An IP, a name or an alias alone was not matched. (01)
+    2. Unmatched showed one suggestion per row (02):
+       - "Match with AST-81 PREUAT-2484-HOST1" on preuat-2484-host1.e2e.example: own name, and the full name fits the short one.
+       - "Match with AST-82" on the alias.
+       - "Match with AST-83" on the IP address.
+       - A plain Match button on preuat-2484-none.
+       - Two buttons on an older 10.20.0.5 that fits two assets equally.
+    3. Pressing "Match with AST-81" matched it: "2 vulnerabilities added to PREUAT-2484-HOST1".
+    4. Accept suggestions on all four remaining rows:
+       - The preview said "2 targets, 4 findings onto 2 technology assets. Left as they are: 1 has no suggestion, 1 has several." (03)
+       - Accepting said "2 targets matched onto 2 technology assets · 4 vulnerabilities added".
+    5. Editing AST-84:
+       - Typing alias preuat-2484-ip-asset warned "preuat-2484-ip-asset is already AST-83 preuat-2484-ip-asset's name. A finding with that name would be suggested for both." (04) It could still be saved.
+       - Adding alias preuat-2484-none and IP 192.0.2.99 and saving placed preuat-2484-none on AST-84 straight away (ip_and_name). No preuat-2484 target was left on Unmatched.
+    6. Existing placements are unchanged and labelled with how: discovery 8, person 12, rule 3, name or address 2.
+    7. Polaris (vulnerabilities_list_unmatched on staging) lists each suggestion with its reason, e.g. "AST-50 … (its IP address 10.20.0.5)".
+
+    For Steve on production: check that Automox's and Azure's MPATLHVHOST1 show "Match with AST-1 MPATLHVHOST1", and that Accept suggestions clears the register servers.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 9 Dec, using production. Automox's MPATLHVHOST1 (and Azure's "mpatlhvhost1", 146 findings) sat on Unmatched although AST-1 MPATLHVHOST1 exists. Today Compass matches on an asset's aliases, attached discovered resources and IP addresses, each alone, but never on the asset's own name. So every server entered by hand from the register stays unmatched. Steve's design replaces the order.
 
