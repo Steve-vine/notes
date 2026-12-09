@@ -1,7 +1,7 @@
 ---
 id: 01M9E38TXCGSNYPBT9A02GZKN6
 created: 2026-12-09T19:07:49.036088Z
-updated: 2026-12-09T19:07:51.192565Z
+updated: 2026-12-09T19:10:27.125816Z
 type: task
 title: 'CHB-2 and CHB-36: a Conditional Access policy that requires MFA only outside trusted locations (or under other narrowing conditions) doesn''t count as requiring MFA for everyone, unless the company records that it accepts it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 9 Dec. A follow-up from COM-2476's pre-UAT.
 
