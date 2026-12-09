@@ -1,7 +1,7 @@
 ---
 id: 01M9BSAYTHD0FYVT567H2QD6FZ
 created: 2026-12-08T21:35:43.953439Z
-updated: 2026-12-08T23:00:45.970848Z
+updated: 2026-12-09T00:15:12.931844Z
 type: task
 title: 'A check''s item list is the standard list view: the filter bar (search across Item and Detail, Kind, Exception), sortable columns, the Columns button, the bulk-action bar and the page bar'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,23 @@ comments:
     - Export CSV exports what the list shows, filtered and sorted.
     - Filters and sort are kept in the address, and any change goes back to page 1.
     A check's card on a control's Evidence tab gets the cut-down form (search, Kind, count, sort, bulk bar), each card keeping its own filters. Tested on the server and on screen. Goes to staging with the rest of this batch; pre-UAT follows.
+- id: 01M9C2EHEZYDBDFBNBQH6G64ZV
+  author: Steve Vine
+  at: 2026-12-09T00:14:58.527103Z
+  text: |-
+    Pre-UAT: Failed on one point, fixed forward by COM-2482; everything else passed. Staging ba2a75e94, then cea7f28b6 for the fix. E2E Test Company, E2E Admin A, 8 Dec 23:10–9 Dec 00:15.
+    Passed, on No dormant accounts (CHB-4, 181 items):
+    - Search "healthmailbox" gives "28 of 181 items match", and the address keeps the search.
+    - Kind = Shared mailbox gives 18 of 181. Kind counts: Member 162, Guest 1, Shared mailbox 18.
+    - Exception: I made a test exception on AD Sync. The counts read Not excepted 180, Excepted 1, and Not excepted hides AD Sync. I removed the exception afterwards.
+    - Clear filters puts everything back.
+    - Sorting runs across all 181, not just the page. Days inactive goes 95 up / 4,184 down. On Last AD logon, Never and "Not in AD" come last both ways. Kind and Item also sort.
+    - Select all: "50 selected · Select all 181" becomes "All 181 selected".
+    - Export CSV follows the filters and the sort: 18 rows for Shared mailbox, ordered by Days inactive; 181 rows unfiltered.
+    - CHB-10 has search and Exception but no Kind, as expected. CHB-1 now has the Kind filter too (17 of 158 Shared mailbox).
+    - On control IDM.13's Evidence tab, the CHB-1 and CHB-2 cards each have their own search and count. Searching one card leaves the other alone.
+    Failed at first, then passed after COM-2482: hiding a check's own column in Columns didn't save, so the column came back. On cea7f28b6 it saves and persists (details on COM-2482).
+    Screenshots: ~/compass-uat/sb9n123/COM-2479/.
 assignee: steve
 label:
 - improvement

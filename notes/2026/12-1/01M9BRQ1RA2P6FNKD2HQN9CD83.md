@@ -1,7 +1,7 @@
 ---
 id: 01M9BRQ1RA2P6FNKD2HQN9CD83
 created: 2026-12-08T21:24:51.594059Z
-updated: 2026-12-08T21:55:53.78972Z
+updated: 2026-12-09T00:14:55.345622Z
 type: task
 title: Every built-in check that lists accounts shows a Kind column (Member, Guest, Shared mailbox), and CHB-2's exclusions show Group or Directory role for what isn't an account
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,21 @@ comments:
   author: Steve Vine
   at: 2026-12-08T21:55:53.789555Z
   text: 'Merged as PR #2470. CHB-1, 2, 3, 5 and 6 show a Kind column first among their columns: Member, Guest or Shared mailbox, using the shared rule No dormant accounts uses. On CHB-2 an excluded group reads Group and a role reads Directory role. CHB-4 is unchanged. Kind is in Export CSV, in the filed evidence (as the run found it) and in Polaris''s check answers, since all of them carry any item column. No API change was needed. Each check is tested. Guests must use MFA (COM-2476, PR #2473) shows Kind too. Goes to staging with the rest of this batch; pre-UAT follows.'
+- id: 01M9C2EEBHGF1QBWFWDHZP292H
+  author: Steve Vine
+  at: 2026-12-09T00:14:55.345387Z
+  text: |-
+    Pre-UAT: Passed. Staging cea7f28b6, E2E Test Company, E2E Admin A, 9 Dec 00:12–00:15.
+    The results stored before the deploy had no Kind, because a check keeps a new result only when its findings change or on the day's first run. So after midnight I pressed Run now on CHB-1, 2, 3, 5 and 6 to get today's first results.
+    Seen:
+    - CHB-1: Kind is the first of its columns. Its 158 items read Member 141 and Shared mailbox 17. The Kind filter offers "Shared mailbox (17)", and choosing it gives "17 of 158 items match", all Shared mailbox.
+    - CHB-2: its 3 items (MailRelayAccount, Entra ID GA Break Glass, S Vine) read Member. No group or role is excluded on staging, so Group / Directory role can't be seen here; tests cover them.
+    - CHB-3 (4 items) and CHB-6 (5 items) read Member. CHB-5 and CHB-36 list nothing on staging, so no Kind is visible; tests cover them.
+    - Same rule as CHB-4: 120 accounts are listed by both CHB-1 and CHB-4, and every one has the same Kind on both, including 16 shared mailboxes.
+    - CHB-1's Export CSV has a Kind column. CHB-4 is unchanged (Member 162, Guest 1, Shared mailbox 18).
+    Filed evidence and Polaris answers carry every item column, and Kind is one of them. Not opened separately here.
+    Steve to check on production after release: CHB-1's Kind for a known shared mailbox and a known member.
+    Screenshot: ~/compass-uat/sb9n123/COM-2477/.
 assignee: steve
 label:
 - improvement

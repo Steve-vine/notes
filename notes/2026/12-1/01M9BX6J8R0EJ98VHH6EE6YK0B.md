@@ -1,7 +1,7 @@
 ---
 id: 01M9BX6J8R0EJ98VHH6EE6YK0B
 created: 2026-12-08T22:43:14.328281Z
-updated: 2026-12-08T22:43:28.836689Z
+updated: 2026-12-09T00:15:21.022094Z
 type: task
 title: 'Posture Dashboard: "Failing since" is the day the check last went from passing to failing, not the date of its latest finding'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 8 Dec. A follow-up to COM-2480.
 
