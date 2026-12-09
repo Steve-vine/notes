@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-09T21:25:11.714606Z
+updated: 2026-12-09T22:29:33.046948Z
 type: project
 title: Compass
 identifier: COM
@@ -1130,6 +1130,9 @@ sprints:
 - id: sb9n123
   title: Running fixes and improvements
   description: Issues, questions and improvements found while using Compass production for real evidence gathering.
+- id: sajrxtp
+  title: Devices - Fleet view
+  description: 'Workstations brought up to par with servers, as a fleet rather than one register entry each (ADR 0195, Proposed). The Devices tab moves from Access Control to Inventory, right of Technology assets, and becomes one row per device combining Entra ID with devices read from Collection integrations: a new Intune integration, and device feeds on the existing Automox and SentinelOne integrations. Coverage checks across the fleet (managed, compliant, encrypted, patched, EDR healthy, seen recently) give the evidence; software rolls up into the Software register. Planned with Steve on 9 Dec 2026; planning only, no code until Steve says.'
 assignee: steve
 priority: medium
 project_status: active
