@@ -1,7 +1,7 @@
 ---
 id: 01M9EAP56CRPRVYJQGZEXYY42T
 created: 2026-12-09T21:17:25.580632Z
-updated: 2026-12-09T21:17:31.578782Z
+updated: 2026-12-09T23:09:10.040009Z
 type: task
 title: 'Security Dashboard: an Unmatched findings card shows how many findings by severity aren''t on any technology asset, linking to the Unmatched tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 9 Dec. A finding that isn't on a technology asset has no owner and no fix-by date. For SOC 2 that's the point: every vulnerability has an asset and an owner. Today the Security Dashboard counts only vulnerabilities on assets, so the 36,262 findings on 1,076 targets waiting on Unmatched are invisible there.
 
