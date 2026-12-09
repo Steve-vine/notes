@@ -1,0 +1,59 @@
+---
+id: 01M9EB40TK4GZYSA8KH41S49P7
+created: 2026-12-09T21:24:59.859869Z
+updated: 2026-12-09T21:25:16.537106Z
+type: task
+title: 'Software found on servers: up to three ranked "Match with SFT-n …" suggestions instead of one (none when two tie today), move a match to another register entry with a reason, and an activity line when Compass matches automatically'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2493
+sprint: sb9n123
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
+---
+Steve, 9 Dec. This applies the vulnerabilities matching model (COM-2484/2485) to Software. Software already follows most of it:
+- a stored match wins
+- then an exact automatic match on product, edition and version
+- then software rules
+- then one suggestion
+- with Undo
+
+Three gaps remain:
+- When **two register entries fit equally, nothing is suggested**.
+- Correcting a match is Undo then match again.
+- Compass's automatic matches leave no activity line.
+
+## What people see
+**Discovered ▸ Software, awaiting:** up to **three** suggestion buttons, **"Match with SFT-4 Windows Server Standard 2022"**, ranked by:
+1. same product and edition
+2. same product, other edition
+3. same publisher and a similar name
+
+When two fit equally, both are shown. Today neither is. Pressing one matches it, as the single Match does today. Matching works as it does now.
+
+**Accept suggestions:** select rows, then Accept. It matches each row that has exactly one suggestion, after a preview ("14 pieces of software onto 9 entries").
+
+**Move:** on matched software (the In Inventory view), **Move to another entry**, with a reason, in one step. Servers' installations follow to the new entry. Undo stays as it is, and still stops Compass re-matching it automatically.
+
+**Activity log:**
+- An automatic match writes a line, e.g. "Compass matched Microsoft SQL Server 2019 Standard to SFT-12: same product, edition and version".
+- A rule counting extra software as part of an entry writes a line naming the rule.
+- Parts of an entry are audited like the entry.
+
+**In Inventory view:** a **How** column and filter (By hand, Rule, Compass automatically) beside the existing filer, in the standard list view.
+
+## Done when
+- [ ] Up to three ranked suggestions, with ties shown, each tested (same edition, other edition, publisher + similar name). Pressing one matches it.
+- [ ] Accept suggestions: preview, then match single-suggestion rows.
+- [ ] Move with a reason works in one step, installations follow, and Undo is unchanged.
+- [ ] Activity lines for automatic matches and rule part-counting. `software_asset_parts` is audited.
+- [ ] How column and filter on In Inventory.
+- [ ] Polaris's software suggestion tools return the ranked list and can move with a reason.
+
+## Notes (implementation)
+- `core/discovery/software_view.py: suggest_entries` (return a ranked list, not one, and drop the tie-means-none rule). `core/discovery/software.py: record / match_known` (add the activity line). `core/discovery/software_filing.py: claim`. `api/v1/discovered_software.py`.
+- Add `software_asset_parts` to `_AUDITED_TABLES` (`db/audit.py`).
+- **Amends ADR 0114** (suggestions); write it as an amendment.
+- **On the chain** (API shape for a list of suggestions and the move). Independent of the vulnerabilities work otherwise.
