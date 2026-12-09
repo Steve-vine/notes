@@ -1,7 +1,7 @@
 ---
 id: 01M9E9ABAMC1MY8GZSYFFKACKA
 created: 2026-12-09T20:53:30.068662Z
-updated: 2026-12-09T20:53:41.495629Z
+updated: 2026-12-09T21:17:51.183205Z
 type: task
 title: 'Vulnerabilities: a new Matches tab lists every matched server (by hand or automatically) in the standard list view, and a match can be changed to another asset or deleted, choosing what happens to its vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 9 Dec, using production. Today a server placed on the wrong asset can't be undone. Each vulnerability can be moved, but new issues from that source keep landing on the wrong asset. And there's nowhere to see what has been matched to what. Follows COM-2484 (the new matching order), which stores every match, manual and automatic.
 

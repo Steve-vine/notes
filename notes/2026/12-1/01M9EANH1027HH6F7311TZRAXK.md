@@ -1,15 +1,17 @@
 ---
 id: 01M9EANH1027HH6F7311TZRAXK
 created: 2026-12-09T21:17:04.92885Z
-updated: 2026-12-09T21:17:04.92885Z
+updated: 2026-12-09T21:17:28.389706Z
 type: task
 title: 'Vulnerabilities: two sources reporting the same update missing on the same system (e.g. Automox and Nessus both reporting KB5131090) are one vulnerability with two sightings, not two'
-label: improvement
-task_status: todo
-priority: medium
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2489
+sprint: sb9n123
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 Steve, 9 Dec. Once Automox and Nessus (or Defender) both cover the same servers, a missing patch is counted twice.
 
