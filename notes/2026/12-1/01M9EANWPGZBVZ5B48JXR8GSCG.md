@@ -1,7 +1,7 @@
 ---
 id: 01M9EANWPGZBVZ5B48JXR8GSCG
 created: 2026-12-09T21:17:16.880158Z
-updated: 2026-12-09T21:17:31.550871Z
+updated: 2026-12-09T22:34:31.075523Z
 type: task
 title: 'Vulnerabilities Unmatched clean-up: ignore targets by pattern with a reason (an ignore rule that also catches future ones), and add selected targets as new technology assets in one go'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 9 Dec, using production. Unmatched holds **1,076 targets / 36,262 findings**, mostly Aikido container images, repositories and cloud accounts (chinwag/*, digitalweb/*, kora/*, Sandbox accounts). Many aren't technology assets and never will be, and the rest have no asset yet. The real servers get lost among them. Ignoring is one at a time or by selection, and doesn't catch next week's new image.
 
