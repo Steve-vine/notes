@@ -1,15 +1,17 @@
 ---
 id: 01M9EEWQ66FF55QN9C6SHH646P
 created: 2026-12-09T22:30:54.918744Z
-updated: 2026-12-09T22:30:54.918744Z
+updated: 2026-12-09T22:30:59.524353Z
 type: task
 title: 'ADR 0195 + sprint plan: workstations become a fleet in Inventory — the Devices tab moves there, and Intune, Automox and SentinelOne feed it through Collection integrations'
-task_status: todo
-priority: medium
-label: brief
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2495
+sprint: sajrxtp
+assignee: steve
+label:
+- brief
+priority: medium
+task_status: todo
 ---
 Steve, 9 Dec 2026: bring workstations up to par with servers. Go with a **fleet view**, not one register entry per laptop. Move the Devices tab from Access Control to Inventory, right of Technology assets. Add an Intune Collection integration, and give the Automox and SentinelOne integrations device feeds that add context.
 
