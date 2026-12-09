@@ -1,0 +1,39 @@
+---
+id: 01M9EF1JF54CA0SN5A8TNN1PQ2
+created: 2026-12-09T22:33:33.925078Z
+updated: 2026-12-09T22:33:33.925078Z
+type: task
+title: 'One row per device: sightings from Entra ID, Intune, Automox and SentinelOne join on certainty (ID, serial, unique name), anything less is a "Same device?" suggestion, and merge or split has a reason'
+task_status: todo
+priority: medium
+assignee: steve
+label: feature
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2498
+---
+ADR 0195 §3. A laptop is reported by up to four sources. The Devices tab shows it **once**, with what each source says.
+
+## What people see
+- **Joined automatically only when certain**, in this order:
+  1. an ID one source gives for another's record (Intune gives the Entra ID device ID);
+  2. the serial number, ignoring case and spaces;
+  3. the name, when it belongs to one device only and no serial number contradicts it.
+- **Anything less is a suggestion:** "Same device as MP-00055?" on both rows. A person **merges** them or says **Not the same**, with a reason. A merged device can be **split** again. Every merge, split and refusal is a line in Activity. Compass never merges on a guess.
+- **A row:** name, kind, primary user, OS and release with its support (ADR 0150), make, model, serial number, linked asset, **Sources** (icons for each source, with that source's last-seen date on hover), and the coverage columns (Managed, Compliant, Encrypted, EDR, Patches, Last seen). The standard list view applies: filters, sortable columns, Columns button, export.
+- **Disagreement is shown.** If Intune says encrypted and another source says not, the cell says "Disagree" and the pop-up says which source said what.
+- **Missing from a source is a filter:** "Not in SentinelOne", "Not in Automox", and so on, by each source the company has. That's the quickest way to find a laptop without EDR.
+- **Gone:** a device all of whose sources have dropped it leaves the default view, kept under a Gone filter. A device disabled or deleted in Entra ID says so.
+- **Polaris** lists suggestions, merges and splits with a reason, and answers "which laptops aren't in SentinelOne?".
+
+## Done when
+- [ ] Automatic joins on ID, serial and unique name, with tests for each, and none on name alone where serials differ.
+- [ ] Same device? suggestions, merge, not the same and split with a reason, all in Activity.
+- [ ] One row per device, with Sources, disagreement and the Not in <source> filters.
+- [ ] The Gone filter; Entra ID disabled and deleted shown.
+- [ ] Polaris tools for suggestions, merge, split and the not-in-source question.
+- [ ] Staging: test device sources produce one row per laptop, one suggestion and one disagreement in E2E Test Company.
+
+## Notes (implementation)
+- Reuse the name/alias/serial key helpers from COM-2484/2492/2494 (matching model). A `devices` table (company) owning sightings; an Entra device is a sighting too, so all sources join the same way. Store how each join was made (ID / serial / name / by hand) as COM-2484 does.
+- Merge suggestions computed after each feed run and directory sync.
+- **On the chain** (migration + API). Blocked by the Devices feed area task.
