@@ -1,7 +1,7 @@
 ---
 id: 01M9E9AKT331NSGDBA3861FAPZ
 created: 2026-12-09T20:53:38.755857Z
-updated: 2026-12-09T20:53:42.001102Z
+updated: 2026-12-09T21:47:57.560859Z
 type: task
 title: Collection feeds into Vulnerabilities can send a server's IP address (and other names) as well as its name, so a feed's targets can match on IP address and name
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 9 Dec. Under COM-2484, a server matches automatically when its **IP address and its name** both fit one asset. A Collection feed can only send a target's name today, so every feed target (Automox, and any later one) could only ever be a suggestion. Nessus can send an address; feeds can't.
 
