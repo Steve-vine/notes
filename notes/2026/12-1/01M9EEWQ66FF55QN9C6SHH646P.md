@@ -1,7 +1,7 @@
 ---
 id: 01M9EEWQ66FF55QN9C6SHH646P
 created: 2026-12-09T22:30:54.918744Z
-updated: 2026-12-09T22:35:45.632774Z
+updated: 2026-12-09T22:50:03.472261Z
 type: task
 title: 'ADR 0195 + sprint plan: workstations become a fleet in Inventory — the Devices tab moves there, and Intune, Automox and SentinelOne feed it through Collection integrations'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,11 +21,15 @@ comments:
     2496 is also blocked by COM-2494 (sprint 139).
 
     Open for Steve: who sees the moved tab. Either Inventory viewers only, or the built-in Access Manager, Engineer and Reviewer roles also get View the inventory.
+- id: 01M9EFZR7GB1Q7NPT8GQCAVEYF
+  author: Steve Vine
+  at: 2026-12-09T22:50:02.864809Z
+  text: '9 Dec: Steve approved ADR 0195. Its status is now Accepted (2026-12-09), with the Devices tab for Inventory viewers only, as written. PR #2485 is marked ready with auto-merge (squash), and merges when CI is green. The sprint''s build tasks (COM-2496 onward) are no longer blocked by the ADR. COM-2496 still waits on COM-2494 (sprint 139).'
 assignee: steve
 label:
 - brief
 priority: medium
-task_status: todo
+task_status: review
 ---
 Steve, 9 Dec 2026: bring workstations up to par with servers. Go with a **fleet view**, not one register entry per laptop. Move the Devices tab from Access Control to Inventory, right of Technology assets. Add an Intune Collection integration, and give the Automox and SentinelOne integrations device feeds that add context.
 
