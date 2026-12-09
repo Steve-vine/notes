@@ -1,7 +1,7 @@
 ---
 id: 01M9EF16RJN4NJZ6FHV49FJKT3
 created: 2026-12-09T22:33:21.938132Z
-updated: 2026-12-09T22:35:02.758923Z
+updated: 2026-12-09T23:17:26.815862Z
 type: task
 title: 'A new Collection feed area, Devices: any integration can feed device sightings into Inventory ▸ Devices with fixed coverage answers (managed, compliant, encrypted, protected, patches, last seen)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,22 @@ number: 2497
 sprint: sajrxtp
 blocked_by:
 - 01M9EF0T05S4X8VRW5RTZMG29K
+comments:
+- id: 01M9EHHXMZW0Y37XGKPQKVWTDV
+  author: Steve Vine
+  at: 2026-12-09T23:17:26.815639Z
+  text: |-
+    Started 9 Dec ~23:30 GMT, ahead of COM-2496 (which waits for COM-2494, ETA ~06:30–07:00 GMT 10 Dec). Built so far, on branch feature/com-2497-devices-feed-area (commit 38b44ffac, no PR yet):
+    - Devices is a feed area with every slot listed above, approved under "Administer the inventory". Polaris's feed tools name it.
+    - Each device a feed brings in is kept as a sighting carrying its source's answers. An answer the feed doesn't map reads "doesn't say", never "no".
+    - A sighting is gone when its Status says so or a complete read no longer has it. It is kept, and comes back if the device reappears. Two feeds never mark each other's devices gone.
+    - Tests: preview, run, failed read, gone and back, two feeds, Status. The unit suite passes, including the no-service-code test.
+    Still to do: showing sightings on the Devices tab and in the pop-up (needs 2496's tab), then the PR stacked on 2496 and the staging run against the fake device sources (COM-2502).
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 ADR 0195 §4. Today a feed into Inventory puts each item on **Discovered** for a person to decide one by one. That's wrong for about 1,200 laptops, and it has nowhere to put "is it encrypted?". So a fifth area joins Vulnerabilities, Inventory and the two Secrets areas.
 
