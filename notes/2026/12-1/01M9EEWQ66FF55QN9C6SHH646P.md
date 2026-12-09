@@ -1,12 +1,26 @@
 ---
 id: 01M9EEWQ66FF55QN9C6SHH646P
 created: 2026-12-09T22:30:54.918744Z
-updated: 2026-12-09T22:30:59.524353Z
+updated: 2026-12-09T22:35:45.632774Z
 type: task
 title: 'ADR 0195 + sprint plan: workstations become a fleet in Inventory — the Devices tab moves there, and Intune, Automox and SentinelOne feed it through Collection integrations'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2495
 sprint: sajrxtp
+comments:
+- id: 01M9EF5K302GHTRE6EVDP7PZNE
+  author: Steve Vine
+  at: 2026-12-09T22:35:45.632493Z
+  text: |-
+    9 Dec 22:40 GMT: ADR 0195 written as Proposed, in draft PR #2485 (branch docs/com-2495-adr-0195-devices, no auto-merge). Sprint 140 "Devices - Fleet view" (sajrxtp) holds COM-2495 to COM-2504.
+
+    Chain (on the chain): 2496 tab → 2497 feed area → 2498 one row per device → 2499 mapping language → 2500 checks → 2501 software.
+
+    Independent: 2502 staging test sources, 2503 Intune (config), 2504 Automox and SentinelOne (config).
+
+    2496 is also blocked by COM-2494 (sprint 139).
+
+    Open for Steve: who sees the moved tab. Either Inventory viewers only, or the built-in Access Manager, Engineer and Reviewer roles also get View the inventory.
 assignee: steve
 label:
 - brief
