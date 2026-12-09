@@ -1,7 +1,7 @@
 ---
 id: 01M9BDTME9RD8V5C7RASC9NGAM
 created: 2026-12-08T18:14:34.69796Z
-updated: 2026-12-08T19:25:48.796123Z
+updated: 2026-12-09T19:09:27.285528Z
 type: task
 title: 'A check''s CSV export says "Excepted: no" for an item a rule excepts — show rule exceptions in the export (and fix "members''s" in the rule preview)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,7 +28,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in Claude's pre-UAT of COM-2472 on staging, 8 Dec (E2E Test Company, CHB-4 · No dormant accounts).
 

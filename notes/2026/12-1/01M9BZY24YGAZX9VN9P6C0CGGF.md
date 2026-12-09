@@ -1,7 +1,7 @@
 ---
 id: 01M9BZY24YGAZX9VN9P6C0CGGF
 created: 2026-12-08T23:31:01.406148Z
-updated: 2026-12-09T00:15:03.542372Z
+updated: 2026-12-09T19:09:27.398612Z
 type: task
 title: 'A check''s own columns can''t be hidden: the choice isn''t saved and the column comes back (fix-forward, COM-2479)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,7 +29,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in pre-UAT of COM-2479 on staging (8 Dec, 23:29, E2E Admin A, No dormant accounts, CHB-4).
 

@@ -1,7 +1,7 @@
 ---
 id: 01M9BRQ1RA2P6FNKD2HQN9CD83
 created: 2026-12-08T21:24:51.594059Z
-updated: 2026-12-09T00:14:55.345622Z
+updated: 2026-12-09T19:09:27.327969Z
 type: task
 title: Every built-in check that lists accounts shows a Kind column (Member, Guest, Shared mailbox), and CHB-2's exclusions show Group or Directory role for what isn't an account
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Steve, 8 Dec, using production. COM-2468 added a **Kind** column to No dormant accounts (CHB-4), which makes it easy to see which listed accounts are shared mailboxes or guests. Steve wants it on every check that lists accounts.
 

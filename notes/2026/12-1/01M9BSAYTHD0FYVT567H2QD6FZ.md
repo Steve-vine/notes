@@ -1,7 +1,7 @@
 ---
 id: 01M9BSAYTHD0FYVT567H2QD6FZ
 created: 2026-12-08T21:35:43.953439Z
-updated: 2026-12-09T00:15:12.931844Z
+updated: 2026-12-09T19:09:27.357034Z
 type: task
 title: 'A check''s item list is the standard list view: the filter bar (search across Item and Detail, Kind, Exception), sortable columns, the Columns button, the bulk-action bar and the page bar'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,7 +41,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Steve, 8 Dec, using production. CHB-4 lists 181 accounts across four pages, and there's no way to find one, narrow the list to the shared mailboxes or guests, or sort it. Steve: "it should be the standard list view already used elsewhere, with filters, sortable columns etc."
 
