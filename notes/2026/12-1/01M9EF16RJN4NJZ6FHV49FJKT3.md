@@ -1,15 +1,19 @@
 ---
 id: 01M9EF16RJN4NJZ6FHV49FJKT3
 created: 2026-12-09T22:33:21.938132Z
-updated: 2026-12-09T22:33:21.938132Z
+updated: 2026-12-09T22:35:02.758923Z
 type: task
 title: 'A new Collection feed area, Devices: any integration can feed device sightings into Inventory ▸ Devices with fixed coverage answers (managed, compliant, encrypted, protected, patches, last seen)'
-assignee: steve
-label: feature
-priority: medium
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2497
+sprint: sajrxtp
+blocked_by:
+- 01M9EF0T05S4X8VRW5RTZMG29K
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 ADR 0195 §4. Today a feed into Inventory puts each item on **Discovered** for a person to decide one by one. That's wrong for about 1,200 laptops, and it has nowhere to put "is it encrypted?". So a fifth area joins Vulnerabilities, Inventory and the two Secrets areas.
 

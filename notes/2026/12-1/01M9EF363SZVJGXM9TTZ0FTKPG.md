@@ -1,15 +1,19 @@
 ---
 id: 01M9EF363SZVJGXM9TTZ0FTKPG
 created: 2026-12-09T22:34:26.809845Z
-updated: 2026-12-09T22:34:26.809845Z
+updated: 2026-12-09T22:35:09.242099Z
 type: task
 title: 'Intune Collection integration on production: a read-only Microsoft Graph connection and a Devices feed of Intune''s managed devices (Entra ID device ID, serial, compliance, encryption, primary user, last sync)'
-priority: medium
-assignee: steve
-label: feature
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2503
+sprint: sajrxtp
+blocked_by:
+- 01M9EF16RJN4NJZ6FHV49FJKT3
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 ADR 0195 §5. Steve, 9 Dec: add an Intune Collection integration. Nothing in Compass reads Intune today; the Devices tab only has the managed/compliant yes/no Intune writes back to Entra ID.
 

@@ -1,15 +1,19 @@
 ---
 id: 01M9EF1JF54CA0SN5A8TNN1PQ2
 created: 2026-12-09T22:33:33.925078Z
-updated: 2026-12-09T22:33:33.925078Z
+updated: 2026-12-09T22:35:03.656282Z
 type: task
 title: 'One row per device: sightings from Entra ID, Intune, Automox and SentinelOne join on certainty (ID, serial, unique name), anything less is a "Same device?" suggestion, and merge or split has a reason'
-task_status: todo
-priority: medium
-assignee: steve
-label: feature
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2498
+sprint: sajrxtp
+blocked_by:
+- 01M9EF16RJN4NJZ6FHV49FJKT3
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 ADR 0195 §3. A laptop is reported by up to four sources. The Devices tab shows it **once**, with what each source says.
 

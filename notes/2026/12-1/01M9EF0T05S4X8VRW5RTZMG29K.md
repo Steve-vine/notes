@@ -1,15 +1,20 @@
 ---
 id: 01M9EF0T05S4X8VRW5RTZMG29K
 created: 2026-12-09T22:33:08.869551Z
-updated: 2026-12-09T22:33:08.869551Z
+updated: 2026-12-09T22:35:01.914768Z
 type: task
 title: 'Devices moves to Inventory, right of Technology assets: one company''s devices, a Kind column (Workstation by default), and COM-2494''s links to assets on the same tab'
-label: feature
-priority: medium
-task_status: todo
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2496
+sprint: sajrxtp
+blocked_by:
+- 01M9EEWQ66FF55QN9C6SHH646P
+- 01M9EB4CCZ5WCVWQEBTXSTT7GN
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 ADR 0195 §1–§2. Steve, 9 Dec: move the Devices tab from Access Control to Inventory, to the right of Technology assets.
 

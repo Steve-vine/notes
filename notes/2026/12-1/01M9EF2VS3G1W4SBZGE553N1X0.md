@@ -1,15 +1,19 @@
 ---
 id: 01M9EF2VS3G1W4SBZGE553N1X0
 created: 2026-12-09T22:34:16.227445Z
-updated: 2026-12-09T22:34:16.227445Z
+updated: 2026-12-09T22:35:07.883816Z
 type: task
 title: 'Staging test device sources: a throwaway service in the staging cluster that answers like Intune, Automox and SentinelOne for a dozen fake laptops, so pre-UAT can test feeds, joining and checks'
-priority: medium
-assignee: steve
-label: chore
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2502
+sprint: sajrxtp
+blocked_by:
+- 01M9EEWQ66FF55QN9C6SHH646P
+assignee: steve
+label:
+- chore
+priority: medium
+task_status: todo
 ---
 ADR 0195. Staging has no real Intune, Automox or SentinelOne keys, and never should. Without something to read, the sprint's pre-UAT would read "Couldn't check" on every task. This is the device equivalent of the SQL Server test box (`scripts/infra/sqlserver-test.yaml`).
 
