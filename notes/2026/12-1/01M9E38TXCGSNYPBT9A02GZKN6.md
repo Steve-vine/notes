@@ -1,17 +1,37 @@
 ---
 id: 01M9E38TXCGSNYPBT9A02GZKN6
 created: 2026-12-09T19:07:49.036088Z
-updated: 2026-12-09T19:10:27.125816Z
+updated: 2026-12-09T21:02:13.450054Z
 type: task
 title: 'CHB-2 and CHB-36: a Conditional Access policy that requires MFA only outside trusted locations (or under other narrowing conditions) doesn''t count as requiring MFA for everyone, unless the company records that it accepts it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2483
 sprint: sb9n123
+comments:
+- id: 01M9E9T9VFE8QK059ZHKVNANB8
+  author: Steve Vine
+  at: 2026-12-09T21:02:12.847677Z
+  text: |-
+    Pre-UAT on staging (1784bb370, E2E Test Company): **Passed**.
+
+    Steps and what was seen:
+    - CHB-2 with a Conditional Access policy limited in each way (location, platforms, client apps, risk levels, device filter): each fails Non-compliant, with a line naming the limit in words.
+    - Edit the check ▸ Accept a location limit, with a reason and a review date: the window shows "Accepted · Review 9 Dec 2027 · accepted by E2E Admin A on 9 Dec 2026". The check's line reads "Required only outside trusted locations: accepted by E2E Admin A on 9 Dec 2026, review 9 Dec 2027 — Pre-UAT COM-2483: … (policy “…”); 3 exclusions". The check went Compliant, and was filed as evidence with the same line. The activity log has who and the reason.
+    - Polaris (get the check) gives the same line.
+    - Stop accepting: back to Non-compliant.
+    - CHB-36 (guests use MFA) fails the same way, "of guests only outside trusted locations", and is offered the same setting.
+    - A lapsed review date, and "an accepted location limit never covers any other limit", are covered by integration tests (not waited for on staging).
+
+    Screenshots: ~/compass-uat/sb9n123/COM-2483/
+
+    Note for Steve: staging's policy excludes Entra's "All trusted locations". There is no "Corporate network" named location there, and the line doesn't name which trusted locations are meant. Naming them could be a small follow-up if you want it.
+
+    Browser smoke: 41 of 42 green. The one failure is unrelated to this task: on a phone, Vulnerabilities ▸ Register scrolls sideways. Raised as COM-2487 in this sprint, to fix forward.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 9 Dec. A follow-up from COM-2476's pre-UAT.
 
