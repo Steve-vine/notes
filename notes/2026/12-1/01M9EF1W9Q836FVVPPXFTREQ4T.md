@@ -1,7 +1,7 @@
 ---
 id: 01M9EF1W9Q836FVVPPXFTREQ4T
 created: 2026-12-09T22:33:43.991223Z
-updated: 2026-12-09T22:35:04.508523Z
+updated: 2026-12-09T23:26:13.456885Z
 type: task
 title: The Collection mapping language can summarise a list (count, count where, earliest, latest, any) and a follow-on read can attach its answers to its parent, for any service
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,23 @@ number: 2499
 sprint: sajrxtp
 blocked_by:
 - 01M9EF1JF54CA0SN5A8TNN1PQ2
+comments:
+- id: 01M9EJ1ZYGY4YDEFESTBYN4810
+  author: Steve Vine
+  at: 2026-12-09T23:26:13.45671Z
+  text: |-
+    Built ahead of its place in the chain, 9 Dec ~23:45 GMT, on branch feature/com-2499-summarise-and-attach (commit 963b1b59a). No PR yet: it merges after 2498, in chain order.
+    - A mapping rule can sum up a list: count, count where, earliest, latest, any, all. It uses the same conditions a read's choose takes. A list the item doesn't have reads "doesn't say"; an empty list gives 0.
+    - A follow-on read can attach to its parent as a named list (`attach_as`), so a device stays one item. Follow-on limits still apply, and each address is read once.
+    - The preview shows the summarised values. Polaris is told about both.
+    - ADR 0147 §3 and ADR 0148 §1 carry amendment notes.
+    - Tests: unit tests (nested, empty and missing lists) and integration tests (preview, run, a skipped 403, gone, max_follow). The unit suite passes, including the no-service-code test.
+    - There turned out to be no API schema change (reads and mappings are free-form there), so no OpenAPI drift.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 ADR 0195 §5, amending ADR 0147 §3 and ADR 0148 §1. Found while reviewing Automox: a device's missing patches are a list (each with a severity and a date). The Devices area wants one item per device, carrying "**3 critical or high missing, oldest from 12 Oct**". Today a mapping can read one value but can't count anything. Software per device (Intune's detected apps, Automox's software) has the same shape.
 
