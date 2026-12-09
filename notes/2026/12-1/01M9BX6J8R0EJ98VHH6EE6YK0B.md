@@ -1,7 +1,7 @@
 ---
 id: 01M9BX6J8R0EJ98VHH6EE6YK0B
 created: 2026-12-08T22:43:14.328281Z
-updated: 2026-12-09T00:45:23.697158Z
+updated: 2026-12-09T01:10:20.148632Z
 type: task
 title: 'Posture Dashboard: "Failing since" is the day the check last went from passing to failing, not the date of its latest finding'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,25 @@ comments:
     Different from the task's notes: the date is worked out from the history Compass already keeps, not stored. For Compass's own checks that's the test's results, the same history the control's History reads. For a collected check it's each capture's status, per account it reads. So it needed no migration and no backfill, it can't drift, and checks failing before this read their true date straight away (production's CHB-4: 5 Nov 2026). With the full history always there, nothing needs marking "at least since".
 
     It turned out independent (no migration, no API shape change). Tested in test_failing_since.py (built-in and collected) and the dashboard's tests. Staging deploy and pre-UAT follow.
+- id: 01M9C5KX7MPDDV4ER5V71DERRB
+  author: Steve Vine
+  at: 2026-12-09T01:10:20.148481Z
+  text: |-
+    Pre-UAT: Passed. Staging 0faa80d96 (deploy and Browser smoke green 01:09), E2E Test Company, E2E Admin A, 9 Dec 01:10.
+
+    Checked against each check's own history (the control's History list):
+    - CHB-1 is staging's version of the production example. Its history: started failing 30 Oct, couldn't tell 6 Nov, started failing 9 Nov. It reads 30 Oct 2026 (before this: 8 Dec), so couldn't-tell is neutral.
+    - CHB-4: started failing 30 Oct, couldn't tell 6 Nov, failing 9 Nov, switched off 18 Nov 01:09, failing again 18 Nov 01:10. It reads 18 Nov 2026 (before: 8 Dec). Switching it off ended the earlier run.
+    - Posture Dashboard, still 15 failing checks, longest first: CHB-1 and CHB-3 30 Oct, CHB-10 11 Nov, CHB-12 and CHB-6 17 Nov, CHB-4 18 Nov, … CHB-21 8 Dec. Before, ten of them read 3–8 Dec.
+    - Hovering CHB-4's date shows "Failing for 20 days".
+    - CHB-4's own page: "Failing, 181 of 1,281 · since 18 Nov 2026 · last ran 9 Dec 2026, 00:40". The last-ran time is unchanged.
+    - Compliant checks keep their status's date (e.g. CHB-2 17 Nov, CHB-5 18 Nov).
+
+    On staging no collected check is failing, so that path is covered by test_failing_since.py only.
+
+    Steve to check on production after release: CHB-4 reads 5 Nov 2026.
+
+    Screenshot: ~/compass-uat/sb9n123/COM-2481/2481-hover.png.
 assignee: steve
 label:
 - improvement
