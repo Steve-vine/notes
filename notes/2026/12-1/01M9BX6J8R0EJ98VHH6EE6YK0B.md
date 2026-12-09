@@ -1,17 +1,29 @@
 ---
 id: 01M9BX6J8R0EJ98VHH6EE6YK0B
 created: 2026-12-08T22:43:14.328281Z
-updated: 2026-12-09T00:15:21.022094Z
+updated: 2026-12-09T00:45:23.697158Z
 type: task
 title: 'Posture Dashboard: "Failing since" is the day the check last went from passing to failing, not the date of its latest finding'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2481
 sprint: sb9n123
+comments:
+- id: 01M9C467VHBK1770MMW8JZ1C3G
+  author: Steve Vine
+  at: 2026-12-09T00:45:23.697008Z
+  text: |-
+    Merged as PR #2477. A Non-compliant check's "since" is now the day it last went from passing (or never run) to failing. Later failing runs don't move it, however much they find, and a couldn't-tell run in between doesn't restart it. Passing, or being switched off, ends the run, and failing again starts a new date.
+
+    Where it shows: the Posture Dashboard's Failing since (still longest-failing first, and hovering shows "Failing for N days"), the check's own page, the control's Checks card, All checks, and Polaris's answers. A Compliant or Unchecked check's "since" is unchanged, and so is anything labelled as a latest finding's or capture's date.
+
+    Different from the task's notes: the date is worked out from the history Compass already keeps, not stored. For Compass's own checks that's the test's results, the same history the control's History reads. For a collected check it's each capture's status, per account it reads. So it needed no migration and no backfill, it can't drift, and checks failing before this read their true date straight away (production's CHB-4: 5 Nov 2026). With the full history always there, nothing needs marking "at least since".
+
+    It turned out independent (no migration, no API shape change). Tested in test_failing_since.py (built-in and collected) and the dashboard's tests. Staging deploy and pre-UAT follow.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 8 Dec. A follow-up to COM-2480.
 
