@@ -1,7 +1,7 @@
 ---
 id: 01M9GS3HNBM876DPG3M3XBF170
 created: 2026-12-10T20:07:53.259729Z
-updated: 2026-12-10T20:13:52.159923Z
+updated: 2026-12-10T20:21:35.260629Z
 type: task
 title: Servers in Entra ID are discovered as technology assets, not listed as Devices
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,11 +19,20 @@ comments:
     - B: only what Entra or Intune call a server moves.
     - C: a person marks a device "This is a server".
     Recommended: A, with C as a fallback. No code until decided.
+- id: 01M9GSW379XRVKZ1D9R6V75M5W
+  author: Steve Vine
+  at: 2026-12-10T20:21:17.673383Z
+  text: |-
+    Steve decided (10 Dec ~20:25): A + C. The four production servers are only "Microsoft Entra registered" (someone signed in to Office or Teams on them), so Entra and Intune never say "server".
+    - A: a Devices entry whose name fits a technology asset recorded as a server is treated as that server. It leaves Devices, shows on the asset as "Seen by Entra ID (registered), last sign-in …", and keeps any existing link. If the asset is later marked as not a server, its device comes back to Devices. All four on production move.
+    - C: a manual "This is a server" on Devices, once per device, for a server with no asset yet. It then leaves Devices and is offered in Discovered as a server, proposed as its own asset.
+    - Devices that Entra or Intune themselves call "Windows Server…" still go to Discovered as in the original Done when.
+    Read Done when items 1 and 3 in this light. The assumption that hybrid-joined servers are included stands.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Raised by Steve on production, 10 Dec.** A VM joined straight to Entra ID, with no Active Directory, is a gap. Windows Server can be Entra-only joined on Azure VMs, and the server agent, Active Directory and cloud connections may all miss it. Entra knows it, but Compass puts it on **Inventory ▸ Devices**, which is for desktops and laptops. Steve: it should appear in **technology assets**, not Devices. (Azure Arc reading is **not** wanted: "anything in AD will cover that.")
 
