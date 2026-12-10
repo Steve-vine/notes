@@ -1,7 +1,7 @@
 ---
 id: 01M9G560F22K7A0JECSWRKHFXC
 created: 2026-12-10T14:19:42.434938Z
-updated: 2026-12-10T15:08:56.450376Z
+updated: 2026-12-10T15:09:50.720611Z
 type: task
 title: 'Staging fake device sources: the fixture matches what the README promises, the Automox feed doesn''t map patch compliance as Compliant, and E2E-LT-09''s Same device? suggestion is back'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in pre-UAT of COM-2502 and COM-2498 on staging 9e400f309 (10 Dec, E2E Test Company). Compass shows what the sources say correctly; the test data says things the README doesn't promise.
 
