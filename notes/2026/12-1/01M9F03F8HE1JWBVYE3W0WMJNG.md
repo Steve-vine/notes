@@ -1,7 +1,7 @@
 ---
 id: 01M9F03F8HE1JWBVYE3W0WMJNG
 created: 2026-12-10T03:31:41.969389Z
-updated: 2026-12-10T04:37:00.536332Z
+updated: 2026-12-10T04:37:11.967349Z
 type: task
 title: 'Inventory: linking a technology asset to its Entra ID device (by hand, by Accept suggestions, or by Compass) shows on the asset''s History, as moving and unlinking already do'
 project: 01KXGC5PTGYHV30VM3E78G76S1
