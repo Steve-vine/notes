@@ -1,12 +1,31 @@
 ---
 id: 01M9E9ABAMC1MY8GZSYFFKACKA
 created: 2026-12-09T20:53:30.068662Z
-updated: 2026-12-09T21:17:51.183205Z
+updated: 2026-12-10T03:42:46.217544Z
 type: task
 title: 'Vulnerabilities: a new Matches tab lists every matched server (by hand or automatically) in the standard list view, and a match can be changed to another asset or deleted, choosing what happens to its vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2485
 sprint: sb9n123
+comments:
+- id: 01M9F0QQY9PQRA735A88PXXW07
+  author: Steve Vine
+  at: 2026-12-10T03:42:46.217409Z
+  text: |-
+    Pre-UAT (Claude, staging ccc29f4b2, Browser smoke green, E2E Test Company as E2E Admin A): **Passed**
+
+    - Matches tab: sits beside Unmatched and lists 15 matches. It has search ("Search server or technology asset") and filters: How (By hand by default), Source, Technology asset, Matched by, Matched on. It also has Columns, sortable headings, paging and Export CSV. Columns: Server, Source, Technology asset, How, Matched by, Matched on, Open vulnerabilities.
+    - Edit: moved preuat-2484-ipnamed from AST-83 to AST-86, with a reason. The window said "2 vulnerabilities (2 open) come only from this match and move with it". The row now reads AST-86, By hand, E2E Admin A, 10 Dec. VUL-819 and VUL-820 were logged as moved, each with the reason, keeping their references.
+    - Delete: the window offers all three choices (Close them, Leave them on the asset, Send them back to Unmatched), each explained, with a reason required. I chose Send back: the server returned to Unmatched with its suggestion, and VUL-819 and VUL-820 closed as Logged in error. The log reads "match to COM-2494 UAT spare laptop deleted: Pre-UAT COM-2485: delete and send back", with before and after.
+    - Note: the browser console showed one 404 just after Delete. The window's "impact" read was asked for once more, for a match that had already gone. It's harmless (nothing on screen), but worth tidying up some time.
+
+    Couldn't check:
+    - A worked-on vulnerability blocking "send back": none on staging had been worked on. The tests cover it.
+    - Edit and Delete hidden from someone who can't place targets: I only used the admin account.
+    - Polaris: needs the AI provider.
+    - "The next read sends new findings to the new asset": needs a fresh Nessus read.
+
+    Screenshots: ~/compass-uat/sb9n123/COM-2485/
 assignee: steve
 label:
 - feature

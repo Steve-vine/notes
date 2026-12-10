@@ -1,12 +1,30 @@
 ---
 id: 01M9EAN4TECFXC9MTNJG01FYFQ
 created: 2026-12-09T21:16:52.43083Z
-updated: 2026-12-09T21:54:48.313551Z
+updated: 2026-12-10T03:42:51.11674Z
 type: task
 title: 'Vulnerabilities matching learns across sources: a server matched for one source is the first suggestion for the same server from every other source, and a manual match can also add the name as an alias'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2488
 sprint: sb9n123
+comments:
+- id: 01M9F0QWQC1KKK0F60N1VBN8WR
+  author: Steve Vine
+  at: 2026-12-10T03:42:51.116554Z
+  text: |-
+    Pre-UAT (Claude, staging ccc29f4b2, E2E Test Company): **Passed** for what staging can show.
+
+    - "Also add as an alias": in the Matches tab's Edit, choosing an asset brings up "Also add preuat-2484-aliased as an alias of AST-85", ticked, with its explanation. It isn't there until an asset is chosen.
+    - Saving an Edit with it ticked added "preuat-2484-ipnamed" to AST-86's aliases. That's logged as "updated technology asset AST-86 … (from a vulnerability match)", aliases before and after.
+    - After the match was deleted, Unmatched suggested AST-86 again, "Suggested by its alias preuat-2484-ipnamed". That's expected: the alias stays on the asset.
+    - Something for you to decide: deleting a match doesn't remove an alias its Edit added, so the server is suggested back to the same asset. If the match was wrong, someone has to remove the alias by hand. I've left it as designed.
+
+    Couldn't check:
+    - "matched for <source>" first suggestions and two sources disagreeing: staging has only one source (Nessus) with servers. The tests cover both.
+    - The bulk Accept tick box, one alias per asset: no targets on staging have exactly one suggestion.
+    - Polaris: needs the AI provider.
+
+    Screenshot: ~/compass-uat/sb9n123/COM-2488/2488-alias-tick.png
 assignee: steve
 label:
 - improvement

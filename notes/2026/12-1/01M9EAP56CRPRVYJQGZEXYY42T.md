@@ -1,12 +1,28 @@
 ---
 id: 01M9EAP56CRPRVYJQGZEXYY42T
 created: 2026-12-09T21:17:25.580632Z
-updated: 2026-12-09T23:09:10.040009Z
+updated: 2026-12-10T03:42:57.917794Z
 type: task
 title: 'Security Dashboard: an Unmatched findings card shows how many findings by severity aren''t on any technology asset, linking to the Unmatched tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2491
 sprint: sb9n123
+comments:
+- id: 01M9F0R3BXV7FWKSXA9VV4TEC4
+  author: Steve Vine
+  at: 2026-12-10T03:42:57.917628Z
+  text: |-
+    Pre-UAT (Claude, staging ccc29f4b2, E2E Test Company): **Passed**
+
+    - The Security Dashboard's Vulnerabilities area has an "Unmatched findings" card: "3 findings on 2 targets", High 1, Medium 2.
+    - That equals the Unmatched tab: preuat-2484-ipnamed has 2 findings (1 high, 1 medium) and 10.20.0.5 has 1 (medium).
+    - "High 1" opens Unmatched filtered to Severity High, with 1 of 2 targets. The total links to Unmatched.
+
+    Couldn't check:
+    - The movement against 30 days ago: Unmatched had no history before today on staging.
+    - The empty state, and the card hidden from someone without Vulnerabilities: I only used the admin account, and Unmatched isn't empty. The tests cover both.
+
+    Screenshot: ~/compass-uat/sb9n123/COM-2491/2491-card.png
 assignee: steve
 label:
 - improvement

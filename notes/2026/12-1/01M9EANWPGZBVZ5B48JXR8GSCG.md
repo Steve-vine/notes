@@ -1,12 +1,25 @@
 ---
 id: 01M9EANWPGZBVZ5B48JXR8GSCG
 created: 2026-12-09T21:17:16.880158Z
-updated: 2026-12-09T22:34:31.075523Z
+updated: 2026-12-10T03:42:54.819118Z
 type: task
 title: 'Vulnerabilities Unmatched clean-up: ignore targets by pattern with a reason (an ignore rule that also catches future ones), and add selected targets as new technology assets in one go'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2490
 sprint: sb9n123
+comments:
+- id: 01M9F0R0B322CMY9EBE9H1HB13
+  author: Steve Vine
+  at: 2026-12-10T03:42:54.818882Z
+  text: |-
+    Pre-UAT (Claude, staging ccc29f4b2, E2E Test Company): **Passed**
+
+    - Ignore like these: on Unmatched I chose 10.20.0.5 and pressed Ignore like these. The window proposed "Names like 10.20.0.5", From Nessus, Kind Host. A reason was required, and the preview said "Ignores 1 target, 1 finding now, and new ones that fit as they arrive". After saving, Waiting went from 2 to 1 and Ignored from 0 to 1.
+    - The rule is listed on Vulnerabilities ▸ Settings ▸ Ignore rules with its reason and "1 target, 1 finding". Removing it said "Rule removed: 1 target back on Unmatched", and the target was back.
+    - The activity log names the rule (created and deleted) and updates the target.
+    - Add as technology assets: the preview read "1 new technology asset, 1 finding matched to them … owned by you and marked Needs completing", listing 10.20.0.5. I cancelled, so no asset was made.
+
+    Couldn't check: Polaris (needs the AI provider).
 assignee: steve
 label:
 - improvement
