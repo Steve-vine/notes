@@ -1,12 +1,29 @@
 ---
 id: 01M9GGV53Z25K9HF384JATHEKE
 created: 2026-12-10T17:43:29.663132Z
-updated: 2026-12-10T17:52:07.102282Z
+updated: 2026-12-10T18:38:56.10518Z
 type: task
 title: Polaris can't match or place an Unmatched target whose name another source also reports
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2519
 sprint: sb9n123
+comments:
+- id: 01M9GM0NK9881RT20FQ08TJYBF
+  author: Steve Vine
+  at: 2026-12-10T18:38:56.105053Z
+  text: |-
+    Merged as PR #2512 (main 62484856e). On staging 62484856e since about 18:35 GMT on 10 Dec. Pre-UAT through Polaris on staging, as Steve Vine, in E2E Test Company only.
+
+    1. PASSED: all four tools take a source.
+       - vulnerabilities_preview_targets (accept_suggestions) for preuat-2484-ipnamed with source "Nessus": 1 target, 2 findings, onto 1 asset.
+       - With source "Automox" (which E2E Test Company doesn't have): refused, "No source matches 'Automox'."
+       - vulnerabilities_accept_suggestions, vulnerabilities_ignore_target and vulnerabilities_place_target (two targets, onto "COM-2494 UAT spare laptop") all took source "Nessus" and found their targets. I gave each a deliberately wrong findings count, so each refused with the right number ("moves 2 findings, not 0", "has 2 open findings, not 0", "These 2 targets have 3 open findings, not 0"). Nothing was changed.
+    2. COULDN'T CHECK on staging: the same name from two sources, both suggested for one asset, accepted in one call; or refused, naming both, when they're suggested for different assets. E2E Test Company has no second vulnerability source. Its fake Automox only feeds Devices, and I didn't add a Vulnerabilities feed to that shared test fixture. The integration tests cover it: tests/test_assistant_vulnerability_same_name.py, the Azure mpwxsqlvm1 / Nessus MPWXSQLVM1 pair (both accepted in one call), elm from both sources with no shared suggestion (refused, listing each source, its findings and suggestion), and `source` picking one.
+       Steve, on production after the release: ask Polaris to accept the suggestions for the 20 targets listed above (mpwxsqlvm1, Saber2, elm …). Each Azure/Automox pair suggested for the same asset should go in one call, with both sources' findings named.
+    3. PASSED: vulnerabilities_list_unmatched gives each target's source in words ("source": "Nessus"), and that same word is accepted as `source`.
+    4. Tests: 3 new and 21 existing Polaris vulnerability tests pass; unit suite 5,551 passed.
+
+    Not released.
 assignee: steve
 label:
 - bug
