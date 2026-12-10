@@ -1,7 +1,7 @@
 ---
 id: 01M9EF2HPSDQTYB426R3PHHAQC
 created: 2026-12-09T22:34:05.913645Z
-updated: 2026-12-10T14:06:05.627814Z
+updated: 2026-12-10T15:08:44.571764Z
 type: task
 title: 'Software found on devices rolls up into the Software register: once per title with a device count and versions, never once per laptop, feeding the Security Feed and support'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,19 @@ number: 2501
 sprint: sajrxtp
 blocked_by:
 - 01M9EF27M85P066DG10G7C7ZXN
+comments:
+- id: 01M9G7ZSMVZRPN44XMB3WEKK0G
+  author: Steve Vine
+  at: 2026-12-10T15:08:44.571586Z
+  text: |-
+    PR #2502 (auto-merge on, migration 1024 + API).
+    - A general "records" slot kind: a list in each item kept as entries, each field a rule read from one entry, with optional `where` conditions (to keep installed packages out of a list that also holds missing patches). The Devices area gains Installed software (name required, version, publisher). No service named anywhere.
+    - Per-sighting software table, normalised as a server's, rewritten only when a list changes (digest). Empty list = nothing installed; no list = doesn't say.
+    - Discovered ▸ Software: each title once, "on N devices", versions; its window lists the devices. Rules, matching and suggestions read the same grouping.
+    - Register entry: Installed on N devices with the list; devices deploy it. Security Feed: devices among the entry's systems, each at its own version.
+    - Device window lists its software. Feed form edits records slots. Polaris: inventory_find_devices_with_software, inventory_list_device_software; feed drafting knows the slot.
+    - Tests: unit (records slot), integration (roll-up, uninstall, entry, exposure, device list) and a ~1,200 devices × 150 titles run through follow-on reads, inside the per-read limits (~2 min locally).
+    Staging tick waits for the deploy: the fake Intune feed then gains the detectedApps follow-on read and the software mapping.
 assignee: steve
 label:
 - feature

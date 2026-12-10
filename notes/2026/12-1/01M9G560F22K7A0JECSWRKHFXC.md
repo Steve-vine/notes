@@ -1,12 +1,22 @@
 ---
 id: 01M9G560F22K7A0JECSWRKHFXC
 created: 2026-12-10T14:19:42.434938Z
-updated: 2026-12-10T14:42:21.334719Z
+updated: 2026-12-10T15:08:40.326862Z
 type: task
 title: 'Staging fake device sources: the fixture matches what the README promises, the Automox feed doesn''t map patch compliance as Compliant, and E2E-LT-09''s Same device? suggestion is back'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2510
 sprint: sajrxtp
+comments:
+- id: 01M9G7ZNG6W2BQ433DYKYDVQCM
+  author: Steve Vine
+  at: 2026-12-10T15:08:40.32667Z
+  text: |-
+    PR #2503 (auto-merge on): SentinelOne isActive = checked in within 7 days (LT-03, LT-11 protected); encryptedApplications follows the laptop's own (LT-05 unencrypted everywhere; LT-10 still disagrees by design); LT-09's SentinelOne record gets a new identity so the Same device? suggestion returns after the pre-UAT split. README updated.
+
+    Done on staging already (10 Dec 14:49): the Fake Automox Devices feed no longer maps `compliant`; approved and its held run applied as E2E Admin A. Inventory ▸ Devices now shows no Compliant "Disagree" (LT-05 reads Not compliant, from Intune). COM-2504 has a comment that production's Automox feed mustn't map it.
+
+    Still to do: replace the device-sources-test configmap and restart the fake service so the new fixture is served (waiting for Steve's OK for the kubectl change), then run the three feeds and check LT-03/05/09/11.
 assignee: steve
 label:
 - bug
