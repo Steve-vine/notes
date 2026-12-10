@@ -1,7 +1,7 @@
 ---
 id: 01M9EF2HPSDQTYB426R3PHHAQC
 created: 2026-12-09T22:34:05.913645Z
-updated: 2026-12-10T15:08:44.571764Z
+updated: 2026-12-10T15:08:51.406762Z
 type: task
 title: 'Software found on devices rolls up into the Software register: once per title with a device count and versions, never once per laptop, feeding the Security Feed and support'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,10 +38,10 @@ ADR 0195 §7. "How many laptops still have Java 8?" Today Compass can't say. Int
 - Polaris answers "which devices have X?" and "what's on MP-00055?".
 
 ## Done when
-- [ ] Device software arrives on Discovered ▸ Software once per title, with device counts and versions; rules apply.
-- [ ] A matched entry shows Installed on N devices; the Security Feed's exposure counts devices.
-- [ ] A device lists its software.
-- [ ] A run over ~1,200 devices × ~150 titles stays inside the per-read limits (ADR 0148 §4); test with a large fixture.
+- [x] Device software arrives on Discovered ▸ Software once per title, with device counts and versions; rules apply.
+- [x] A matched entry shows Installed on N devices; the Security Feed's exposure counts devices.
+- [x] A device lists its software.
+- [x] A run over ~1,200 devices × ~150 titles stays inside the per-read limits (ADR 0148 §4); test with a large fixture.
 - [ ] Staging: the test device sources' software appears rolled up in E2E Test Company.
 
 ## Notes (implementation)

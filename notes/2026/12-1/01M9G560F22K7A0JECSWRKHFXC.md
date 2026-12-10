@@ -1,7 +1,7 @@
 ---
 id: 01M9G560F22K7A0JECSWRKHFXC
 created: 2026-12-10T14:19:42.434938Z
-updated: 2026-12-10T15:08:40.326862Z
+updated: 2026-12-10T15:08:56.450376Z
 type: task
 title: 'Staging fake device sources: the fixture matches what the README promises, the Automox feed doesn''t map patch compliance as Compliant, and E2E-LT-09''s Same device? suggestion is back'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,7 +33,7 @@ Found in pre-UAT of COM-2502 and COM-2498 on staging 9e400f309 (10 Dec, E2E Test
 
 ## Done when
 - [ ] Each laptop's row matches the README's case table: only the case it's built for shows (LT-03 protected; LT-05 not encrypted everywhere; Compliant Disagree only where a source really says the device policy differs).
-- [ ] The Automox Devices feed on staging no longer maps patch compliance to Compliant; COM-2504 carries a note to do the same in production.
+- [x] The Automox Devices feed on staging no longer maps patch compliance to Compliant; COM-2504 carries a note to do the same in production.
 - [ ] E2E-LT-09 shows "Same device as E2E-LT-09?" again on both rows.
 
 Independent (fixture, configuration and staging data).
