@@ -1,7 +1,7 @@
 ---
 id: 01M9EF16RJN4NJZ6FHV49FJKT3
 created: 2026-12-09T22:33:21.938132Z
-updated: 2026-12-10T13:08:38.627436Z
+updated: 2026-12-10T13:33:50.529462Z
 type: task
 title: 'A new Collection feed area, Devices: any integration can feed device sightings into Inventory ▸ Devices with fixed coverage answers (managed, compliant, encrypted, protected, patches, last seen)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ ADR 0195 §4. Today a feed into Inventory puts each item on **Discovered** for a
 - [x] Approve, preview, held runs, closing and gone work as in the other areas, with tests.
 - [x] Sightings show on the Devices tab and in the device's pop-up, per source.
 - [x] The no-service-code test (COM-1696) still passes: nothing names a service.
-- [ ] On staging, a feed from the test device sources (staging test task) brings devices into E2E Test Company.
+- [x] On staging, a feed from the test device sources (staging test task) brings devices into E2E Test Company.
 
 ## Notes (implementation)
 - `models/collection_feed.py:27-31` add `FeedArea.devices`; slot shape in `core/feeds/areas.py` (as 193-237 for inventory), approval right `inventory.admin`; applier `core/feeds/devices.py` registered like `core/feeds/inventory.py`; typed columns for the coverage answers (not JSONB facts) so checks can query them.
