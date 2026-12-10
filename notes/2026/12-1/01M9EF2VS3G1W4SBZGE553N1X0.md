@@ -1,7 +1,7 @@
 ---
 id: 01M9EF2VS3G1W4SBZGE553N1X0
 created: 2026-12-09T22:34:16.227445Z
-updated: 2026-12-09T23:00:59.951132Z
+updated: 2026-12-10T13:34:17.849498Z
 type: task
 title: 'Staging test device sources: a throwaway service in the staging cluster that answers like Intune, Automox and SentinelOne for a dozen fake laptops, so pre-UAT can test feeds, joining and checks'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,11 +19,23 @@ comments:
     Thirteen machines: E2E-LT-01 to 12 and E2E-SRV-01. What each is for is in scripts/e2e/README.md ▸ Fake device sources. PR #2486 is set to auto-merge.
 
     This task stays Active until COM-2497 adds the Devices area. Then the three Devices feeds are set up, approved and run, and the last tick goes on.
+- id: 01M9G2JVQS6ACPW2T50BBRBEX8
+  author: Steve Vine
+  at: 2026-12-10T13:34:17.849251Z
+  text: |-
+    10 Dec, 13:34 GMT, staging eb448e806 (COM-2496 + COM-2497). Each fake integration now has a "Devices" feed into Devices, every six hours, closing when a complete read no longer has a device. Polaris set them up and previewed them, with nothing unmapped. E2E Admin A approved them on screen, and each first run applied: Intune 12 devices, Automox 12, SentinelOne 11.
+
+    Inventory ▸ Devices for E2E Test Company now lists them under "From Devices feeds, not tied to an Entra ID device" (35 sightings, one row per source). They become one row per laptop when COM-2498 (joining) reaches staging. What each feed maps:
+    - Intune: name, serial, Entra ID device ID, make and model, OS, user, ownership, enrolled and last sync, managed, compliant, encrypted.
+    - Automox: name, serial, OS, user, IPs, compliant, pending patches, needs reboot, agent.
+    - SentinelOne: name, serial, OS, user, encrypted, protected (active agent), active threats, agent.
+
+    Moved to Review.
 assignee: steve
 label:
 - chore
 priority: medium
-task_status: active
+task_status: review
 ---
 ADR 0195. Staging has no real Intune, Automox or SentinelOne keys, and never should. Without something to read, the sprint's pre-UAT would read "Couldn't check" on every task. This is the device equivalent of the SQL Server test box (`scripts/infra/sqlserver-test.yaml`).
 
@@ -49,7 +61,7 @@ ADR 0195. Staging has no real Intune, Automox or SentinelOne keys, and never sho
 - [x] The service runs on staging; its address is approved under Admin ▸ Integrations ▸ Internal addresses.
 - [x] E2E Test Company has the three integrations, test reads OK.
 - [x] The fixture covers every case above, written down in `scripts/e2e/README.md` so pre-UAT knows what to expect.
-- [ ] After the feed area task: their Devices feeds are approved and bring the laptops in.
+- [x] After the feed area task: their Devices feeds are approved and bring the laptops in.
 
 ## Notes (implementation)
 - `scripts/infra/device-sources-test.yaml` (nginx + ConfigMap JSON, as sqlserver-test.yaml); seed the integrations via the staging seed or by hand.
