@@ -1,7 +1,7 @@
 ---
 id: 01M9GH8RNT1DG7W6E37CPYP1NM
 created: 2026-12-10T17:50:55.674261Z
-updated: 2026-12-10T17:53:20.837057Z
+updated: 2026-12-10T18:01:21.268398Z
 type: task
 title: 'Matching lists: every row you''ve clicked Match/Attach/Link on keeps its spinner until its own action is done'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Found by Steve on production, 10 Dec.** On Vulnerabilities → Unmatched, clicking "Match with AST-n" on a row shows a spinner. A match takes a while, so Steve clicks the next row's button. The first row then goes back to its normal button while its match is still running, and only disappears when it finishes. After a few clicks you can't tell which rows you've already clicked, and it invites clicking one twice.
 
