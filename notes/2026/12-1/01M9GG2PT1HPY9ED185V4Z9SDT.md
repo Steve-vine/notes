@@ -1,17 +1,22 @@
 ---
 id: 01M9GG2PT1HPY9ED185V4Z9SDT
 created: 2026-12-10T17:30:08.577782Z
-updated: 2026-12-10T17:31:26.10265Z
+updated: 2026-12-10T18:05:01.79088Z
 type: task
 title: Device matching ignores placeholder serial numbers ("To Be Filled By O.E.M.", "Default string"…), so two different laptops never join as one by serial
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2515
 sprint: sajrxtp
+comments:
+- id: 01M9GJ2JYYY24E9GBGHENRVECM
+  author: Steve Vine
+  at: 2026-12-10T18:05:01.790723Z
+  text: 'Merged in PR #2508 (10 Dec). No migration: existing rows read as having no serial number straight away, and the next feed run clears the stored value. Servers and devices now share one placeholder list, which also covers matching servers to assets. A Devices feed stores a placeholder as no serial number. Tests: two "To Be Filled By O.E.M." laptops with different names stay two devices; a real serial beside "Default string" joins by a unique name, and neither shows a serial. The staging tick waits for the deploy. With COM-2516, LT-09''s suggestion now reads "the same name, which no other device has".'
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found in pre-UAT of COM-2498/COM-2509 on staging edb9fb675 (10 Dec, E2E Test Company, E2E Admin A).
 
@@ -20,9 +25,9 @@ Found in pre-UAT of COM-2498/COM-2509 on staging edb9fb675 (10 Dec, E2E Test Com
 - Worse, the join treats it as a real serial. One device's join is "certain" on a matching serial (ADR 0195 §3, step 2), so **any two devices reporting the same firmware placeholder would be joined as one device**, from different sources or the same one. White-box PCs and some VMs report these. Compass already keeps a list of these placeholders for servers (Unknown, None, N/A, Default string, To Be Filled By O.E.M., System Serial Number, 0 …) and treats them as saying nothing, but the device join and the "different serial numbers" wording don't use it.
 
 ## Done when
-- [ ] A placeholder serial counts as no serial number everywhere on Devices: never joins, never shown as a serial (the column reads as for a device with none), never makes "different serial numbers" in a suggestion, never names a device in Merge / Not the same / Split titles.
-- [ ] The same placeholder list as servers, one list.
-- [ ] Tests: two sightings with "To Be Filled By O.E.M." and different names stay two devices; one with a real serial and one with a placeholder and the same unique name join by name.
+- [x] A placeholder serial counts as no serial number everywhere on Devices: never joins, never shown as a serial (the column reads as for a device with none), never makes "different serial numbers" in a suggestion, never names a device in Merge / Not the same / Split titles.
+- [x] The same placeholder list as servers, one list.
+- [x] Tests: two sightings with "To Be Filled By O.E.M." and different names stay two devices; one with a real serial and one with a placeholder and the same unique name join by name.
 - [ ] Staging: E2E-LT-09 (SentinelOne) shows no serial number and its suggestion with the serial-number row still reads "the same name" (no "different serial numbers").
 
 Independent unless the join needs a migration to re-evaluate existing rows (then on the chain).
