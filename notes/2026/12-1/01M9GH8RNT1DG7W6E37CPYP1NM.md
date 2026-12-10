@@ -1,12 +1,17 @@
 ---
 id: 01M9GH8RNT1DG7W6E37CPYP1NM
 created: 2026-12-10T17:50:55.674261Z
-updated: 2026-12-10T18:01:21.268398Z
+updated: 2026-12-10T18:55:31.445465Z
 type: task
 title: 'Matching lists: every row you''ve clicked Match/Attach/Link on keeps its spinner until its own action is done'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2520
 sprint: sb9n123
+comments:
+- id: 01M9GMZ1KNZPT38FAR91PZ93X1
+  author: Steve Vine
+  at: 2026-12-10T18:55:31.445316Z
+  text: 'Merged as PR #2513 (main 03a90ccfc, 10 Dec 18:43 GMT). It covers all five lists: Unmatched, Inventory Discovered, Discovered software, Devices and Secrets Discovered. Each row you click keeps its own spinner until its own action finishes, and a failure shows on that row. CI''s security scan blocked the first push: four tests built a regular expression from a variable. They now match a button''s name by its start (281396c82). Not on staging yet: it deploys with COM-2521, after Devices'' #2509 deploy (~19:50 GMT), and pre-UAT follows.'
 assignee: steve
 label:
 - bug
