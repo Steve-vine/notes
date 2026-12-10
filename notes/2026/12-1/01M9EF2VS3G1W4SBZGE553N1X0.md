@@ -1,7 +1,7 @@
 ---
 id: 01M9EF2VS3G1W4SBZGE553N1X0
 created: 2026-12-09T22:34:16.227445Z
-updated: 2026-12-10T13:34:17.849498Z
+updated: 2026-12-10T14:20:12.415715Z
 type: task
 title: 'Staging test device sources: a throwaway service in the staging cluster that answers like Intune, Automox and SentinelOne for a dozen fake laptops, so pre-UAT can test feeds, joining and checks'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,22 @@ comments:
     - SentinelOne: name, serial, OS, user, encrypted, protected (active agent), active threats, agent.
 
     Moved to Review.
+- id: 01M9G56XQZBEGNARTY3CMZ0DPW
+  author: Steve Vine
+  at: 2026-12-10T14:20:12.415467Z
+  text: |-
+    Pre-UAT, 10 Dec 14:12–14:18 GMT, staging 9e400f309 — **Failed**: the data doesn't match the README's case table. Fix forward: **COM-2510**.
+
+    Works:
+    - The three Fake integrations are Connected and read only. Their Devices feeds are live and brought in 12, 12 and 11 machines.
+    - Each case's row is there: LT-04 has no EDR; LT-06 and LT-12 each have 1 missing patch; LT-07 was last seen 11 Oct; LT-08 is Intune-only; LT-09 has a suggestion; LT-10's Encrypted reads Disagree; SRV-01 is a Server.
+
+    Doesn't match, in COM-2510:
+    - **E2E-LT-03 and E2E-LT-11 read Not protected.** The fake SentinelOne counts an agent as active only if it was seen today.
+    - **E2E-LT-05's Encrypted reads Disagree.** SentinelOne says encrypted for every laptop unless told otherwise.
+    - **Compliant reads Disagree on LT-05, 06, 11 and 12.** The Automox feed maps Automox's patch-policy "compliant" into Compliant. Production's Automox feed (COM-2504) must not do the same.
+
+    Screenshot: ~/compass-uat/sajrxtp/COM-2502/.
 assignee: steve
 label:
 - chore

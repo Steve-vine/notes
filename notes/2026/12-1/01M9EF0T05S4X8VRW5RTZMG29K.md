@@ -1,7 +1,7 @@
 ---
 id: 01M9EF0T05S4X8VRW5RTZMG29K
 created: 2026-12-09T22:33:08.869551Z
-updated: 2026-12-10T12:40:34.356405Z
+updated: 2026-12-10T14:19:57.216107Z
 type: task
 title: 'Devices moves to Inventory, right of Technology assets: one company''s devices, a Kind column (Workstation by default), and COM-2494''s links to assets on the same tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,6 +45,24 @@ comments:
     - Access Control has no Devices tab, and /access/devices redirects to the new tab. The pop-up links to Inventory ▸ Devices. Inventory viewers can open it.
     - Polaris's inventory_list_entra_devices returns each device's kind and state, filters by kind and says when the setting is off. Access device tools now link to the new address.
     - ADR 0108 has an amendment note that points to 0195.
+- id: 01M9G56EX0YVF0BC2K7D6R5PGJ
+  author: Steve Vine
+  at: 2026-12-10T14:19:57.215824Z
+  text: |-
+    Pre-UAT, 10 Dec 14:11–14:19 GMT, staging 9e400f309, E2E Test Company — **Passed**.
+
+    Done when, as seen:
+    - **The tab's place and address.** Inventory ▸ Devices sits between Technology assets and Data assets. /access/devices opens /inventory?tab=devices. Access Control's tabs no longer include Devices. Opened directly, the tab defaults to Workstations (Workstations 1,568 · Servers 1 · Mobile 501 · Other 33 · All 2,103).
+    - **Devices from the directory** is on Admin ▸ Integrations ▸ Microsoft 365 ▸ Configure, beside Server discovery. The choices are Off, Every device (picked: "2089 devices are this company's") and named Entra ID groups. The group list shows each group's device count. Save stays disabled until a group is chosen. I saved Intune.Devices.Windows: "1515 devices are this company's. 574 devices belong to no company." I then put Every device back, and the count reads 2089 again.
+    - **The Kind column and filter** are there.
+    - **Linked asset** shows as a column and a filter, with How linked beside it.
+    - **The device pop-up** works from Access Control ▸ Groups (Intune.Devices.Infra.Team ▸ MP-01626) and from the Access Graph. Both have "Open on Inventory ▸ Devices", which opens that device's row.
+    - **Polaris.** inventory_list_entra_devices answers with kind, the company's counts (1 linked, 2,088 not) and the link to the new tab. The Access device link is now /inventory?tab=devices&dkind=all.
+    - **Viewers.** E2E Viewer sees "You need permission to view the inventory": only Admin holds it, as accepted in ADR 0195.
+
+    **Couldn't check:** the two Access reports (Non-compliant and Personal devices) from the screen. They use the same pop-up.
+
+    Screenshot: ~/compass-uat/sajrxtp/COM-2496/.
 assignee: steve
 label:
 - feature

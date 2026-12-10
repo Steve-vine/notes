@@ -1,7 +1,7 @@
 ---
 id: 01M9EF16RJN4NJZ6FHV49FJKT3
 created: 2026-12-09T22:33:21.938132Z
-updated: 2026-12-10T13:33:50.529462Z
+updated: 2026-12-10T14:20:01.725739Z
 type: task
 title: 'A new Collection feed area, Devices: any integration can feed device sightings into Inventory ▸ Devices with fixed coverage answers (managed, compliant, encrypted, protected, patches, last seen)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,26 @@ comments:
     - A sighting is gone when its Status says so or a complete read no longer has it. It is kept, and comes back if the device reappears. Two feeds never mark each other's devices gone.
     - Tests: preview, run, failed read, gone and back, two feeds, Status. The unit suite passes, including the no-service-code test.
     Still to do: showing sightings on the Devices tab and in the pop-up (needs 2496's tab), then the PR stacked on 2496 and the staging run against the fake device sources (COM-2502).
+- id: 01M9G56K9XW399ZANJAM6KD3YC
+  author: Steve Vine
+  at: 2026-12-10T14:20:01.725509Z
+  text: |-
+    Pre-UAT, 10 Dec 14:14–14:18 GMT, staging 9e400f309, E2E Test Company — **Passed** (one wording fix in COM-2509).
+
+    What I checked:
+    - **The feed screen.** "Devices" is offered under Into. Fake SentinelOne's Devices feed is Live, approved by E2E Admin A at 13:33, runs every six hours and closes when a complete read no longer has a device.
+    - **Preview** read 11 and mapped 11, saving nothing ("11 already open, 11 updated").
+    - **Run now** gave "11 updated" with no duplicates.
+    - **On the tab**, each laptop shows its sources.
+    - **The pop-up** shows each source's own answers, with "Doesn't say" where a source is silent, never "No". It also shows when each source was read and its last-seen date (E2E-LT-03).
+
+    Not seen on screen:
+    - No gone device exists in the fixture, so gone and held runs are only covered by tests.
+    - My Polaris connection predates this deploy, so I couldn't ask it about the area's shape.
+
+    Defect: the Feeds tab intro still says "into Vulnerabilities, Inventory or Secrets". It's in COM-2509.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2497/.
 assignee: steve
 label:
 - feature
