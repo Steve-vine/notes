@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-09T22:35:09.826034Z
+updated: 2026-12-10T14:48:23.769218Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,6 +10,11 @@ sprint: sajrxtp
 blocked_by:
 - 01M9EF16RJN4NJZ6FHV49FJKT3
 - 01M9EF1W9Q836FVVPPXFTREQ4T
+comments:
+- id: 01M9G6THESR2WTCXENP9978983
+  author: Steve Vine
+  at: 2026-12-10T14:48:23.768945Z
+  text: 'Note from COM-2510 (staging pre-UAT, 10 Dec): the Automox Devices feed must NOT map Automox''s `compliant` into the Compliant slot. Automox''s compliant is its patch policy; Compliant means device policy (ADR 0195 §4, §6), which Intune answers. A missing patch is already counted in Missing patches / Critical or high missing. Mapping it made Compliant read "Disagree" on every laptop with a pending patch. Staging''s fake Automox feed has had it removed.'
 assignee: steve
 label:
 - feature
