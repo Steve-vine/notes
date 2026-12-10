@@ -1,7 +1,7 @@
 ---
 id: 01M9GYW4TEPGBPK36TVB7A7MWQ
 created: 2026-12-10T21:48:42.190101Z
-updated: 2026-12-10T22:59:51.484614Z
+updated: 2026-12-10T23:50:28.706304Z
 type: task
 title: 'Fill Specification''s gaps: a domain server''s IP from DNS, an Azure VM''s public IP, a linked Entra device''s join/managed/compliant, and feed slots for OS, state and last seen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,11 +25,25 @@ comments:
       2. Microsoft.Network/publicIPAddresses/read on each Azure subscription. Reader has it; the custom Compass Discovery role needs updating from the regenerated JSON.
     - Checks: ruff, mypy, unit 5,591 passed, integration 120 passed (11 files), tsc/eslint/prettier, vitest passed. ADRs 0099 and 0147 amended.
     On staging, DNS and Azure public IPs need a real domain and subscription, so expect "Couldn't check" for those in pre-UAT.
+- id: 01M9H5V3BKDV1PZQQFP3NC49G5
+  author: Steve Vine
+  at: 2026-12-10T23:50:27.954838Z
+  text: |-
+    Pre-UAT on staging 1d425355a (Browser smoke green), E2E Test Company, 10 Dec ~23:50 GMT. Partly PASSED; the rest Couldn't check.
+    - PASSED, Done when 4: I linked the Entra device mpwxnet2 to the E2E asset AST-64 (through Polaris). Its Entra ID device panel shows Edition Pro, Join type "Entra joined", Managed "Yes", Compliant "Yes" and Last signed in.
+    - PASSED, Done when 6: Polaris's technology asset read carries join_type, managed and compliant.
+    - PASSED in part, Done when 5: an Inventory feed now offers the Full name, Operating system, OS version, State and Last seen slots (Polaris's list of feed slots).
+    - Couldn't check:
+      - Done when 1–3 (an address from the domain's DNS, DNS unreachable, Azure public IPs): E2E has no directory or Azure connection.
+      - A live Inventory feed filling the Specification: E2E has none, and setting one up needs a person's approval. Integration tests cover this.
+    - What Steve should look at on production:
+      1. After the release, a domain server with no agent (e.g. mpwxdc01) shows its IP "from Active Directory". This needs the worker to reach the domain controllers on port 53, UDP and TCP.
+      2. An Azure VM with a public IP shows it as Public "from Azure". This needs Microsoft.Network/publicIPAddresses/read in the custom Compass Discovery role (docs/azure/compass-discovery-role.json); Reader already has it.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Companion to COM-2526** (the standard Specification). Asked by Steve on 10 Dec 2026: integrations "would add additional information and fill in the gaps. Information like full name, IP address, last connected, last seen". These four changes fill rows that would otherwise read *Not known*.
 

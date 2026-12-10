@@ -1,7 +1,7 @@
 ---
 id: 01M9GYVHQABW4VYVFMRWXEAC6Z
 created: 2026-12-10T21:48:22.634073Z
-updated: 2026-12-10T22:35:20.118181Z
+updated: 2026-12-10T23:50:24.057598Z
 type: task
 title: A standard Specification for every technology asset — System, Application and Datastore — filled from every source that sees it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,11 +27,33 @@ comments:
       - The agent's host name wins over the directory's full name, which shows on hover.
     - Checks: ruff, mypy, unit 5,580 passed, integration 58 passed (8 new), tsc/eslint/prettier, vitest 578 passed on the touched areas. ADR 0099 amended.
     Staging and pre-UAT follow with COM-2527.
+- id: 01M9H5TY181HWDPCZZYPFDK5SQ
+  author: Steve Vine
+  at: 2026-12-10T23:50:22.503907Z
+  text: |-
+    Pre-UAT: PASSED, with one fix-forward (COM-2529), on staging 1d425355a (Browser smoke green), E2E Test Company, 10 Dec ~23:45 GMT. Screenshots are in ~/compass-uat/sb9n123/COM-2526/.
+    - An agent server (AST-71 mpwxautomate):
+      - Identity: Full name mpwxautomate.moneypenny.local "from the agent"; both IPs Internal, "From Server agent …"; Last seen with its "Server agent · read 30 Nov 2026, 16:55" line; First seen 29 Nov.
+      - Tiles: Windows Server 2019 Datacenter with Extended support; 4 cores with the Xeon Gold 5416S beneath; 12.0 GB.
+      - List: OS version and build 10.0.17763.9487, Last started and OS installed, all "from the agent". Form reads Virtual, "entered".
+      - Size, State, Where, What it runs and Domain account read "Not known".
+    - An asset entered by hand with no sources (AST-63): its own IPs are marked "entered" and Public, and every other standard row reads "Not known".
+    - An Entra server (AST-87, made in COM-2524's pre-UAT): Last seen "Entra ID · signed in 1 Dec 2026", plus OS Windows and build 10.0.17763.0, each "from Entra ID".
+    - The Entra ID device sits at the panel's foot, with Link device.
+    - The owner's portal (as E2E Asset Owner, AST-31) shows the same Specification panel, with the same rows.
+    - Polaris's technology asset read carries the same rows.
+    Defect found and logged as COM-2529 (sprint 139, fix in PR #2521): an operating system recorded on the asset's Software tab didn't fill the Operating system tile. AST-64 has Windows 11 Pro 26H2, kept from its Entra ID device, yet read "Not known".
+    Couldn't check on E2E, which has no cloud or directory connections:
+    - an AD-only server (ELM-like);
+    - an Azure VM or EC2 instance;
+    - a web app, Lambda function, SQL database or RDS instance;
+    - a source that disagrees with an entered value.
+    Integration tests cover these. On production, check ELM and one Azure VM.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Asked by Steve, 10 Dec 2026, testing production:** "What I'd like is a standard layout for every Technology asset type (System, Application and Datastore). Different integrations like AD, Azure and the agent would add additional information and fill in the gaps. Information like full name, IP address, last connected, last seen etc. should also be included."
 
