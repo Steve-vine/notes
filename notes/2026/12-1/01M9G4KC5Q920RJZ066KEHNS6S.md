@@ -1,7 +1,7 @@
 ---
 id: 01M9G4KC5Q920RJZ066KEHNS6S
 created: 2026-12-10T14:09:31.831934Z
-updated: 2026-12-10T14:09:36.909804Z
+updated: 2026-12-10T14:46:27.38486Z
 type: task
 title: 'Inventory: the Devices tab shows a count like the other tabs and lines up with them'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Seen by Steve on production (v0.40.0), 10 Dec.** In Inventory, Technology assets, Data assets, Software and Discovered each show a count next to their name. The **Devices** tab (COM-2494) shows none, and its label doesn't line up with the others.
 
