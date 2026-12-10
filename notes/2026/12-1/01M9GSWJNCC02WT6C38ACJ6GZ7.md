@@ -1,12 +1,26 @@
 ---
 id: 01M9GSWJNCC02WT6C38ACJ6GZ7
 created: 2026-12-10T20:21:33.484765Z
-updated: 2026-12-10T20:21:54.922061Z
+updated: 2026-12-10T20:45:12.126826Z
 type: task
 title: 'Vulnerabilities: a finding with many CVEs shows a short name ("CVE-… and 699 more"); the full list is in its details'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2525
 sprint: sb9n123
+comments:
+- id: 01M9GV7W1Y53AV2DVBB8Y2PM51
+  author: Steve Vine
+  at: 2026-12-10T20:45:12.126701Z
+  text: |-
+    PR #2516 opened (10 Dec ~20:45 GMT), auto-merge on. It's on the chain because the vulnerability's own page gains each CVE's known-exploited mark and Security Feed link.
+    - A list of four or more CVEs reads "CVE-A, CVE-B and n more" on one line, with known-exploited first and then the highest scored. This applies to the Register (rows and grouped by issue), a system's Vulnerabilities tab, the asset card, the User Portal and the Security Feed's raise lists. Three or fewer keep today's "CVE-A +2".
+    - Grouped by issue: a long-list issue reads by its title, with the contracted CVEs beneath.
+    - The vulnerability's page: Details gets a CVEs entry ("700 CVEs, 1 known to be exploited"). Known-exploited come first and are marked; the list folds at 20 behind "Show all", with a search within it and Copy all. Each CVE links to its Security Feed item, else NVD.
+    - Search by any CVE and the CSV are unchanged.
+    - Polaris: vulnerabilities_list shows five plus cves_more; vulnerabilities_get stays whole.
+    - Mail, digests, packs and search results list no CVEs today, so they needed nothing.
+    - Worth knowing (already the case, not changed): the Edit details form caps CVEs at 50, so Details can't be saved on a ~700-CVE vulnerability like VUL-37179.
+    Checks: ruff, mypy, unit 5,580 passed, integration 100 passed, tsc/eslint/prettier, vitest on the affected screens. Staging is on hold while v0.41.0 is released; pre-UAT follows.
 assignee: steve
 label:
 - bug
