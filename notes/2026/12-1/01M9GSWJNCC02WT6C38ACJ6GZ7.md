@@ -1,7 +1,7 @@
 ---
 id: 01M9GSWJNCC02WT6C38ACJ6GZ7
 created: 2026-12-10T20:21:33.484765Z
-updated: 2026-12-10T20:21:36.443806Z
+updated: 2026-12-10T20:21:54.922061Z
 type: task
 title: 'Vulnerabilities: a finding with many CVEs shows a short name ("CVE-… and 699 more"); the full list is in its details'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Found by Steve on production, 10 Dec.** VUL-37179 (MPUSVeeamBR: "2026-09 Cumulative Update … (KB5122882) is not installed", from Automox) carries about 700 CVEs, because a cumulative update fixes them all. Wherever its name is shown with its CVEs, the whole list is shown, which swamps the Register and anything else that lists it. Steve: show a contracted version in the name; opening the vulnerability shows the full list in its details box.
 
