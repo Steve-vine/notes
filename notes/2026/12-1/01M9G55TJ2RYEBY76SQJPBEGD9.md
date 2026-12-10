@@ -1,12 +1,27 @@
 ---
 id: 01M9G55TJ2RYEBY76SQJPBEGD9
 created: 2026-12-10T14:19:36.386578Z
-updated: 2026-12-10T14:38:32.20967Z
+updated: 2026-12-10T14:38:37.000896Z
 type: task
 title: 'Inventory ▸ Devices rows: Sources fits on one line, OS shows the release for every device, and the merge, split and Gone wording is clear when two devices share a name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2509
 sprint: sajrxtp
+comments:
+- id: 01M9G68ME8N82ZXWBV5R281ZV2
+  author: Steve Vine
+  at: 2026-12-10T14:38:37.000683Z
+  text: |-
+    Fixed in PR #2499 (auto-merge on; not deployed yet).
+
+    - Sources: each source is now a short pill with the service's own name, without the feed's or a note in brackets ("Entra ID", "Fake Intune"), all on one line. Hovering a pill shows the source's full name and when it last saw the device. Clicking opens the pop-up, which keeps the full names.
+    - OS: a device only feeds have seen now reads its Windows release ("Windows 11 24H2"), as directory devices do. This works whether the feed gives a full build, a bare one ("26100") or the build in the system's name. The devices list gained one read-only field for this.
+    - Merge, Not the same and Split: when two devices share a name, the window titles and Activity add each device's serial number, or its sources when there is no serial number to tell them apart. For example: "Merge E2E-LT-09 (from Fake SentinelOne · Devices) into E2E-LT-09 (serial number E2EX0009)". Split now reads "Split Fake SentinelOne (…) · Devices off E2E-LT-09", without the "Devices's".
+    - Gone filter: the default reads "Not gone".
+    - A device known only from feeds: its name is a link with its own address (&ddevice=…) that opens its pop-up.
+    - Feeds tab: the intro says Vulnerabilities, Inventory, Devices or Secrets.
+
+    All the Done-when lines are ticked from local tests. Each one still wants a look on staging after the next deploy.
 assignee: steve
 label:
 - bug
