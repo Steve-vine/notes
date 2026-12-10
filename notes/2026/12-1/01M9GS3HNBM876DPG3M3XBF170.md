@@ -1,7 +1,7 @@
 ---
 id: 01M9GS3HNBM876DPG3M3XBF170
 created: 2026-12-10T20:07:53.259729Z
-updated: 2026-12-10T20:21:35.260629Z
+updated: 2026-12-10T20:50:57.986903Z
 type: task
 title: Servers in Entra ID are discovered as technology assets, not listed as Devices
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,24 @@ comments:
     - C: a manual "This is a server" on Devices, once per device, for a server with no asset yet. It then leaves Devices and is offered in Discovered as a server, proposed as its own asset.
     - Devices that Entra or Intune themselves call "Windows Server…" still go to Discovered as in the original Done when.
     Read Done when items 1 and 3 in this light. The assumption that hybrid-joined servers are included stands.
+- id: 01M9GVJDT2NFZRHYTQZ382XWF8
+  author: Steve Vine
+  at: 2026-12-10T20:50:57.986676Z
+  text: |-
+    PR #2517 opened (10 Dec ~21:15 GMT), auto-merge on. It's on the chain: one migration and two new actions.
+    - Devices now lists desktops, laptops, phones and tablets only. A server is left out of the list, the tab count, the Kind "All" figure, the fleet figures, Same device?, the Merge picker and the device checks. The Servers view is gone.
+    - A server goes to Inventory ▸ Discovered as a "Server in Entra ID":
+      - Cloud when joined to Entra ID alone, On-premises otherwise.
+      - Proposed as its own technology asset, with Attach to AST-n suggested by name, alias or serial number.
+    - What makes one a server:
+      - its operating system says so;
+      - a person clicked "This is a server…" in its window (recorded, and Polaris can undo it);
+      - or its name fits, or it's linked to, an asset recorded as a server (another source sees it as one, or a server operating system is installed).
+      - Never the build number.
+    - On production: AST-171 (Windows Server Datacenter 2019 installed) moves by itself. Assets 177/46/58 move once each is recorded as a server, or once someone clicks "This is a server…" on the device. AST-58 (MPWXNet2) has only Windows 11 Pro recorded.
+    - A device already linked to an asset is attached to it as it arrives. Seen by shows "Entra ID · last signed in <date>".
+    - Worth knowing: the device-group counts under Devices from the directory still include servers, because they belong to the company. A group holding only servers can read "1 device" beside an empty Devices list. That's expected, not a fault.
+    Checks: ruff, mypy, unit 5,574 passed, related integration suites 277 + 10 new passed, tsc/eslint/prettier, vitest passed. ADRs 0195 and 0099 amended. Staging and pre-UAT follow once #2516 and #2517 are both merged.
 assignee: steve
 label:
 - improvement
