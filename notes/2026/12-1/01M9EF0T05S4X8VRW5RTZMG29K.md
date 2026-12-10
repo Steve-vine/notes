@@ -1,7 +1,7 @@
 ---
 id: 01M9EF0T05S4X8VRW5RTZMG29K
 created: 2026-12-09T22:33:08.869551Z
-updated: 2026-12-09T22:35:01.914768Z
+updated: 2026-12-10T02:55:24.994079Z
 type: task
 title: 'Devices moves to Inventory, right of Technology assets: one company''s devices, a Kind column (Workstation by default), and COM-2494''s links to assets on the same tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,6 +10,29 @@ sprint: sajrxtp
 blocked_by:
 - 01M9EEWQ66FF55QN9C6SHH646P
 - 01M9EB4CCZ5WCVWQEBTXSTT7GN
+comments:
+- id: 01M9EY11A2CGNG5ATHVXV44RX7
+  author: Steve Vine
+  at: 2026-12-10T02:55:24.993879Z
+  text: |-
+    COM-2494 has merged to main (PR #2491, commit ccc29f4b2), so this task can start. The Sprint 140 coding session has ended, so this note is the handover.
+
+    API, as agreed:
+    - GET /api/v1/inventory-device-links?company_id=…&device_ids=…&state=linked|not_linked&suggesting=<asset id>
+    - It returns { items, linked, not_linked, serials_unavailable, serials_read_at }.
+    - items is a list. Each item has: device_id, name, operating_system, os_version, windows, serial_number, last_sign_in, is_managed, link, suggestions.
+      - link is { asset, how: person|name_and_serial|before, linked_by, linked_at }, or null.
+      - suggestions is a list of up to three { asset, why }, most likely first.
+    - Writes (POST, need the register permission): /link (reason when moving a device or replacing an asset's own one), /move (reason), /unlink (reason), /accept (preview true/false).
+
+    Frontend, in src/inventory/devices/:
+    - deviceLinkHooks.ts has useDeviceLinks(companyId, deviceIds?) and the link, move, unlink and accept hooks.
+    - DeviceLinkParts.tsx holds three separate components this task can mount: DeviceSuggestionButtons, AcceptDeviceSuggestionsModal and DeviceChangeModal (move or unlink).
+    - DevicesTab.tsx is the tab at /inventory?tab=devices, to the right of Technology assets. It shows the whole tenant's devices for now; this task scopes it to one company.
+
+    The new migration is 1020_device_link_how.
+
+    Serial numbers come from Intune and need DeviceManagementManagedDevices.Read.All. Without it, suggestions come from names only and nothing is linked automatically.
 assignee: steve
 label:
 - feature
