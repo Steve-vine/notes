@@ -1,7 +1,7 @@
 ---
 id: 01M9EF1JF54CA0SN5A8TNN1PQ2
 created: 2026-12-09T22:33:33.925078Z
-updated: 2026-12-10T12:40:56.04911Z
+updated: 2026-12-10T13:45:52.394215Z
 type: task
 title: 'One row per device: sightings from Entra ID, Intune, Automox and SentinelOne join on certainty (ID, serial, unique name), anything less is a "Same device?" suggestion, and merge or split has a reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 ADR 0195 §3. A laptop is reported by up to four sources. The Devices tab shows it **once**, with what each source says.
 
@@ -30,14 +30,15 @@ ADR 0195 §3. A laptop is reported by up to four sources. The Devices tab shows 
 - **Polaris** lists suggestions, merges and splits with a reason, and answers "which laptops aren't in SentinelOne?".
 
 ## Done when
-- [ ] Automatic joins on ID, serial and unique name, with tests for each, and none on name alone where serials differ.
-- [ ] Same device? suggestions, merge, not the same and split with a reason, all in Activity.
-- [ ] One row per device, with Sources, disagreement and the Not in <source> filters.
-- [ ] The Gone filter; Entra ID disabled and deleted shown.
-- [ ] Polaris tools for suggestions, merge, split and the not-in-source question.
+- [x] Automatic joins on ID, serial and unique name, with tests for each, and none on name alone where serials differ.
+- [x] Same device? suggestions, merge, not the same and split with a reason, all in Activity.
+- [x] One row per device, with Sources, disagreement and the Not in <source> filters.
+- [x] The Gone filter; Entra ID disabled and deleted shown.
+- [x] Polaris tools for suggestions, merge, split and the not-in-source question.
 - [ ] Staging: test device sources produce one row per laptop, one suggestion and one disagreement in E2E Test Company.
 
 ## Notes (implementation)
 - Reuse the name/alias/serial key helpers from COM-2484/2492/2494 (matching model). A `devices` table (company) owning sightings; an Entra device is a sighting too, so all sources join the same way. Store how each join was made (ID / serial / name / by hand) as COM-2484 does.
 - Merge suggestions computed after each feed run and directory sync.
 - **On the chain** (migration + API). Blocked by the Devices feed area task.
+- As built (PR #2496, 9e400f309): migration `1023_fleet_devices` (fleet devices, their members, and pairs a person said are not the same). Joining runs after each Devices feed run, after the directory sync and when the tab is opened. Polaris: `inventory_list_devices` (filters: kind, not in a source, suggestions only, gone, name), `inventory_merge_devices`, `inventory_not_same_devices`, `inventory_split_device`, each change needing a reason.
