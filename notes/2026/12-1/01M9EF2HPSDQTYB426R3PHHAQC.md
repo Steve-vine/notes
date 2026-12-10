@@ -1,7 +1,7 @@
 ---
 id: 01M9EF2HPSDQTYB426R3PHHAQC
 created: 2026-12-09T22:34:05.913645Z
-updated: 2026-12-10T15:08:51.406762Z
+updated: 2026-12-10T16:50:53.455075Z
 type: task
 title: 'Software found on devices rolls up into the Software register: once per title with a device count and versions, never once per laptop, feeding the Security Feed and support'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,7 +26,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 ADR 0195 §7. "How many laptops still have Java 8?" Today Compass can't say. Intune's detected apps and Automox's software lists can.
 
