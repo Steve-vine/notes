@@ -1,7 +1,7 @@
 ---
 id: 01M9G5GA5YR6PWGFRA8039X38G
 created: 2026-12-10T14:25:20.062035Z
-updated: 2026-12-10T14:25:21.844858Z
+updated: 2026-12-10T15:04:46.796412Z
 type: task
 title: 'Discovered: servers, VMs and Kubernetes clusters are proposed as their own technology asset; a cluster''s load balancer as part of that cluster'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Raised by Steve on production, 10 Dec.** The AKS cluster k8-mp-dev-uks-aiv2 (and earlier the agent's MPATLDC01) is proposed as "Part of one". Today the proposal is: holds data → its own technology asset; everything else → part of one (ADR 0099 §4, `core/discovery/review.py::proposal`). That's too blunt. A server, VM or cluster is a system in its own right, and Make asset already suggests kind System for them (`SYSTEM_KINDS`, COM-1125).
 
