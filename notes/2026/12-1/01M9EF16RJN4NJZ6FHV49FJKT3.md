@@ -1,7 +1,7 @@
 ---
 id: 01M9EF16RJN4NJZ6FHV49FJKT3
 created: 2026-12-09T22:33:21.938132Z
-updated: 2026-12-09T23:17:26.815862Z
+updated: 2026-12-10T13:08:38.627436Z
 type: task
 title: 'A new Collection feed area, Devices: any integration can feed device sightings into Inventory ▸ Devices with fixed coverage answers (managed, compliant, encrypted, protected, patches, last seen)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,7 +24,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 ADR 0195 §4. Today a feed into Inventory puts each item on **Discovered** for a person to decide one by one. That's wrong for about 1,200 laptops, and it has nowhere to put "is it encrypted?". So a fifth area joins Vulnerabilities, Inventory and the two Secrets areas.
 
@@ -40,10 +40,10 @@ ADR 0195 §4. Today a feed into Inventory puts each item on **Discovered** for a
 - Polaris can propose and preview a Devices feed. Approval stays on screen.
 
 ## Done when
-- [ ] Devices is an area on the feed screen with the slots above. Polaris knows its shape.
-- [ ] Approve, preview, held runs, closing and gone work as in the other areas, with tests.
-- [ ] Sightings show on the Devices tab and in the device's pop-up, per source.
-- [ ] The no-service-code test (COM-1696) still passes: nothing names a service.
+- [x] Devices is an area on the feed screen with the slots above. Polaris knows its shape.
+- [x] Approve, preview, held runs, closing and gone work as in the other areas, with tests.
+- [x] Sightings show on the Devices tab and in the device's pop-up, per source.
+- [x] The no-service-code test (COM-1696) still passes: nothing names a service.
 - [ ] On staging, a feed from the test device sources (staging test task) brings devices into E2E Test Company.
 
 ## Notes (implementation)
