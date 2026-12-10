@@ -1,12 +1,17 @@
 ---
 id: 01M9EB3Q0VK27QWC3SG7MYT1J1
 created: 2026-12-09T21:24:49.819845Z
-updated: 2026-12-09T23:40:42.189155Z
+updated: 2026-12-10T00:06:18.713833Z
 type: task
 title: 'Inventory Discovered: suggest which existing technology asset a discovered resource belongs to ("Attach to AST-n …"), attach automatically when IP address and name both fit one asset, spot the same machine seen by two sources, and move an attachment with a reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2492
 sprint: sb9n123
+comments:
+- id: 01M9EMBCTSP0MW21ZVH1KB1CDS
+  author: Steve Vine
+  at: 2026-12-10T00:06:18.713557Z
+  text: 'Built, PR #2489 (stacked on COM-2491''s #2488; migration 1019). Rules first, then Compass attaches only when IP address AND name both fit one asset (activity line "Compass attached …: its IP address and name both fit"); otherwise up to three "Attach to AST-n …" suggestions (name → same machine from another source → alias → serial → IP). Accept suggestions previews first. In Inventory: How + Attached columns, How filter, Move… with a reason (logged on both assets). Polaris lists suggestions/how, moves only with a reason, and has Accept suggestions (preview then confirm). ADR 0099 amended. Local: 4 new integration tests, discovery suite 67, unit 5,483, frontend inventory 324 all green. Stays Active until it merges and passes pre-UAT on staging.'
 assignee: steve
 label:
 - improvement
