@@ -1,7 +1,7 @@
 ---
 id: 01M9EB4CCZ5WCVWQEBTXSTT7GN
 created: 2026-12-09T21:25:11.711736Z
-updated: 2026-12-10T01:15:20.836994Z
+updated: 2026-12-10T03:43:29.836985Z
 type: task
 title: 'Entra ID devices: suggest which technology asset a device belongs to (by name and serial number), link automatically when both fit one asset, list every link, and move or unlink one with a reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,11 +30,34 @@ comments:
     - Device, directory sync and Polaris integration tests: 144 passed.
     - Frontend suite: 6,165 passed. One flowchart test timed out under load and passed when rerun on its own.
     - Lint and type checks are clean.
+- id: 01M9F0RT25VJ8PT46YYZ5M8SKS
+  author: Steve Vine
+  at: 2026-12-10T03:43:21.156887Z
+  text: |-
+    Pre-UAT (Claude, staging ccc29f4b2, E2E Test Company): **Passed, with one defect fixed forward in COM-2505.**
+
+    - Inventory ▸ Devices: the tab sits right of Technology assets. Not linked lists 1,593 desktops and laptops. Because staging has no Intune permission, a notice says serial numbers aren't available.
+    - Suggestions: I made AST-85 "CND1335C81", named after a tenant device. The device then showed "Link to AST-85 CND1335C81: its name CND1335C81". On the asset's Entra ID device card, the picker shows "Suggested" at the top.
+    - Linking from the tab worked. The Linked view showed AST-85, By hand, E2E Admin A, 10 Dec 2026.
+    - Move to AST-86: an asset and a reason are both required. It's logged on both assets' History.
+    - Unlink: a reason is required, and it's logged.
+    - Accept suggestions: the preview read "1 device to link: CND1335C81 → AST-85", then "Suggestions accepted".
+
+    Defect, now **COM-2505**: the link itself (by hand, by Accept, or by Compass) was only in Admin ▸ Activity, not on the asset's History. History showed a move "from AST-85" with no earlier line linking it there. The fix is in PR #2492.
+
+    Note: devices whose OS reads "Unknown Unknown" are listed too.
+
+    Couldn't check:
+    - Compass linking by name and serial number: needs Intune serials, i.e. production with the Intune permission.
+    - Moneypenny's own devices: production.
+    - Polaris: needs the AI provider.
+
+    Screenshots: ~/compass-uat/sb9n123/COM-2494/
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 9 Dec. This applies the vulnerabilities matching model (COM-2484/2485) to Entra ID devices.
 

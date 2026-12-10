@@ -1,7 +1,7 @@
 ---
 id: 01M9EB3Q0VK27QWC3SG7MYT1J1
 created: 2026-12-09T21:24:49.819845Z
-updated: 2026-12-10T00:06:18.713833Z
+updated: 2026-12-10T03:43:28.545876Z
 type: task
 title: 'Inventory Discovered: suggest which existing technology asset a discovered resource belongs to ("Attach to AST-n …"), attach automatically when IP address and name both fit one asset, spot the same machine seen by two sources, and move an attachment with a reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,27 @@ comments:
   author: Steve Vine
   at: 2026-12-10T00:06:18.713557Z
   text: 'Built, PR #2489 (stacked on COM-2491''s #2488; migration 1019). Rules first, then Compass attaches only when IP address AND name both fit one asset (activity line "Compass attached …: its IP address and name both fit"); otherwise up to three "Attach to AST-n …" suggestions (name → same machine from another source → alias → serial → IP). Accept suggestions previews first. In Inventory: How + Attached columns, How filter, Move… with a reason (logged on both assets). Polaris lists suggestions/how, moves only with a reason, and has Accept suggestions (preview then confirm). ADR 0099 amended. Local: 4 new integration tests, discovery suite 67, unit 5,483, frontend inventory 324 all green. Stays Active until it merges and passes pre-UAT on staging.'
+- id: 01M9F0RGEDZ14F86RTWDC2MASN
+  author: Steve Vine
+  at: 2026-12-10T03:43:11.308921Z
+  text: |-
+    Pre-UAT (Claude, staging ccc29f4b2, E2E Test Company): **Passed**
+
+    - A suggestion by alias: I gave AST-86 the alias grace.hopper@e2e.example. The CRM account resource then showed "Attach to AST-86 … its alias grace.hopper@e2e.example".
+    - Accept suggestions: the preview read "1 resource to 1 asset" and "Left as they are: 2 resources with no suggestion". After accepting, the attach is on AST-86's History: "attached crm account grace.hopper@e2e.example to AST-86".
+    - In Inventory: the row shows AST-86, a Move… button, How "By hand", and "10 Dec 2026 · E2E Admin A".
+    - Move with a reason, to AST-85: logged on both assets as "moved crm account grace.hopper@e2e.example to AST-85 from AST-86: Pre-UAT COM-2492: belongs to the laptop".
+
+    Couldn't check:
+    - Compass attaching by itself when the IP address and name both fit one asset: no discovered resource on staging carries an address.
+    - Polaris: needs the AI provider.
+
+    Screenshot: ~/compass-uat/sb9n123/COM-2492/2492-in-inventory.png
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 9 Dec. This applies the vulnerabilities matching model (COM-2484/2485) to Inventory.
 

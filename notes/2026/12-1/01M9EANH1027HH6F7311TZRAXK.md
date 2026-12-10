@@ -1,17 +1,31 @@
 ---
 id: 01M9EANH1027HH6F7311TZRAXK
 created: 2026-12-09T21:17:04.92885Z
-updated: 2026-12-09T22:13:15.035036Z
+updated: 2026-12-10T03:43:27.532453Z
 type: task
 title: 'Vulnerabilities: two sources reporting the same update missing on the same system (e.g. Automox and Nessus both reporting KB5131090) are one vulnerability with two sightings, not two'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2489
 sprint: sb9n123
+comments:
+- id: 01M9F0RCTPEBGPGBYTYP70BNS7
+  author: Steve Vine
+  at: 2026-12-10T03:43:07.605901Z
+  text: |-
+    Pre-UAT (Claude, staging ccc29f4b2): **Passed** on screen; the rest is in "Couldn't check".
+
+    - A feed into Vulnerabilities now has a "Fixed by" field beside CVE. Its hint reads "The update that fixes it, such as KB5131090: two sources naming the same one on a system are one vulnerability". It's optional ("Left empty" when not mapped).
+
+    Couldn't check:
+    - Two sources' findings on one system merging by Fixed by (both sources shown, the CVEs combined, the higher severity, closing only when every source stops seeing it): staging has no second source reporting the same servers. The tests cover each rule.
+    - The one-off merge of existing duplicates: nothing to merge on staging.
+    - Nessus and Defender filling Fixed by: no Defender on staging, and the Nessus feed belongs to Test Company.
+    - On production after release: map Fixed by on the Automox feed (needs your approval), then check that MPATLHVHOST1's KB5131090 shows once.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 9 Dec. Once Automox and Nessus (or Defender) both cover the same servers, a missing patch is counted twice.
 

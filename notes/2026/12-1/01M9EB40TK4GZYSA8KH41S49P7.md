@@ -1,7 +1,7 @@
 ---
 id: 01M9EB40TK4GZYSA8KH41S49P7
 created: 2026-12-09T21:24:59.859869Z
-updated: 2026-12-10T00:33:28.027332Z
+updated: 2026-12-10T03:43:29.232478Z
 type: task
 title: 'Software found on servers: up to three ranked "Match with SFT-n …" suggestions instead of one (none when two tie today), move a match to another register entry with a reason, and an activity line when Compass matches automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,27 @@ comments:
   author: Steve Vine
   at: 2026-12-10T00:33:28.027177Z
   text: 'PR #2490 (stacked on #2489, COM-2492). Waiting software now shows up to three suggestions, most likely first, each with why. Entries that fit equally well are all shown, and another edition is only ever a suggestion. Accept suggestions previews first, then matches each one that has exactly one suggestion. In Inventory: Move to another entry, with a reason kept on both entries, and a How column and filter (By hand / Rule / Compass automatically). The activity log names Compass''s own matches. Polaris gets a ranked list of likely entries and can move a match with a reason. Local checks green: unit suite 5,483, software integration suites, frontend. It merges after the chain ahead of it; then staging and pre-UAT.'
+- id: 01M9F0RN90X7X8WF8S22D9V9EA
+  author: Steve Vine
+  at: 2026-12-10T03:43:16.256229Z
+  text: |-
+    Pre-UAT (Claude, staging ccc29f4b2, E2E Test Company): **Passed, with one defect fixed forward in COM-2506.**
+
+    - Suggestions: rows on Discovered ▸ Software show up to three ranked "Match with …" suggestions, each saying why.
+    - In Inventory: has the How column and a How filter. Earlier matches read "Not recorded"; mine read "By hand · You · 10 Dec 2026".
+    - Accept suggestions: I chose SQL Server Management Studio 18 and Microsoft Edge 158. The preview read "1 piece of software onto 1 entry: Microsoft Edge 158 → SFT-18 …" and "Left as they are: 1 piece of software with several". I cancelled.
+    - Move to another entry: moved .NET 8 from SFT-32 to SFT-31 with a reason. The row read "Part of SFT-31 .NET 10 · By hand". Both entries' activity has "moved .NET 8 from SFT-32 to SFT-31: <reason>", plus "counted .NET 8 as part of SFT-31". I then moved it back, also with a reason.
+
+    Defect, now **COM-2506**: "the same publisher and a similar name" fires on one shared word, usually "Microsoft" or "Server". Microsoft Edge suggested SQL Server 2016; SSMS, LocalDB, Native Client and OLE DB Driver all suggested Windows Server 2019. Accept would have matched Edge to SQL Server 2016. The fix is in PR #2493.
+
+    Couldn't check: Polaris (needs the AI provider).
+
+    Screenshot: ~/compass-uat/sb9n123/COM-2493/2493-accept-preview.png
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 9 Dec. This applies the vulnerabilities matching model (COM-2484/2485) to Software. Software already follows most of it:
 - a stored match wins

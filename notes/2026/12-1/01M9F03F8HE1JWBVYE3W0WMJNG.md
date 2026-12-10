@@ -1,12 +1,17 @@
 ---
 id: 01M9F03F8HE1JWBVYE3W0WMJNG
 created: 2026-12-10T03:31:41.969389Z
-updated: 2026-12-10T03:31:46.798507Z
+updated: 2026-12-10T03:43:37.955161Z
 type: task
 title: 'Inventory: linking a technology asset to its Entra ID device (by hand, by Accept suggestions, or by Compass) shows on the asset''s History, as moving and unlinking already do'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2505
 sprint: sb9n123
+comments:
+- id: 01M9F0SAF3KMKBBSRD2TCSG87W
+  author: Steve Vine
+  at: 2026-12-10T03:43:37.95498Z
+  text: 'Built, PR #2492 (independent; no migration, no API change). A device link or unlink is now filed on its asset, so the asset''s History says when the device was linked and unlinked, however it happened: by hand, through Accept suggestions, or by Compass. The words are unchanged, and Admin ▸ Activity still lists every line. Earlier lines stay where they were. Local: the device, activity and Polaris inventory tests pass (55, integration), and the unit suite passes (5,500). Auto-merge is on; then staging and pre-UAT.'
 assignee: steve
 label:
 - bug
