@@ -1,7 +1,7 @@
 ---
 id: 01M9EF0T05S4X8VRW5RTZMG29K
 created: 2026-12-09T22:33:08.869551Z
-updated: 2026-12-10T12:10:55.092136Z
+updated: 2026-12-10T12:40:34.356405Z
 type: task
 title: 'Devices moves to Inventory, right of Technology assets: one company''s devices, a Kind column (Workstation by default), and COM-2494''s links to assets on the same tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -49,7 +49,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 ADR 0195 §1–§2. Steve, 9 Dec: move the Devices tab from Access Control to Inventory, to the right of Technology assets.
 
@@ -63,13 +63,13 @@ ADR 0195 §1–§2. Steve, 9 Dec: move the Devices tab from Access Control to In
 - **Polaris:** Inventory tools list and read devices on this tab. The Access tools for devices stay for people who see devices only through Access, and their links go to the new address.
 
 ## Done when
-- [ ] The tab sits right of Technology assets. Its old address goes to it. Access Control has no Devices tab.
-- [ ] Devices from the directory is a company setting; one company takes all; several companies by device groups; unclaimed devices are counted.
-- [ ] Kind column and filter, defaulting to Workstations.
-- [ ] COM-2494's linking appears as the Linked asset column and filter on this tab.
-- [ ] A group's devices, the Access Graph and the two device reports still open the pop-up, and it links to the new tab.
-- [ ] Polaris inventory tools for devices; the access tools' links point to the new address.
-- [ ] Browser smoke crawls the new tab; Access Control's tab list test updated.
+- [x] The tab sits right of Technology assets. Its old address goes to it. Access Control has no Devices tab.
+- [x] Devices from the directory is a company setting; one company takes all; several companies by device groups; unclaimed devices are counted.
+- [x] Kind column and filter, defaulting to Workstations.
+- [x] COM-2494's linking appears as the Linked asset column and filter on this tab.
+- [x] A group's devices, the Access Graph and the two device reports still open the pop-up, and it links to the new tab.
+- [x] Polaris inventory tools for devices; the access tools' links point to the new address.
+- [x] Browser smoke crawls the new tab; Access Control's tab list test updated.
 
 ## Notes (implementation)
 - Frontend: `access/AccessControlPage.tsx:71` (remove from TABS); `App.tsx:880` (route → redirect to `/inventory?tab=devices`); `pages/InventoryPage.tsx:132-136,168-178` (add `devices` after `technology`); move `access/DevicesPage.tsx` under `inventory/` (keep `DeviceDetailModal`/`AccessPopup` in Access); `components/trailRoutes.ts:228`; `screen-conventions.test.ts:345` (TAB_PANELS); tests `AccessControlPage.test.tsx`, `DevicesPage.test.tsx`, `AccessGraphPage.test.tsx:231,276`.
