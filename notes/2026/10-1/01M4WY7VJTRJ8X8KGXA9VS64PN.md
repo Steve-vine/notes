@@ -1,7 +1,7 @@
 ---
 id: 01M4WY7VJTRJ8X8KGXA9VS64PN
 created: 2026-10-14T10:10:01.434555Z
-updated: 2026-12-10T07:41:50.450288Z
+updated: 2026-12-10T07:42:16.488925Z
 type: memo
 title: 2027 Objectives
 category:
@@ -27,5 +27,5 @@ Joe
 - Post Quantum Cryptograph - Plan
 
 John
-- Find an out-of-band 
+- Find an out-of-band system for on-call phones
 
