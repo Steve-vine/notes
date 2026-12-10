@@ -1,7 +1,7 @@
 ---
 id: 01M9EF0T05S4X8VRW5RTZMG29K
 created: 2026-12-09T22:33:08.869551Z
-updated: 2026-12-10T11:32:56.91416Z
+updated: 2026-12-10T12:10:55.092136Z
 type: task
 title: 'Devices moves to Inventory, right of Technology assets: one company''s devices, a Kind column (Workstation by default), and COM-2494''s links to assets on the same tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,18 @@ comments:
     The new migration is 1020_device_link_how.
 
     Serial numbers come from Intune and need DeviceManagementManagedDevices.Read.All. Without it, suggestions come from names only and nothing is linked automatically.
+- id: 01M9FXT67M0GNZTAKJGMFYQ1VN
+  author: Steve Vine
+  at: 2026-12-10T12:10:55.091966Z
+  text: |-
+    Progress 10 Dec, about 12:40 GMT: built on feature/com-2496-devices-in-inventory, from main 276604e2f, with migration 1021_company_device_scope. Final tests are running; the PR follows.
+
+    - Inventory ▸ Devices shows one company's devices of every kind. There are Kind views (Workstations by default, Servers, Mobile, Other, All) and filters for Linked asset, How linked, OS, Enabled, Managed, Compliant and Last sign-in. The Linked asset column shows either the asset or COM-2494's suggestions. A row opens the device pop-up.
+    - Devices from the directory is a card beside Servers from the directory, on the Microsoft and Active Directory tiles. It can be off, take every device (one company only), or take named Entra ID device groups. It counts the devices that belong to no company.
+    - Companies that already had a linked device, and the only company where there is just one, get "every device" when this arrives.
+    - Access Control has no Devices tab, and /access/devices redirects to the new tab. The pop-up links to Inventory ▸ Devices. Inventory viewers can open it.
+    - Polaris's inventory_list_entra_devices returns each device's kind and state, filters by kind and says when the setting is off. Access device tools now link to the new address.
+    - ADR 0108 has an amendment note that points to 0195.
 assignee: steve
 label:
 - feature
