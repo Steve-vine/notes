@@ -1,26 +1,43 @@
 ---
 id: 01M9G563ZFFR6PC1DX19BB1CC2
 created: 2026-12-10T14:19:46.031982Z
-updated: 2026-12-10T14:19:49.223223Z
+updated: 2026-12-10T17:37:11.305384Z
 type: task
-title: 'Devices: two rows a person split or called "not the same" can be merged again by hand, with a reason (NEEDS STEVE''S YES)'
+title: 'Devices: Merge with another device… on a device''s window joins any two rows by hand, with a reason, including a pair someone split or called "not the same"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2511
 sprint: sajrxtp
+comments:
+- id: 01M9GGFKM91701P2FXEX5NW331
+  author: Steve Vine
+  at: 2026-12-10T17:37:11.305149Z
+  text: 'Steve, 10 Dec ~17:35 GMT: go with the first suggestion, "Merge with another device…" on a device''s window. The body is rewritten to that scope, and "Take back not the same" is dropped. Ready to build.'
 assignee: steve
 label:
 - feature
 priority: low
 task_status: todo
 ---
-Found in pre-UAT of COM-2498 (10 Dec). Once someone splits a device or says two rows are **Not the same**, Compass never suggests them together again. Nothing on screen joins them afterwards, because Merge is only offered on a suggestion. A slip is permanent unless someone edits the database. That's against the spirit of ADR 0163, where something closed by mistake can be reopened with a reason.
+Found in pre-UAT of COM-2498 (10 Dec). Once someone splits a device or says two rows are **Not the same**, Compass never suggests them together again. Nothing on screen joins them afterwards, because Merge is only offered on a suggestion. A slip is permanent unless someone edits the database. That's against the spirit of ADR 0163, where something closed by mistake can be put right with a reason.
 
-## Proposal (for Steve to accept or drop)
-- On a device's pop-up: **Merge with another device…**: pick a row (search by name or serial), give a reason, and it's one row, joined "By hand". It's in Activity like any merge.
-- Or, smaller: wherever a "not the same" pair is shown, a way to **Take back "not the same"** with a reason, which brings the suggestion back.
+**Steve chose (10 Dec 2026): Merge with another device… on a device's window.** The smaller "Take back not the same" option is dropped.
+
+## What people see
+- On a device's window (Inventory ▸ Devices), anyone who can merge devices today sees **Merge with another device…**.
+- It opens a window where they pick the other row, searching by name or serial number. Each result shows its sources, serial number and last seen, so same-named rows can be told apart. A reason is required.
+- On merge it's one row from then on, with every source of both. The sighting that joined shows as **"By hand"** under How it joined. Activity records it like any merge, with the reason, naming each row as COM-2509 does.
+- It works for any two rows of the company, whether or not Compass suggested them. That includes a pair someone split or marked "Not the same": the merge overrides that, and Activity says so ("…, which E2E Admin A had marked not the same on 10 Dec").
+- A gone row can be merged into a live one (an old record of the same laptop). The device can't be merged with itself, or with a row in another company.
+- Split still works on a hand-made merge, as on any other.
+- Polaris can do the same: merge any two named devices with a reason, after saying what will happen.
 
 ## Done when
-- [ ] Steve has chosen one (or neither).
-- [ ] A person can undo a mistaken split or "Not the same" on screen, with a reason in Activity.
+- [ ] Merge with another device… on the device's window, with search by name or serial, sources shown, and a reason required.
+- [ ] Works on any pair in the company, including one split or called not the same; Activity says when it overrides that.
+- [ ] The joined sighting reads "By hand"; Split undoes it.
+- [ ] Only people who can merge today see it; Inventory viewers don't.
+- [ ] Polaris's merge tool takes any two devices, not only a suggested pair.
+- [ ] Tests: a hand merge, a hand merge after a split, one after Not the same, refusal across companies and with itself.
+- [ ] Staging check without touching the live E2E-LT-09 pair Steve keeps for UAT: merge LT-09's gone old SentinelOne record into the LT-09 serial-number row (E2EX0009) by hand, see "By hand" and the Activity line, then split it back off.
 
-Do not start until Steve says yes. On the chain only if it needs an API change (it would).
+On the chain (API change). Not started until now: Steve said yes on 10 Dec.
