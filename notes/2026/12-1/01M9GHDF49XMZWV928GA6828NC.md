@@ -1,7 +1,7 @@
 ---
 id: 01M9GHDF49XMZWV928GA6828NC
 created: 2026-12-10T17:53:29.737686Z
-updated: 2026-12-10T18:55:33.68522Z
+updated: 2026-12-10T19:51:08.716592Z
 type: task
 title: 'Matching lists: a "Suggested match only" toggle shows just the rows Compass has a suggestion for'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,10 @@ comments:
   author: Steve Vine
   at: 2026-12-10T18:55:33.685055Z
   text: 'PR #2514 opened 18:58 GMT, auto-merge on, on the chain (generated types change). It covers the five lists, with the server filtering across every page and the counts following. The switch is kept in the address and the empty list says "Nothing here has a suggested match.". A decommissioned asset is never suggested on Unmatched; the other lists already left those out. Bulk accept acts on what''s shown. Polaris''s five list tools take suggested_only. Tests: 11 backend and 16 frontend new tests. Locally: unit suite 5,551 passed, 127 related integration tests, 146 frontend tests. Staging with COM-2520 ~19:50, pre-UAT ~20:50.'
+- id: 01M9GR4WNC6D2GFH3M7873DYKQ
+  author: Steve Vine
+  at: 2026-12-10T19:51:08.716407Z
+  text: 'Merged as PR #2514 (main fcf8086cd, 10 Dec 19:50 GMT). The first CI run failed once on an unrelated SSH action-integration test (tests/test_action_integrations.py, "Channel closed"; 6,756 others passed). The re-run passed. It goes to staging in one push with Devices'' COM-2523 (#2515), about 20:10 GMT, and pre-UAT follows.'
 assignee: steve
 label:
 - improvement
