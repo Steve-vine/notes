@@ -1,12 +1,30 @@
 ---
 id: 01M9GYW4TEPGBPK36TVB7A7MWQ
 created: 2026-12-10T21:48:42.190101Z
-updated: 2026-12-10T22:35:15.271112Z
+updated: 2026-12-10T22:59:51.484614Z
 type: task
 title: 'Fill Specification''s gaps: a domain server''s IP from DNS, an Azure VM''s public IP, a linked Entra device''s join/managed/compliant, and feed slots for OS, state and last seen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2527
 sprint: sb9n123
+comments:
+- id: 01M9H2YE1WTAJ7385YAJDXV123
+  author: Steve Vine
+  at: 2026-12-10T22:59:51.484421Z
+  text: |-
+    PR #2519 opened (10 Dec ~23:25 GMT), auto-merge on. It's on the chain: migration 1026 adds the directory card's DNS note, plus API fields. COM-2526 (#2518) is already merged.
+    - DNS: each directory server read looks up every server's full name, asking the AD connection's own domain controllers. Answers become IP addresses on the asset from "Active Directory: <server>", Internal/Public by range, faded after 30 days unseen like any source.
+      - A name that doesn't resolve gives no address.
+      - If DNS can't be reached, the read still succeeds and the directory servers card says "Couldn't look up addresses in DNS: …"; the next good read clears it.
+      - Limits: 2 s per name, 60 s per read.
+    - Azure: a VM's public IP addresses, and load balancers' and application gateways' public front ends, are now read and shown as Public "from Azure".
+    - Entra device: the asset shows Join type (Entra joined / Hybrid joined / Registered), Managed and Compliant. Polaris's asset read carries them.
+    - Collection feeds into Inventory gain optional slots for operating system, OS version, state, last seen and full name. The preview shows them, and Specification fills "from <integration>". Configuration only; the no-service-names test is green.
+    - Production prerequisites:
+      1. Port 53 (UDP and TCP) from the worker to the domain controllers, as for LDAP. Until then the card says DNS couldn't be reached and nothing else changes.
+      2. Microsoft.Network/publicIPAddresses/read on each Azure subscription. Reader has it; the custom Compass Discovery role needs updating from the regenerated JSON.
+    - Checks: ruff, mypy, unit 5,591 passed, integration 120 passed (11 files), tsc/eslint/prettier, vitest passed. ADRs 0099 and 0147 amended.
+    On staging, DNS and Azure public IPs need a real domain and subscription, so expect "Couldn't check" for those in pre-UAT.
 assignee: steve
 label:
 - improvement

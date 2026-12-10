@@ -1,12 +1,17 @@
 ---
 id: 01M9H2HX4Q2TV7RCRP790DPBVF
 created: 2026-12-10T22:53:00.951822Z
-updated: 2026-12-10T22:53:02.74912Z
+updated: 2026-12-10T22:59:53.122122Z
 type: task
 title: 'Searching the Vulnerabilities register leaves its filter counts blank: the counts request fails whenever there''s a search'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2528
 sprint: sb9n123
+comments:
+- id: 01M9H2YFN27BJDFE7S9AQYGQ9P
+  author: Steve Vine
+  at: 2026-12-10T22:59:53.121945Z
+  text: 'PR #2520 opened (10 Dec ~23:20 GMT), auto-merge on. It''s independent: no migration, no API change. The search''s subquery into each source''s title now has its own FROM, so the Source counts no longer fail. A new test searches by title, CVE, a source''s title, one letter and a VUL- reference, and checks that every count equals what choosing it lists. It fails on main and passes with the fix. Checks: Register suites 12 passed, unit 5,580 passed, ruff and mypy clean.'
 assignee: steve
 label:
 - bug
