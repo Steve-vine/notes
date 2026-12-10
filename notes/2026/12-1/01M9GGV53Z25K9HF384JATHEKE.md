@@ -1,7 +1,7 @@
 ---
 id: 01M9GGV53Z25K9HF384JATHEKE
 created: 2026-12-10T17:43:29.663132Z
-updated: 2026-12-10T17:43:34.61559Z
+updated: 2026-12-10T17:52:07.102282Z
 type: task
 title: Polaris can't match or place an Unmatched target whose name another source also reports
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Found 10 Dec on production.** Steve asked Polaris to accept the "Match with" suggestions on Vulnerabilities → Unmatched. 20 of the 27 Azure (Defender) targets couldn't be named, because Automox reports a server of the same name, differing only in case. For example, 'mpwxsqlvm1' (Azure, 164 findings) and 'MPWXSQLVM1' (Automox · Missing critical and high patches, 3 findings). vulnerabilities_preview_targets, vulnerabilities_accept_suggestions and vulnerabilities_place_target all refuse with "matches more than one target … Name one exactly". Naming it with the exact case doesn't help, and none of the three tools takes a source. The screen has a button per row, so a person can do it; Polaris can't.
 
