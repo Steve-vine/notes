@@ -1,12 +1,32 @@
 ---
 id: 01M9GYVHQABW4VYVFMRWXEAC6Z
 created: 2026-12-10T21:48:22.634073Z
-updated: 2026-12-10T21:49:14.194537Z
+updated: 2026-12-10T22:35:20.118181Z
 type: task
 title: A standard Specification for every technology asset — System, Application and Datastore — filled from every source that sees it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2526
 sprint: sb9n123
+comments:
+- id: 01M9H1HH5PZ20ZZQJ0AQ0MPHET
+  author: Steve Vine
+  at: 2026-12-10T22:35:20.117993Z
+  text: |-
+    PR #2518 opened (10 Dec ~23:15 GMT), auto-merge on. It's on the chain: the asset's read gains its Specification rows. No migration.
+    - Every technology asset has one Specification panel:
+      - Identity and presence: full name, IP addresses, state, Last seen with one line per source, first seen / created, where.
+      - Then four tiles and a fixed list for its kind (System / Application / Datastore).
+      - A row nothing fills reads Not known, dimmed. Make/model/serial follow today's physical-or-waiting rule.
+    - Each value says where it came from ("entered", "from the agent", "from Azure"…). Precedence: entered → agent → cloud → Active Directory → Entra ID → feed. Hovering shows other sources' values where they differ. Make/model/serial/form keep Update / Discard.
+    - Several agent servers beneath one asset each get their own block of tiles.
+    - The portal shows the same panel. It replaces "Reported by the server" and the separate Entra device card; the device now sits at the panel's foot.
+    - Polaris's asset read returns the same rows.
+    - Choices made:
+      - "Where" comes from the sources; the entered Hosting/Location stay on the Hosting and access card.
+      - An Application's Identity block leaves out Full name and State, because its tiles carry them.
+      - The agent's host name wins over the directory's full name, which shows on hover.
+    - Checks: ruff, mypy, unit 5,580 passed, integration 58 passed (8 new), tsc/eslint/prettier, vitest 578 passed on the touched areas. ADR 0099 amended.
+    Staging and pre-UAT follow with COM-2527.
 assignee: steve
 label:
 - improvement
