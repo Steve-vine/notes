@@ -1,7 +1,7 @@
 ---
 id: 01M9GS3HNBM876DPG3M3XBF170
 created: 2026-12-10T20:07:53.259729Z
-updated: 2026-12-10T20:50:57.986903Z
+updated: 2026-12-10T23:06:44.182687Z
 type: task
 title: Servers in Entra ID are discovered as technology assets, not listed as Devices
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -46,11 +46,33 @@ comments:
     - A device already linked to an asset is attached to it as it arrives. Seen by shows "Entra ID · last signed in <date>".
     - Worth knowing: the device-group counts under Devices from the directory still include servers, because they belong to the company. A group holding only servers can read "1 device" beside an empty Devices list. That's expected, not a fault.
     Checks: ruff, mypy, unit 5,574 passed, related integration suites 277 + 10 new passed, tsc/eslint/prettier, vitest passed. ADRs 0195 and 0099 amended. Staging and pre-UAT follow once #2516 and #2517 are both merged.
+- id: 01M9H3AZ5GFRY4G5J7N8RYTTQD
+  author: Steve Vine
+  at: 2026-12-10T23:06:42.22465Z
+  text: |-
+    Pre-UAT: PASSED on staging a3c04fba3 (Browser smoke green, run 48666389624), E2E Test Company, 10 Dec ~23:00 GMT. Screenshots are in ~/compass-uat/sb9n123/COM-2524/.
+    - Done when 2: Inventory ▸ Devices' Kind filter is Workstations / Mobile / Other / All, with no Servers view.
+    - Done when 1 and 3, through "This is a server…" (C):
+      - MPWXSCRIPT's window has "This is a server…". The confirm explains it leaves Devices for Discovered.
+      - After confirming, the toast reads "Marked as a server: it is in Discovered now". Devices went 1,567 → 1,566, and Discovered went 2 → 3.
+      - In Discovered it's a "Server in Entra ID", found in Entra ID, proposed as its own technology asset. It shows Registered with Entra ID, OS version 10.0.17763.0, "Why it's a server: Marked as a server on Inventory ▸ Devices", and last signed in 2026-12-01.
+      - Add to Inventory pre-fills Hosting On-premises. It became AST-87 MPWXSCRIPT, a System.
+    - Done when 4: AST-87's Seen by reads "Entra ID · MPWXSCRIPT · last signed in 2026-12-01".
+    - Done when 6:
+      - Polaris's inventory_list_entra_devices no longer lists MPWXSCRIPT.
+      - inventory_list_discovered shows it as "Server in Entra ID", attached to AST-87.
+    - Sprint 140's E2E-LT-09 pair is unchanged: three rows, one Same device? on each live row.
+    Couldn't check on E2E:
+    - Cloud hosting for an Entra-only server (E2E has none).
+    - Attach suggested by name: E2E has no asset named like these servers.
+    - A server moved by name match (A), and a link carried over (Done when 5).
+    All three are covered by integration tests. On production, AST-171 should move by itself; check it's offered with Attach to AST-171.
+    Small note: Seen by shows the sign-in date as 2026-12-01 rather than "1 Dec 2026". It's cosmetic, and I'll fix it forward if you'd like.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Raised by Steve on production, 10 Dec.** A VM joined straight to Entra ID, with no Active Directory, is a gap. Windows Server can be Entra-only joined on Azure VMs, and the server agent, Active Directory and cloud connections may all miss it. Entra knows it, but Compass puts it on **Inventory ▸ Devices**, which is for desktops and laptops. Steve: it should appear in **technology assets**, not Devices. (Azure Arc reading is **not** wanted: "anything in AD will cover that.")
 

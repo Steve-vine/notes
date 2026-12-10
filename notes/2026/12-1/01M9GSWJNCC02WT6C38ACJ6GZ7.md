@@ -1,7 +1,7 @@
 ---
 id: 01M9GSWJNCC02WT6C38ACJ6GZ7
 created: 2026-12-10T20:21:33.484765Z
-updated: 2026-12-10T20:45:12.126826Z
+updated: 2026-12-10T23:06:35.778815Z
 type: task
 title: 'Vulnerabilities: a finding with many CVEs shows a short name ("CVE-… and 699 more"); the full list is in its details'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,11 +21,28 @@ comments:
     - Mail, digests, packs and search results list no CVEs today, so they needed nothing.
     - Worth knowing (already the case, not changed): the Edit details form caps CVEs at 50, so Details can't be saved on a ~700-CVE vulnerability like VUL-37179.
     Checks: ruff, mypy, unit 5,580 passed, integration 100 passed, tsc/eslint/prettier, vitest on the affected screens. Staging is on hold while v0.41.0 is released; pre-UAT follows.
+- id: 01M9H3AR6Y3ZSSRTXN37BJKVBN
+  author: Steve Vine
+  at: 2026-12-10T23:06:35.102406Z
+  text: |-
+    Pre-UAT: PASSED on staging a3c04fba3 (Browser smoke green, run 48666389624), E2E Test Company, 10 Dec ~23:00 GMT. Screenshots are in ~/compass-uat/sb9n123/COM-2525/.
+    Test data: VUL-842 "E2E pre-UAT COM-2525 long CVE list", company-wide, 30 CVEs including CVE-2025-59287 and Log4Shell (CVE-2021-44228).
+    - Register: the row reads by its title, with "CVE-2025-59287, CVE-2021-44228 and 28 more" on one line beneath. The two shown are the known-exploited ones.
+    - Search by CVE-2026-10023, which isn't among those shown, still finds it.
+    - The vulnerability's page:
+      - Under the title: "CVE-2025-59287, CVE-2021-44228 and 28 more".
+      - Details ▸ CVEs: "30 CVEs, 2 known to be exploited". Both are listed first, marked Known exploited.
+      - Folded at 20 behind "Show all 30", with Copy all.
+      - "Search these CVEs" for 10023 finds CVE-2026-10023.
+      - Each CVE links to its Security Feed item.
+    - Polaris: vulnerabilities_list gives the first five plus cves_more: 25.
+    Couldn't check in the browser: the asset card, a system's Vulnerabilities tab, the User Portal and the Security Feed's raise lists; they're covered by tests. Worth a look on production: VUL-37179 (~700 CVEs).
+    Found along the way, not caused by this task: searching the Register left its filter counts blank. That's logged as COM-2528 and fixed in PR #2520.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found by Steve on production, 10 Dec.** VUL-37179 (MPUSVeeamBR: "2026-09 Cumulative Update … (KB5122882) is not installed", from Automox) carries about 700 CVEs, because a cumulative update fixes them all. Wherever its name is shown with its CVEs, the whole list is shown, which swamps the Register and anything else that lists it. Steve: show a contracted version in the name; opening the vulnerability shows the full list in its details box.
 
