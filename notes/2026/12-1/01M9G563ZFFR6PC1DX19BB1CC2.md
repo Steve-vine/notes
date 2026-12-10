@@ -1,7 +1,7 @@
 ---
 id: 01M9G563ZFFR6PC1DX19BB1CC2
 created: 2026-12-10T14:19:46.031982Z
-updated: 2026-12-10T17:37:11.305384Z
+updated: 2026-12-10T17:37:36.377818Z
 type: task
 title: 'Devices: Merge with another device… on a device''s window joins any two rows by hand, with a reason, including a pair someone split or called "not the same"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - feature
 priority: low
-task_status: todo
+task_status: active
 ---
 Found in pre-UAT of COM-2498 (10 Dec). Once someone splits a device or says two rows are **Not the same**, Compass never suggests them together again. Nothing on screen joins them afterwards, because Merge is only offered on a suggestion. A slip is permanent unless someone edits the database. That's against the spirit of ADR 0163, where something closed by mistake can be put right with a reason.
 
