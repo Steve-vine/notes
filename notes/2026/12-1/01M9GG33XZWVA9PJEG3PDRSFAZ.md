@@ -1,15 +1,17 @@
 ---
 id: 01M9GG33XZWVA9PJEG3PDRSFAZ
 created: 2026-12-10T17:30:22.015013Z
-updated: 2026-12-10T17:30:22.015013Z
+updated: 2026-12-10T17:30:29.850443Z
 type: task
 title: A Devices feed's preview shows every mapped value, including summarised ones (Critical or high missing, Oldest missing patch), not six fixed columns
-label: bug
-priority: medium
-assignee: steve
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2517
+sprint: sajrxtp
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: todo
 ---
 Found in pre-UAT of COM-2499 on staging edb9fb675 (10 Dec, E2E Test Company, E2E Admin A). Screenshot: ~/compass-uat/sajrxtp/COM-2499/preview.png.
 

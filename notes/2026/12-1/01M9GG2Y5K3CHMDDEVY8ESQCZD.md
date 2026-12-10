@@ -1,15 +1,17 @@
 ---
 id: 01M9GG2Y5K3CHMDDEVY8ESQCZD
 created: 2026-12-10T17:30:16.115415Z
-updated: 2026-12-10T17:30:16.115415Z
+updated: 2026-12-10T17:30:29.707161Z
 type: task
 title: '"Same device?" suggestions: no name-only suggestion when many devices share a generic name (80 "iPhone"s), and none against a gone device the list hides'
-assignee: steve
-label: bug
-priority: medium
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2516
+sprint: sajrxtp
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: todo
 ---
 Found in pre-UAT of COM-2498 on staging edb9fb675 (10 Dec, E2E Test Company, E2E Admin A). Screenshot: ~/compass-uat/sajrxtp/COM-2498/lt09-gone-suggestion.png.
 

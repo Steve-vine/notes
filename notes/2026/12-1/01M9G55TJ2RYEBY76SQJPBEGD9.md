@@ -1,7 +1,7 @@
 ---
 id: 01M9G55TJ2RYEBY76SQJPBEGD9
 created: 2026-12-10T14:19:36.386578Z
-updated: 2026-12-10T15:08:03.479028Z
+updated: 2026-12-10T17:30:55.927975Z
 type: task
 title: 'Inventory ▸ Devices rows: Sources fits on one line, OS shows the release for every device, and the merge, split and Gone wording is clear when two devices share a name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,19 @@ comments:
     - Feeds tab: the intro says Vulnerabilities, Inventory, Devices or Secrets.
 
     All the Done-when lines are ticked from local tests. Each one still wants a look on staging after the next deploy.
+- id: 01M9GG451QMSP3ZQHAF6F8VS84
+  author: Steve Vine
+  at: 2026-12-10T17:30:55.927783Z
+  text: |-
+    Pre-UAT (Claude), 10 Dec ~17:25 GMT, staging edb9fb675, E2E Test Company, E2E Admin A: **Passed.**
+    - Sources: one line of short pills ("Fake Automox", "Fake Intune", "Fake SentinelOne"). Hover gives "Fake SentinelOne (staging test, COM-2502) · Devices, Last seen 10 Dec 2026".
+    - OS: feed devices read "Windows 11 24H2" / "Windows 11 23H2", like directory devices.
+    - Merge title on the LT-09 pair: "Merge E2E-LT-09 (serial number To Be Filled By O.E.M.) into E2E-LT-09 (serial number E2EX0009)". It tells them apart. Cancelled; the pair is left for Steve.
+    - Gone filter defaults to "Not gone".
+    - The feed-only LT-09 row is a link with its own address (&ddevice=…).
+    - Feeds tab: "…into Vulnerabilities, Inventory, Devices or Secrets…".
+    - Found alongside: "To Be Filled By O.E.M." is a firmware placeholder, and the join treats it as a real serial. → COM-2515 (high). Also LT-09's SentinelOne row has a second pill pointing at its gone old record. → COM-2516.
+    Screenshots: ~/compass-uat/sajrxtp/COM-2509/.
 assignee: steve
 label:
 - bug

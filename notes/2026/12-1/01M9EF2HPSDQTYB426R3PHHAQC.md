@@ -1,7 +1,7 @@
 ---
 id: 01M9EF2HPSDQTYB426R3PHHAQC
 created: 2026-12-09T22:34:05.913645Z
-updated: 2026-12-10T17:22:10.752314Z
+updated: 2026-12-10T17:30:51.630182Z
 type: task
 title: 'Software found on devices rolls up into the Software register: once per title with a device count and versions, never once per laptop, feeding the Security Feed and support'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,17 @@ comments:
     - Polaris inventory_find_devices_with_software "Java 8" gives the same 4 devices and version.
     Screenshots: ~/compass-uat/sajrxtp/COM-2501/.
     For pre-UAT to look at: the title reads "Java 8 Update 381 8" (the roll-up adds the major version to a name that already has it, as server software does).
+- id: 01M9GG40VE48C3Q70FA6PJC6RN
+  author: Steve Vine
+  at: 2026-12-10T17:30:51.629912Z
+  text: |-
+    Pre-UAT (Claude), 10 Dec ~17:29 GMT, staging edb9fb675, E2E Test Company, E2E Admin A: **Passed**, with one wording fix-forward (COM-2518).
+    - Discovered ▸ Software: five device titles, each once: Google Chrome 131 on 12 devices, Microsoft 365 Apps on 7, Java 8 on 4, 7-Zip 19 on 2, 7-Zip 23 on 2, each with its version(s). Found in reads "Devices".
+    - A device lists its software: E2E-LT-07's window shows "Installed software (2)", Chrome 131.0.6778.140 and Microsoft 365 Apps 16.0.18227.20162, each with publisher and "Listed by Fake Intune".
+    - Titles repeat a version already in the name: "Java 8 Update 381 8", "Microsoft 365 Apps for enterprise - en-gb 16". → COM-2518.
+    - Couldn't check: "Installed on N devices" on a register entry and the Security Feed's exposure. No register entry matches a device title yet, and adding one would take a title out of Steve's Discovered list. Steve: on Discovered ▸ Software, add 7-Zip 19 to Inventory and check the entry reads "Installed on 2 devices" listing LT-…; then a 7-Zip CVE in the Security Feed should name those devices.
+    - The ~1,200 × 150 run is covered by the integration test, not on staging.
+    Screenshots: ~/compass-uat/sajrxtp/COM-2501/.
 assignee: steve
 label:
 - feature

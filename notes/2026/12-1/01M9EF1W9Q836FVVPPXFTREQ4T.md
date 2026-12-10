@@ -1,7 +1,7 @@
 ---
 id: 01M9EF1W9Q836FVVPPXFTREQ4T
 created: 2026-12-09T22:33:43.991223Z
-updated: 2026-12-10T14:01:28.126512Z
+updated: 2026-12-10T17:30:40.377548Z
 type: task
 title: The Collection mapping language can summarise a list (count, count where, earliest, latest, any) and a follow-on read can attach its answers to its parent, for any service
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,17 @@ comments:
   author: Steve Vine
   at: 2026-12-10T14:01:28.126247Z
   text: 'Merged 10 Dec 13:47 GMT as PR #2497 (90aabc031), after it was restacked onto main once COM-2498 landed. Every Done-when is met. Now in Review. It reaches staging with the next batch.'
+- id: 01M9GG3NVSJF9HV51WN289YX7Q
+  author: Steve Vine
+  at: 2026-12-10T17:30:40.377352Z
+  text: |-
+    Pre-UAT (Claude), 10 Dec ~17:26 GMT, staging edb9fb675, E2E Test Company, E2E Admin A: **Failed** on one Done-when (preview); fix-forward COM-2517.
+    - Admin ▸ Integrations ▸ Fake Automox ▸ Feeds ▸ Devices: the follow-on read "/servers/{id}/packages" is set, and the mapping has Critical or high missing = summarise count from packages where severity is critical/high and installed is false, Oldest missing patch = earliest create_time under the same conditions. Passed.
+    - Results are right: the preview's data has E2E-LT-06 at 1 critical/high missing, oldest 10 Nov 2026; LT-11 and LT-12 at 0 with the conditions; CHB-41 fails only LT-06. Passed.
+    - **Preview shows the summarised values: Failed.** Preview says "12 items read, 12 mapped" but the table shows only six fixed columns (ID, name, serial, OS, OS version, primary user) and 10 rows; no summarised or other slot values on screen. → COM-2517.
+    - Polaris's proposals: couldn't check (needs Polaris's AI provider). Steve: ask Polaris on the Fake Automox Feeds tab to propose a Devices feed and see it suggest the packages read and the count rule.
+    - Minor, not logged: a summarise rule is edited as raw JSON in the mapping form; workable for admins, Steve may want a builder later.
+    Screenshots: ~/compass-uat/sajrxtp/COM-2499/.
 assignee: steve
 label:
 - feature

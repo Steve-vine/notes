@@ -1,7 +1,7 @@
 ---
 id: 01M9G560F22K7A0JECSWRKHFXC
 created: 2026-12-10T14:19:42.434938Z
-updated: 2026-12-10T17:22:19.397528Z
+updated: 2026-12-10T17:30:58.528749Z
 type: task
 title: 'Staging fake device sources: the fixture matches what the README promises, the Automox feed doesn''t map patch compliance as Compliant, and E2E-LT-09''s Same device? suggestion is back'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,14 @@ comments:
     - Compliant: no Disagree anywhere; LT-05 Not compliant (Intune).
     - LT-09: SentinelOne's new record arrived (the old one gone); both LT-09 rows show "Same device as E2E-LT-09?" again.
     Also, configuration only: the fake Automox feed now counts critical/high missing patches from its packages (see COM-2500's comment), so "Workstations are patched" fails LT-06 again without the patch-policy Compliant.
+- id: 01M9GG47K0DFR4GX1H4G5ATPFM
+  author: Steve Vine
+  at: 2026-12-10T17:30:58.528523Z
+  text: |-
+    Pre-UAT (Claude), 10 Dec ~17:25 GMT, staging edb9fb675, E2E Test Company, E2E Admin A: **Passed.**
+    - LT-03 and LT-11 are Protected; LT-05 is Not encrypted and Not compliant with no Disagree; LT-10 still Disagrees on Encrypted, by design. No Compliant Disagree anywhere on the 13 E2E rows.
+    - Fake Automox Devices feed: Compliant reads "Not mapped".
+    - E2E-LT-09: both rows show "Same device as E2E-LT-09?" (not merged, not split; left for Steve). The SentinelOne row also has a second pill pointing at its old, now gone SentinelOne record. → COM-2516.
 assignee: steve
 label:
 - bug
