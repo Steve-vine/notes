@@ -1,12 +1,17 @@
 ---
 id: 01M9EB40TK4GZYSA8KH41S49P7
 created: 2026-12-09T21:24:59.859869Z
-updated: 2026-12-10T00:06:19.371155Z
+updated: 2026-12-10T00:33:28.027332Z
 type: task
 title: 'Software found on servers: up to three ranked "Match with SFT-n …" suggestions instead of one (none when two tie today), move a match to another register entry with a reason, and an activity line when Compass matches automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2493
 sprint: sb9n123
+comments:
+- id: 01M9ENX3YV2HDGHBVYQC2134ZV
+  author: Steve Vine
+  at: 2026-12-10T00:33:28.027177Z
+  text: 'PR #2490 (stacked on #2489, COM-2492). Waiting software now shows up to three suggestions, most likely first, each with why. Entries that fit equally well are all shown, and another edition is only ever a suggestion. Accept suggestions previews first, then matches each one that has exactly one suggestion. In Inventory: Move to another entry, with a reason kept on both entries, and a How column and filter (By hand / Rule / Compass automatically). The activity log names Compass''s own matches. Polaris gets a ranked list of likely entries and can move a match with a reason. Local checks green: unit suite 5,483, software integration suites, frontend. It merges after the chain ahead of it; then staging and pre-UAT.'
 assignee: steve
 label:
 - improvement
