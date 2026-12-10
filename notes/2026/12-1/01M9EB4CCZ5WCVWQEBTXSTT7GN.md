@@ -1,12 +1,35 @@
 ---
 id: 01M9EB4CCZ5WCVWQEBTXSTT7GN
 created: 2026-12-09T21:25:11.711736Z
-updated: 2026-12-10T00:33:39.036156Z
+updated: 2026-12-10T01:15:20.836994Z
 type: task
 title: 'Entra ID devices: suggest which technology asset a device belongs to (by name and serial number), link automatically when both fit one asset, list every link, and move or unlink one with a reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2494
 sprint: sb9n123
+comments:
+- id: 01M9ER9SW4VPYE32EKMHDWDSNV
+  author: Steve Vine
+  at: 2026-12-10T01:15:20.836815Z
+  text: |-
+    PR #2491 (stacked on #2490, COM-2493): https://github.com/RootCause-IT/compass/pull/2491
+
+    What's in it:
+    - Inventory ▸ Devices: a new tab to the right of Technology assets.
+      - Not linked (the default) gives each device up to three "Link to AST-n" suggestions, each saying why.
+      - Linked shows the asset, How, Linked by and Linked.
+      - Accept suggestions shows a preview first. Moving or unlinking a device needs a reason.
+    - After each directory sync, Compass links a device by itself only when exactly one live asset with no device fits both its name and its serial number.
+    - An asset's device picker shows the devices suggesting it at the top. Moving a device linked to another asset, or replacing the asset's own device, needs a reason.
+    - Polaris can list devices with their suggestions and accept suggestions. Its link and unlink tools take a reason.
+
+    Needs a grant in production: the read-only Intune permission DeviceManagementManagedDevices.Read.All, with admin consent, for serial numbers. Until it's granted, the tab says why serial numbers aren't read, devices are suggested by name only, and Compass links nothing by itself.
+
+    Checks run before pushing:
+    - Backend unit suite: 5,483 passed.
+    - Device, directory sync and Polaris integration tests: 144 passed.
+    - Frontend suite: 6,165 passed. One flowchart test timed out under load and passed when rerun on its own.
+    - Lint and type checks are clean.
 assignee: steve
 label:
 - improvement
