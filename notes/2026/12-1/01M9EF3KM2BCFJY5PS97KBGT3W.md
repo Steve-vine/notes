@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-10T14:48:23.769218Z
+updated: 2026-12-10T17:22:21.742649Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,6 +15,10 @@ comments:
   author: Steve Vine
   at: 2026-12-10T14:48:23.768945Z
   text: 'Note from COM-2510 (staging pre-UAT, 10 Dec): the Automox Devices feed must NOT map Automox''s `compliant` into the Compliant slot. Automox''s compliant is its patch policy; Compliant means device policy (ADR 0195 §4, §6), which Intune answers. A missing patch is already counted in Missing patches / Critical or high missing. Mapping it made Compliant read "Disagree" on every laptop with a pending patch. Staging''s fake Automox feed has had it removed.'
+- id: 01M9GFMEXEVFF9E7BJG33AAZZ2
+  author: Steve Vine
+  at: 2026-12-10T17:22:21.742452Z
+  text: 'For production''s Automox Devices feed, as on staging (10 Dec): besides leaving Automox''s `compliant` unmapped, follow /servers/{id}/packages with attach_as packages and map critical_high_missing = summarise count over packages where severity in [critical, high] and installed = false, and oldest_missing_patch = summarise earliest create_time with the same conditions. Without these, "Workstations are patched" can only say Couldn''t tell for a laptop with pending patches. Mind max_follow (one packages read per device).'
 assignee: steve
 label:
 - feature

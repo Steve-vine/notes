@@ -1,7 +1,7 @@
 ---
 id: 01M9EF2HPSDQTYB426R3PHHAQC
 created: 2026-12-09T22:34:05.913645Z
-updated: 2026-12-10T16:50:53.455075Z
+updated: 2026-12-10T17:22:10.752314Z
 type: task
 title: 'Software found on devices rolls up into the Software register: once per title with a device count and versions, never once per laptop, feeding the Security Feed and support'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,16 @@ comments:
     - Device window lists its software. Feed form edits records slots. Polaris: inventory_find_devices_with_software, inventory_list_device_software; feed drafting knows the slot.
     - Tests: unit (records slot), integration (roll-up, uninstall, entry, exposure, device list) and a ~1,200 devices × 150 titles run through follow-on reads, inside the per-read limits (~2 min locally).
     Staging tick waits for the deploy: the fake Intune feed then gains the detectedApps follow-on read and the software mapping.
+- id: 01M9GFM4602AT9671WZBQ47TT7
+  author: Steve Vine
+  at: 2026-12-10T17:22:10.751789Z
+  text: |-
+    Merged as edb9fb675 (#2502), on staging 10 Dec ~17:05 GMT (deploy + Browser smoke green, run 48598679201). Staging tick, E2E Test Company, as E2E Admin A:
+    - The Fake Intune Devices feed now has a follow-on read /deviceManagement/managedDevices/{id}/detectedApps (items value, attach_as apps, on_forbidden skip) and the Installed software mapping (name ← displayName, version ← version, publisher ← publisher). The feed form showed the new records editor; previewed 12/12 mapped, each with its software; approved and run.
+    - Discovered ▸ Software, Found in Devices: five titles, each once — Google Chrome 131 on 12 devices, Microsoft 365 Apps on 7, Java 8 Update 381 on 4, 7-Zip 19 and 7-Zip 23 on 2 each. Java's window lists LT-02, 03, 06, 11 at 8.0.3810.9, each linking to the device's window.
+    - Polaris inventory_find_devices_with_software "Java 8" gives the same 4 devices and version.
+    Screenshots: ~/compass-uat/sajrxtp/COM-2501/.
+    For pre-UAT to look at: the title reads "Java 8 Update 381 8" (the roll-up adds the major version to a name that already has it, as server software does).
 assignee: steve
 label:
 - feature
@@ -42,7 +52,7 @@ ADR 0195 §7. "How many laptops still have Java 8?" Today Compass can't say. Int
 - [x] A matched entry shows Installed on N devices; the Security Feed's exposure counts devices.
 - [x] A device lists its software.
 - [x] A run over ~1,200 devices × ~150 titles stays inside the per-read limits (ADR 0148 §4); test with a large fixture.
-- [ ] Staging: the test device sources' software appears rolled up in E2E Test Company.
+- [x] Staging: the test device sources' software appears rolled up in E2E Test Company.
 
 ## Notes (implementation)
 - Store per-device software in a sighting child table; aggregate to `DiscoveredSoftware`-style rows per company. Reuse ADR 0192 rule matching. Watch the 250,000-item read cap: Intune's org-wide `/deviceManagement/detectedApps` with per-app device reads may be cheaper than per-device; that's configuration, not code.

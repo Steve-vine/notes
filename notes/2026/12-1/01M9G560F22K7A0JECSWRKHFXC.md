@@ -1,7 +1,7 @@
 ---
 id: 01M9G560F22K7A0JECSWRKHFXC
 created: 2026-12-10T14:19:42.434938Z
-updated: 2026-12-10T17:04:47.313368Z
+updated: 2026-12-10T17:22:19.397528Z
 type: task
 title: 'Staging fake device sources: the fixture matches what the README promises, the Automox feed doesn''t map patch compliance as Compliant, and E2E-LT-09''s Same device? suggestion is back'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,17 @@ comments:
   author: Steve Vine
   at: 2026-12-10T17:04:47.313174Z
   text: '10 Dec ~17:15 GMT, with Steve''s OK: the device-sources-test configmap was replaced with main''s fixture (#2503) and the fake service restarted (rolled out cleanly). Spot-check of the served data: LT-03 and LT-11 active, LT-05 encryptedApplications false, LT-09 has a new agent ID. Next, once the edb9fb675 deploy is green: run the three Devices feeds and check LT-03/05/09/11 on Inventory ▸ Devices.'
+- id: 01M9GFMCM5NFS0JBE4WX7YX58F
+  author: Steve Vine
+  at: 2026-12-10T17:22:19.396964Z
+  text: |-
+    Staging check, 10 Dec ~17:20 GMT (staging edb9fb675, E2E Test Company), after the three Devices feeds ran on the new fixture:
+    - LT-03 and LT-11: Protected; no longer in CHB-40's failures.
+    - LT-05: Encrypted no, with no disagreement; CHB-39 fails it on "Not encrypted" alone.
+    - LT-10: still Encrypted Disagree (Intune yes, SentinelOne no), as designed.
+    - Compliant: no Disagree anywhere; LT-05 Not compliant (Intune).
+    - LT-09: SentinelOne's new record arrived (the old one gone); both LT-09 rows show "Same device as E2E-LT-09?" again.
+    Also, configuration only: the fake Automox feed now counts critical/high missing patches from its packages (see COM-2500's comment), so "Workstations are patched" fails LT-06 again without the patch-policy Compliant.
 assignee: steve
 label:
 - bug
@@ -36,8 +47,8 @@ Found in pre-UAT of COM-2502 and COM-2498 on staging 9e400f309 (10 Dec, E2E Test
 - **E2E-LT-09's Same device? suggestion is gone.** Pre-UAT merged and then split it (Activity, E2E Admin A, 14:16), and a split stops Compass suggesting the pair again. Put the suggestion back for Steve's UAT, e.g. by clearing that pair or giving the SentinelOne record a new ID in the fixture.
 
 ## Done when
-- [ ] Each laptop's row matches the README's case table: only the case it's built for shows (LT-03 protected; LT-05 not encrypted everywhere; Compliant Disagree only where a source really says the device policy differs).
+- [x] Each laptop's row matches the README's case table: only the case it's built for shows (LT-03 protected; LT-05 not encrypted everywhere; Compliant Disagree only where a source really says the device policy differs).
 - [x] The Automox Devices feed on staging no longer maps patch compliance to Compliant; COM-2504 carries a note to do the same in production.
-- [ ] E2E-LT-09 shows "Same device as E2E-LT-09?" again on both rows.
+- [x] E2E-LT-09 shows "Same device as E2E-LT-09?" again on both rows.
 
 Independent (fixture, configuration and staging data).
