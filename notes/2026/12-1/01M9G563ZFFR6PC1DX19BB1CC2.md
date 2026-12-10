@@ -1,7 +1,7 @@
 ---
 id: 01M9G563ZFFR6PC1DX19BB1CC2
 created: 2026-12-10T14:19:46.031982Z
-updated: 2026-12-10T18:20:56.796762Z
+updated: 2026-12-10T19:26:39.666612Z
 type: task
 title: 'Devices: Merge with another device… on a device''s window joins any two rows by hand, with a reason, including a pair someone split or called "not the same"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,21 @@ comments:
     **Device names.** A merged device now takes its name from Entra ID first, then from its own sources before ones that joined by hand.
 
     The staging check (LT-09's gone record into the E2EX0009 row, then split back) is mine after the deploy.
+- id: 01M9GPR21JXXKJB8C15B7KGF87
+  author: Steve Vine
+  at: 2026-12-10T19:26:39.6663Z
+  text: |-
+    Staging check passed (31446d289, 10 Dec ~19:21, E2E Test Company, E2E Admin A). The live E2E-LT-09 pair was left alone.
+
+    **Merge.** On the E2EX0009 row's window I clicked Merge with another device… and searched "E2E-LT-09". Two results appeared, each with its sources, "No serial number" and either "Last seen 10 Dec 2026" or "Gone from every source". I picked the gone one. The window then read "Merge E2E-LT-09 (from Fake SentinelOne …) into E2E-LT-09 (serial number E2EX0009): one row from now on…", and Merge stayed disabled until a reason was given. After merging, the SentinelOne source read "By hand" / "No longer there".
+
+    **Activity.** It reads "merged E2E-LT-09 (from Fake SentinelOne (staging test, COM-2502) · Devices) into E2E-LT-09 (serial number E2EX0009), which E2E Admin A had marked not the same on 10 Dec: COM-2511 staging check: SentinelOne's old record of LT-09".
+
+    **Split back.** Split off… put it back as its own gone row, with its own Activity line. Back to three rows; the live pair kept one suggestion each.
+
+    **One small point.** The two results' radio labels are identical; only the line beneath tells them apart, which is fine on screen but not for a screen reader.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2511/.
 assignee: steve
 label:
 - feature
@@ -53,6 +68,6 @@ Found in pre-UAT of COM-2498 (10 Dec). Once someone splits a device or says two 
 - [x] Only people who can merge today see it; Inventory viewers don't.
 - [x] Polaris's merge tool takes any two devices, not only a suggested pair.
 - [x] Tests: a hand merge, a hand merge after a split, one after Not the same, refusal across companies and with itself.
-- [ ] Staging check without touching the live E2E-LT-09 pair Steve keeps for UAT: merge LT-09's gone old SentinelOne record into the LT-09 serial-number row (E2EX0009) by hand, see "By hand" and the Activity line, then split it back off.
+- [x] Staging check without touching the live E2E-LT-09 pair Steve keeps for UAT: merge LT-09's gone old SentinelOne record into the LT-09 serial-number row (E2EX0009) by hand, see "By hand" and the Activity line, then split it back off.
 
 On the chain (API change). Not started until now: Steve said yes on 10 Dec.

@@ -1,7 +1,7 @@
 ---
 id: 01M9GG384FWT0KZSD978NMAH4J
 created: 2026-12-10T17:30:26.319069Z
-updated: 2026-12-10T19:26:26.771298Z
+updated: 2026-12-10T19:26:29.485853Z
 type: task
 title: Discovered software titles don't repeat a version the name already carries ("Java 8 Update 381 8", "Microsoft 365 Apps for enterprise - en-gb 16")
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,10 @@ comments:
   author: Steve Vine
   at: 2026-12-10T18:14:30.896378Z
   text: 'Merged in PR #2510 (10 Dec). The version is left off when the name already contains it as a whole word. Part of a longer number doesn''t count: a "131" in the name doesn''t stand for 13. One naming function serves the list, the window, rules, suggestions, Activity and Polaris, so they all read the same. Grouping is unchanged. One for Steve: under the rule as written, "Microsoft 365 Apps for enterprise - en-gb" (major 16) still reads "… en-gb 16", because "16" isn''t in the name. If that should drop the 16 too, it needs a different rule. The staging tick waits for the deploy.'
+- id: 01M9GPQR3D8FYMNYF1ZR02V8P8
+  author: Steve Vine
+  at: 2026-12-10T19:26:29.485625Z
+  text: 'Staging check passed (31446d289, 10 Dec ~19:22, E2E Test Company). With Discovered ▸ Software found in Devices, the list reads 7-Zip 19, 7-Zip 23, Google Chrome 131, Java 8 Update 381 and "Microsoft 365 Apps for enterprise - en-gb 16". Polaris''s "which devices have Java 8?" gives "Java 8 Update 381", 4 devices (LT-02, 03, 06, 11 at 8.0.3810.9). Screenshot: ~/compass-uat/sajrxtp/COM-2518/discovered-software-titles.png. As expected under the rule, Microsoft 365 keeps its "16", which is still Steve''s call.'
 assignee: steve
 label:
 - bug

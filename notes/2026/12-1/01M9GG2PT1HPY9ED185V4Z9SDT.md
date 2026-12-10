@@ -1,7 +1,7 @@
 ---
 id: 01M9GG2PT1HPY9ED185V4Z9SDT
 created: 2026-12-10T17:30:08.577782Z
-updated: 2026-12-10T19:26:13.380806Z
+updated: 2026-12-10T19:26:48.183842Z
 type: task
 title: Device matching ignores placeholder serial numbers ("To Be Filled By O.E.M.", "Default string"…), so two different laptops never join as one by serial
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,3 +35,5 @@ Found in pre-UAT of COM-2498/COM-2509 on staging edb9fb675 (10 Dec, E2E Test Com
 - [x] Staging: E2E-LT-09 (SentinelOne) shows no serial number and its suggestion with the serial-number row still reads "the same name" (no "different serial numbers").
 
 Independent unless the join needs a migration to re-evaluate existing rows (then on the chain).
+
+(The device window's per-source details still showing the stored placeholder on a gone record is COM-2523.)
