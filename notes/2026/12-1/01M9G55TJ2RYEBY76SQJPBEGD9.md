@@ -1,7 +1,7 @@
 ---
 id: 01M9G55TJ2RYEBY76SQJPBEGD9
 created: 2026-12-10T14:19:36.386578Z
-updated: 2026-12-10T14:22:17.563941Z
+updated: 2026-12-10T14:38:32.20967Z
 type: task
 title: 'Inventory ▸ Devices rows: Sources fits on one line, OS shows the release for every device, and the merge, split and Gone wording is clear when two devices share a name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,11 +24,11 @@ Found in pre-UAT of COM-2498 and COM-2497 on staging 9e400f309 (10 Dec, E2E Test
 - **A Collection integration's Feeds tab** still says a feed brings data "into Vulnerabilities, Inventory or Secrets". Add Devices.
 
 ## Done when
-- [ ] Sources is one line per row, with each source's name and last-seen date on hover.
-- [ ] OS reads as a release for feed devices as it does for directory devices.
-- [ ] Merge, Not the same and Split titles and Activity lines tell same-named devices apart.
-- [ ] The Gone filter's default label says what it shows.
-- [ ] A feed-only device has an address that opens its pop-up.
-- [ ] The Feeds tab intro names Devices.
+- [x] Sources is one line per row, with each source's name and last-seen date on hover.
+- [x] OS reads as a release for feed devices as it does for directory devices.
+- [x] Merge, Not the same and Split titles and Activity lines tell same-named devices apart.
+- [x] The Gone filter's default label says what it shows.
+- [x] A feed-only device has an address that opens its pop-up.
+- [x] The Feeds tab intro names Devices.
 
 Independent (no migration, no API change, unless the OS release needs a new field).
