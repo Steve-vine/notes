@@ -1,7 +1,7 @@
 ---
 id: 01M9EF1JF54CA0SN5A8TNN1PQ2
 created: 2026-12-09T22:33:33.925078Z
-updated: 2026-12-10T13:45:52.394215Z
+updated: 2026-12-10T14:11:02.958405Z
 type: task
 title: 'One row per device: sightings from Entra ID, Intune, Automox and SentinelOne join on certainty (ID, serial, unique name), anything less is a "Same device?" suggestion, and merge or split has a reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,15 @@ number: 2498
 sprint: sajrxtp
 blocked_by:
 - 01M9EF16RJN4NJZ6FHV49FJKT3
+comments:
+- id: 01M9G4P55EB552MEDP1T2X5WTD
+  author: Steve Vine
+  at: 2026-12-10T14:11:02.958228Z
+  text: |-
+    Staging check, 10 Dec ~14:12 GMT, on staging 9e400f309 (deploy and Browser smoke green). E2E Test Company, Inventory ▸ Devices, All kinds, searching "E2E-LT":
+    - The 12 test laptops show as 13 rows, each laptop once. E2E-LT-09 has two rows because its SentinelOne sighting gives the placeholder serial "To Be Filled By O.E.M.", which contradicts the real one. Both rows say "Same device as E2E-LT-09?". That is the one suggestion.
+    - E2E-LT-10 is joined across Intune, Automox and SentinelOne. Its Encrypted cell reads "Disagree". That is the one disagreement.
+    Screenshot: ~/compass-uat/sprint-140/COM-2498/staging-rows.png. The last Done-when is ticked.
 assignee: steve
 label:
 - feature
@@ -35,7 +44,7 @@ ADR 0195 §3. A laptop is reported by up to four sources. The Devices tab shows 
 - [x] One row per device, with Sources, disagreement and the Not in <source> filters.
 - [x] The Gone filter; Entra ID disabled and deleted shown.
 - [x] Polaris tools for suggestions, merge, split and the not-in-source question.
-- [ ] Staging: test device sources produce one row per laptop, one suggestion and one disagreement in E2E Test Company.
+- [x] Staging: test device sources produce one row per laptop, one suggestion and one disagreement in E2E Test Company.
 
 ## Notes (implementation)
 - Reuse the name/alias/serial key helpers from COM-2484/2492/2494 (matching model). A `devices` table (company) owning sightings; an Entra device is a sighting too, so all sources join the same way. Store how each join was made (ID / serial / name / by hand) as COM-2484 does.
