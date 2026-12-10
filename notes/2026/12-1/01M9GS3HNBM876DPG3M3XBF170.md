@@ -1,12 +1,24 @@
 ---
 id: 01M9GS3HNBM876DPG3M3XBF170
 created: 2026-12-10T20:07:53.259729Z
-updated: 2026-12-10T20:07:55.415376Z
+updated: 2026-12-10T20:13:52.159923Z
 type: task
 title: Servers in Entra ID are discovered as technology assets, not listed as Devices
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2524
 sprint: sb9n123
+comments:
+- id: 01M9GSEG4Z9XJA6C0Q9CRFQCGH
+  author: Steve Vine
+  at: 2026-12-10T20:13:52.15977Z
+  text: |-
+    Before building (10 Dec ~20:20 GMT), production checked read-only: MPWXSCRIPT ("Windows 10.0.17763.0") and mpwxexchange ("Windows 10.0.26100.32370") are both joined as "Microsoft Entra registered" (a workplace registration, usually from someone signing into Office or Teams on the machine). They're not managed and not in Intune. Entra and Intune hold nothing that says "server" apart from the build number, which this task rules out, and the join-type rule (Entra-only → Cloud, hybrid → On-premises) doesn't apply to them.
+    Entra-only and hybrid servers that Entra calls "Windows Server…" already reach Discovered today through "Servers from the directory" (ADR 0108), when that's set up for the company.
+    Decision asked of Steve, via the Testing session:
+    - A (recommended): a Devices entry whose name fits a technology asset recorded as a server is treated as that server. It leaves Devices, shows on the asset as seen by Entra ID with its last sign-in, and keeps its link.
+    - B: only what Entra or Intune call a server moves.
+    - C: a person marks a device "This is a server".
+    Recommended: A, with C as a fallback. No code until decided.
 assignee: steve
 label:
 - improvement
