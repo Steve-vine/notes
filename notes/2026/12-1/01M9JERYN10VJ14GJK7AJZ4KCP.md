@@ -1,7 +1,7 @@
 ---
 id: 01M9JERYN10VJ14GJK7AJZ4KCP
 created: 2026-12-11T11:45:49.217163Z
-updated: 2026-12-11T16:38:02.232255Z
+updated: 2026-12-11T17:02:55.406979Z
 type: task
 title: A feed's follow-on reads can be paced, and a service asking Compass to slow down is waited out, not a failed run
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -91,7 +91,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Found 11 Dec 2026 while setting up COM-2503 (Intune) on production.
 
