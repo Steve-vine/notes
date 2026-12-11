@@ -1,7 +1,7 @@
 ---
 id: 01M9JERYN10VJ14GJK7AJZ4KCP
 created: 2026-12-11T11:45:49.217163Z
-updated: 2026-12-11T14:58:47.518372Z
+updated: 2026-12-11T16:38:02.232255Z
 type: task
 title: A feed's follow-on reads can be paced, and a service asking Compass to slow down is waited out, not a failed run
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -72,6 +72,21 @@ comments:
     Minor, not a defect: after saving on screen, the mapping's fixed values are stored as text. "managed" reads "true" where it was true, and compliant's map reads "true"/"false". Preview and the run still give true/false, so the result is the same.
 
     Screenshots: ~/compass-uat/sajrxtp/COM-2531/com2531-requests-a-minute.png, com2531-pace-saved-600.png.
+- id: 01M9JZG0QRYBWCNQN6FWYKR5E5
+  author: Steve Vine
+  at: 2026-12-11T16:38:02.232031Z
+  text: |-
+    Production Done-when: Passed (testing session, v0.43.0, 11 Dec).
+
+    - **Setup:** the Intune · Devices read now has Requests a minute 50, and a follow-on read to /beta/deviceManagement/managedDevices/{id}/detectedApps, attached as apps and mapped to installed software (name, version, publisher). Steve approved it.
+    - **Preview:** sampled 25 devices: 25 mapped, software attached to each (51–152 titles), no problems.
+    - **First run:** started 16:08 and applied.
+      - 1,191 items, 1,191 mapped, 1,191 updated, 1,191 follow-on reads, 1 gone (MP-13560's deleted enrolment), no problems.
+      - Graph never asked Compass to slow down, so there's no "slowed" line at 50 a minute.
+      - It finished in about 20 minutes, which fits 50 a minute.
+    - **Software:** MP-13560 now lists 126 titles from Intune, e.g. Sentinel Agent 26.1.177, Automox Agent 2.7.29, Google Chrome 158.0.8127.37 and Twingate 2025.27.9401.
+
+    Waiting out a slow-down wasn't triggered live, as Graph didn't throttle at this pace. That part rests on test_collection_pace.py.
 assignee: steve
 label:
 - improvement
