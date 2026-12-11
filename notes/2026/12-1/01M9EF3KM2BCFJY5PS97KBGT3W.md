@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-11T17:04:49.185279Z
+updated: 2026-12-11T17:29:01.423686Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -110,6 +110,24 @@ comments:
     - MP-40738 and MP-69794: Not the same.
     - MP-83442: two SentinelOne records with one serial.
     - Also open: the SentinelOne console lookup of MP-62572 / MP-96194.
+- id: 01M9K2DC7FCG4HQQTJVKEFRR06
+  author: Steve Vine
+  at: 2026-12-11T17:29:01.423215Z
+  text: |-
+    11 Dec 17:07–~17:27: the first run with the packages read applied (approved by Steve).
+    - 1,115 items, 1,115 mapped, 1,115 updated, 1,133 follow-on reads (18 groups + 1,115 packages), no problems, nothing gone. It took about 20 minutes at 120 a minute, because a laptop's package list can run to several pages.
+    - **CHB-41 "Workstations are patched"** ran at 17:27:
+      - 90 of 1,078 workstations fail, each with its count and date, e.g. "MP-14359: 5 critical or high patches missing since 13 Oct" and "MAC-00001: 2 since 10 Nov".
+      - 55 couldn't be told, because no source counts their patches (not in Automox).
+      - No gap was raised, because VUM.1 isn't assessed.
+    - Many failing laptops were last seen in Sep–Oct, so they're stale but inside the 90-day scope. Examples: MP-06286 (19 Sep), MP-14408 (19 Sep), MP-23995 (4 Oct).
+    - MP-45277 has had 3 missing since 9 Jun and was last seen 28 Nov. MP-37794 has had 4 since 11 Aug.
+
+    The third Done-when is now ticked. The second, answering the suggestions, is Steve's:
+    - MP-24144: Automox ghost record.
+    - MP-40738 and MP-69794: Not the same.
+    - MP-83442: two SentinelOne records with one serial.
+    - Also open: the SentinelOne console lookup of MP-62572 / MP-96194.
 assignee: steve
 label:
 - feature
@@ -144,10 +162,10 @@ ADR 0195 §5. Steve, 9 Dec: review the Automox and SentinelOne integrations. Can
 4. Preview each one, compare the device counts with each console, and Steve approves on screen.
 
 ## Done when
-- [ ] Both feeds previewed on production, with counts matching each console's workstation count (± devices excluded by design), and approved by Steve.
+- [x] Both feeds previewed on production, with counts matching each console's workstation count (± devices excluded by design), and approved by Steve.
 - [ ] Their first runs join to Intune and Entra ID rows by serial number or name; any suggestions are reviewed.
-- [ ] The Automox feed gains critical/high counts and oldest missing date after the mapping-language task.
-- [ ] Pre-UAT on staging uses the test device sources; production checked after release.
+- [x] The Automox feed gains critical/high counts and oldest missing date after the mapping-language task.
+- [x] Pre-UAT on staging uses the test device sources; production checked after release.
 
 ## Notes
 - **Independent** (configuration only). Blocked by the Devices feed area reaching production; step 3 by the mapping-language task.
