@@ -1,7 +1,7 @@
 ---
 id: 01M9J33H8RRVY8JPCZ9SRKGA9N
 created: 2026-12-11T08:21:53.048029Z
-updated: 2026-12-11T13:55:00.054841Z
+updated: 2026-12-11T17:02:50.508918Z
 type: task
 title: 'Merge with another device…: two choices that read the same say what tells them apart (gone, last seen)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -57,7 +57,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 Found in Claude's staging check of COM-2511 on staging 31446d289 (10 Dec, E2E Test Company, E2E Admin A). Screenshot: ~/compass-uat/sajrxtp/COM-2511/merge-window.png.
 
