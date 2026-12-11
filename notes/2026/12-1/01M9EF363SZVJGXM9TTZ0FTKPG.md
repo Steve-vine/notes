@@ -1,7 +1,7 @@
 ---
 id: 01M9EF363SZVJGXM9TTZ0FTKPG
 created: 2026-12-09T22:34:26.809845Z
-updated: 2026-12-11T11:45:54.773943Z
+updated: 2026-12-11T17:01:23.135238Z
 type: task
 title: 'Intune Collection integration on production: a read-only Microsoft Graph connection and a Devices feed of Intune''s managed devices (Entra ID device ID, serial, compliance, encryption, primary user, last sync)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -73,11 +73,22 @@ comments:
     The feed is back to devices only: /v1.0/deviceManagement/managedDevices, mapping as before, no software. It previewed 1,192 mapped, 0 problems, and is waiting for Steve to re-approve. The integration's base URL stays https://graph.microsoft.com with the /v1.0 test read.
 
     Software from Intune now waits on COM-2531 (paced follow-on reads, and throttling waited out rather than failing the run). Step 4 is otherwise done.
+- id: 01M9K0TRSZCMYYG8XPAJX60SST
+  author: Steve Vine
+  at: 2026-12-11T17:01:23.134952Z
+  text: |-
+    11 Dec ~17:15 (testing session): all Done-whens are met, so I've moved this to Review. Ready for Steve to move it to Done.
+    - **Secret:** SEC-21 "Intune · Intune: Compass's key" is in the Secrets register: client secret, owner Steve, expires 11 Dec 2027.
+    - **Integration:** green on production.
+    - **Devices feed:** approved; the first run joined 1,187 of 1,192 devices by Entra ID device ID.
+    - **Software (step 4):** done via COM-2531 on v0.43.0.
+      - The read is paced at 50 a minute, with a follow-on read to /beta detectedApps.
+      - The 16:08 run applied 1,191 of 1,191 with software attached and no slow-down.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: review
 ---
 ADR 0195 §5. Steve, 9 Dec: add an Intune Collection integration. Nothing in Compass reads Intune today; the Devices tab only has the managed/compliant yes/no Intune writes back to Entra ID.
 
@@ -99,10 +110,10 @@ ADR 0195 §5. Steve, 9 Dec: add an Intune Collection integration. Nothing in Com
 4. Software (detected apps) is mapped in the software roll-up task.
 
 ## Done when
-- [ ] The app registration exists, read-only, consented; its secret is in the Secrets register with an expiry.
-- [ ] The integration tests OK on production.
-- [ ] The Devices feed is previewed (about 1,200 devices) and Steve has approved it; its first run joins each device to its Entra ID record by device ID.
-- [ ] Pre-UAT on staging: Couldn't check with the real service (the staging test sources stand in); checked on production after release.
+- [x] The app registration exists, read-only, consented; its secret is in the Secrets register with an expiry.
+- [x] The integration tests OK on production.
+- [x] The Devices feed is previewed (about 1,200 devices) and Steve has approved it; its first run joins each device to its Entra ID record by device ID.
+- [x] Pre-UAT on staging: Couldn't check with the real service (the staging test sources stand in); checked on production after release.
 
 ## Notes
 - **Independent** (configuration only). Steps 1–2 can be done now; step 3 waits for the Devices feed area to reach production.

@@ -1,7 +1,7 @@
 ---
 id: 01M9JHBCECGEYG6XQ90MB7W5H9
 created: 2026-12-11T12:30:50.316628Z
-updated: 2026-12-11T16:11:15.546827Z
+updated: 2026-12-11T17:01:30.139246Z
 type: task
 title: 'Jamf Pro Collection integration on production: a read-only API client and a Devices feed of the Macs (serial, model, macOS, user, last check-in, managed, FileVault, installed apps)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -73,7 +73,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 11 Dec: "We use JAMF for managing Macs, could we add a feed from JAMF as well?" A companion to COM-2503 (Intune). **Configuration only**, unless the sign-in needs a general option (below).
 
@@ -95,9 +95,9 @@ Steve, 11 Dec: "We use JAMF for managing Macs, could we add a feed from JAMF as 
    - Daily; closes by missing. Preview, then Steve approves.
 
 ## Done when
-- [ ] The API client is read-only and its secret is in the Secrets register with an expiry.
-- [ ] The integration tests OK on production.
-- [ ] The Devices feed is previewed and approved; its first run brings the Macs in, with their software, joined to their Entra ID devices where certain, and "Same device as…?" suggested otherwise.
+- [x] The API client is read-only and its secret is in the Secrets register with an expiry.
+- [x] The integration tests OK on production.
+- [x] The Devices feed is previewed and approved; its first run brings the Macs in, with their software, joined to their Entra ID devices where certain, and "Same device as…?" suggested otherwise.
 
 ## Notes
 - Independent (configuration only).
