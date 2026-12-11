@@ -1,7 +1,7 @@
 ---
 id: 01M9JERYN10VJ14GJK7AJZ4KCP
 created: 2026-12-11T11:45:49.217163Z
-updated: 2026-12-11T13:55:09.244447Z
+updated: 2026-12-11T14:58:47.518372Z
 type: task
 title: A feed's follow-on reads can be paced, and a service asking Compass to slow down is waited out, not a failed run
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -56,6 +56,22 @@ comments:
     For Steve to look at: with the go-ahead, run the Fake Intune Devices feed once without a pace, then once at about 50 a minute. Expect "The service asked Compass to slow down N times; Compass waited X in all and carried on." on the first, and no slow-down on the second. The production Done-when (Intune beta detectedApps, ~50 a minute) follows the release.
 
     Screenshot: ~/compass-uat/sajrxtp/COM-2531/com2531-requests-a-minute.png.
+- id: 01M9JST9JYPZ30J1D9BBJBEX2H
+  author: Steve Vine
+  at: 2026-12-11T14:58:47.517974Z
+  text: |-
+    Pre-UAT update: Passed for what staging can show (testing session, 424aee9b1, 11 Dec ~14:58, E2E Admin A). Steve decided not to reload staging's fake Intune; he will check the waiting-out on production after release. This replaces the "Couldn't check" above.
+
+    - Fake Intune ▸ Feeds ▸ Devices: I set Requests a minute to 600 → Save. The page said "Saved." and the feed went back to Waiting for approval, as it should after a change to its reads.
+    - After a reload the field still read 600. Polaris shows the read with limits per_minute 600.
+    - With the pace set, Preview read 12 items and mapped all 12, with no problems: 12 updated, 0 new, 0 gone. Software is still attached from the follow-on read.
+    - I put it back: cleared the field → Save → Approve. It's live again with no pace, approved by E2E Admin A. The run at 14:58 read 12, mapped 12 and updated 12, with no problems. The follow-on read is left on v1.0, because the deployed fake answers there.
+
+    Not seen live, by Steve's choice: waiting out a slow-down, and the "slowed" Runs line. These are covered by test_collection_pace.py and test_feed_follow.py (PR #2523), and get checked on production with Intune beta detectedApps at about 50 a minute.
+
+    Minor, not a defect: after saving on screen, the mapping's fixed values are stored as text. "managed" reads "true" where it was true, and compliant's map reads "true"/"false". Preview and the run still give true/false, so the result is the same.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2531/com2531-requests-a-minute.png, com2531-pace-saved-600.png.
 assignee: steve
 label:
 - improvement
