@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-11T12:49:19.940926Z
+updated: 2026-12-11T12:53:56.20063Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,6 +40,30 @@ comments:
     - Daily, closes by missing.
     - Preview: 1,115 read, 1,115 mapped, 0 problems. The default (unnamed) group's 2 devices aren't included. A new workstation group in Automox must be added to the list by name.
     - Critical/high missing and oldest missing patch (a per-device packages follow-on, ~1,115 reads) wait on COM-2531's pacing, so they don't repeat Intune's throttling failure.
+- id: 01M9JJNNV8AAJ48DNSPTSGB17E
+  author: Steve Vine
+  at: 2026-12-11T12:53:56.200331Z
+  text: |-
+    11 Dec 12:50: Steve approved Automox · Devices. The first run was applied: 1,115 new, 18 groups followed, no problems.
+
+    **Joins**
+    1,097 of 1,115 (98%) joined an existing Entra ID / Intune row by serial number. 18 stand alone:
+    - **MP-13560**: its serial (8GFKQK4) is on TWO Entra/Intune rows for the same laptop (a stale September enrolment and the current one), so no certain join. **No "Same device as…?" suggestion is offered**, because three rows share the name. Gap: a serial shared by several rows should still suggest.
+    - **MP-95865**: a second Automox record for the same machine (defaultuser0, re-imaged; same serial as the joined row). Suggestion offered; merge.
+    - **MP-24144**: an Automox ghost record with no serial and no check-in. Suggestion offered; merge or remove it in Automox.
+    - **Macs MAC-00001/04/05/06/16/19**: Entra's Mac records carry no serial and several names are duplicated in Entra, so there's no certain join. Jamf (COM-2532) gives serials.
+    - **COFFEESTATION and MPWXBMS**: kiosk / building-management PCs, genuinely not in Entra or Intune.
+    - **MP-38147, MP-69489, MP-73065, MP-74802, MP-93009, MPB-08033, MPB-19223**: serials found in no Entra/Intune row. Last check-ins Oct–Nov, so probably rebuilt or renamed. Clean up in Automox.
+
+    **Suggestions to answer**
+    - MP-40738 and MP-69794 are each two different laptops sharing a name, with different serials. Answer "Not the same".
+
+    **Coverage: workstations NOT in Automox, seen since 1 Nov (~38)**
+    - In Intune, named users, active this month (15), missing the Automox agent: MP-02006, MP-02648, MP-13610, MP-16450, MP-22070, MP-53388, MP-58622, MP-62651, MP-63159, MP-66086, MP-76450, MP-76529, MP-77699, MP-86423, MP-94699.
+    - Entra only (not managed): MP-0988, MP-08008, MP-13301, MP-23015, MP-29936, MP-3351, MP-40737, MP-64515, MP-76637, EdsLaptop, DESKTOP-EO4P051, DESKTOP-QGGF7KT, plus Entra Mac records.
+    - Caveat: this covers every MP-/MAC-/DESKTOP- name; other names were cut off by the 200-row list limit.
+
+    SentinelOne · Devices is still waiting for approval.
 assignee: steve
 label:
 - feature
