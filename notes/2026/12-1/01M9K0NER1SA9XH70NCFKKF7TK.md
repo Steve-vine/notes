@@ -1,7 +1,7 @@
 ---
 id: 01M9K0NER1SA9XH70NCFKKF7TK
 created: 2026-12-11T16:58:28.993187Z
-updated: 2026-12-11T17:25:13.313075Z
+updated: 2026-12-11T18:04:51.661463Z
 type: task
 title: 'One device window: the sources list, merge and split, failing checks and installed software move into the device''s own window, and the separate sources window goes'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,27 @@ number: 2536
 sprint: sajrxtp
 blocked_by:
 - 01M9K0CHQMS74KGH7J6WDVD04K
+comments:
+- id: 01M9K4F02DVTMTAX81TNTM83S6
+  author: Steve Vine
+  at: 2026-12-11T18:04:51.661296Z
+  text: |-
+    Merged in PR #2527 (2e778eb90). It's front end only.
+    - **One window:** the device's name and its source pills both link to the same ?ddevice= address. Access ▸ Devices, a device inside a group, and the access graph open the same window.
+    - **Title bar:** shows the device's name, and "Device details" is only the box inside. After a merge it shows the device that stayed.
+    - **Header for people who can see Inventory:** the device's own badges plus the actions. Entra ID's managed and compliant answers sit in Device details with an Entra ID badge, not as header pills. People without Inventory keep Entra ID's enabled, managed and compliant pills in the header, as before.
+    - **Access-only viewers:** see the Entra ID section only: IDs, trust type, registered, last sign-in, owners, groups, Open in Azure Portal and extra fields. The window never asks Inventory for its device list on their behalf, and a test checks that.
+    - **Azure Portal link:** moved from a header icon to an "Open in Azure Portal" button in the Entra ID section.
+    - **"This is a server…":** closes the window wherever it's used, now including Access.
+    - **Sections:** Fails these checks, Sources, Entra ID and Installed software are foldable like other windows. Owners and groups sit inside Entra ID.
+    - **Split:** now stays on this device instead of closing the window. FleetDeviceModal is removed.
+    - **Tests:** vitest over Inventory, Access and the screen conventions, 1,148 passing. One CI fix: semgrep blocked a test that built a RegExp from a variable, so it now uses a function matcher.
+    Staging check to follow.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Raised by Steve, 11 Dec 2026, on production. Follows COM-2535 (one Device details box), which reshapes the same window; build on it.
 
@@ -55,13 +71,13 @@ The sources window is removed.
 - Screen conventions (brief/information-architecture.md): section titles and cards as other windows; badges never truncate.
 
 ## Done when
-- [ ] Clicking a device's name or its source pills opens the same window. The sources window no longer exists.
-- [ ] The window has, in order: header badges and actions, Device details, Fails these checks, Sources with Split off…, Entra ID (when it has one), Installed software.
-- [ ] A feeds-only device opens the window without the Entra ID section.
-- [ ] Merge from the header shows the kept device afterwards. Split off from the Sources table leaves this window on this device.
-- [ ] `?ddevice=` and `?device=` links (from check items and Access) open it.
-- [ ] From Access ▸ Devices, someone without Inventory access sees only the Entra ID parts.
-- [ ] Tests (DevicesTab, DeviceDetailModal, FleetParts): name and pills open one window; feeds-only device; merge and split from the window; permission gating for Access-only viewers; old links.
+- [x] Clicking a device's name or its source pills opens the same window. The sources window no longer exists.
+- [x] The window has, in order: header badges and actions, Device details, Fails these checks, Sources with Split off…, Entra ID (when it has one), Installed software.
+- [x] A feeds-only device opens the window without the Entra ID section.
+- [x] Merge from the header shows the kept device afterwards. Split off from the Sources table leaves this window on this device.
+- [x] `?ddevice=` and `?device=` links (from check items and Access) open it.
+- [x] From Access ▸ Devices, someone without Inventory access sees only the Entra ID parts.
+- [x] Tests (DevicesTab, DeviceDetailModal, FleetParts): name and pills open one window; feeds-only device; merge and split from the window; permission gating for Access-only viewers; old links.
 - [ ] Staging: E2E-LT-09 and an Entra-only device, as E2E Admin A and as an Access-only test account.
 
 ## Notes
