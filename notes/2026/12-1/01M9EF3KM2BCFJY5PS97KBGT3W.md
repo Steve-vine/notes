@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-11T17:29:01.423686Z
+updated: 2026-12-11T17:44:46.974709Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -128,6 +128,25 @@ comments:
     - MP-40738 and MP-69794: Not the same.
     - MP-83442: two SentinelOne records with one serial.
     - Also open: the SentinelOne console lookup of MP-62572 / MP-96194.
+- id: 01M9K3A7KYNKSK1HRM7JF085EB
+  author: Steve Vine
+  at: 2026-12-11T17:44:46.974306Z
+  text: |-
+    11 Dec ~17:40 (testing session, at Steve's request): Automox · Devices mapping aligned with servers. It's waiting for Steve's approval.
+
+    **Why.** On MAC-00001, Missing patches read 0 (Automox's pending_patches, which counts only patches a policy will install) while Critical or high missing read 2 (from the package list). So the column and CHB-41 disagreed.
+
+    **Change:**
+    - Missing patches now counts packages not installed and not ignored.
+    - Critical or high missing and Oldest missing patch also skip packages ignored in Automox, as the servers' Vulnerabilities feed treats ignored as accepted.
+    - Reads are unchanged.
+
+    **Preview** (4 of 18 groups, 21 devices): 21 mapped, no problems.
+    - The shown values match the previous run, e.g. MAC-00011 3/0, MAC-00004 1/1, mac-00005.local 8/1. So the ignored field is present, and none of those Macs has an ignored package.
+
+    **Also found on MAC-00001:**
+    - Automox last heard from it on 12 Nov, while Jamf and SentinelOne saw it today, so its Automox agent isn't checking in. Its SentinelOne agent is also not active.
+    - The two Entra-only MAC-00001 rows (last seen 25 Nov and 10 Mar) carry no serial and can't join. The 25 Nov one may be the same Mac before upgrading; merge it if confirmed.
 assignee: steve
 label:
 - feature
