@@ -1,17 +1,37 @@
 ---
 id: 01M9K01KJQMAM9EMY4HP6SAE80
 created: 2026-12-11T16:47:38.583367Z
-updated: 2026-12-11T16:47:50.430064Z
+updated: 2026-12-11T17:49:05.729465Z
 type: task
 title: A Devices feed says which operating systems it covers, and "Workstations report in" expects a device only in the feeds that cover its system
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2534
 sprint: sajrxtp
+comments:
+- id: 01M9K3J4A16PHX67SDG9AB804H
+  author: Steve Vine
+  at: 2026-12-11T17:49:05.729255Z
+  text: |-
+    Merged in PR #2525 (d28edd7ff). It's on the chain: migration 1028_feed_covers adds feed.covers, empty meaning All.
+    - Covers is a multi-select on a Devices feed's Settings, and a `covers` parameter on Polaris's add/update feed. The feed list shows it, with "all" when nothing is ticked. Ticking every system saves as All. Saving it keeps the feed approved.
+    - Workstations report in expects a device only in feeds whose Covers includes its family.
+      - The family comes from every source's operating-system name: windows, macos (mac…, os x, darwin), linux (ubuntu, debian, red hat, rhel, centos, rocky, alma, suse, fedora, amazon/oracle linux), ios (ios, ipados, ipad, iphone), android, chromeos.
+      - A device with no family known is expected everywhere. A device whose sources disagree is expected wherever either family is covered. Entra ID is never narrowed.
+      - A source fed by several feeds covers what any of them does.
+    - Also considered (the task's last rule): Workstations have EDR's "No EDR has reported it" now names only the EDR feeds covering the device's system. If none covers it, it still fails and names them all.
+    - ADR 0195 amended (2026-12-11, COM-2534).
+    - Tests:
+      - test_device_covers.py: 21 unit tests (16 spellings plus the expectation cases).
+      - test_fleet_checks.py: narrowing through the API keeps the feeds approved and turns the check green; ticking every system brings the failures back.
+      - FeedsTab.test.tsx.
+      - Unit suite 5,625 passed.
+    - CI: one rerun. The all-companies security page's speed test took 5.45 s against its 5 s limit while COM-2535's CI shared the runners. That page doesn't touch device code, and its query-count guard passed.
+    Staging check to follow.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found 11 Dec 2026 on production, after COM-2532 added the Jamf Pro · Devices feed. Steve agreed the approach the same day.
 
@@ -39,9 +59,9 @@ CHB-43 "Workstations report in" expects every workstation to appear in **every**
 - Consider whether any other workstation check that names sources should honour it too. CHB-43 is the one that's broken today.
 
 ## Done when
-- [ ] A Devices feed has a "Covers" setting (default All), on screen and through Polaris, saved without sending the feed for approval.
-- [ ] "Workstations report in" expects a device only in feeds that cover its operating system. A device with no known system is expected in all of them.
-- [ ] Tests: a Mac isn't expected in a Windows-only feed; a Windows PC isn't expected in a macOS-only feed; a feed left on All expects everything; a device with no operating system is expected in every feed; macOS spelt several ways counts as macOS.
+- [x] A Devices feed has a "Covers" setting (default All), on screen and through Polaris, saved without sending the feed for approval.
+- [x] "Workstations report in" expects a device only in feeds that cover its operating system. A device with no known system is expected in all of them.
+- [x] Tests: a Mac isn't expected in a Windows-only feed; a Windows PC isn't expected in a macOS-only feed; a feed left on All expects everything; a device with no operating system is expected in every feed; macOS spelt several ways counts as macOS.
 - [ ] Staging: on the fake feeds, a narrowed feed stops being named in the check's items for devices outside it.
 - [ ] Production, after release: set the four feeds as above. CHB-43 drops back to the devices genuinely missing from a tool that should have them.
 
