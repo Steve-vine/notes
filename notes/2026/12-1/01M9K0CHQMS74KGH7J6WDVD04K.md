@@ -1,17 +1,30 @@
 ---
 id: 01M9K0CHQMS74KGH7J6WDVD04K
 created: 2026-12-11T16:53:37.140866Z
-updated: 2026-12-11T16:54:46.520858Z
+updated: 2026-12-11T17:24:36.885254Z
 type: task
 title: A device's answers in one "Device details" box, each answer badged with the sources that gave it, instead of one box per source full of "Doesn't say"
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2535
 sprint: sajrxtp
+comments:
+- id: 01M9K259WN4WQ7B2G9T78R5RNB
+  author: Steve Vine
+  at: 2026-12-11T17:24:36.884931Z
+  text: |-
+    Merged in PR #2526 (0f1396af6), front end only. Decisions made while building it:
+    - The device window (opened from the device's name) now reads the same device data as Inventory ▸ Devices, so it can show Entra ID's answer beside the feeds'. Both windows show identical Device details. The Managed/Compliant pills at the top still come from Entra ID alone.
+    - Some devices aren't in the Devices list, e.g. with Devices from the directory off. For these the box is built from the feeds' answers, and the screen picks the answer that counts using the server's rule: live sources only, a "no" wins, the higher number wins.
+    - A gone source's answer that differs from the live one gets its own greyed line, not "Sources disagree", because it no longer counts.
+    - Oldest missing patch is treated as descriptive, so it's hidden when no source gives it. Missing patches reads "12 (3 critical or high)".
+    - Lost: each source's "Read <time>" line. A device only Entra ID knows now shows Entra ID's answers instead of "No Devices feed names this device".
+    - Tests: DeviceSources.test.tsx (new) and DevicesTab.test.tsx. Vitest passes across Inventory, Access and the screen conventions (365 tests), plus tsc, eslint and prettier.
+    Staging check to follow with COM-2534.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Raised by Steve, 11 Dec 2026, on production after the Jamf Pro and Intune software feeds went live.
 
@@ -45,11 +58,11 @@ One **Device details** box, each field once, with a small badge for each source 
 - An answer from a source that's gone (greyed in the Sources table) still shows, with its badge greyed. It counts for as long as it counts today.
 
 ## Done when
-- [ ] One Device details box on both device screens. No per-source answer boxes. "Where the sources disagree" is folded into the fields.
-- [ ] Each answer carries the badges of the sources that gave it. The same answer from several sources shows once.
-- [ ] A coverage disagreement shows the answer that counts, "Sources disagree", and each source's answer with its badge.
-- [ ] Coverage answers no source gives read "No source says". Other fields no source gives are left out.
-- [ ] Tests (DevicesTab / FleetParts / DeviceSources): one source; several agreeing; a coverage disagreement (worse shown, each source listed); a descriptive field with two values; a field no source gives (coverage shown, descriptive hidden); agent version per source; a gone source's badge greyed.
+- [x] One Device details box on both device screens. No per-source answer boxes. "Where the sources disagree" is folded into the fields.
+- [x] Each answer carries the badges of the sources that gave it. The same answer from several sources shows once.
+- [x] A coverage disagreement shows the answer that counts, "Sources disagree", and each source's answer with its badge.
+- [x] Coverage answers no source gives read "No source says". Other fields no source gives are left out.
+- [x] Tests (DevicesTab / FleetParts / DeviceSources): one source; several agreeing; a coverage disagreement (worse shown, each source listed); a descriptive field with two values; a field no source gives (coverage shown, descriptive hidden); agent version per source; a gone source's badge greyed.
 - [ ] Staging: E2E-LT-09 (Fake Intune, Automox, SentinelOne) shows one box with badges.
 - [ ] Production, after release: a Mac with four sources (e.g. MAC-00032) reads as one box, with Managed showing Entra ID's "No" against Jamf's and Automox's "Yes".
 
