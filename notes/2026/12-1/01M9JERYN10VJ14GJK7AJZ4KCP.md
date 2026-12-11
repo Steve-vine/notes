@@ -1,12 +1,24 @@
 ---
 id: 01M9JERYN10VJ14GJK7AJZ4KCP
 created: 2026-12-11T11:45:49.217163Z
-updated: 2026-12-11T11:57:24.814554Z
+updated: 2026-12-11T12:22:50.40961Z
 type: task
 title: A feed's follow-on reads can be paced, and a service asking Compass to slow down is waited out, not a failed run
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2531
 sprint: sajrxtp
+comments:
+- id: 01M9JGWQS9P4NDBE48TVGGV7VY
+  author: Steve Vine
+  at: 2026-12-11T12:22:50.409407Z
+  text: |-
+    11 Dec: added scope. A paced run can outlive its access token: `_client_token()` caches the client-credentials token for the whole run and never refreshes it, so a token expiring mid-run fails the run with a 401.
+
+    Done when (added):
+    - [ ] A run gets a fresh token when its token expires partway: from `expires_in`, or on one 401 drop the token, re-fetch once and retry once.
+    - [ ] Test: a fake service's token expires mid-way through a paced run, and the run completes.
+
+    The coding session has been told.
 assignee: steve
 label:
 - improvement
