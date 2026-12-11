@@ -1,7 +1,7 @@
 ---
 id: 01M9GG2PT1HPY9ED185V4Z9SDT
 created: 2026-12-10T17:30:08.577782Z
-updated: 2026-12-10T19:26:48.183842Z
+updated: 2026-12-11T11:57:35.293266Z
 type: task
 title: Device matching ignores placeholder serial numbers ("To Be Filled By O.E.M.", "Default string"…), so two different laptops never join as one by serial
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,7 +20,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found in pre-UAT of COM-2498/COM-2509 on staging edb9fb675 (10 Dec, E2E Test Company, E2E Admin A).
 

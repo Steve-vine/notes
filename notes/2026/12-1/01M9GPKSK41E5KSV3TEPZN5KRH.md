@@ -1,7 +1,7 @@
 ---
 id: 01M9GPKSK41E5KSV3TEPZN5KRH
 created: 2026-12-10T19:24:19.940291Z
-updated: 2026-12-10T20:19:31.54534Z
+updated: 2026-12-11T11:57:35.326153Z
 type: task
 title: A device window's per-source details don't show a placeholder serial number, make or model ("To Be Filled By O.E.M.")
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,7 +23,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in Claude's staging check of COM-2515 on staging 31446d289 (10 Dec, E2E Test Company, E2E Admin A). Screenshot: ~/compass-uat/sajrxtp/COM-2511/merged-by-hand.png.
 

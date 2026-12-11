@@ -1,7 +1,7 @@
 ---
 id: 01M9G55TJ2RYEBY76SQJPBEGD9
 created: 2026-12-10T14:19:36.386578Z
-updated: 2026-12-10T17:30:55.927975Z
+updated: 2026-12-11T11:57:35.267283Z
 type: task
 title: 'Inventory ▸ Devices rows: Sources fits on one line, OS shows the release for every device, and the merge, split and Gone wording is clear when two devices share a name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in pre-UAT of COM-2498 and COM-2497 on staging 9e400f309 (10 Dec, E2E Test Company, E2E Admin A). Screenshots: ~/compass-uat/sajrxtp/COM-2498/.
 
