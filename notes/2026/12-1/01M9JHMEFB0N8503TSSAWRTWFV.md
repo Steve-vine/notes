@@ -1,7 +1,7 @@
 ---
 id: 01M9JHMEFB0N8503TSSAWRTWFV
 created: 2026-12-11T12:35:47.307782Z
-updated: 2026-12-11T15:59:32.176687Z
+updated: 2026-12-11T17:03:02.318213Z
 type: task
 title: A client-credentials sign-in can send the client ID and secret in the token request's form, for services that refuse them as HTTP Basic
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -69,7 +69,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Found 11 Dec 2026 setting up COM-2532 (Jamf Pro) on production.
 
