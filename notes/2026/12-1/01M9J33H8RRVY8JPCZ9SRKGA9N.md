@@ -1,7 +1,7 @@
 ---
 id: 01M9J33H8RRVY8JPCZ9SRKGA9N
 created: 2026-12-11T08:21:53.048029Z
-updated: 2026-12-11T12:54:31.059078Z
+updated: 2026-12-11T12:54:41.331825Z
 type: task
 title: 'Merge with another device…: two choices that read the same say what tells them apart (gone, last seen)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -46,11 +46,11 @@ Steve was merging duplicates on production. MAC-00001 appears twice from Entra I
 - **A stale record joining is called out.** When the record joining hasn't been seen by any of its sources for 30 days or more, the window says so before you merge. Its answers (managed, compliant, encrypted and the rest) will still count against this device, the worse one winning. If it's an old registration, removing it at its source (for example, deleting the stale device in Entra ID) drops it out at the next read instead. The person can still merge.
 
 ## Done when
-- [ ] When two choices would still read the same after serial number and source, each label adds what differs, gone or when last seen (e.g. "E2E-LT-09 (from Fake SentinelOne, gone)"). The same naming is used in the window's title and on the pills.
-- [ ] A screen reader names each choice differently (the accessible name, not only the line beneath).
-- [ ] The merge window says which device stays and which joins it, from both the pill and Merge with another device….
-- [ ] A record joining that was last seen 30 or more days ago gets the stale-record warning in the merge window; a recent one doesn't.
-- [ ] Tests:
+- [x] When two choices would still read the same after serial number and source, each label adds what differs, gone or when last seen (e.g. "E2E-LT-09 (from Fake SentinelOne, gone)"). The same naming is used in the window's title and on the pills.
+- [x] A screen reader names each choice differently (the accessible name, not only the line beneath).
+- [x] The merge window says which device stays and which joins it, from both the pill and Merge with another device….
+- [x] A record joining that was last seen 30 or more days ago gets the stale-record warning in the merge window; a recent one doesn't.
+- [x] Tests:
   - two same-named, same-source devices without serials, one gone, get different labels;
   - the window names which device stays;
   - the stale warning shows at 30 days and not at 29.
