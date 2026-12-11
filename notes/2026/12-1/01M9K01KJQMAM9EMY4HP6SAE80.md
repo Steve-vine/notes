@@ -1,7 +1,7 @@
 ---
 id: 01M9K01KJQMAM9EMY4HP6SAE80
 created: 2026-12-11T16:47:38.583367Z
-updated: 2026-12-11T18:33:29.094874Z
+updated: 2026-12-11T18:38:18.425282Z
 type: task
 title: A Devices feed says which operating systems it covers, and "Workstations report in" expects a device only in the feeds that cover its system
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,6 +40,23 @@ comments:
        - CHB-40 still fails both with "No EDR has reported it: not in Fake SentinelOne", because no EDR covers Windows, so it falls back to naming every EDR feed.
     4. Cleared Covers back to All. Polaris's feed list reads `covers: "all"`, and the feed is still live and approved.
     Screenshot: ~/compass-uat/sajrxtp/COM-2534/. Production (set the four feeds) waits for the release.
+- id: 01M9K6C7SSEZ7JVAA9C68MK31B
+  author: Steve Vine
+  at: 2026-12-11T18:38:18.425051Z
+  text: |-
+    Pre-UAT (testing session), 11 Dec 18:36, staging 2e778eb90, E2E Admin A in E2E Test Company: **Passed**.
+
+    Checked from the other side of the coding session's macOS test, by narrowing to the system the test laptops do run.
+    1. Admin ▸ Integrations ▸ Fake SentinelOne ▸ Feeds ▸ Devices: Covers offers Windows, macOS, Linux, iOS/iPadOS, Android and ChromeOS, placeholder All, with help text "Changing it doesn't need approval".
+    2. Ticked **Windows** only and saved.
+       - Polaris's feed list reads `covers: ["windows"]`.
+       - State stays live, approved by E2E Admin A, with no return to approval.
+    3. Ran CHB-43: 1,117 of 1,125 fail, the same as with All.
+       - The Windows laptops are still expected in Fake SentinelOne. E2E-LT-04 and the Automox+Intune E2E-LT-09 still read "Not in Fake SentinelOne".
+       - So narrowing to a device's own system takes nothing away. With macOS, the coding session saw them drop out (1,117 → 1,115). Between the two, a feed is expected exactly for the systems it covers.
+    4. Cleared the pill and saved: back to `covers: "all"`, still live and approved.
+
+    The staging Done-when stands as passed. Production waits for the release: Intune Windows/iOS/Android, Jamf macOS, Automox and SentinelOne Windows/macOS/Linux, then re-check CHB-43.
 assignee: steve
 label:
 - bug

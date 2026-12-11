@@ -1,7 +1,7 @@
 ---
 id: 01M9K0CHQMS74KGH7J6WDVD04K
 created: 2026-12-11T16:53:37.140866Z
-updated: 2026-12-11T18:33:33.43854Z
+updated: 2026-12-11T18:38:23.377595Z
 type: task
 title: A device's answers in one "Device details" box, each answer badged with the sources that gave it, instead of one box per source full of "Doesn't say"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,25 @@ comments:
     - **E2E-LT-09** (Automox + Intune): Protected and Active threats read "No source says". Fields no source gives are absent. It's still two rows on staging, with a "Same device as…?" suggestion.
     - **MAC-00001** (Entra ID only): its answers are badged Entra ID.
     Screenshots: ~/compass-uat/sajrxtp/COM-2535/. Production (MAC-00032) waits for the release.
+- id: 01M9K6CCMHD7P2Q5353PVP9NCS
+  author: Steve Vine
+  at: 2026-12-11T18:38:23.377367Z
+  text: |-
+    Pre-UAT (testing session), 11 Dec 18:35, staging 2e778eb90, E2E Admin A in E2E Test Company: **Passed**.
+
+    - **E2E-LT-10**, opened from its name: one Device details box. No per-source boxes, no "Where the sources disagree", no "Doesn't say".
+      - Last seen 11 Dec 17:09, badged Fake Automox.
+      - Managed Yes (Automox, Intune), Compliant Yes (Intune).
+      - **Encrypted: "No · Sources disagree"**, then Fake Intune Yes · Fake SentinelOne No.
+      - Protected Yes and Active threats 0 (SentinelOne). Missing patches "0 (0 critical or high)" (Automox).
+      - Agent version per source: Automox 2.4.1 · SentinelOne 24.2.3.471.
+      - Primary user: three spellings, each badged. Serial E2EX0010 once, with three badges.
+      - Operating system: three values, each badged.
+      - Make and model, Ownership and IP addresses: one badge each.
+    - **E2E-LT-09** (the Automox + Intune row): **Protected and Active threats read "No source says"**. Agent version shows Automox only. Fields no source gives are absent.
+    - **DESKTOP-DFCRA8P** (Entra ID only): Encrypted, Protected, Active threats, Missing patches and Needs a restart each read "No source says". Last seen, Managed, Compliant and Operating system are badged Entra ID.
+
+    Screenshot: ~/compass-uat/sajrxtp/COM-2535/com2535-lt10-device-details.png. Production (MAC-00032, four sources) waits for the release.
 assignee: steve
 label:
 - improvement

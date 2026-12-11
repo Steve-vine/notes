@@ -1,7 +1,7 @@
 ---
 id: 01M9K0NER1SA9XH70NCFKKF7TK
 created: 2026-12-11T16:58:28.993187Z
-updated: 2026-12-11T18:33:39.881749Z
+updated: 2026-12-11T18:38:29.929391Z
 type: task
 title: 'One device window: the sources list, merge and split, failing checks and installed software move into the device''s own window, and the separate sources window goes'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,6 +43,35 @@ comments:
     - **Something I noticed (not from this task):** for someone without Inventory access, an old Access ▸ Devices address (/access/devices?device=…) redirects to Inventory ▸ Devices and lands on "You need permission to view the inventory", not on the device. That redirect came with ADR 0195's move of Devices to Inventory, before this task. ?ddevice= and ?device= on Inventory open the window for people who can see Inventory.
     Merge and split weren't exercised on staging, to leave the fake devices as the testing session expects them; the tests cover both.
     Screenshots: ~/compass-uat/sajrxtp/COM-2536/.
+- id: 01M9K6CK198BMP4JVKCVHY9GXC
+  author: Steve Vine
+  at: 2026-12-11T18:38:29.929152Z
+  text: |-
+    Pre-UAT (testing session), 11 Dec 18:37, staging 2e778eb90: **Passed**.
+
+    **As E2E Admin A** (Inventory ▸ Devices):
+    - E2E-LT-09's name link and its "Fake SentinelOne" source pill both go to the same ?ddevice= address.
+    - E2E-LT-10 (feeds only), opened from its name. The title bar reads E2E-LT-10. Order:
+      1. Merge with another device…
+      2. Device details
+      3. Fails these checks (CHB-39, linked)
+      4. Sources (3 rows, each with Split off…)
+      5. Installed software (7-Zip, Chrome)
+      - No Entra ID section.
+    - E2E-LT-09 (Automox + Intune), opened by address: Merge…, Device details, Fails these checks (CHB-40), Sources (2, Split off…), Installed software (2).
+    - DESKTOP-DFCRA8P (Entra ID only), opened by address:
+      - This is a server… and Merge with another device…, then Device details, then Sources (1 row, no Split off, as there's one source).
+      - Then **Entra ID**: Open in Azure Portal, Object ID, trust type, registered, last sign-in, Registered owners (Robert Cruz), Groups (4).
+      - No Fails these checks, as it fails none, and no software section.
+
+    **As E2E Access Manager (no Inventory):**
+    - Access ▸ Groups ▸ Intune.Devices.macOS ▸ MAC-00001 opens a window titled MAC-00001.
+    - It shows the Enabled / Unmanaged / Not compliant pills and MacOS 26.2.0, then the Entra ID section only: Object ID, Device ID, trust type, registered 27 Jan 2026, last sign-in, Open in Azure Portal, Registered owners (Mike McCoole), Groups (Intune.Devices.macOS).
+    - No Device details, Sources, failing checks, merge, server action or software.
+
+    Merge and split weren't exercised, to keep the fake devices as they are; tests cover them.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2536/com2536-entra-device-window.png and com2536-access-manager-mac00001.png.
 assignee: steve
 label:
 - improvement
