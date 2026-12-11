@@ -1,7 +1,7 @@
 ---
 id: 01M9JERYN10VJ14GJK7AJZ4KCP
 created: 2026-12-11T11:45:49.217163Z
-updated: 2026-12-11T12:22:50.40961Z
+updated: 2026-12-11T13:06:19.916297Z
 type: task
 title: A feed's follow-on reads can be paced, and a service asking Compass to slow down is waited out, not a failed run
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,11 +19,31 @@ comments:
     - [ ] Test: a fake service's token expires mid-way through a paced run, and the run completes.
 
     The coding session has been told.
+- id: 01M9JKCC4C5J1N9FCD99ZA2D90
+  author: Steve Vine
+  at: 2026-12-11T13:06:19.916115Z
+  text: |-
+    Merged 11 Dec as e013e00f5 (PR #2523). Independent: no migration and no API shape change. ADR 0148 is amended.
+
+    What it does:
+    - A feed's read has "Requests a minute" (1 to 6,000) beside its other limits. The read's paging and every follow-on and details read keep to it. Polaris knows it.
+    - During a run, a 429, or a 503 that says when to come back, is waited out as long as the service asks: at most 5 minutes a time, up to 30 minutes in all. After that the run fails as before, saying how long it waited and to set a slower pace. A service that is simply down still fails after the short retries. Nothing partial is ever applied.
+    - A slowed run says so in the feed's Runs ("What it did"): "The service asked Compass to slow down N times; Compass waited X in all and carried on. A slower pace on the read (requests a minute) avoids the wait."
+    - Preview still stops at the first 429.
+    - Added at the testing session's request: a client-credentials token is fetched again a minute before its expires_in. A 401 part way through a read fetches a fresh token and asks once more, so a long paced run outlives its token.
+    - Staging's fake Intune now behaves like Graph: detectedApps only at /beta (v1.0 answers 400), and more than 10 reads in 10 seconds gets 429 with Retry-After 5. Its configuration on staging needs reloading to take effect (waiting on Steve's OK for that change in the cluster).
+
+    Tests: test_collection_pace.py (new), test_feed_follow.py (a slowed run applies everything and says so), FeedsTab.test.tsx. The feed integration tests passed 18; the client, follow and pace tests passed 63.
+
+    For production after release, Intune Devices feed:
+    - set the follow-on read to `/beta/deviceManagement/managedDevices/{id}/detectedApps`;
+    - set Requests a minute to about 50 (Graph allows roughly that per app per tenant for Intune reads);
+    - run it once and check its Runs line.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found 11 Dec 2026 while setting up COM-2503 (Intune) on production.
 
@@ -48,8 +68,8 @@ So production's Intune feed is back to devices only. Software from Intune waits 
 - Bounded: a run never waits longer than the feed's own run allowance.
 
 ## Done when
-- [ ] A read can carry a pace; follow-on reads keep to it (tests with a fake service that answers 429 above a rate).
-- [ ] A 429 with Retry-After during a run is waited out up to the bound, and the run completes.
+- [x] A read can carry a pace; follow-on reads keep to it (tests with a fake service that answers 429 above a rate).
+- [x] A 429 with Retry-After during a run is waited out up to the bound, and the run completes.
 - [ ] Production: the Intune Devices feed with the beta detectedApps follow-on read, paced, completes daily, and devices show their software (COM-2503 step 4).
 
 ## Notes
