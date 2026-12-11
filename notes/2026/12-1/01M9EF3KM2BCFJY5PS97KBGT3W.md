@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-11T13:02:16.09404Z
+updated: 2026-12-11T17:04:49.185279Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -86,6 +86,30 @@ comments:
     Entra-only, unmanaged, signed in this week: MP-76637 (11 Dec), MP-40737 (9 Dec), MP-3351 (2 Dec), MP-64515 (1 Dec).
 
     Open question: is that ~18 a real gap, or does the feed miss them? It reads /agents with machineTypes=desktop,laptop over whatever sites the API token can see. A machine typed otherwise, or in a site the token can't see, would be missed. Steve to look up MP-62572 or MP-96194 in the S1 console. If it's there, check its machine type and site, and I'll widen the read (which needs re-approval).
+- id: 01M9K11211NA3KHKACAQAMB9FX
+  author: Steve Vine
+  at: 2026-12-11T17:04:49.184928Z
+  text: |-
+    11 Dec ~17:20 (testing session, at Steve's request): Automox · Devices now reads each device's packages. It's waiting for Steve's approval.
+    - **Reads:** the same 18 workstation groups, then each group's devices, then per device /servers/{id}/packages, attached as packages (on 403, skip).
+      - Paced at 120 requests a minute, with retry. max_follow is 3,000, enough for about 1,133 follow-on reads.
+      - A full run should take about 10 minutes.
+    - **Mapping:** everything as before, plus two summaries over packages that are critical or high and not installed:
+      - Critical or high missing: a count.
+      - Oldest missing patch: the earliest create_time, which is when Automox first saw the package missing.
+    - **Preview:** a sample of 4 of the 18 groups, 21 devices, 21 mapped, no problems, 21 updated.
+      - MAC-00004: 1 critical/high missing, oldest 17 Aug.
+      - MAC-00015 and MAC-00018: 1 each, oldest 2 Dec.
+      - mac-00005.local: 1, oldest 27 Jul.
+      - MAC-00011: 3 pending, none critical/high, so 0 and no date.
+
+    Once it's approved and has run, "Workstations are patched" (CHB-41) can judge laptops with pending patches instead of saying Couldn't tell.
+
+    Still open on this task: Steve's answers to the Same-device suggestions.
+    - MP-24144: Automox ghost record.
+    - MP-40738 and MP-69794: Not the same.
+    - MP-83442: two SentinelOne records with one serial.
+    - Also open: the SentinelOne console lookup of MP-62572 / MP-96194.
 assignee: steve
 label:
 - feature
