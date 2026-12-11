@@ -1,12 +1,22 @@
 ---
 id: 01M9JHBCECGEYG6XQ90MB7W5H9
 created: 2026-12-11T12:30:50.316628Z
-updated: 2026-12-11T12:30:53.05651Z
+updated: 2026-12-11T12:35:52.527812Z
 type: task
 title: 'Jamf Pro Collection integration on production: a read-only API client and a Devices feed of the Macs (serial, model, macOS, user, last check-in, managed, FileVault, installed apps)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2532
 sprint: sajrxtp
+blocked_by:
+- 01M9JHMEFB0N8503TSSAWRTWFV
+comments:
+- id: 01M9JHMJWDSMBMVM59A39P56PN
+  author: Steve Vine
+  at: 2026-12-11T12:35:51.821791Z
+  text: |-
+    11 Dec: Steve added the Moneypenny account. The test failed: "The token address refused the client ID and secret (401). The service said: invalid_client". This is the expected risk: Jamf wants client_id and client_secret as form fields (its setup string says content_type application/x-www-form-urlencoded), and Compass sends them as HTTP Basic.
+
+    Blocked by COM-2533 (a general "send in the token request" option). Once it's released: set Jamf Pro to that option, re-test the account, then step 4 (the Devices feed).
 assignee: steve
 label:
 - feature
