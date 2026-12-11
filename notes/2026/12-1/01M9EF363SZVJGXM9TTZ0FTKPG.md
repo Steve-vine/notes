@@ -1,7 +1,7 @@
 ---
 id: 01M9EF363SZVJGXM9TTZ0FTKPG
 created: 2026-12-09T22:34:26.809845Z
-updated: 2026-12-09T22:35:09.242099Z
+updated: 2026-12-11T10:11:20.496365Z
 type: task
 title: 'Intune Collection integration on production: a read-only Microsoft Graph connection and a Devices feed of Intune''s managed devices (Entra ID device ID, serial, compliance, encryption, primary user, last sync)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,17 @@ number: 2503
 sprint: sajrxtp
 blocked_by:
 - 01M9EF16RJN4NJZ6FHV49FJKT3
+comments:
+- id: 01M9J9BYSGFB0S8MB59G3Z1VGD
+  author: Steve Vine
+  at: 2026-12-11T10:11:20.4962Z
+  text: |-
+    11 Dec: Steve created the Entra app registration "Compass Collection – Intune" with DeviceManagementManagedDevices.Read.All and admin consent (step 1). Step 3: I added the "Intune" Collection integration on production through Polaris (https://compass.moneypenny.uk/admin/integrations/collection/9b259f69-3ecf-450e-8d45-a24a8e53478a):
+    - Address: https://graph.microsoft.com/v1.0.
+    - Sign-in: client credentials. Token address https://login.microsoftonline.com/{app_ref}/oauth2/v2.0/token, where each account gives its tenant ID. Scope https://graph.microsoft.com/.default.
+    - Paging: next link (value / @odata.nextLink).
+    - Test read: /deviceManagement/managedDevices?$top=1.
+    Next: Steve adds the Moneypenny account (client ID, secret, tenant ID) on screen and tests it; then the Devices feed.
 assignee: steve
 label:
 - feature
