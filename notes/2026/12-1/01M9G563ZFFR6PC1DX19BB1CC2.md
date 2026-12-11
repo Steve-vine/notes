@@ -1,7 +1,7 @@
 ---
 id: 01M9G563ZFFR6PC1DX19BB1CC2
 created: 2026-12-10T14:19:46.031982Z
-updated: 2026-12-10T19:26:39.666612Z
+updated: 2026-12-11T08:21:58.442405Z
 type: task
 title: 'Devices: Merge with another device… on a device''s window joins any two rows by hand, with a reason, including a pair someone split or called "not the same"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,6 +42,10 @@ comments:
     **One small point.** The two results' radio labels are identical; only the line beneath tells them apart, which is fine on screen but not for a screen reader.
 
     Screenshots: ~/compass-uat/sajrxtp/COM-2511/.
+- id: 01M9J33PHAMFQGDSJM9A7V2SMB
+  author: Steve Vine
+  at: 2026-12-11T08:21:58.442109Z
+  text: The identical-labels point from the staging check is logged as COM-2530 (low, sprint 140, To do). Steve said on 11 Dec not to start it yet.
 assignee: steve
 label:
 - feature
