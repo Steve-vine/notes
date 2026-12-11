@@ -1,7 +1,7 @@
 ---
 id: 01M4WY7VJTRJ8X8KGXA9VS64PN
 created: 2026-10-14T10:10:01.434555Z
-updated: 2026-12-11T08:17:14.629959Z
+updated: 2026-12-11T08:19:07.288643Z
 type: memo
 title: 2027 Objectives
 category:
@@ -34,4 +34,4 @@ John
 Paul
  - Patch automation for physical and virtual infrastructure
  - Disaster recovery plan
- - Network segmentation (IOT, users)
+ - Network segmentation (IOT, users2. Keep it.)
