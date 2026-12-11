@@ -1,7 +1,7 @@
 ---
 id: 01M4WY7VJTRJ8X8KGXA9VS64PN
 created: 2026-10-14T10:10:01.434555Z
-updated: 2026-12-11T08:07:46.585166Z
+updated: 2026-12-11T08:08:03.362046Z
 type: memo
 title: 2027 Objectives
 category:
@@ -22,6 +22,7 @@ scope:
 -  SRE Standards
 -  Kubernetes Network Policies
 -  Automate patching (recycling)
+-  Disaster recovery plan
 
 Joe
 - Shadow IT (Atlassian Loom and other applications, what strategies can we put in place)
@@ -32,4 +33,4 @@ John
 
 Paul
  - Patch automation for physical and virtual infrastructure
- - 
+ - Disaster recovery plan
