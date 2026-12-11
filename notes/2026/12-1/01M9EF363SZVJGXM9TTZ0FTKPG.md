@@ -1,7 +1,7 @@
 ---
 id: 01M9EF363SZVJGXM9TTZ0FTKPG
 created: 2026-12-09T22:34:26.809845Z
-updated: 2026-12-11T10:48:10.684205Z
+updated: 2026-12-11T11:04:06.897523Z
 type: task
 title: 'Intune Collection integration on production: a read-only Microsoft Graph connection and a Devices feed of Intune''s managed devices (Entra ID device ID, serial, compliance, encryption, primary user, last sync)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,19 @@ comments:
     The preview took two fixes. 5 devices have no deviceName in Intune, so their name now falls back to the serial number, then the Intune ID. The same 5 have ownership "unknown", which is now left blank rather than guessed.
 
     Preview: 1,192 read, 1,192 mapped, 0 problems, 1,192 new. Waiting for Steve to approve on screen. Software (detected apps) is to follow as a separate change once the first run looks right.
+- id: 01M9JCCJZHAZVWHRT7E1HH2VEC
+  author: Steve Vine
+  at: 2026-12-11T11:04:06.897317Z
+  text: |-
+    11 Dec 11:03: Steve approved the Devices feed. Its first run applied 1,192 devices, all mapped, with no problems.
+
+    How they joined:
+    - 1,187 joined their Entra ID device by the Entra ID device ID (e.g. MP-32998: Entra ID + Intune on one row; non-compliant, last seen 16 Jun).
+    - The other 5 are the nameless Intune records: no name, no serial, OS 0.0.0.0, last sync 0001-01-01 (Intune's "never"). They are kind "other", so the workstation checks don't judge them. They show "last seen 0001-01-01". Leave them, or have the read skip records with no deviceName (that change would need re-approval).
+
+    Coverage: 381 workstations in Compass aren't in Intune. Of the first 200 listed (the tool shows no more), most were last seen in 2024–2025. 26 were seen since 1 Nov: 14 Macs and 12 Windows PCs, such as MAC-00002…MAC-00018, DESKTOP-EO4P051, EdsLaptop and MP-08008.
+
+    Still open on Done when: the client secret's entry in the Secrets register with its expiry (Steve). Software (detected apps) is a separate follow-on.
 assignee: steve
 label:
 - feature
