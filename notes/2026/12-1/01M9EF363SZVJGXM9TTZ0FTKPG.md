@@ -1,7 +1,7 @@
 ---
 id: 01M9EF363SZVJGXM9TTZ0FTKPG
 created: 2026-12-09T22:34:26.809845Z
-updated: 2026-12-11T11:04:06.897523Z
+updated: 2026-12-11T11:42:27.816991Z
 type: task
 title: 'Intune Collection integration on production: a read-only Microsoft Graph connection and a Devices feed of Intune''s managed devices (Entra ID device ID, serial, compliance, encryption, primary user, last sync)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,6 +45,23 @@ comments:
     Coverage: 381 workstations in Compass aren't in Intune. Of the first 200 listed (the tool shows no more), most were last seen in 2024–2025. 26 were seen since 1 Nov: 14 Macs and 12 Windows PCs, such as MAC-00002…MAC-00018, DESKTOP-EO4P051, EdsLaptop and MP-08008.
 
     Still open on Done when: the client secret's entry in the Secrets register with its expiry (Steve). Software (detected apps) is a separate follow-on.
+- id: 01M9JEJSZ81BTHR9DZTFQKN9E8
+  author: Steve Vine
+  at: 2026-12-11T11:42:27.816805Z
+  text: |-
+    11 Dec: Software added to the Intune Devices feed (step 4).
+
+    - **Graph v1.0 has no per-device detectedApps** ("Resource not found for the segment 'detectedApps'"); only beta has it. Staging's fake Intune answers the v1.0 path, so it didn't show this.
+    - **Integration:** base URL is now https://graph.microsoft.com and the test read is /v1.0/deviceManagement/managedDevices?$top=1. The account re-tested green.
+    - **Feed reads:**
+      - devices from /v1.0/deviceManagement/managedDevices;
+      - then, per device, /beta/deviceManagement/managedDevices/{id}/detectedApps, attached as apps (on 403, skip);
+      - max_follow 2,000; limits 120 s with retry.
+    - **Mapping:** software is name ← displayName, version, publisher. Publisher is tidied from Store certificate subjects: O="…" or O=…, otherwise the raw value unless it starts with CN=, in which case it's blank.
+    - **Preview (a sample of 25 devices' follow-on reads):** 25 mapped, no problems, 25 updated. 1,482 app entries, none still certificate-style, 411 blank publisher (mostly Android and Store apps with only a GUID).
+    - **Risk:** beta can change. If it does, the run fails and the fix is to drop the follow-on read.
+
+    Waiting for Steve to approve on screen. Until he does, the feed doesn't run (it's back to waiting).
 assignee: steve
 label:
 - feature
