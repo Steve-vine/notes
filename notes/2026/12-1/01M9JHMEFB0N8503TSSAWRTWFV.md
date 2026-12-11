@@ -1,7 +1,7 @@
 ---
 id: 01M9JHMEFB0N8503TSSAWRTWFV
 created: 2026-12-11T12:35:47.307782Z
-updated: 2026-12-11T13:51:26.119562Z
+updated: 2026-12-11T13:55:04.492369Z
 type: task
 title: A client-credentials sign-in can send the client ID and secret in the token request's form, for services that refuse them as HTTP Basic
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,6 +39,22 @@ comments:
     - Fake Intune's Settings tab shows "How the ID and secret are sent: In a sign-in header (Basic)" under Scope, with its hint line.
     Screenshot: ~/compass-uat/sajrxtp/COM-2533/com2533-setting.png.
     Staging has no service that needs "In the token request". The production check is Jamf Pro after release.
+- id: 01M9JP5M5CG4EBVQSPF5MM5CAW
+  author: Steve Vine
+  at: 2026-12-11T13:55:04.491989Z
+  text: |-
+    Pre-UAT: Passed on staging (testing session, 424aee9b1, 11 Dec ~13:53–13:55, E2E Admin A). The production Done-when (Jamf) follows the release.
+
+    - Fake Intune ▸ Settings: "How the ID and secret are sent" offers two choices: "In a sign-in header (Basic)", which was selected, and "In the token request".
+    - I chose "In the token request" → Save and test every account. After a reload it still reads "In the token request", and Polaris shows token_auth "form".
+    - With it set, the account test is still green: "Signed in. The test read answered with: @odata.context, value, @odata.nextLink". The fake token address, like Microsoft's, accepts the ID and secret as form fields, so the new way signs in end to end.
+    - Put back to Basic → Save and test: token_auth "basic", and the account is green (13:54:32).
+
+    Couldn't check on staging: the invalid_client hint. No staging token address refuses Basic, so the tests cover it. Jamf on production will show it.
+
+    Minor, not a defect: after Save and test, the header line "Being read now: testing an account" stayed for ~30 s after the account already showed its new result, then cleared.
+
+    Screenshot: ~/compass-uat/sajrxtp/COM-2533/com2533-form-signed-in.png.
 assignee: steve
 label:
 - improvement

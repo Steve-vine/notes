@@ -1,7 +1,7 @@
 ---
 id: 01M9J33H8RRVY8JPCZ9SRKGA9N
 created: 2026-12-11T08:21:53.048029Z
-updated: 2026-12-11T13:51:47.807361Z
+updated: 2026-12-11T13:55:00.054841Z
 type: task
 title: 'Merge with another device…: two choices that read the same say what tells them apart (gone, last seen)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,6 +38,21 @@ comments:
     - Merge with another device…, searching "E2E-LT-09": two different radio names, "E2E-LT-09 (serial number E2EX0009)" and "E2E-LT-09 (from Fake SentinelOne (staging test, COM-2502) · Devices, gone)". Picking the gone one gives the stays sentence and the orange warning "… is gone from every source", with "You can still merge".
     - Nothing was merged; I cancelled both windows.
     Screenshots: ~/compass-uat/sajrxtp/COM-2530/com2530-pill-merge.png and com2530-gone-warning.png.
+- id: 01M9JP5FTPAQXM4MT0D5MK12JK
+  author: Steve Vine
+  at: 2026-12-11T13:55:00.054588Z
+  text: |-
+    Pre-UAT: Passed (testing session, staging 424aee9b1, 11 Dec ~13:52, E2E Test Company, E2E Admin A). This adds to the coding session's check, which covered the gone case.
+
+    The stale warning for a record that's still present but old: Inventory ▸ Devices ▸ All, search "GooglePixel 10a". These are two Entra ID rows, last seen 17 Apr and 30 Nov.
+    - The pills differ: "Same device as GooglePixel 10a (from Entra ID, last seen 17 Apr 2026)?" and "… last seen 30 Nov 2026)?".
+    - From the 30 Nov row → Merge…:
+      - The window says "This device, GooglePixel 10a (from Entra ID, last seen 30 Nov 2026), stays, with its history, and GooglePixel 10a (… 17 Apr 2026) joins it."
+      - The alert reads "… was last seen 237 days ago", with the "will still count against this device … You can still merge" text.
+    - From the 17 Apr row → Merge…: the 17 Apr row stays and the 30 Nov one joins. There's no warning, as expected for a recent record.
+    - Nothing was merged; I cancelled both windows.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2530/com2530-stale-present-warning.png, com2530-recent-no-warning.png.
 assignee: steve
 label:
 - bug
