@@ -1,7 +1,7 @@
 ---
 id: 01M9JBWBJYXHP63F3933Q5Z8HP
 created: 2026-12-11T10:55:15.038078Z
-updated: 2026-12-11T10:58:45.312968Z
+updated: 2026-12-11T10:59:17.861143Z
 type: project
 title: SOC2 Audit Readiness
 identifier: S2AR
@@ -9,7 +9,7 @@ sprints:
 - id: skxqm4s
   title: Vendor Management
   description: Third party risk management
-  start: 2026-12-14
+  start: 2027-01-11
 assignee: steve
 priority: high
 project_status: active
