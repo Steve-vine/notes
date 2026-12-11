@@ -1,17 +1,38 @@
 ---
 id: 01M9J33H8RRVY8JPCZ9SRKGA9N
 created: 2026-12-11T08:21:53.048029Z
-updated: 2026-12-11T12:05:30.31406Z
+updated: 2026-12-11T12:54:31.059078Z
 type: task
 title: 'Merge with another device…: two choices that read the same say what tells them apart (gone, last seen)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2530
 sprint: sajrxtp
+comments:
+- id: 01M9JJPQWKWY3C3PEVX8D71KNM
+  author: Steve Vine
+  at: 2026-12-11T12:54:31.058867Z
+  text: |-
+    Merged 11 Dec 12:29 as 79f504402 (PR #2522). Not on staging yet; it goes with COM-2531 and COM-2533.
+
+    What it does:
+    - Look-alike choices name what differs. Two choices that still read the same after serial number and source now add "gone" or "last seen <date>", for example "E2E-LT-09 (from Fake SentinelOne (staging test, COM-2502), gone)". The source keeps its full name, so the brackets nest. The window's title, the merge sentence and the pills use the same naming, and so does each radio's spoken name.
+    - Pills differ from their own row too. The two MAC-00001 rows now read "Same device as MAC-00001 (from Entra ID, last seen 10 Mar 2026)?" and "… last seen 25 Nov 2026)?". Where the name alone tells them apart, the pill stays short.
+    - The window says which device stays, from both the pill and Merge with another device…: "This device, <name>, last seen <date>, stays, with its history, and <other> joins it." When a gone device's window picks a live one, the live one stays (COM-2511), and the sentence says so.
+    - A stale record joining gets a warning. When the device joining is gone, or was last seen 30 or more days ago, an orange warning reads: "Its answers — managed, compliant, encrypted and the rest — will still count against this device, the worse answer winning. If it's an old registration, removing it at its source (for example, deleting the stale device in Entra ID) drops it at the next read instead. You can still merge."
+
+    Tests (DevicesTab.test.tsx, fleetHooks.test.ts):
+    - two same-named, same-source devices without serials, one gone, get different labels and spoken names;
+    - the window names which device stays, from both entry points;
+    - the warning shows at 30 days and not at 29, with the clock faked;
+    - the MAC-00001 pills read differently.
+    62 of 62 passed with screen-conventions.
+
+    The staging Done-when follows once it's deployed.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 Found in Claude's staging check of COM-2511 on staging 31446d289 (10 Dec, E2E Test Company, E2E Admin A). Screenshot: ~/compass-uat/sajrxtp/COM-2511/merge-window.png.
 
