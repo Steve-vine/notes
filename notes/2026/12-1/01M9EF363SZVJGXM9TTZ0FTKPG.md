@@ -1,7 +1,7 @@
 ---
 id: 01M9EF363SZVJGXM9TTZ0FTKPG
 created: 2026-12-09T22:34:26.809845Z
-updated: 2026-12-11T11:42:27.816991Z
+updated: 2026-12-11T11:45:54.773943Z
 type: task
 title: 'Intune Collection integration on production: a read-only Microsoft Graph connection and a Devices feed of Intune''s managed devices (Entra ID device ID, serial, compliance, encryption, primary user, last sync)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -62,6 +62,17 @@ comments:
     - **Risk:** beta can change. If it does, the run fails and the fix is to drop the follow-on read.
 
     Waiting for Steve to approve on screen. Until he does, the feed doesn't run (it's back to waiting).
+- id: 01M9JES42NY2F1PTRMV1ACA765
+  author: Steve Vine
+  at: 2026-12-11T11:45:54.773617Z
+  text: |-
+    11 Dec ~11:50: the first run with software (approved by Steve) failed: "The service kept asking Compass to slow down". Graph throttled the ~1,200 per-device /beta detectedApps reads, and Compass fails the whole run after four retries.
+
+    I also tried a single read, /beta/deviceManagement/managedDevices?$expand=detectedApps. Graph accepts it but returns every device with an empty detectedApps.
+
+    The feed is back to devices only: /v1.0/deviceManagement/managedDevices, mapping as before, no software. It previewed 1,192 mapped, 0 problems, and is waiting for Steve to re-approve. The integration's base URL stays https://graph.microsoft.com with the /v1.0 test read.
+
+    Software from Intune now waits on COM-2531 (paced follow-on reads, and throttling waited out rather than failing the run). Step 4 is otherwise done.
 assignee: steve
 label:
 - feature
