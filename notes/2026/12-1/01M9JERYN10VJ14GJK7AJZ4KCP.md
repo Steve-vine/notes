@@ -1,7 +1,7 @@
 ---
 id: 01M9JERYN10VJ14GJK7AJZ4KCP
 created: 2026-12-11T11:45:49.217163Z
-updated: 2026-12-11T13:06:19.916297Z
+updated: 2026-12-11T13:55:09.244447Z
 type: task
 title: A feed's follow-on reads can be paced, and a service asking Compass to slow down is waited out, not a failed run
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,6 +39,23 @@ comments:
     - set the follow-on read to `/beta/deviceManagement/managedDevices/{id}/detectedApps`;
     - set Requests a minute to about 50 (Graph allows roughly that per app per tenant for Intune reads);
     - run it once and check its Runs line.
+- id: 01M9JP5RSWV9421HQAB0Z2XCW6
+  author: Steve Vine
+  at: 2026-12-11T13:55:09.244174Z
+  text: |-
+    Pre-UAT: Couldn't check fully on staging (testing session, 424aee9b1, 11 Dec ~13:55, E2E Admin A).
+
+    Checked:
+    - Fake Intune ▸ Feeds ▸ Devices ▸ the read shows "Requests a minute" ("Optional, up to 6,000: paging and follow-on reads keep to it, for a service that asks Compass to slow down"), beside the other limits. I didn't save, as that would send the feed back for approval.
+
+    Not checked live: waiting out a slow-down, and the "slowed" Runs line.
+    - Staging's fake Intune still runs its old script: no throttling, and detectedApps still at v1.0.
+    - Reloading it needs the device-sources-test configmap recreated and the service restarted in the compass namespace. That's waiting on Steve's go-ahead, which the coding session has asked for.
+    - These rest on test_collection_pace.py and test_feed_follow.py (PR #2523) for now.
+
+    For Steve to look at: with the go-ahead, run the Fake Intune Devices feed once without a pace, then once at about 50 a minute. Expect "The service asked Compass to slow down N times; Compass waited X in all and carried on." on the first, and no slow-down on the second. The production Done-when (Intune beta detectedApps, ~50 a minute) follows the release.
+
+    Screenshot: ~/compass-uat/sajrxtp/COM-2531/com2531-requests-a-minute.png.
 assignee: steve
 label:
 - improvement
