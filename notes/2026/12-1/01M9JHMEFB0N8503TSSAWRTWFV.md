@@ -1,17 +1,40 @@
 ---
 id: 01M9JHMEFB0N8503TSSAWRTWFV
 created: 2026-12-11T12:35:47.307782Z
-updated: 2026-12-11T12:54:11.52846Z
+updated: 2026-12-11T13:26:39.545343Z
 type: task
 title: A client-credentials sign-in can send the client ID and secret in the token request's form, for services that refuse them as HTTP Basic
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2533
 sprint: sajrxtp
+comments:
+- id: 01M9JMHCC38E4Q1EY2RJSFSB25
+  author: Steve Vine
+  at: 2026-12-11T13:26:32.579169Z
+  text: |-
+    Merged 11 Dec as 424aee9b1 (PR #2524). On the chain: migration 1027_token_in_form, and the integration API has token_auth. ADR 0148 is amended.
+
+    What it does:
+    - A client-credentials integration has a new setting, "How the ID and secret are sent", with the token address and scope:
+      - "In a sign-in header (Basic)" is the default, so every existing integration is unchanged.
+      - "In the token request" sends client_id and client_secret as fields of the token request's form.
+      - Any other sign-in always keeps Basic.
+    - Polaris sets it as token_auth (basic or form) on posture_add/update_collection_integration, and knows to choose form when a service's docs show the ID and secret in the request body or it answers invalid_client to Basic.
+    - When a token address answers invalid_client, the account test adds, after what the service said: "If the ID and secret are right, try sending them in the token request: the integration's How the ID and secret are sent." The hint reverses when the integration is already set to the token request.
+    - The secret is never logged or shown, either way. COM-2531's token renewal works either way.
+
+    Tests:
+    - test_collection_integrations.py: a fake token address that takes only form fields refuses Basic with the hint and without the secret, then signs in once the setting is the token request. A bearer integration keeps basic.
+    - test_collection_pace.py: a form-sent token lapses mid-run and a new one is fetched.
+    - test_collection_service_said.py, and DefinitionForm.test.tsx for the screen.
+    The backend unit suite passed, and PR CI was green.
+
+    Production after release (COM-2532): set Jamf Pro to "In the token request", then test its account.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found 11 Dec 2026 setting up COM-2532 (Jamf Pro) on production.
 
@@ -29,9 +52,10 @@ For "client ID and secret" sign-in, Compass always sends the pair as an HTTP Bas
 - Works with COM-2531's mid-run token renewal.
 
 ## Done when
-- [ ] The setting exists on screen and through Polaris; the default is Basic.
-- [ ] Tests: a fake token address that accepts only form fields signs in with the setting and refuses without it; existing Basic integrations are unchanged.
+- [x] The setting exists on screen and through Polaris; the default is Basic.
+- [x] Tests: a fake token address that accepts only form fields signs in with the setting and refuses without it; existing Basic integrations are unchanged.
 - [ ] Production, after release: Jamf Pro (COM-2532) is set to "In the token request" and its account tests green.
 
 ## Notes
 - Probably on the chain only if the setting needs a column. If it lives in the definition's JSON, it's independent, but it changes the integration API schema (OpenAPI drift), so check before merging.
+- It needed a column: on the chain (migration 1027_token_in_form).
