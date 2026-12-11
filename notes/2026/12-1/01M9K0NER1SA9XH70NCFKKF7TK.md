@@ -1,7 +1,7 @@
 ---
 id: 01M9K0NER1SA9XH70NCFKKF7TK
 created: 2026-12-11T16:58:28.993187Z
-updated: 2026-12-11T18:04:51.661463Z
+updated: 2026-12-11T18:33:39.881749Z
 type: task
 title: 'One device window: the sources list, merge and split, failing checks and installed software move into the device''s own window, and the separate sources window goes'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,24 @@ comments:
     - **Split:** now stays on this device instead of closing the window. FleetDeviceModal is removed.
     - **Tests:** vitest over Inventory, Access and the screen conventions, 1,148 passing. One CI fix: semgrep blocked a test that built a RegExp from a variable, so it now uses a function matcher.
     Staging check to follow.
+- id: 01M9K63QS9WKTQH37A7X45HXZE
+  author: Steve Vine
+  at: 2026-12-11T18:33:39.881509Z
+  text: |-
+    Staging check: **Passed** on 2e778eb90.
+    - **As E2E Admin A:**
+      - In Inventory ▸ Devices, E2E-LT-10's name and its source pills link to the same ?ddevice= address. The title bar reads E2E-LT-10.
+      - Order: Merge with another device…, Device details, Fails these checks (CHB-39 linked), Sources (3 rows, each with Split off…), Installed software.
+      - It's a feeds-only device, so there's no Entra ID section.
+      - E2E-LT-09, opened from its pills, gives the same window.
+      - MAC-00001 (an Entra ID device), opened from its Entra ID pill, shows This is a server… and Merge…, then Device details, Fails these checks, Sources, and Entra ID (Object/Device ID, trust type, registered, last sign-in, Open in Azure Portal, Registered owners, Groups).
+    - **As E2E Access Manager (no Inventory access):**
+      - Access ▸ Groups ▸ Intune.Devices.macOS ▸ MAC-00001 opens the window, titled MAC-00001.
+      - It shows the Enabled / Managed / Not compliant pills, the operating system and the Entra ID section only.
+      - No Device details, Sources, failing checks, merge, server action or software.
+    - **Something I noticed (not from this task):** for someone without Inventory access, an old Access ▸ Devices address (/access/devices?device=…) redirects to Inventory ▸ Devices and lands on "You need permission to view the inventory", not on the device. That redirect came with ADR 0195's move of Devices to Inventory, before this task. ?ddevice= and ?device= on Inventory open the window for people who can see Inventory.
+    Merge and split weren't exercised on staging, to leave the fake devices as the testing session expects them; the tests cover both.
+    Screenshots: ~/compass-uat/sajrxtp/COM-2536/.
 assignee: steve
 label:
 - improvement

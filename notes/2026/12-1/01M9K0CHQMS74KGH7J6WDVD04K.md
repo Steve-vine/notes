@@ -1,7 +1,7 @@
 ---
 id: 01M9K0CHQMS74KGH7J6WDVD04K
 created: 2026-12-11T16:53:37.140866Z
-updated: 2026-12-11T17:24:36.885254Z
+updated: 2026-12-11T18:33:33.43854Z
 type: task
 title: A device's answers in one "Device details" box, each answer badged with the sources that gave it, instead of one box per source full of "Doesn't say"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,21 @@ comments:
     - Lost: each source's "Read <time>" line. A device only Entra ID knows now shows Entra ID's answers instead of "No Devices feed names this device".
     - Tests: DeviceSources.test.tsx (new) and DevicesTab.test.tsx. Vitest passes across Inventory, Access and the screen conventions (365 tests), plus tsc, eslint and prettier.
     Staging check to follow with COM-2534.
+- id: 01M9K63HFY8B2V4WYN7CRSFFHT
+  author: Steve Vine
+  at: 2026-12-11T18:33:33.437817Z
+  text: |-
+    Staging check: **Passed** on 2e778eb90, as E2E Admin A in E2E Test Company.
+    - **E2E-LT-10** (Fake Automox, Fake Intune, Fake SentinelOne), opened from its name. It shows one Device details box, with no per-source boxes and no "Where the sources disagree" list.
+      - Managed: Yes, badged Fake Automox and Fake Intune.
+      - Encrypted: "No · Sources disagree", then Fake Intune Yes · Fake SentinelOne No.
+      - Agent version: Fake Automox 2.4.1 · Fake SentinelOne 24.2.3.471.
+      - Primary user: three spellings, each with its badge.
+      - Serial number: one value with three badges.
+      - No "Doesn't say" lines.
+    - **E2E-LT-09** (Automox + Intune): Protected and Active threats read "No source says". Fields no source gives are absent. It's still two rows on staging, with a "Same device as…?" suggestion.
+    - **MAC-00001** (Entra ID only): its answers are badged Entra ID.
+    Screenshots: ~/compass-uat/sajrxtp/COM-2535/. Production (MAC-00032) waits for the release.
 assignee: steve
 label:
 - improvement

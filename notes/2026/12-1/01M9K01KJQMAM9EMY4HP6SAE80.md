@@ -1,7 +1,7 @@
 ---
 id: 01M9K01KJQMAM9EMY4HP6SAE80
 created: 2026-12-11T16:47:38.583367Z
-updated: 2026-12-11T17:49:05.729465Z
+updated: 2026-12-11T18:33:29.094874Z
 type: task
 title: A Devices feed says which operating systems it covers, and "Workstations report in" expects a device only in the feeds that cover its system
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,19 @@ comments:
       - Unit suite 5,625 passed.
     - CI: one rerun. The all-companies security page's speed test took 5.45 s against its 5 s limit while COM-2535's CI shared the runners. That page doesn't touch device code, and its query-count guard passed.
     Staging check to follow.
+- id: 01M9K63D86QPGSV8XVXPT4HXNK
+  author: Steve Vine
+  at: 2026-12-11T18:33:29.094706Z
+  text: |-
+    Staging check: **Passed**. Staging is on 2e778eb90 and its deploy and Browser smoke were green. Run as E2E Admin A in E2E Test Company.
+    1. Admin ▸ Integrations ▸ Fake SentinelOne ▸ Feeds ▸ Devices ▸ Settings: Covers is there, reading "All", with its help text.
+    2. Picked macOS and saved. The feed stayed Live, "Approved by E2E Admin A on 10 Dec", with no return to approval.
+    3. Reran CHB-43. It went from 1,117 to 1,115 of 1,125 failing.
+       - E2E-LT-04 and the Windows E2E-LT-09 (Automox + Intune) no longer fail "Not in Fake SentinelOne · Devices".
+       - E2E-LT-07's stale note dropped Fake SentinelOne.
+       - CHB-40 still fails both with "No EDR has reported it: not in Fake SentinelOne", because no EDR covers Windows, so it falls back to naming every EDR feed.
+    4. Cleared Covers back to All. Polaris's feed list reads `covers: "all"`, and the feed is still live and approved.
+    Screenshot: ~/compass-uat/sajrxtp/COM-2534/. Production (set the four feeds) waits for the release.
 assignee: steve
 label:
 - bug
