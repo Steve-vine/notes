@@ -1,7 +1,7 @@
 ---
 id: 01M9JHBCECGEYG6XQ90MB7W5H9
 created: 2026-12-11T12:30:50.316628Z
-updated: 2026-12-11T15:59:40.12592Z
+updated: 2026-12-11T16:11:15.546827Z
 type: task
 title: 'Jamf Pro Collection integration on production: a read-only API client and a Devices feed of the Macs (serial, model, macOS, user, last check-in, managed, FileVault, installed apps)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -46,6 +46,29 @@ comments:
     - Steve approves the feed on screen, then we check the first run.
     - Macs currently fail CHB-43 "Workstations report in" with "Not in Intune · Devices", because Jamf, not Intune, manages them. Once Jamf is a source, that check should accept Intune or Jamf for a Mac. That's a decision for Steve.
     - Add the Jamf API client secret to the Secrets register (Steve).
+- id: 01M9JXYZPT42DRBD2Y78P5QH8T
+  author: Steve Vine
+  at: 2026-12-11T16:11:15.546642Z
+  text: |-
+    11 Dec 16:03: Steve approved the Jamf Pro · Devices feed, and its first run applied: 19 items, 19 mapped, 19 new sightings, no problems, in under a minute.
+
+    All 19 joined a device already in Compass; none stands alone.
+    - **16 joined by serial number:** MAC-00001, 02, 04, 06, 10, 11, 12, 13, 15, 16, 18, 19, 20, 32, 33 and 36, to rows from Automox and SentinelOne.
+    - **3 joined by name:** MAC-00034, 35 and 37, to Entra ID rows whose name no other device has.
+    - Each Mac now has Jamf's answers. FileVault reads encrypted on every one except MAC-00034, a Mac assigned to InStock@ that last checked in on 30 Apr and isn't encrypted.
+
+    Stale in Jamf, to tidy (Steve):
+    - MAC-00004: last 19 Aug, not managed
+    - MAC-00034: last 30 Apr, not encrypted
+    - MAC-00035: last 28 Sep 2025
+    - MAC-00037: last 6 Feb
+
+    **For Steve: Macs and the Intune-based answers.** Entra ID's "managed" and "compliant" for a Mac come from Intune, which doesn't manage the Macs.
+    - Every Mac fails CHB-38 ("Not compliant: Entra ID") and CHB-43 ("Not in Intune · Devices").
+    - Where Entra ID says "not managed" and Jamf says managed, the worse answer counts (e.g. MAC-00032 and MAC-00033).
+    - Two ways out:
+      1. Let the checks accept Jamf in place of Intune for a Mac.
+      2. Turn on Jamf's device-compliance link with Intune, so Entra ID gets a real answer for Macs.
 assignee: steve
 label:
 - feature
