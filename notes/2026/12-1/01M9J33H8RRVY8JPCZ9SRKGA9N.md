@@ -1,7 +1,7 @@
 ---
 id: 01M9J33H8RRVY8JPCZ9SRKGA9N
 created: 2026-12-11T08:21:53.048029Z
-updated: 2026-12-11T12:54:41.331825Z
+updated: 2026-12-11T13:51:47.807361Z
 type: task
 title: 'Merge with another device…: two choices that read the same say what tells them apart (gone, last seen)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,16 @@ comments:
     62 of 62 passed with screen-conventions.
 
     The staging Done-when follows once it's deployed.
+- id: 01M9JNYWTSSRG2P1YMXEQ5XKSK
+  author: Steve Vine
+  at: 2026-12-11T13:51:23.993248Z
+  text: |-
+    Staging check passed on 424aee9b1 (11 Dec ~13:51, E2E Test Company, E2E Admin A). The deploy and its Browser smoke were green.
+    - The two E2E-LT-09 rows' pills now differ: "Same device as E2E-LT-09 (serial number E2EX0009)?" and "Same device as E2E-LT-09 (from Fake SentinelOne (staging test, COM-2502) · Devices)?".
+    - Pill → Merge…: "This device, E2E-LT-09 (from Fake SentinelOne …), last seen 11 Dec 2026, stays, with its history, and E2E-LT-09 (serial number E2EX0009), last seen 11 Dec 2026, joins it." There was no warning, as both are recent.
+    - Merge with another device…, searching "E2E-LT-09": two different radio names, "E2E-LT-09 (serial number E2EX0009)" and "E2E-LT-09 (from Fake SentinelOne (staging test, COM-2502) · Devices, gone)". Picking the gone one gives the stays sentence and the orange warning "… is gone from every source", with "You can still merge".
+    - Nothing was merged; I cancelled both windows.
+    Screenshots: ~/compass-uat/sajrxtp/COM-2530/com2530-pill-merge.png and com2530-gone-warning.png.
 assignee: steve
 label:
 - bug
@@ -54,7 +64,7 @@ Steve was merging duplicates on production. MAC-00001 appears twice from Entra I
   - two same-named, same-source devices without serials, one gone, get different labels;
   - the window names which device stays;
   - the stale warning shows at 30 days and not at 29.
-- [ ] Staging: the E2E-LT-09 search above shows two different labels, and the merge window shows which stays and the stale warning for the gone one.
+- [x] Staging: the E2E-LT-09 search above shows two different labels, and the merge window shows which stays and the stale warning for the gone one.
 
 Independent (front end only, no API change: last seen and gone are already on each device).
 

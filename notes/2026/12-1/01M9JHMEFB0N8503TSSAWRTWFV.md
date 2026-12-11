@@ -1,7 +1,7 @@
 ---
 id: 01M9JHMEFB0N8503TSSAWRTWFV
 created: 2026-12-11T12:35:47.307782Z
-updated: 2026-12-11T13:26:39.545343Z
+updated: 2026-12-11T13:51:26.119562Z
 type: task
 title: A client-credentials sign-in can send the client ID and secret in the token request's form, for services that refuse them as HTTP Basic
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,15 @@ comments:
     The backend unit suite passed, and PR CI was green.
 
     Production after release (COM-2532): set Jamf Pro to "In the token request", then test its account.
+- id: 01M9JNYYX74CJ206SJ2DBFQ987
+  author: Steve Vine
+  at: 2026-12-11T13:51:26.119373Z
+  text: |-
+    Staging check passed on 424aee9b1 (11 Dec ~13:51).
+    - The migration applied: every integration reads token_auth "basic", and the existing accounts (Fake Intune, Fake Automox, Fake SentinelOne, the CRM database) still test green.
+    - Fake Intune's Settings tab shows "How the ID and secret are sent: In a sign-in header (Basic)" under Scope, with its hint line.
+    Screenshot: ~/compass-uat/sajrxtp/COM-2533/com2533-setting.png.
+    Staging has no service that needs "In the token request". The production check is Jamf Pro after release.
 assignee: steve
 label:
 - improvement
