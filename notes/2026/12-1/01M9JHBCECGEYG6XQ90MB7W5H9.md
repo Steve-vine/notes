@@ -1,7 +1,7 @@
 ---
 id: 01M9JHBCECGEYG6XQ90MB7W5H9
 created: 2026-12-11T12:30:50.316628Z
-updated: 2026-12-11T12:35:52.527812Z
+updated: 2026-12-11T15:59:40.12592Z
 type: task
 title: 'Jamf Pro Collection integration on production: a read-only API client and a Devices feed of the Macs (serial, model, macOS, user, last check-in, managed, FileVault, installed apps)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,35 @@ comments:
     11 Dec: Steve added the Moneypenny account. The test failed: "The token address refused the client ID and secret (401). The service said: invalid_client". This is the expected risk: Jamf wants client_id and client_secret as form fields (its setup string says content_type application/x-www-form-urlencoded), and Compass sends them as HTTP Basic.
 
     Blocked by COM-2533 (a general "send in the token request" option). Once it's released: set Jamf Pro to that option, re-test the account, then step 4 (the Devices feed).
+- id: 01M9JX9RJXK3JRW6BC77Y8H6ZA
+  author: Steve Vine
+  at: 2026-12-11T15:59:40.125727Z
+  text: |-
+    11 Dec ~16:00, on v0.43.0. The sign-in works with COM-2533's "In the token request", and the Jamf Pro account is green.
+
+    I set up the Devices feed through Polaris. It's waiting for Steve's approval.
+    - **Read:** /api/v1/computers-inventory with section=GENERAL,HARDWARE,OPERATING_SYSTEM,DISK_ENCRYPTION,USER_AND_LOCATION,APPLICATIONS. Pages through the integration's page_number paging, 100 a page.
+      - The sections are comma-separated in one section parameter. Compass keeps one value per query name, so writing section= six times would keep only the last. Jamf accepts the comma form: every section came back.
+    - **Mapping:**
+      - id → id; general.name → name; hardware.serialNumber → serial number; hardware.make → make (default Apple); hardware.model → model
+      - operatingSystem.name → operating system (default macOS); operatingSystem.version → OS version
+      - userAndLocation.email, else username → primary user; general.lastReportedIp → IP address
+      - general.initialEntryDate → first seen; general.lastContactTime → last seen
+      - general.remoteManagement.managed → managed
+      - diskEncryption.bootPartitionEncryptionDetails.partitionFileVault2State → encrypted (ENCRYPTED yes; UNENCRYPTED, DECRYPTED, DECRYPTING and INELIGIBLE no; anything else doesn't say)
+      - general.jamfBinaryVersion → agent version
+      - applications → installed software (name and version)
+    - **Schedule:** every six hours. It closes a Mac when a complete read no longer has it.
+
+    **Preview:** 19 items, 19 mapped, no problems, 19 new sightings.
+    - Example: MAC-00001, serial MVYJJ90MKP, MacBook Pro 14" M3 Pro, macOS 27.2.1, Joe.Newton@, last contact today, managed, FileVault on, 96 apps.
+    - MAC-00004 (FVFG1L0MQ05F) last checked in to Jamf on 19 Aug and isn't managed: likely a retired Mac to tidy in Jamf.
+    - Most Macs already have a serial number in Compass from Automox or SentinelOne, so Jamf's sightings should join them by serial on the first run.
+
+    Still to do:
+    - Steve approves the feed on screen, then we check the first run.
+    - Macs currently fail CHB-43 "Workstations report in" with "Not in Intune · Devices", because Jamf, not Intune, manages them. Once Jamf is a source, that check should accept Intune or Jamf for a Mac. That's a decision for Steve.
+    - Add the Jamf API client secret to the Secrets register (Steve).
 assignee: steve
 label:
 - feature

@@ -1,7 +1,7 @@
 ---
 id: 01M9JHMEFB0N8503TSSAWRTWFV
 created: 2026-12-11T12:35:47.307782Z
-updated: 2026-12-11T13:55:04.492369Z
+updated: 2026-12-11T15:59:32.176687Z
 type: task
 title: A client-credentials sign-in can send the client ID and secret in the token request's form, for services that refuse them as HTTP Basic
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -55,6 +55,16 @@ comments:
     Minor, not a defect: after Save and test, the header line "Being read now: testing an account" stayed for ~30 s after the account already showed its new result, then cleared.
 
     Screenshot: ~/compass-uat/sajrxtp/COM-2533/com2533-form-signed-in.png.
+- id: 01M9JX9GTG27HDMD5WBAGJ63WA
+  author: Steve Vine
+  at: 2026-12-11T15:59:32.17641Z
+  text: |-
+    Production Done-when: Passed (testing session, v0.43.0 on production, 11 Dec ~16:00).
+
+    Jamf Pro had been failing to sign in: "The token address refused the client ID and secret (401). The service said: invalid_client".
+    - I set "How the ID and secret are sent" to "In the token request" through Polaris; token_auth now reads form.
+    - Saving re-tested the account, which is now green: "Signed in. The test read answered with: totalCount, results". The integration is Connected.
+    - So Jamf needed the form way, and the general setting is enough. No code knows Jamf.
 assignee: steve
 label:
 - improvement
