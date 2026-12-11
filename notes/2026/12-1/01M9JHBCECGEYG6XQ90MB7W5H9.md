@@ -1,7 +1,7 @@
 ---
 id: 01M9JHBCECGEYG6XQ90MB7W5H9
 created: 2026-12-11T12:30:50.316628Z
-updated: 2026-12-11T17:01:30.139246Z
+updated: 2026-12-11T17:01:33.687496Z
 type: task
 title: 'Jamf Pro Collection integration on production: a read-only API client and a Devices feed of the Macs (serial, model, macOS, user, last check-in, managed, FileVault, installed apps)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -69,6 +69,17 @@ comments:
     - Two ways out:
       1. Let the checks accept Jamf in place of Intune for a Mac.
       2. Turn on Jamf's device-compliance link with Intune, so Entra ID gets a real answer for Macs.
+- id: 01M9K0V33QJGW7XS27M87XNSQC
+  author: Steve Vine
+  at: 2026-12-11T17:01:33.687204Z
+  text: |-
+    11 Dec ~17:15 (testing session): all Done-whens are met, so I've moved this to Review. Ready for Steve to move it to Done.
+    - **Secret:** SEC-23 "Jamf Pro · Jamf Pro: Compass's key" is in the Secrets register, owner Steve, rotated yearly (next due 11 Dec 2027).
+      - It's recorded as long-lived because Jamf API client secrets have no expiry of their own. The yearly rotation stands in for the expiry.
+    - **Sign-in:** green with "In the token request" (COM-2533).
+    - **Devices feed:** approved; the first run brought in 19 Macs with their apps, all joined (16 by serial, 3 by name).
+
+    The CHB-43 problem that adding Jamf exposed is COM-2534. Tidying stale Macs in Jamf (MAC-00004/34/35/37) is Steve's housekeeping, not part of this task.
 assignee: steve
 label:
 - feature
