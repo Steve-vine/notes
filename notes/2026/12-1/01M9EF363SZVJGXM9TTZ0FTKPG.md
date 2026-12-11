@@ -1,7 +1,7 @@
 ---
 id: 01M9EF363SZVJGXM9TTZ0FTKPG
 created: 2026-12-09T22:34:26.809845Z
-updated: 2026-12-11T10:11:20.496365Z
+updated: 2026-12-11T10:48:10.684205Z
 type: task
 title: 'Intune Collection integration on production: a read-only Microsoft Graph connection and a Devices feed of Intune''s managed devices (Entra ID device ID, serial, compliance, encryption, primary user, last sync)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,18 @@ comments:
     - Paging: next link (value / @odata.nextLink).
     - Test read: /deviceManagement/managedDevices?$top=1.
     Next: Steve adds the Moneypenny account (client ID, secret, tenant ID) on screen and tests it; then the Devices feed.
+- id: 01M9JBFD5WN7GSBWJ5XZ48J62H
+  author: Steve Vine
+  at: 2026-12-11T10:48:10.684019Z
+  text: |-
+    11 Dec: Steve's Intune account tested green on production. I set up step 3, the "Devices" feed on the Intune integration, through Polaris:
+    - Read: /deviceManagement/managedDevices (value).
+    - Mapping as the task lists: id, deviceName, azureADDeviceId → Entra ID device ID, serial, make/model, OS/version, UPN → primary user, ownership, enrolled → first seen, lastSync → last seen, Managed = yes, complianceState → Compliant, isEncrypted → Encrypted.
+    - Runs daily and closes by missing.
+
+    The preview took two fixes. 5 devices have no deviceName in Intune, so their name now falls back to the serial number, then the Intune ID. The same 5 have ownership "unknown", which is now left blank rather than guessed.
+
+    Preview: 1,192 read, 1,192 mapped, 0 problems, 1,192 new. Waiting for Steve to approve on screen. Software (detected apps) is to follow as a separate change once the first run looks right.
 assignee: steve
 label:
 - feature
