@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-11T12:53:56.20063Z
+updated: 2026-12-11T13:01:58.19247Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -64,6 +64,28 @@ comments:
     - Caveat: this covers every MP-/MAC-/DESKTOP- name; other names were cut off by the 200-row list limit.
 
     SentinelOne · Devices is still waiting for approval.
+- id: 01M9JK4CHGCBHS8GARPHEKV922
+  author: Steve Vine
+  at: 2026-12-11T13:01:58.192247Z
+  text: |-
+    SentinelOne · Devices — first production run, 11 Dec 12:58 UTC (approved by Steve).
+
+    Applied: 1,008 new, all mapped, no problems.
+
+    Joins: 1,003 of 1,008 (99.5%) joined existing devices by serial. 5 stand alone:
+    - DESKTOP-89EUFHF — user "IT", VM-style serial; not in Entra/Intune/Automox. Protected.
+    - MP-13560 — serial 8GFKQK4 is on two Entra/Intune rows, so no certain join and no suggestion (same gap as the Automox run).
+    - MP-65857 (Jamiah-Tabor, GRRQ614) — agent NOT active, last seen 7 Dec; in no other source.
+    - MP-83442 (Najee-Jean-Baptiste, H5QV814) — agent NOT active, 11 Dec; has a same-name suggestion.
+    - MP-95865 (FCY4PL3) — serial is on two rows because the Automox re-image duplicate isn't merged yet; merge that and S1 joins. Agent NOT active.
+
+    S1 joined the Automox-only machines that Entra doesn't know: COFFEESTATION, MPWXBMS, MAC-00001/06/16/19, MP-38147, MP-73065, MP-93009. Agent not active on MAC-00001, MAC-00016, MP-38147, MP-73065, MP-93009.
+
+    Workstations NOT in SentinelOne: 567 in all, mostly stale Entra-only records. Seen by an agent or Entra in the last week, with a named user (possible EDR gap):
+    MP-14910 (VictoriaDadson, 11 Dec), MP-62572 (MatthewMullen, 11 Dec), MP-96194 (VickyTyler, 11 Dec), MP-10819 (ValRiley, 10 Dec), MP-35978 (Processing, 10 Dec), MP-66787 (ValeriePogue, 10 Dec), MP-69600 (Processing, 10 Dec), MP-76450 (KimberlyCharles, 10 Dec — not in Automox either), MP-82787 (LivDavies, 10 Dec), MP-29198 (S.Pitcher, 9 Dec), MP-47212 (SiannaHaywood, 9 Dec), MP-81700 (G.Williams, 9 Dec), MP-32805 (Paul, 8 Dec), MP-70084 (LorraineElliott, 8 Dec), MP-11136 (HayleyHuxley, 7 Dec), MP-76644 (RhoddArnold, 6 Dec), MP-50823 (Processing, 4 Dec), MP-7381 (Processing, 2 Dec).
+    Entra-only, unmanaged, signed in this week: MP-76637 (11 Dec), MP-40737 (9 Dec), MP-3351 (2 Dec), MP-64515 (1 Dec).
+
+    Open question: is that ~18 a real gap, or does the feed miss them? It reads /agents with machineTypes=desktop,laptop over whatever sites the API token can see. A machine typed otherwise, or in a site the token can't see, would be missed. Steve to look up MP-62572 or MP-96194 in the S1 console. If it's there, check its machine type and site, and I'll widen the read (which needs re-approval).
 assignee: steve
 label:
 - feature
