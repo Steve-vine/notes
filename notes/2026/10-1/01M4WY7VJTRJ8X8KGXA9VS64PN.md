@@ -1,7 +1,7 @@
 ---
 id: 01M4WY7VJTRJ8X8KGXA9VS64PN
 created: 2026-10-14T10:10:01.434555Z
-updated: 2026-12-11T08:53:40.851722Z
+updated: 2026-12-11T08:54:29.435065Z
 type: memo
 title: 2027 Objectives
 category:
@@ -23,7 +23,7 @@ scope:
 -  Kubernetes Network Policies
 -  Automate patching (recycling)
 -  Disaster recovery plan
--  Convert Twingate instances to 
+-  Convert Twingate instances to ASG's
 
 Joe
 - Shadow IT (Atlassian Loom and other applications, what strategies can we put in place)
