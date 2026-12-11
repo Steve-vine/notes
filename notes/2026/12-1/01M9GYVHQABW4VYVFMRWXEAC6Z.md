@@ -1,7 +1,7 @@
 ---
 id: 01M9GYVHQABW4VYVFMRWXEAC6Z
 created: 2026-12-10T21:48:22.634073Z
-updated: 2026-12-10T23:50:24.057598Z
+updated: 2026-12-11T11:57:49.277917Z
 type: task
 title: A standard Specification for every technology asset — System, Application and Datastore — filled from every source that sees it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -53,7 +53,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Asked by Steve, 10 Dec 2026, testing production:** "What I'd like is a standard layout for every Technology asset type (System, Application and Datastore). Different integrations like AD, Azure and the agent would add additional information and fill in the gaps. Information like full name, IP address, last connected, last seen etc. should also be included."
 

@@ -1,7 +1,7 @@
 ---
 id: 01M9GYW4TEPGBPK36TVB7A7MWQ
 created: 2026-12-10T21:48:42.190101Z
-updated: 2026-12-10T23:50:28.706304Z
+updated: 2026-12-11T11:57:49.284372Z
 type: task
 title: 'Fill Specification''s gaps: a domain server''s IP from DNS, an Azure VM''s public IP, a linked Entra device''s join/managed/compliant, and feed slots for OS, state and last seen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,7 +43,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Companion to COM-2526** (the standard Specification). Asked by Steve on 10 Dec 2026: integrations "would add additional information and fill in the gaps. Information like full name, IP address, last connected, last seen". These four changes fill rows that would otherwise read *Not known*.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M9GS3HNBM876DPG3M3XBF170
 created: 2026-12-10T20:07:53.259729Z
-updated: 2026-12-10T23:06:44.182687Z
+updated: 2026-12-11T11:57:49.264694Z
 type: task
 title: Servers in Entra ID are discovered as technology assets, not listed as Devices
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -72,7 +72,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Raised by Steve on production, 10 Dec.** A VM joined straight to Entra ID, with no Active Directory, is a gap. Windows Server can be Entra-only joined on Azure VMs, and the server agent, Active Directory and cloud connections may all miss it. Entra knows it, but Compass puts it on **Inventory ▸ Devices**, which is for desktops and laptops. Steve: it should appear in **technology assets**, not Devices. (Azure Arc reading is **not** wanted: "anything in AD will cover that.")
 

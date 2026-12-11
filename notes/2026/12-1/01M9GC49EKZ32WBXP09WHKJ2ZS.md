@@ -1,7 +1,7 @@
 ---
 id: 01M9GC49EKZ32WBXP09WHKJ2ZS
 created: 2026-12-10T16:21:06.131411Z
-updated: 2026-12-10T17:22:45.76059Z
+updated: 2026-12-11T11:57:49.233525Z
 type: task
 title: 'Inventory: a tab without a count (Settings) still sits half a pixel below the counted tabs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Found in COM-2508's pre-UAT on staging (2d51ac475), 10 Dec.** On desktop, every counted Inventory tab's text starts at the same height, but **Settings** (the one tab without a count) sits **0.5 px lower**. That is one device pixel on a Retina screen, which is the kind of offset Steve first noticed. COM-2508 point 3 asks for every tab to line up, with and without Settings.
 

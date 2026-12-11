@@ -1,7 +1,7 @@
 ---
 id: 01M9H5CPTEDQB829ZG80ZSPKAZ
 created: 2026-12-10T23:42:36.366606Z
-updated: 2026-12-11T00:52:18.014417Z
+updated: 2026-12-11T11:57:49.300419Z
 type: task
 title: 'Specification: the operating system recorded on the asset fills its Operating system tile'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,7 +24,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Found in COM-2526's pre-UAT on staging (1d425355a), 10 Dec ~23:45.** AST-64 in E2E Test Company has **Windows 11 Pro 26H2** on its Software tab, marked as its operating system and kept from its linked Entra ID device, with Mainstream support. Its Specification still reads Operating system **Not known**. The same happens for any hand-entered server whose OS is recorded only as installed software, e.g. AST-35 "VM with Windows Server 2019". COM-2526's own rule is that what a person entered wins over every source and is marked "entered". The operating system recorded on the asset is that entry; Compass already uses it to work out the asset's support.
 

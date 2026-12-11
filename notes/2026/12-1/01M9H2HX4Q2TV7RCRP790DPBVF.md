@@ -1,7 +1,7 @@
 ---
 id: 01M9H2HX4Q2TV7RCRP790DPBVF
 created: 2026-12-10T22:53:00.951822Z
-updated: 2026-12-10T23:50:15.963764Z
+updated: 2026-12-11T11:57:49.294913Z
 type: task
 title: 'Searching the Vulnerabilities register leaves its filter counts blank: the counts request fails whenever there''s a search'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,7 +28,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Found in COM-2525's pre-UAT on staging (10 Dec ~22:52 GMT). It isn't caused by COM-2525; it has been there since COM-2438 (5 Dec).**
 

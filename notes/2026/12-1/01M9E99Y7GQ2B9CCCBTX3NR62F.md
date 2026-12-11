@@ -1,7 +1,7 @@
 ---
 id: 01M9E99Y7GQ2B9CCCBTX3NR62F
 created: 2026-12-09T20:53:16.656319Z
-updated: 2026-12-09T22:48:02.140428Z
+updated: 2026-12-11T11:57:49.076164Z
 type: task
 title: 'Vulnerabilities matching: matches are kept and checked first, then rules, then IP address together with a name or alias (or an attached cloud/agent record); everything else waits on Unmatched with one-click "Match with AST-n …" suggestions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,7 +43,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Steve, 9 Dec, using production. Automox's MPATLHVHOST1 (and Azure's "mpatlhvhost1", 146 findings) sat on Unmatched although AST-1 MPATLHVHOST1 exists. Today Compass matches on an asset's aliases, attached discovered resources and IP addresses, each alone, but never on the asset's own name. So every server entered by hand from the register stays unmatched. Steve's design replaces the order.
 

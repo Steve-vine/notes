@@ -1,7 +1,7 @@
 ---
 id: 01M9EAN4TECFXC9MTNJG01FYFQ
 created: 2026-12-09T21:16:52.43083Z
-updated: 2026-12-10T03:43:27.44709Z
+updated: 2026-12-11T11:57:49.127444Z
 type: task
 title: 'Vulnerabilities matching learns across sources: a server matched for one source is the first suggestion for the same server from every other source, and a manual match can also add the name as an alias'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,7 +29,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Steve, 9 Dec. Follows COM-2484 (suggestions). Each source's view of a server is matched separately: matching Automox's MPATLHVHOST1 to AST-1 teaches Compass nothing about Azure's "mpatlhvhost1" or Nessus's. Matching once per server should cover every source.
 

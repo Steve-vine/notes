@@ -1,7 +1,7 @@
 ---
 id: 01M9EB4CCZ5WCVWQEBTXSTT7GN
 created: 2026-12-09T21:25:11.711736Z
-updated: 2026-12-10T03:43:29.836985Z
+updated: 2026-12-11T11:57:49.183146Z
 type: task
 title: 'Entra ID devices: suggest which technology asset a device belongs to (by name and serial number), link automatically when both fit one asset, list every link, and move or unlink one with a reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -57,7 +57,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Steve, 9 Dec. This applies the vulnerabilities matching model (COM-2484/2485) to Entra ID devices.
 

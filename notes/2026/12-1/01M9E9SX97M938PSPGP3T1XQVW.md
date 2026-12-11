@@ -1,7 +1,7 @@
 ---
 id: 01M9E9SX97M938PSPGP3T1XQVW
 created: 2026-12-09T21:01:59.975681Z
-updated: 2026-12-09T22:48:02.780809Z
+updated: 2026-12-11T11:57:49.116226Z
 type: task
 title: On a phone, Vulnerabilities ▸ Register scrolls sideways (Browser smoke, staging 1784bb370)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by the Browser smoke after COM-2483 went to staging (9 Dec, 1784bb370; run 48401714001, failed twice in a row). `phone.spec.ts` › "the long lists keep their first row clear of their head on a phone": **/vulnerabilities?tab=register: the page scrolls sideways**. All other 41 screens passed.
 

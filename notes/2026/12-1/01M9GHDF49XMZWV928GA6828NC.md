@@ -1,7 +1,7 @@
 ---
 id: 01M9GHDF49XMZWV928GA6828NC
 created: 2026-12-10T17:53:29.737686Z
-updated: 2026-12-10T20:20:54.390454Z
+updated: 2026-12-11T11:57:49.258777Z
 type: task
 title: 'Matching lists: a "Suggested match only" toggle shows just the rows Compass has a suggestion for'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Asked for by Steve on production, 10 Dec.** Moneypenny's Unmatched tab has 1,040 targets, most of them images and repositories with no suggestion. The 27 with a "Match with AST-n" are scattered through it, so working through them means scrolling past hundreds. Steve wants a toggle that shows only the rows with a suggested match, **on every list that does matching**.
 

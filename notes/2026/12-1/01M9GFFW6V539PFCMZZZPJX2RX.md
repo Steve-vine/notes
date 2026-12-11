@@ -1,7 +1,7 @@
 ---
 id: 01M9GFFW6V539PFCMZZZPJX2RX
 created: 2026-12-10T17:19:51.515524Z
-updated: 2026-12-10T17:58:13.940983Z
+updated: 2026-12-11T11:57:49.240314Z
 type: task
 title: 'Tab bar: on a phone, "More" sits a pixel below the visible tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,7 +23,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Found in COM-2513's pre-UAT on staging (edb9fb675), 10 Dec.** At 390 px wide, Inventory shows one tab and the "More 5" menu. The "More" text and its count sit **1 px lower** than the tab's (text 181.09 against 180.16; pill centres 189.16 against 188.16). COM-2508 point 3 asks for all tabs to line up on phone too. This is in the shared tab bar, so it affects every page whose tabs fold into More.
 

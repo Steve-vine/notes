@@ -1,7 +1,7 @@
 ---
 id: 01M9G48YTCYPFEH0D1BT1ZVX2Q
 created: 2026-12-10T14:03:50.476587Z
-updated: 2026-12-10T16:24:49.390159Z
+updated: 2026-12-11T11:57:49.207347Z
 type: task
 title: 'System status: the Security Feed re-match takes ~45 minutes since 8 Dec and fills the general lane, so background work stops'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,7 +27,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Seen on production, 10 Dec.** Steve reported that System status showed the general lane as stuck. From the worker logs in Datadog (namespace compass-prod):
 

@@ -1,7 +1,7 @@
 ---
 id: 01M9EB3Q0VK27QWC3SG7MYT1J1
 created: 2026-12-09T21:24:49.819845Z
-updated: 2026-12-10T03:43:28.545876Z
+updated: 2026-12-11T11:57:49.166225Z
 type: task
 title: 'Inventory Discovered: suggest which existing technology asset a discovered resource belongs to ("Attach to AST-n …"), attach automatically when IP address and name both fit one asset, spot the same machine seen by two sources, and move an attachment with a reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,7 +32,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Steve, 9 Dec. This applies the vulnerabilities matching model (COM-2484/2485) to Inventory.
 

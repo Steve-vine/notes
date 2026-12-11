@@ -1,7 +1,7 @@
 ---
 id: 01M9EB40TK4GZYSA8KH41S49P7
 created: 2026-12-09T21:24:59.859869Z
-updated: 2026-12-10T03:43:29.232478Z
+updated: 2026-12-11T11:57:49.174722Z
 type: task
 title: 'Software found on servers: up to three ranked "Match with SFT-n …" suggestions instead of one (none when two tie today), move a match to another register entry with a reason, and an activity line when Compass matches automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,7 +32,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Steve, 9 Dec. This applies the vulnerabilities matching model (COM-2484/2485) to Software. Software already follows most of it:
 - a stored match wins
