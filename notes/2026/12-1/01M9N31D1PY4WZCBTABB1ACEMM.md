@@ -1,7 +1,7 @@
 ---
 id: 01M9N31D1PY4WZCBTABB1ACEMM
 created: 2026-12-12T12:18:26.486682Z
-updated: 2026-12-12T12:52:29.09157Z
+updated: 2026-12-12T13:52:06.569783Z
 type: task
 title: 'Inventory ▸ Devices: one rule for old information — Managed, Compliant, Encrypted, EDR and Patch status turn purple with their age when out of date, and read Unknown once discarded, with both limits set per column in Inventory ▸ Settings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,28 @@ number: 2542
 sprint: sajrxtp
 blocked_by:
 - 01M9MXZBZHXTNT294QW6G994X2
+comments:
+- id: 01M9N8CXCFJA4A4ND6SRQN372C
+  author: Steve Vine
+  at: 2026-12-12T13:52:06.542987Z
+  text: |-
+    Built and merged: PR #2530 (9c031ec01), all checks green. Not on staging yet: it deploys with the other four.
+
+    What's there:
+    - Inventory ▸ Settings has an Old information card: Managed, Compliant, Encrypted, EDR and Patch status, each with Out of date at and Discarded at, one Save, with the hint on EDR.
+    - On Devices and in the device window, a good answer turns purple with its age, then reads Unknown. A bad one stays red with its age. Hovering says what it was and who last saw the device.
+    - Each filter box offers all its answers plus Out of date and Unknown. Old saved links still work. Sorting keeps each answer together, newest first.
+    - The checks use the same rule. A discarded answer fails CHB-37 and CHB-40, saying when the device was last seen, and can't be told for CHB-38 and CHB-39. CHB-43 is unchanged.
+    - Polaris says the age, lists by the same answers, and reads and changes the limits.
+
+    To know before a release:
+    - CHB-40's own limit has gone. On production it was at the check's default (7 days), not a number anyone chose, so EDR's Discarded starts at 14 there.
+    - If a source never says when it saw a device, the answer's age counts from when that source last listed it.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Designed by Steve, 12 Dec 2026, with six additions agreed the same day, and the filters added after. Replaces the "Missing x days" pill first planned for EDR (COM-2541).
 
