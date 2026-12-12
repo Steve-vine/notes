@@ -1,7 +1,7 @@
 ---
 id: 01M9N0E11NVWNKMVSGRHJEE6AS
 created: 2026-12-12T11:32:54.453893Z
-updated: 2026-12-12T14:51:45.393315Z
+updated: 2026-12-12T15:25:29.619818Z
 type: task
 title: 'Inventory ▸ Devices: the EDR column says what''s wrong — Protected, "Active threats", "Agent faulty" or "No EDR" — matching the "Workstations run EDR" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,19 @@ comments:
     - A saved link that asked for "Not protected" now finds Agent faulty.
 
     Test data: six more fake laptops are in the repo (E2E-LT-13 to -18), covering the new states of all five tasks, and Fake SentinelOne gives the agent's state. They aren't loaded on staging yet.
+- id: 01M9NDQX4K25C91Q7M7GY4D5X1
+  author: Steve Vine
+  at: 2026-12-12T15:25:29.619364Z
+  text: |-
+    Claude's pre-UAT pass on staging ab07215f8 (E2E Test Company, as E2E Admin A): **Passed** on screen, with two things I **couldn't check** yet.
+    - E2E-LT-12 reads Active threats (hover: "1 active threat · Fake SentinelOne last saw it 12 Dec 2026, 11:39"), E2E-LT-04 No EDR, E2E-LT-07 Agent faulty [60d], and the healthy ones Protected.
+    - The filter finds each one, an old "no" link finds Agent faulty, and sorting groups them.
+    - The device window and Polaris give the same answers.
+
+    Couldn't check:
+    1. "Workstations run EDR" (CHB-40) in its new words. I ran it, and it failed the right devices, but their reasons still read "1 active threat" and "EDR not active". Compass only files a check's result again when the number failing changes, or on the first run of a new day. That applies to every check and isn't new. The reasons should change with tomorrow's first run.
+    2. Fake SentinelOne giving the agent's state, with Protected turning purple and then Unknown. The new test data (E2E-LT-13 to -15) isn't loaded on staging, and the feed still uses "active" until it is. That's why E2E-LT-07 reads Agent faulty.
+    Screenshots: ~/compass-uat/sprint-140/COM-2541/
 assignee: steve
 label:
 - improvement

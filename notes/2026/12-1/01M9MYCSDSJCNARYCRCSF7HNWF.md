@@ -1,7 +1,7 @@
 ---
 id: 01M9MYCSDSJCNARYCRCSF7HNWF
 created: 2026-12-12T10:57:16.72909Z
-updated: 2026-12-12T14:14:32.058417Z
+updated: 2026-12-12T15:25:27.355975Z
 type: task
 title: 'Inventory ▸ Devices: Managed means managed by an MDM — a device no MDM feed has (only in Entra ID, Automox or EDR) is Unmanaged, in the list, the device window and the "Workstations are managed" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,19 @@ comments:
     Not checked: whether Intune's device list includes devices it only knows through Defender for Endpoint. Production's Intune feed would have to say no for those; worth a look when the Automox feed is changed.
 
     For production after a release: the Automox Devices feed must stop answering Managed, and you approve that on screen. Until then Automox counts as an MDM.
+- id: 01M9NDQTXVGM2DZ6AFQASAYS42
+  author: Steve Vine
+  at: 2026-12-12T15:25:27.355782Z
+  text: |-
+    Claude's pre-UAT pass on staging ab07215f8 (E2E Test Company, as E2E Admin A): **Passed**.
+    - A device in Fake Intune is Managed. One only in Fake SentinelOne (the second E2E-LT-09) or only in Entra ID is Unmanaged, and the hover says "Not in an MDM: not in Fake Intune".
+    - Before the Fake Automox feed stopped answering Managed, Automox was named as an MDM. As soon as the change was approved, only Intune was.
+    - E2E-LT-07 reads Unknown, "Was Managed", with when Intune last saw it.
+    - The device window says "Unmanaged · not in Fake Intune".
+    - "Workstations are managed" (CHB-37), run again, uses the same words: "Not in an MDM: not in Fake Intune", and "last saw it 13 Oct 2026, 60 days ago".
+
+    Not seen: a device only in Automox (E2E-LT-16, not loaded yet).
+    Screenshot: ~/compass-uat/sprint-140/COM-2540/
 assignee: steve
 label:
 - improvement

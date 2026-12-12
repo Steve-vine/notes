@@ -1,7 +1,7 @@
 ---
 id: 01M9MXHGWPY68YMP05B1H9KHE1
 created: 2026-12-12T10:42:23.254021Z
-updated: 2026-12-12T15:25:22.343719Z
+updated: 2026-12-12T15:25:53.976984Z
 type: task
 title: 'Inventory ▸ Devices: a "Patch status" column after EDR — Up to date (green), or how many days a patch has been missing (amber up to the limit in Settings, red after) — and "Doesn''t say" becomes "Unknown"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
