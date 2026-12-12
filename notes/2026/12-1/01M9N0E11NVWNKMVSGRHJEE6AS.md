@@ -1,15 +1,19 @@
 ---
 id: 01M9N0E11NVWNKMVSGRHJEE6AS
 created: 2026-12-12T11:32:54.453893Z
-updated: 2026-12-12T11:32:54.453893Z
+updated: 2026-12-12T11:33:01.39522Z
 type: task
 title: 'Inventory ▸ Devices: the EDR column says what''s wrong — Protected, "Active threats", "Missing x days", "Agent faulty" or "No EDR" — matching the "Workstations run EDR" check, with a setting for how many days unseen counts as missing'
-label: improvement
-assignee: steve
-task_status: todo
-priority: medium
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2541
+sprint: sajrxtp
+blocked_by:
+- 01M9MXZBZHXTNT294QW6G994X2
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 Asked for by Steve, 12 Dec 2026, after the production SentinelOne feed was corrected (below).
 
