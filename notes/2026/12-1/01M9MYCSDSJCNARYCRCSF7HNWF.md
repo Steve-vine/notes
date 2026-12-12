@@ -1,15 +1,17 @@
 ---
 id: 01M9MYCSDSJCNARYCRCSF7HNWF
 created: 2026-12-12T10:57:16.72909Z
-updated: 2026-12-12T10:57:16.72909Z
+updated: 2026-12-12T10:57:30.198065Z
 type: task
 title: 'Inventory ▸ Devices: Managed means managed by an MDM — a device no MDM feed has (only in Entra ID, Automox or EDR) is Unmanaged, in the list, the device window and the "Workstations are managed" check'
-assignee: steve
-task_status: todo
-label: improvement
-priority: medium
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2540
+sprint: sajrxtp
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 Decided by Steve, 12 Dec 2026: "Managed should mean it's managed by an MDM, therefore something that shows up in Entra or Automox without being in Intune or Jamf would be Unmanaged."
 
@@ -36,7 +38,7 @@ On production the Automox · Devices feed sets Managed to yes for every device. 
 
 ## Effect on production (12 Dec)
 CHB-37 goes from 21 of 1,129 failing, 4 couldn't be told, to about **41 of 1,129 failing, none untold**. The 20 that change:
-- **Automox, no MDM (12):** COFFEESTATION, MP-38147, MP-39239, MP-47641, MP-69489, MP-73065, MP-74802, MP-93009, MP-93086, MP-95865, MPB-08033, MPB-19223. MPWXBMS too, making 13.
+- **In Automox, no MDM (13):** COFFEESTATION, MP-38147, MP-39239, MP-47641, MP-69489, MP-73065, MP-74802, MP-93009, MP-93086, MP-95865, MPB-08033, MPB-19223, MPWXBMS.
 - **SentinelOne only (4):** DESKTOP-89EUFHF, MP-65857, MP-83442, MP-95865 (a second row with the same serial number).
 - **Entra ID only, flagged managed (3):** MP-29936, and the spare Entra ID records of MAC-00001 and MAC-00006, which merging would clear.
 
