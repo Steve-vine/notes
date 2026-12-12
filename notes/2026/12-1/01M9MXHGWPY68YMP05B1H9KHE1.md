@@ -1,7 +1,7 @@
 ---
 id: 01M9MXHGWPY68YMP05B1H9KHE1
 created: 2026-12-12T10:42:23.254021Z
-updated: 2026-12-12T13:25:42.698917Z
+updated: 2026-12-12T14:12:17.234547Z
 type: task
 title: 'Inventory ▸ Devices: a "Patch status" column after EDR — Up to date (green), or how many days a patch has been missing (amber up to the limit in Settings, red after) — and "Doesn''t say" becomes "Unknown"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,11 +10,26 @@ sprint: sajrxtp
 blocked_by:
 - 01M9MXZBZHXTNT294QW6G994X2
 - 01M9N31D1PY4WZCBTABB1ACEMM
+comments:
+- id: 01M9N9HVM4C8CRE9SDYSWQV5A9
+  author: Steve Vine
+  at: 2026-12-12T14:12:17.156251Z
+  text: |-
+    Built and merged: PR #2531 (287b22302), all checks green. Not on staging yet: it deploys with the other four.
+
+    What's there:
+    - A Patch status column after EDR: green "Up to date", amber "12 days" up to the limit, red "94 days" after it, plain "Unknown". Old answers follow Old information, and the days keep counting while a device is quiet.
+    - Hovering gives what's missing, since when, how many in all, and who last saw the device.
+    - It sorts by days, has its own filter box, and shows in the device window too.
+    - "Unknown" replaces "Doesn't say" in the list and from Polaris, which also gives and filters by patch status.
+    - "Workstations are patched" (CHB-41) uses the same code as the column.
+
+    Changed behaviour: a source that only counts pending patches, with no severity or date, used to fail a device by also saying "not compliant". Now none pending is Up to date, and any pending is Unknown.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Raised by Steve, 12 Dec 2026, on production v0.44.0. The list shows how many patches a device is missing, but not for how long: two that came out yesterday are fine, two from six months ago aren't.
 
