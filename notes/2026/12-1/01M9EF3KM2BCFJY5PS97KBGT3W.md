@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-11T17:44:46.974709Z
+updated: 2026-12-12T12:21:43.097313Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -147,6 +147,25 @@ comments:
     **Also found on MAC-00001:**
     - Automox last heard from it on 12 Nov, while Jamf and SentinelOne saw it today, so its Automox agent isn't checking in. Its SentinelOne agent is also not active.
     - The two Entra-only MAC-00001 rows (last seen 25 Nov and 10 Mar) carry no serial and can't join. The 25 Nov one may be the same Mac before upgrading; merge it if confirmed.
+- id: 01M9N37D1SS0HRJ6540K5ZFSXT
+  author: Steve Vine
+  at: 2026-12-12T12:21:43.09688Z
+  text: |-
+    12 Dec (testing session): where this stands on production.
+
+    **Changed since the last comment**
+    - SentinelOne · Devices: Protected no longer comes from isActive, which is true only while the laptop is online. It now uses the agent's operational state ("na" is normal; anything else, or decommissioned or uninstalled, is No). "Agent state" and "Online when read" show as facts. Approved by Steve and run at 11:19: 1,009 read, no problems. "Workstations run EDR" went from 589 to 163 of 1,133 failing.
+    - SentinelOne · Devices now runs every six hours instead of daily.
+    - Automox · Devices: the aligned mapping from 11 Dec ~17:40 was approved and ran at 17:49: 1,114 read, no problems.
+
+    **Suggestions (the one open Done-when)**
+    - MP-24144: cleared. The Automox ghost record has gone from Automox, so nothing is suggested.
+    - MP-40738 and MP-69794: each is two laptops in use with different serial numbers. Answer "Not the same".
+    - MP-83442: both rows have serial H5QV814, so it's one laptop with two SentinelOne records. Merge. The older record still reports 1 active threat, so check it in SentinelOne.
+
+    **Still unanswered:** whether the laptops that aren't in SentinelOne really have no agent, or the feed can't see them. Look up MP-62572 or MP-96194 in its console.
+
+    Later changes to these feeds belong to COM-2539 and COM-2540, not here.
 assignee: steve
 label:
 - feature
