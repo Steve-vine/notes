@@ -1,7 +1,7 @@
 ---
 id: 01M9MYCSDSJCNARYCRCSF7HNWF
 created: 2026-12-12T10:57:16.72909Z
-updated: 2026-12-12T13:37:28.651259Z
+updated: 2026-12-12T14:14:32.058417Z
 type: task
 title: 'Inventory ▸ Devices: Managed means managed by an MDM — a device no MDM feed has (only in Entra ID, Automox or EDR) is Unmanaged, in the list, the device window and the "Workstations are managed" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,32 @@ number: 2540
 sprint: sajrxtp
 blocked_by:
 - 01M9N31D1PY4WZCBTABB1ACEMM
+comments:
+- id: 01M9N9NZ7KJFAYQTV4BAKCH04N
+  author: Steve Vine
+  at: 2026-12-12T14:14:31.923425Z
+  text: |-
+    Built and merged: PR #2532 (e50179765), all checks green. Not on staging yet: it deploys with the other four.
+
+    What's there:
+    - Managed means managed by an MDM. A company's MDMs are its Devices feeds that answer Managed; no service is named in code. A device none of them has is Unmanaged, whatever else sees it.
+    - Disagree shows only where two MDMs differ and both answers still count.
+    - Entra ID's flag no longer counts, unless the company has no feed that answers Managed. It's in the device window's Entra ID section as "Managed, as Entra ID has it".
+    - The window and the hover say why: "not in Intune or Jamf Pro", naming the company's MDM feeds.
+    - "Workstations are managed" (CHB-37) gives the same answer: "Not in an MDM: not in Intune · Devices", or when the MDM last saw it. It names only the MDMs that cover the device's operating system.
+
+    Decided while building:
+    - If an MDM has the device but doesn't say whether it manages it, it reads Unmanaged.
+    - A feed that's switched off still counts as an MDM while it has devices. Its answers grow old as normal.
+
+    Not checked: whether Intune's device list includes devices it only knows through Defender for Endpoint. Production's Intune feed would have to say no for those; worth a look when the Automox feed is changed.
+
+    For production after a release: the Automox Devices feed must stop answering Managed, and you approve that on screen. Until then Automox counts as an MDM.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Decided by Steve, 12 Dec 2026: "Managed should mean it's managed by an MDM, therefore something that shows up in Entra or Automox without being in Intune or Jamf would be Unmanaged."
 
