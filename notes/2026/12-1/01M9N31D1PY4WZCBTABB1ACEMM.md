@@ -1,7 +1,7 @@
 ---
 id: 01M9N31D1PY4WZCBTABB1ACEMM
 created: 2026-12-12T12:18:26.486682Z
-updated: 2026-12-12T13:52:06.569783Z
+updated: 2026-12-12T15:25:18.770976Z
 type: task
 title: 'Inventory ▸ Devices: one rule for old information — Managed, Compliant, Encrypted, EDR and Patch status turn purple with their age when out of date, and read Unknown once discarded, with both limits set per column in Inventory ▸ Settings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,20 @@ comments:
     To know before a release:
     - CHB-40's own limit has gone. On production it was at the check's default (7 days), not a number anyone chose, so EDR's Discarded starts at 14 there.
     - If a source never says when it saw a device, the answer's age counts from when that source last listed it.
+- id: 01M9NDQJHJ2J0HAYA3EQNNFV1K
+  author: Steve Vine
+  at: 2026-12-12T15:25:18.770791Z
+  text: |-
+    Claude's pre-UAT pass on staging ab07215f8 (E2E Test Company, as E2E Admin A): **Passed**.
+    - Inventory ▸ Settings ▸ Old information shows the starting limits: Managed, Compliant and Patch status 7/30, Encrypted 7/90, EDR 7/14.
+    - E2E-LT-07, quiet for 60 days: Managed, Compliant and Patch status read Unknown, Encrypted is purple with [60d], and its red EDR answer stays with [60d]. Hovering gives what it was and who last saw it.
+    - With Encrypted discarded at 50 days it read Unknown; back at 90 it was purple again.
+    - A Discarded limit below Out of date can't be saved, and the row says why.
+    - Red answers on Entra ID devices show their age, such as "Not compliant [168d]".
+    - All five filter boxes offer Out of date and Unknown, with counts, and find the right devices.
+
+    Not seen: the 9-day stage, purple in Managed, Compliant, EDR and Patch status. That needs E2E-LT-13 and -14 loaded. The automated tests cover it.
+    Screenshots: ~/compass-uat/sprint-140/COM-2542/
 assignee: steve
 label:
 - improvement

@@ -1,7 +1,7 @@
 ---
 id: 01M9MXHGWPY68YMP05B1H9KHE1
 created: 2026-12-12T10:42:23.254021Z
-updated: 2026-12-12T14:12:17.234547Z
+updated: 2026-12-12T15:25:22.343719Z
 type: task
 title: 'Inventory ▸ Devices: a "Patch status" column after EDR — Up to date (green), or how many days a patch has been missing (amber up to the limit in Settings, red after) — and "Doesn''t say" becomes "Unknown"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,19 @@ comments:
     - "Workstations are patched" (CHB-41) uses the same code as the column.
 
     Changed behaviour: a source that only counts pending patches, with no severity or date, used to fail a device by also saying "not compliant". Now none pending is Up to date, and any pending is Unknown.
+- id: 01M9NDQP170F6EKTGQPFRKMV13
+  author: Steve Vine
+  at: 2026-12-12T15:25:22.343481Z
+  text: |-
+    Claude's pre-UAT pass on staging ab07215f8 (E2E Test Company, as E2E Admin A): **Passed**.
+    - Patch status sits after EDR: E2E-LT-10 is green, E2E-LT-12 amber "3 days", E2E-LT-06 red "30 days", and a device only Entra ID knows reads Unknown.
+    - Hovering on E2E-LT-06: "1 critical or high missing since 12 Nov 2026 · 1 missing in all", and who last saw it. On E2E-LT-11: "No critical or high missing · 1 other".
+    - Sorting goes up to date, fewest to most days, with Unknown last both ways. The filter's Up to date, Within the limit and Over the limit find the right devices.
+    - Polaris gives the same answers, and no "Doesn't say" is left in the list.
+    - "Workstations are patched" fails E2E-LT-06 only.
+
+    Not seen: purple ("Up to date [9d]") and red with an age ("94 days [31d]"). Those need E2E-LT-13, -17 and -18 loaded. The automated tests cover them.
+    Screenshot: ~/compass-uat/sprint-140/COM-2538/
 assignee: steve
 label:
 - improvement

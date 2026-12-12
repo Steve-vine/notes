@@ -1,7 +1,7 @@
 ---
 id: 01M9MXZBZHXTNT294QW6G994X2
 created: 2026-12-12T10:49:56.977697Z
-updated: 2026-12-12T13:22:56.767683Z
+updated: 2026-12-12T15:25:15.042796Z
 type: task
 title: 'Inventory ▸ Settings: "Device patching" — which missing patches count (Critical, High, Medium, Low) and after how many days a device fails — followed by the Devices list and the "Workstations are patched" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,19 @@ comments:
     - Inventory settings weren't in the activity log at all before. Review cadence changes are now recorded too.
 
     For production after a release: the Automox Devices feed needs the list added, and you approve it on screen.
+- id: 01M9NDQEX2TFFYV2F9C25DQ6MS
+  author: Steve Vine
+  at: 2026-12-12T15:25:15.042614Z
+  text: |-
+    Claude's pre-UAT pass on staging ab07215f8 (E2E Test Company, as E2E Admin A): **Passed**.
+    - Inventory ▸ Settings ▸ Device patching starts at Critical and High, 14 days.
+    - With Medium also ticked and 2 days: E2E-LT-11 went from Up to date to "20 days" on the next load. Put back to Critical and High, 14 days: Up to date again.
+    - The Fake Automox feed now lists missing patches with severity and date, and all 12 devices were read.
+
+    Needed on production: changing the Automox feed sends it back for approval. On staging its first run was then held ("managed came back empty on almost every item"), which is expected. So it took Approve, then Apply.
+
+    Not seen: low and unrated patches on a device. That needs the new test laptops loaded (E2E-LT-16).
+    Screenshot: ~/compass-uat/sprint-140/COM-2539/
 assignee: steve
 label:
 - improvement
