@@ -1,7 +1,7 @@
 ---
 id: 01M9K01KJQMAM9EMY4HP6SAE80
 created: 2026-12-11T16:47:38.583367Z
-updated: 2026-12-11T18:38:18.425282Z
+updated: 2026-12-12T09:07:54.402714Z
 type: task
 title: A Devices feed says which operating systems it covers, and "Workstations report in" expects a device only in the feeds that cover its system
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -57,6 +57,26 @@ comments:
     4. Cleared the pill and saved: back to `covers: "all"`, still live and approved.
 
     The staging Done-when stands as passed. Production waits for the release: Intune Windows/iOS/Android, Jamf macOS, Automox and SentinelOne Windows/macOS/Linux, then re-check CHB-43.
+- id: 01M9MR4GX2J4YB815HBQ3B6T9Q
+  author: Steve Vine
+  at: 2026-12-12T09:07:54.402415Z
+  text: |-
+    Production, 12 Dec 09:07 UTC, on v0.44.0: **Passed**. Covers set through Polaris on the four feeds; each stayed live and approved.
+    - Intune: Windows, iOS/iPadOS, Android
+    - Jamf Pro: macOS
+    - Automox and SentinelOne: Windows, macOS, Linux
+
+    CHB-43 went from 1,133 of 1,133 failing (08:27) to **163 of 1,133**. No note names Jamf Pro for a PC or Intune for a Mac any more. The managed Macs pass, except MAC-00001, whose Automox agent last reported on 12 Nov.
+
+    What the 163 are (counted by hand from the check's list):
+    - 71 haven't been seen by any source since 11 Nov or earlier: stale records still inside the 90-day scope.
+    - 92 have been seen since 12 Nov. Among those seen in December:
+      - 14 fail only for "Not in SentinelOne": MP-10819, 14910, 29198, 32805, 35978, 47212, 50823, 62572, 66787, 70084, 76644, 81700, 82787, 96194.
+      - 14 fail only for "Not in Automox": MP-02006, 02648, 16450, 22070, 53388, 58622, 62651, 63159, 66086, 72020, 76529, 77699, 86423, 94699.
+      - MP-76450 is in neither.
+      - 14 rows are known only to Entra ID.
+
+    No gap raised: END.1 and VUM.1 aren't assessed for Moneypenny.
 assignee: steve
 label:
 - bug

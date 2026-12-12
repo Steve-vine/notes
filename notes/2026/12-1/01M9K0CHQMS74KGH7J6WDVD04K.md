@@ -1,7 +1,7 @@
 ---
 id: 01M9K0CHQMS74KGH7J6WDVD04K
 created: 2026-12-11T16:53:37.140866Z
-updated: 2026-12-11T18:38:23.377595Z
+updated: 2026-12-12T09:07:55.252646Z
 type: task
 title: A device's answers in one "Device details" box, each answer badged with the sources that gave it, instead of one box per source full of "Doesn't say"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -54,6 +54,16 @@ comments:
     - **DESKTOP-DFCRA8P** (Entra ID only): Encrypted, Protected, Active threats, Missing patches and Needs a restart each read "No source says". Last seen, Managed, Compliant and Operating system are badged Entra ID.
 
     Screenshot: ~/compass-uat/sajrxtp/COM-2535/com2535-lt10-device-details.png. Production (MAC-00032, four sources) waits for the release.
+- id: 01M9MR4HQM6154GH6ZQ3EAJKCW
+  author: Steve Vine
+  at: 2026-12-12T09:07:55.252417Z
+  text: |-
+    Production, 12 Dec, on v0.44.0: the data behind MAC-00032's box is right. **The box itself still needs a look on screen**: this session reads production through Polaris and has no production browser sign-in.
+    - Four sources: Entra ID, Automox (joined by name), Jamf Pro and SentinelOne (both by serial number).
+    - Managed: counts as No, sources disagree. Entra ID No; Automox Yes; Jamf Pro Yes.
+    - Encrypted Yes, Protected Yes, Active threats 0, Missing patches 3 (2 critical or high), Needs a restart Yes, Compliant No.
+
+    To check: Inventory ▸ Devices ▸ MAC-00032 shows one Device details box, with Managed reading "No · Sources disagree" and each source's answer under it.
 assignee: steve
 label:
 - improvement
