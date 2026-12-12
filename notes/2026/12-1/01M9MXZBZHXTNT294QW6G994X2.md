@@ -1,17 +1,36 @@
 ---
 id: 01M9MXZBZHXTNT294QW6G994X2
 created: 2026-12-12T10:49:56.977697Z
-updated: 2026-12-12T12:24:04.076627Z
+updated: 2026-12-12T13:22:56.767683Z
 type: task
 title: 'Inventory ▸ Settings: "Device patching" — which missing patches count (Critical, High, Medium, Low) and after how many days a device fails — followed by the Devices list and the "Workstations are patched" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2539
 sprint: sajrxtp
+comments:
+- id: 01M9N6QGG3JZT02EZY4R9G2E8M
+  author: Steve Vine
+  at: 2026-12-12T13:22:56.643481Z
+  text: |-
+    Built and merged: PR #2529 (f56e736d1), all checks green. Not on staging yet: it deploys with the other four.
+
+    What's there:
+    - Inventory ▸ Settings has a Device patching card: tick which severities count (Critical and High to start, at least one) and the days (14 to start, 1 to 365). Same for every company, Inventory admins, in the activity log with before and after.
+    - "Workstations are patched" (CHB-41) has no limit of its own. It links to the setting, names what it counted and says what each result counted by.
+    - Devices feeds have an optional "Missing patches, listed" answer. A patch with no severity is never counted. A feed without the list answers only while exactly Critical and High are ticked.
+    - Polaris reads and changes both settings.
+
+    Decided while building:
+    - Days are whole days by date: 14 days passes, 15 fails. Before, it was 14 × 24 hours to the minute.
+    - Production's CHB-41 is at the default of 14, so nothing changes there when this is released.
+    - Inventory settings weren't in the activity log at all before. Review cadence changes are now recorded too.
+
+    For production after a release: the Automox Devices feed needs the list added, and you approve it on screen.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve, 12 Dec 2026. Which patches matter, and how old one must be before a device counts as unpatched, become settings instead of being fixed at critical and high.
 
