@@ -1,7 +1,7 @@
 ---
 id: 01M9K01KJQMAM9EMY4HP6SAE80
 created: 2026-12-11T16:47:38.583367Z
-updated: 2026-12-12T09:07:54.402714Z
+updated: 2026-12-12T11:38:40.730508Z
 type: task
 title: A Devices feed says which operating systems it covers, and "Workstations report in" expects a device only in the feeds that cover its system
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -81,7 +81,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found 11 Dec 2026 on production, after COM-2532 added the Jamf Pro · Devices feed. Steve agreed the approach the same day.
 

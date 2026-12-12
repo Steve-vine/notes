@@ -1,7 +1,7 @@
 ---
 id: 01M9K0CHQMS74KGH7J6WDVD04K
 created: 2026-12-11T16:53:37.140866Z
-updated: 2026-12-12T09:07:55.252646Z
+updated: 2026-12-12T11:38:40.7495Z
 type: task
 title: A device's answers in one "Device details" box, each answer badged with the sources that gave it, instead of one box per source full of "Doesn't say"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -68,7 +68,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Raised by Steve, 11 Dec 2026, on production after the Jamf Pro and Intune software feeds went live.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M9K0NER1SA9XH70NCFKKF7TK
 created: 2026-12-11T16:58:28.993187Z
-updated: 2026-12-11T18:38:29.929391Z
+updated: 2026-12-12T11:38:40.765495Z
 type: task
 title: 'One device window: the sources list, merge and split, failing checks and installed software move into the device''s own window, and the separate sources window goes'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -76,7 +76,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Raised by Steve, 11 Dec 2026, on production. Follows COM-2535 (one Device details box), which reshapes the same window; build on it.
 
