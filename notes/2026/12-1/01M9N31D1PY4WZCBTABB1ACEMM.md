@@ -1,7 +1,7 @@
 ---
 id: 01M9N31D1PY4WZCBTABB1ACEMM
 created: 2026-12-12T12:18:26.486682Z
-updated: 2026-12-12T12:18:31.61394Z
+updated: 2026-12-12T12:20:46.611529Z
 type: task
 title: 'Inventory ▸ Devices: one rule for old information — Managed, Compliant, Encrypted, EDR and Patch status turn purple with their age when out of date, and read Unknown once discarded, with both limits set per column in Inventory ▸ Settings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,10 +15,12 @@ label:
 priority: medium
 task_status: todo
 ---
-Designed by Steve, 12 Dec 2026, with six additions agreed the same day. Replaces the "Missing x days" pill first planned for EDR (COM-2541).
+Designed by Steve, 12 Dec 2026, with six additions agreed the same day, and the filters added after. Replaces the "Missing x days" pill first planned for EDR (COM-2541).
 
 ## Today
 Managed, Compliant and Encrypted never look at how old an answer is, in the column or in the check. On production, 83 workstations in scope last checked in with their MDM 30 or more days ago: all 83 read Managed, 82 Encrypted and 35 Compliant. MP-90414 was in use on 12 Dec, but Intune had last heard from it 156 days before.
+
+The filter boxes for Managed, Compliant, Encrypted and EDR offer only two answers each. A device reading "Doesn't say" can't be found with them.
 
 ## What people see after this
 Each of the five columns has two limits, **Out of date at … days** and **Discarded at … days**.
@@ -43,6 +45,24 @@ Each of the five columns has two limits, **Out of date at … days** and **Disca
 - Same for every company, one Save, same people and activity log as the rest of the tab.
 - A hint on EDR: "If your EDR removes quiet devices by itself, keep this below its limit." SentinelOne appears to do so at about 21 days: none of its 1,009 production devices has been quiet longer.
 
+## Filters
+**Each of the five columns has its own filter box**, offering that column's fixed answers, then **Out of date** and **Unknown**:
+
+| Filter box | Its own answers | Every box |
+|---|---|---|
+| Managed | Managed, Unmanaged, Disagree | Out of date, Unknown |
+| Compliant | Compliant, Not compliant, Disagree | Out of date, Unknown |
+| Encrypted | Encrypted, Not encrypted, Disagree | Out of date, Unknown |
+| EDR | Protected, Active threats, Agent faulty, No EDR | Out of date, Unknown |
+| Patch status | Up to date, Within the limit, Over the limit | Out of date, Unknown |
+
+- A filter matches what the pill says. A fixed answer finds it at any age, so "Managed" finds green and purple.
+- **Out of date** finds every pill showing an age: purple, and red with an age.
+- **Unknown** finds devices no source answers for, and those whose answer has been discarded.
+- Every answer is always offered, even when no device has it.
+- One choice per box, as now. Boxes combine with each other and the other filters, and the choice stays in the page's address. Links saved with today's filters keep working.
+- The EDR box offers Protected and Not protected until COM-2541 brings its answers. The Patch status box arrives with its column (COM-2538).
+
 ## Rules
 1. **Age belongs to the answer.** It's the whole days since the source giving the answer last saw the device, not since the device was last seen by anything or the feed last ran. A source that never says when counts from when its feed last listed the device. A limit is reached once that many full days have passed.
 2. **Two sources.** Where they agree, the newest counts. An answer past its discard limit is dropped when another source has one that isn't, so it can't cause a Disagree.
@@ -58,7 +78,7 @@ Each of the five columns has two limits, **Out of date at … days** and **Disca
 
 **Hovering** gives the answer, its source and the date, for purple and for Unknown: "Was Managed: Intune last saw it 31 Oct 2026, 42 days ago".
 
-**Filters:** each value finds it at any age, and each column gains "Out of date". Unknown includes discarded answers. Sorting keeps each value together, newest first.
+**Sorting** keeps each value together, newest first.
 
 **The device window** shows the same pills. Each source's own facts stay as that source gave them, with their dates.
 
@@ -72,10 +92,11 @@ Each of the five columns has two limits, **Out of date at … days** and **Disca
 ## Done when
 - [ ] The card saves all ten limits and refuses bad ones. Changing one changes the list on the next load and the checks at their next run.
 - [ ] Managed, Compliant, Encrypted and EDR follow the rule in the list, filters, sort, device window, checks and Polaris. Patch status does so as part of COM-2538.
+- [ ] Each of those columns has a filter box with its fixed answers, Out of date and Unknown. For any one box, the fixed answers and Unknown together account for every device in the list, each once.
 - [ ] Purple is readable in light and dark, and distinct from red and orange.
-- [ ] Polaris says the age ("managed, as of 12 days ago") and can read and change the limits with the same rights as on screen.
+- [ ] Polaris says the age ("managed, as of 12 days ago"), can list devices by the same filter answers, and can read and change the limits with the same rights as on screen.
 - [ ] Amendment to ADR 0195 (§4 how old answers are treated, §6 and call 4 the checks).
-- [ ] Tests: the day before and the day of each limit; equal limits; red past discard; two sources agreeing, differing, and one past discard; an old threat beside a newer clean source; no last-seen date; each check at each stage.
+- [ ] Tests: the day before and the day of each limit; equal limits; red past discard; two sources agreeing, differing, and one past discard; an old threat beside a newer clean source; no last-seen date; each check at each stage; every answer in every filter box, and an old saved link.
 - [ ] Staging: E2E devices at each stage in the fake feeds, with dates relative to today.
 - [ ] Production, after release: MP-11136 (46 days) reads Unknown for Managed and "Encrypted [46d]" in purple, until Intune hears from it. MP-90414 stays red for Compliant.
 
@@ -83,3 +104,4 @@ Each of the five columns has two limits, **Out of date at … days** and **Disca
 - On the chain: a migration (the limits) and an API change (each answer's age). Stacked on COM-2539, which adds settings to the same tab. COM-2538, COM-2540 and COM-2541 build on this one.
 - Nothing here knows about a service (ADR 0147 §9).
 - Entra ID's last-seen date runs behind: in a sample of 139 active production workstations, 54 of its 133 dates were 7 days old or more, against 9 of 111 for Intune. Rule 2 covers it wherever an MDM also answers.
+- Code: the boxes are `dmanaged`, `dcompliant`, `dencrypted` and `dedr` in `app/frontend/src/inventory/devices/DevicesTab.tsx`, each yes or no today.
