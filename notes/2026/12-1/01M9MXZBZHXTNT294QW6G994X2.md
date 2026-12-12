@@ -1,0 +1,56 @@
+---
+id: 01M9MXZBZHXTNT294QW6G994X2
+created: 2026-12-12T10:49:56.977697Z
+updated: 2026-12-12T10:49:59.740563Z
+type: task
+title: 'Inventory ▸ Settings: "Device patching" — which missing patches count (Critical, High, Medium, Low) and after how many days a device fails — followed by the Devices list and the "Workstations are patched" check'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2539
+sprint: sajrxtp
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
+---
+Asked for by Steve, 12 Dec 2026. Which patches matter, and how old one must be before a device counts as unpatched, become settings instead of being fixed at critical and high.
+
+## What people see after this
+A new **Device patching** card on Inventory ▸ Settings, under Review cadence:
+- **Count missing patches:** tick boxes for Critical, High, Medium and Low. At least one must be ticked. Critical and High are ticked to start.
+- **Failed when greater than … days:** a whole number, 1 to 365, starting at 14.
+- Its own Save. Same people as the rest of the tab (Inventory administrators), and recorded in the activity log with before and after.
+
+Both settings are used in two places, so they always agree:
+- **Inventory ▸ Devices ▸ Patch status** (COM-2538): amber up to the number of days, red after it.
+- **The "Workstations are patched" check** (CHB-41): a device fails when a counted patch has been missing for more than that many days.
+
+## Decisions made writing this
+- **It starts at 14 days, not 30.** The published Patch Management Policy gives critical and high updates 14 days from release, as does Cyber Essentials (SU4, met by VUM.1), and 14 is the check's limit today. Nothing changes on the day this ships.
+- **The check's own "missing for at most" limit goes.** The check says the limit is set in Inventory ▸ Settings, and links there. Two separate numbers would let a device show amber while failing the check. A company that had changed its own limit: carry it over if it's the only company with a Devices feed, otherwise use 14 and say so in the PR.
+- **The same for every company**, like Review cadence on the same tab.
+- **Patches with no severity are never counted**, because none of the four boxes covers them. They still show in the Missing patches count and in the Patch status hover.
+- **One number covers every ticked severity.** The policy allows 30 days for other updates, so ticking Medium and Low holds them to the same limit as Critical. A limit per severity would be a later task.
+
+## What has to change underneath
+Today a Devices feed gives a count for critical and high together and one date. The settings need the severity and date of each missing patch.
+- The Devices area gains one optional list, **Missing patches, listed**: each entry's name, severity (critical, high, medium, low, or none) and the date it was released or first seen. General, for any feed (ADR 0147 §9).
+- Compass keeps the list against the sighting and works out the count and oldest date from the ticked severities when it's read. Changing a setting therefore applies at once, without waiting for the next feed run.
+- A feed that doesn't send the list keeps working. With exactly Critical and High ticked, its existing count and date are used. With any other ticks its answer is Unknown, unless it says no patches are missing at all.
+- A list the source doesn't give leaves what was there unchanged; an empty list means none are missing.
+
+## Done when
+- [ ] The card saves, refuses no ticks and days outside 1–365, and is read-only or hidden for people who can't administer the inventory, as Review cadence is.
+- [ ] Changing a setting changes Patch status on the next load, and the check at its next run.
+- [ ] CHB-41's wording, notes and failures name what's counted ("2 critical or high patches missing since 10 Nov 2026"; "3 critical, high or medium …").
+- [ ] With the starting settings and the feed unchanged, CHB-41 gives the same result as before.
+- [ ] Polaris can read and change both settings, with the same rights as on screen, and the setup guidance for Devices feeds covers the new list.
+- [ ] Amendment to ADR 0195 (§4 the new list, §6 and call 4 the check period now set in Inventory ▸ Settings).
+- [ ] Tests: each tick combination that matters; 14 and 15 days; unrated patches ignored; a feed without the list; the limit carried over.
+- [ ] Staging: the Fake Automox Devices feed sends the list. Its test data needs low and unrated patches with dates.
+- [ ] Production, after release: the Automox · Devices feed is changed to send the list, previewed, and **approved by Steve on screen**. Until then only Critical and High can be judged there.
+
+## Notes
+- On the chain: a migration (the settings and the list) and an API change.
+- To check while building: which severity names Automox sends besides critical, high, medium and low. Its documentation also mentions None, Unknown and no known CVEs; all of those are "none" here.
+- Medium, low and unrated patch dates have never been read on production, so the effect of ticking Medium and Low isn't known until the feed changes.
