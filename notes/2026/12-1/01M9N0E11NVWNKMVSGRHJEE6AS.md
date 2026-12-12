@@ -1,7 +1,7 @@
 ---
 id: 01M9N0E11NVWNKMVSGRHJEE6AS
 created: 2026-12-12T11:32:54.453893Z
-updated: 2026-12-12T13:52:31.091044Z
+updated: 2026-12-12T14:51:45.393315Z
 type: task
 title: 'Inventory ▸ Devices: the EDR column says what''s wrong — Protected, "Active threats", "Agent faulty" or "No EDR" — matching the "Workstations run EDR" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,30 @@ number: 2541
 sprint: sajrxtp
 blocked_by:
 - 01M9N31D1PY4WZCBTABB1ACEMM
+comments:
+- id: 01M9NBT3GZ3Y6WAWZVPDW2T18X
+  author: Steve Vine
+  at: 2026-12-12T14:51:44.543074Z
+  text: |-
+    Built and merged: PR #2533 (ab07215f8), all checks green. The first run failed on an unrelated SSH test whose connection dropped (1 of 6,799); the rerun passed. Staging is next, with the other four.
+
+    What's there:
+    - The EDR column reads Protected, Active threats, Agent faulty, No EDR or Unknown. The first that applies shows: a threat from any source, however old; then a faulty agent, unless another EDR says its agent works; then Protected, which turns purple and then Unknown by the Old information limits.
+    - No EDR is red at once. Unknown is for a company with no EDR feed, or a device its EDR feeds don't cover, such as a phone.
+    - "Workstations run EDR" (CHB-40) is the same judgement, in the same words: "Active threats: 2", "Agent faulty", "No EDR", or when the EDR last saw it. A device the EDR feeds don't cover no longer fails.
+    - Hovering gives the number of threats and when the EDR last saw the device. The filter, sort, device window and Polaris follow.
+    - The Protected answer's help text says installed and working, not online at the moment of the read.
+
+    Decided while building:
+    - An EDR that has the device but doesn't say how its agent is reads Unknown, not No EDR.
+    - A saved link that asked for "Not protected" now finds Agent faulty.
+
+    Test data: six more fake laptops are in the repo (E2E-LT-13 to -18), covering the new states of all five tasks, and Fake SentinelOne gives the agent's state. They aren't loaded on staging yet.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve, 12 Dec 2026, after the production SentinelOne feed was corrected (below).
 
