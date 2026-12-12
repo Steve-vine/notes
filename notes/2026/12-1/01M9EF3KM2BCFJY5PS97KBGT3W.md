@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-12T12:21:43.097313Z
+updated: 2026-12-12T12:22:29.587271Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -170,7 +170,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: backlog
 ---
 ADR 0195 §5. Steve, 9 Dec: review the Automox and SentinelOne integrations. Can they discover devices without a code change, and do they need a separate devices integration? Then adapt them to add context.
 
