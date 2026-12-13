@@ -1,12 +1,17 @@
 ---
 id: 01M9QDWYBD36J3A15NVYMSMKTK
 created: 2026-12-13T10:06:43.565804Z
-updated: 2026-12-13T10:06:45.336537Z
+updated: 2026-12-13T18:37:50.977826Z
 type: task
 title: 'Inventory ▸ Devices: a "Missing patches" section in the device window, listing each missing patch with its severity and how long it has been missing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2545
 sprint: sajrxtp
+comments:
+- id: 01M9RB4V01XJEZMZPXSV5R6NFG
+  author: Steve Vine
+  at: 2026-12-13T18:37:50.977606Z
+  text: 'COM-2546 (simpler pills) should be built first. Nothing is discarded any more, so this section always shows the last list, saying when the source last saw the device. Use its words: a patch that counts is due within the limit and overdue past it.'
 assignee: steve
 label:
 - feature

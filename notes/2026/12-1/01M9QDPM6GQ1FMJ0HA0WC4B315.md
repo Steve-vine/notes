@@ -1,12 +1,17 @@
 ---
 id: 01M9QDPM6GQ1FMJ0HA0WC4B315
 created: 2026-12-13T10:03:16.560618Z
-updated: 2026-12-13T10:03:20.668376Z
+updated: 2026-12-13T18:37:49.817291Z
 type: task
 title: 'Device patching: a "No severity" tick box in Inventory ▸ Settings, and Patch status''s hover says when missing patches don''t count because they have no severity'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2544
 sprint: sajrxtp
+comments:
+- id: 01M9RB4SVS46XD3HG65EV1FYVG
+  author: Steve Vine
+  at: 2026-12-13T18:37:49.817091Z
+  text: 'COM-2546 (simpler pills) should be built first. It moves the days off the Patch status pill: it will read Up to date, Patches due or Patches overdue, with the days on hover. So "shows how many days the oldest has been missing" here becomes Patches due or Patches overdue. The "No severity" tick box and the hover''s "with no severity" are unchanged.'
 assignee: steve
 label:
 - improvement

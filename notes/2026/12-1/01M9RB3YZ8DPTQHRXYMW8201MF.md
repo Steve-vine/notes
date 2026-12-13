@@ -1,15 +1,17 @@
 ---
 id: 01M9RB3YZ8DPTQHRXYMW8201MF
 created: 2026-12-13T18:37:22.280405Z
-updated: 2026-12-13T18:37:22.280405Z
+updated: 2026-12-13T18:37:48.191681Z
 type: task
 title: 'Inventory ▸ Devices: simpler pills — good, bad or last seen too long ago, with one age setting; Compliant from Entra ID only; Patch status says Patches due or Patches overdue'
-task_status: todo
-priority: medium
-assignee: steve
-label: improvement
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2546
+sprint: sajrxtp
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 Steve's design, 13 Dec 2026, after going through all five columns on production (v0.45.0) and finding them confusing. Agreed with the four changes marked † below.
 
@@ -73,7 +75,7 @@ Replaces the pills and the age limits of COM-2542, and parts of COM-2538, COM-25
 - How long the oldest patch has been missing moves from the pill to the hover.
 
 ## Also
-- **No number on a pill when nothing lists the laptop** (Unmanaged, No EDR): there's no date to count from. If a tool had it and dropped it, the hover says so: "SentinelOne last had it 21 Nov 2026". SentinelOne drops quiet laptops at about 21 days, so a quiet one goes from Protected 20d ago to No EDR.
+- **No number on a pill when nothing lists the laptop** (Unmanaged, No EDR): there's no date to count from. If a tool had it and dropped it, the hover says so: "SentinelOne last had it 21 Nov 2026". SentinelOne seems to drop quiet laptops at about 21 days, so a quiet one goes from Protected 20d ago to No EDR.
 - **Disagree goes.** Where Intune and Jamf Pro both answer and differ, the most recent answer wins.
 - **Hover** keeps saying which source answered and when it last saw the laptop.
 - **Settings ▸ Old information** becomes one number for all five columns: "Show an answer's age when the laptop hasn't been seen for [7] days". Every "Discarded at" goes.
@@ -90,7 +92,7 @@ Replaces the pills and the age limits of COM-2542, and parts of COM-2538, COM-25
 ## Done when
 - [ ] Every pill above shows in its case, with its colour and age, in the list and in the device window.
 - [ ] Compliant's age comes from the MDM where one lists the laptop, and from Entra ID only otherwise.
-- [ ] One age setting, starting at 7. A company that had changed its limits is told what happened to them in the release notes; the change is in the activity log.
+- [ ] One age setting for every company, starting at 7. The release notes say the old limits have gone, and a change to the setting is in the activity log.
 - [ ] Filters, counts, sorting, saved links and the dashboards that link here all work with the new answers.
 - [ ] The checks, Polaris and the export use the same answers and words as the screen.
 - [ ] A patch that counts but has no date reads Patches due, and the hover says the source doesn't say since when.
@@ -100,7 +102,7 @@ Replaces the pills and the age limits of COM-2542, and parts of COM-2538, COM-25
 - [ ] Staging: an E2E laptop for each pill.
 
 ## Expect on production
-- The nine Macs reading Disagree turn red: Jamf Pro says compliant, Entra ID says not. No Mac named MAC-… is compliant in Entra ID. Steve is checking the Jamf Pro connection.
+- The nine Macs reading Disagree turn red: Jamf Pro says compliant, Entra ID says not. No Mac named MAC-… is compliant in Entra ID. The likely cause is Jamf Pro's result not reaching Entra ID; not confirmed.
 - About 180 laptops go from Unknown to purple Managed.
 - A lot of purple after Christmas.
 
