@@ -1,7 +1,7 @@
 ---
 id: 01M9QDPM6GQ1FMJ0HA0WC4B315
 created: 2026-12-13T10:03:16.560618Z
-updated: 2026-12-13T20:03:16.324824Z
+updated: 2026-12-13T20:36:07.617934Z
 type: task
 title: 'Device patching: a "No severity" tick box in Inventory ▸ Settings, and Patch status''s hover says when missing patches don''t count because they have no severity'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,22 @@ comments:
     Tested: the box ticked and not, a laptop missing only unrated patches, and a source that only counts its patches.
 
     The first run of the automatic checks failed on an unrelated registers test that happened to pick the same random code twice. It passed on a rerun.
+- id: 01M9RHXDA16PRM75WE3HWKMA05
+  author: Steve Vine
+  at: 2026-12-13T20:36:07.617657Z
+  text: |-
+    Claude's check on staging, 13 Dec, build staging-20261213-2011, E2E Test Company: Passed for what's on staging. The main case couldn't be checked.
+
+    Seen
+    - Device patching has a fifth box, No severity, unticked. Critical and High are still ticked, at 14 days.
+    - Hovering over Patch status: E2E-LT-11, "No critical or high missing · 1 other". E2E-LT-06, "1 critical or high missing for 30 days, since 13 Nov 2026 · 1 missing in all".
+    - CHB-41 ran and says what it counted: "Counts critical or high patches missing for more than 14 days".
+
+    Couldn't check
+    - "with no severity" in the hover, and what ticking the box does to a laptop: no laptop on staging is missing a patch without a severity until E2E-LT-19 is loaded. Covered by automated tests.
+    - Saving the box: it applies to every company, so I left it alone. Covered by automated tests.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2544/
 assignee: steve
 label:
 - improvement

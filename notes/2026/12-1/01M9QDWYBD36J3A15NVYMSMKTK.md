@@ -1,7 +1,7 @@
 ---
 id: 01M9QDWYBD36J3A15NVYMSMKTK
 created: 2026-12-13T10:06:43.565804Z
-updated: 2026-12-13T20:10:49.481398Z
+updated: 2026-12-13T20:36:11.617178Z
 type: task
 title: 'Inventory ▸ Devices: a "Missing patches" section in the device window, listing each missing patch with its severity and how long it has been missing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,27 @@ comments:
     - The date is whatever the source gives. For some that is when it first listed the patch for that laptop, not when the vendor released it.
 
     Tested: worst first, doesn't count, both sides of the limit, none missing, counts only, two sources, an old answer, and no name or date.
+- id: 01M9RHXH71GCKT2RE98TQAWYM2
+  author: Steve Vine
+  at: 2026-12-13T20:36:11.616971Z
+  text: |-
+    Claude's check on staging, 13 Dec, build staging-20261213-2011, E2E Test Company: Passed, apart from the items under Couldn't check.
+
+    Seen in the device window
+    - E2E-LT-06: one critical patch, "30 days, since 13 Nov 2026 · overdue", in red.
+    - E2E-LT-12: one high patch, "3 days, since 10 Dec 2026 · due".
+    - E2E-LT-11: "Medium · doesn't count".
+    - E2E-LT-01: "No missing patches". E2E-LT-08, which no patching source lists: "No source says", with no number in the heading.
+    - E2E-LT-07: "No missing patches · Fake Automox last saw this device 14 Oct 2026, 60 days ago".
+    - The number in the heading matches the Missing patches column, and CHB-41 fails only E2E-LT-06.
+    - Readable in light and dark. On a phone the table scrolls sideways, as Installed software does, so "overdue" starts off the edge.
+
+    Couldn't check
+    - The order of a longer list, and a patch with no severity: they need E2E-LT-20 loaded. Covered by automated tests.
+    - Two sources that both list patches, and a source that only counts them: staging has neither. Covered by automated tests.
+    - Polaris naming the patches. Covered by automated tests only.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2545/
 assignee: steve
 label:
 - feature

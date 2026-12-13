@@ -1,7 +1,7 @@
 ---
 id: 01M9RB3YZ8DPTQHRXYMW8201MF
 created: 2026-12-13T18:37:22.280405Z
-updated: 2026-12-13T19:24:56.591953Z
+updated: 2026-12-13T20:36:04.297403Z
 type: task
 title: 'Inventory ▸ Devices: simpler pills — good, bad or last seen too long ago, with one age setting; Compliant from Entra ID only; Patch status says Patches due or Patches overdue'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,28 @@ comments:
     - Counts on CHB-37, 38, 39 and 40 will move at the first run after the upgrade.
 
     Tested: each row of each table, both sides of 7 days, MDMs that differ, a tool that dropped the laptop, and Entra ID's lagging date.
+- id: 01M9RHXA29SBVDWMPQAQG80NKD
+  author: Steve Vine
+  at: 2026-12-13T20:36:04.297196Z
+  text: |-
+    Claude's check on staging, 13 Dec, build staging-20261213-2011, E2E Test Company: Passed, apart from the items under Couldn't check.
+
+    Seen
+    - Managed, Encrypted, EDR and Patch status show green, red and Unknown, and amber Patches due, on the fake laptops. E2E-LT-07, not seen for 60 days, is purple "60d ago" for Managed, Encrypted and Patch status, and red "Agent faulty 60d ago" for EDR.
+    - Compliant is green or purple with an age on real Entra ID devices, and red with an age on others. The fake laptops read Unknown, as none of them is in staging's Entra ID.
+    - Unmanaged and No EDR show no number. The hover names the source and when it last saw the laptop.
+    - Each filter offers its own answers, then "Not seen for 7 days" and Unknown. Disagree is gone, and a saved link asking for it shows everything.
+    - Sorting by Managed puts the longest unseen first.
+    - Old information is one number, at 7 days.
+    - I reran CHB-37 to CHB-41 for this company. All finished, and CHB-39 and CHB-41 fail exactly the laptops whose pills are red.
+    - Readable in light and dark.
+
+    Couldn't check
+    - Purple EDR, amber and red Patch status with an age, and "last had it" on a dropped laptop: they need the new fake laptops (E2E-LT-13 to 18) or a laptop a tool has dropped. Covered by automated tests.
+    - Saving a new number of days: the setting applies to every company, so I left it alone. Covered by automated tests.
+    - Polaris's answers. Covered by automated tests only.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2546/
 assignee: steve
 label:
 - improvement

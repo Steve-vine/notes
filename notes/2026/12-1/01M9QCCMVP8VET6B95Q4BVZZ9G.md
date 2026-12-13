@@ -1,7 +1,7 @@
 ---
 id: 01M9QCCMVP8VET6B95Q4BVZZ9G
 created: 2026-12-13T09:40:20.98206Z
-updated: 2026-12-13T18:56:32.602487Z
+updated: 2026-12-13T20:35:58.936455Z
 type: task
 title: 'Pills: a number of days always has a lower-case d — "[120d]", never "[120D]"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,15 @@ comments:
     - Screen readers still hear the count in full.
 
     Not on staging yet: it goes with COM-2546, 2544 and 2545.
+- id: 01M9RHX4TREED70Q6HPXZZQMGT
+  author: Steve Vine
+  at: 2026-12-13T20:35:58.936277Z
+  text: |-
+    Claude's check on staging, 13 Dec, build staging-20261213-2011, E2E Test Company: Passed.
+
+    Opened Inventory ▸ Devices and looked at E2E-LT-07. Its pills read "MANAGED 60d AGO", "ENCRYPTED 60d AGO", "AGENT FAULTY 60d AGO" and "UP TO DATE 60d AGO", with the d in lower case. It's the same in light and dark.
+
+    Screenshot: ~/compass-uat/sajrxtp/COM-2543/
 assignee: steve
 label:
 - improvement
