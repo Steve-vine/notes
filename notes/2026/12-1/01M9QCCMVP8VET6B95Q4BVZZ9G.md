@@ -1,7 +1,7 @@
 ---
 id: 01M9QCCMVP8VET6B95Q4BVZZ9G
 created: 2026-12-13T09:40:20.98206Z
-updated: 2026-12-13T09:40:22.677424Z
+updated: 2026-12-13T18:40:32.840151Z
 type: task
 title: 'Pills: a number of days always has a lower-case d — "[120d]", never "[120D]"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: todo
+task_status: active
 ---
 Asked for by Steve, 13 Dec 2026, testing v0.45.0 on production: "anywhere a number of days is shown e.g. 120D, the D is in lower case e.g. 120d."
 
