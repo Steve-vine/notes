@@ -1,0 +1,112 @@
+---
+id: 01M9RB3YZ8DPTQHRXYMW8201MF
+created: 2026-12-13T18:37:22.280405Z
+updated: 2026-12-13T18:37:22.280405Z
+type: task
+title: 'Inventory ▸ Devices: simpler pills — good, bad or last seen too long ago, with one age setting; Compliant from Entra ID only; Patch status says Patches due or Patches overdue'
+task_status: todo
+priority: medium
+assignee: steve
+label: improvement
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2546
+---
+Steve's design, 13 Dec 2026, after going through all five columns on production (v0.45.0) and finding them confusing. Agreed with the four changes marked † below.
+
+Replaces the pills and the age limits of COM-2542, and parts of COM-2538, COM-2540 and COM-2541.
+
+## The one idea
+- **Green:** good, and seen in the last 7 days.
+- **Purple:** the last answer was good, but the laptop hasn't been seen for 7 days or more.
+- **Red:** bad, however old. It also shows its age from 7 days †.
+- **Grey text, Unknown:** no answer either way.
+- **Age** always reads **"120d ago"** † (not "120d", which could mean "managed for 120 days"), and always means how long since the laptop was last seen.
+- **Nothing is discarded.** An old answer stays, with its age.
+
+## The pills
+
+**Managed**
+| Pill | When |
+|---|---|
+| Green **Managed** | Intune or Jamf Pro manages it, seen in the last 7 days |
+| Purple **Managed 120d ago** | The same, not seen for 7 days or more |
+| Red **Unmanaged** | Neither lists it, or one lists it but says it isn't managing it |
+
+**Compliant**: only Entra ID answers
+| Pill | When |
+|---|---|
+| Green **Compliant** | Entra ID says yes, seen in the last 7 days |
+| Purple **Compliant 120d ago** | Entra ID says yes, not seen for 7 days or more |
+| Red **Not compliant** | Entra ID says no |
+| **Unknown** | Entra ID doesn't say, or doesn't list it |
+
+† The days are counted from when **Intune or Jamf Pro** last saw it, and from Entra ID's own date only when neither lists it. Microsoft updates Entra ID's date about every 14 days, give or take 5. Of 332 laptops an MDM saw in the last 7 days, 111 had an Entra ID date 7 or more days old, so a third of live laptops would have gone purple.
+
+**Encrypted**: Intune or Jamf Pro answers
+| Pill | When |
+|---|---|
+| Green **Encrypted** | Says yes, seen in the last 7 days |
+| Purple **Encrypted 120d ago** | Says yes, not seen for 7 days or more |
+| Red **Not encrypted** | Says no |
+| **Unknown** | No answer either way |
+
+**EDR**: the first that applies
+| Pill | When |
+|---|---|
+| Red **Active threats** | Unresolved threats reported |
+| Red **Agent faulty** | The EDR has it, but says its agent is disabled, broken or removed |
+| Green **Protected** | The agent works, seen in the last 7 days |
+| Purple **Protected 9d ago** | The same, not seen for 7 days or more |
+| Red **No EDR** | The EDR doesn't list it |
+| **Unknown** | No answer either way |
+
+**Patch status**
+| Pill | When |
+|---|---|
+| Green **Up to date** | No patch that counts is missing, seen in the last 7 days |
+| Purple **Up to date 120d ago** | The same, not seen for 7 days or more |
+| Amber **Patches due** † | A patch that counts is missing, within the days allowed in Device patching |
+| Red **Patches overdue** | One has been missing for longer than that |
+| **Unknown** | Automox doesn't list it |
+
+- Amber keeps its colour and shows its age like red.
+- How long the oldest patch has been missing moves from the pill to the hover.
+
+## Also
+- **No number on a pill when nothing lists the laptop** (Unmanaged, No EDR): there's no date to count from. If a tool had it and dropped it, the hover says so: "SentinelOne last had it 21 Nov 2026". SentinelOne drops quiet laptops at about 21 days, so a quiet one goes from Protected 20d ago to No EDR.
+- **Disagree goes.** Where Intune and Jamf Pro both answer and differ, the most recent answer wins.
+- **Hover** keeps saying which source answered and when it last saw the laptop.
+- **Settings ▸ Old information** becomes one number for all five columns: "Show an answer's age when the laptop hasn't been seen for [7] days". Every "Discarded at" goes.
+- **Filters:** each box offers its own answers, then "Not seen for 7 days" (whatever the setting is) and Unknown. Disagree goes. Saved links still open: one asking for Disagree or a retired answer shows everything rather than nothing.
+- **Sorting** a column keeps each answer together, longest unseen first within it.
+- **Missing patches** column shows its number however old the answer is.
+
+## The checks
+- "Workstations are managed" (CHB-37) and "Workstations run EDR" (CHB-40) no longer fail a laptop only for being quiet. "Workstations report in" (CHB-43) still fails one a tool hasn't seen for 30 days. Agreed with Steve.
+- "Workstations meet device policy" (CHB-38) follows Entra ID only.
+- "Workstation disks are encrypted" (CHB-39) and "Workstations are patched" (CHB-41) follow the pills: red fails; green, purple and amber pass.
+- Their descriptions and failure wording change to match. Counts will move at the first run after the upgrade: say so in the release notes.
+
+## Done when
+- [ ] Every pill above shows in its case, with its colour and age, in the list and in the device window.
+- [ ] Compliant's age comes from the MDM where one lists the laptop, and from Entra ID only otherwise.
+- [ ] One age setting, starting at 7. A company that had changed its limits is told what happened to them in the release notes; the change is in the activity log.
+- [ ] Filters, counts, sorting, saved links and the dashboards that link here all work with the new answers.
+- [ ] The checks, Polaris and the export use the same answers and words as the screen.
+- [ ] A patch that counts but has no date reads Patches due, and the hover says the source doesn't say since when.
+- [ ] Readable in light and dark, on a phone, and by a screen reader ("Managed, last seen 120 days ago"). Colour is never the only sign.
+- [ ] Amendment to ADR 0195.
+- [ ] Tests for each row of each table, both sides of 7 days, MDMs that differ, a tool that dropped the laptop, and Entra ID's lagging date.
+- [ ] Staging: an E2E laptop for each pill.
+
+## Expect on production
+- The nine Macs reading Disagree turn red: Jamf Pro says compliant, Entra ID says not. No Mac named MAC-… is compliant in Entra ID. Steve is checking the Jamf Pro connection.
+- About 180 laptops go from Unknown to purple Managed.
+- A lot of purple after Christmas.
+
+## Notes
+- On the chain: a migration (the age settings) and an API change.
+- ADR 0147 §9: no code may name a service. "Intune or Jamf Pro" is every feed that answers Managed, "SentinelOne" every feed that answers Protected, "Automox" every feed that answers patches. Entra ID is the directory.
+- Feeds still send Compliant, and the device window's sources still show what each one says. It just doesn't decide the pill, so no feed needs changing or approving.
+- Goes with COM-2543 (lower-case d), COM-2544 (the hover's "with no severity") and COM-2545 (Missing patches section). Best built before COM-2544 and COM-2545, as both word the same hover and days.
+- Code: `core/inventory_device_answers.py`, `core/inventory_device_rules.py`, `core/checks/devices.py`, `models/inventory_settings.py`, `assistant/tools/inventory_settings.py` and `inventory_technology.py`, and on screen `devices/AnswerPill.tsx`, `devices/answers.ts` and `OldInformationCard.tsx`.
