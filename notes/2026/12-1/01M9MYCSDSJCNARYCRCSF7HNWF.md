@@ -1,7 +1,7 @@
 ---
 id: 01M9MYCSDSJCNARYCRCSF7HNWF
 created: 2026-12-12T10:57:16.72909Z
-updated: 2026-12-12T15:25:27.355975Z
+updated: 2026-12-13T08:44:20.833303Z
 type: task
 title: 'Inventory ▸ Devices: Managed means managed by an MDM — a device no MDM feed has (only in Entra ID, Automox or EDR) is Unmanaged, in the list, the device window and the "Workstations are managed" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,6 +43,17 @@ comments:
 
     Not seen: a device only in Automox (E2E-LT-16, not loaded yet).
     Screenshot: ~/compass-uat/sprint-140/COM-2540/
+- id: 01M9Q963F1D3YCRSWC5ND5S351
+  author: Steve Vine
+  at: 2026-12-13T08:44:20.833112Z
+  text: |-
+    Production, 13 Dec: the Automox · Devices feed no longer answers Managed (approved and applied by Steve on screen; 1,114 devices read, none added or removed). Intune and Jamf Pro are now the only MDMs.
+
+    "Workstations are managed" (CHB-37): 126 of 1,134 fail, up from 21; about 124 was expected. 84 are in Intune, which hasn't heard from them for 30 days or more; 42 are in neither MDM, 24 of those known only to Entra ID.
+
+    Spot-checked: COFFEESTATION reads Unmanaged (12 Dec, before the apply), MAC-00032 Managed, MP-90414 Unknown (Intune last saw it in July).
+
+    Found: which feeds count as an MDM or EDR is taken from the saved mapping, so Managed changed as soon as the change was saved, before it was approved.
 assignee: steve
 label:
 - improvement

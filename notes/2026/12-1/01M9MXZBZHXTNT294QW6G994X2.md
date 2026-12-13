@@ -1,7 +1,7 @@
 ---
 id: 01M9MXZBZHXTNT294QW6G994X2
 created: 2026-12-12T10:49:56.977697Z
-updated: 2026-12-12T15:25:15.042796Z
+updated: 2026-12-13T08:44:27.679406Z
 type: task
 title: 'Inventory ▸ Settings: "Device patching" — which missing patches count (Critical, High, Medium, Low) and after how many days a device fails — followed by the Devices list and the "Workstations are patched" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,6 +39,15 @@ comments:
 
     Not seen: low and unrated patches on a device. That needs the new test laptops loaded (E2E-LT-16).
     Screenshot: ~/compass-uat/sprint-140/COM-2539/
+- id: 01M9Q96A4ZZ61X97FPBFMNCYJD
+  author: Steve Vine
+  at: 2026-12-13T08:44:27.678935Z
+  text: |-
+    Production, 13 Dec: the Automox · Devices feed now lists each missing patch with its name, severity and date (approved and applied by Steve on screen; 1,114 devices read, all mapped). Patches ignored in Automox are left out; ones with no severity never count. Any severity can now be ticked in Inventory ▸ Settings ▸ Device patching; it stays at Critical and High, 14 days.
+
+    "Workstations are patched" (CHB-41): 87 of 1,053 fail, 81 couldn't be told; it was 90 on the previous Automox read.
+
+    Spot-checked: MAC-00010 is up to date with 2 others missing, MAC-00006 is over the limit at 34 days, MAC-00013 is within it at 3 days.
 assignee: steve
 label:
 - improvement
