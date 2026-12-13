@@ -1,7 +1,7 @@
 ---
 id: 01M9MXZBZHXTNT294QW6G994X2
 created: 2026-12-12T10:49:56.977697Z
-updated: 2026-12-13T08:44:27.679406Z
+updated: 2026-12-13T18:39:51.188137Z
 type: task
 title: 'Inventory ▸ Settings: "Device patching" — which missing patches count (Critical, High, Medium, Low) and after how many days a device fails — followed by the Devices list and the "Workstations are patched" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -52,7 +52,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Asked for by Steve, 12 Dec 2026. Which patches matter, and how old one must be before a device counts as unpatched, become settings instead of being fixed at critical and high.
 

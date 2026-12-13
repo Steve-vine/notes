@@ -1,7 +1,7 @@
 ---
 id: 01M9MXHGWPY68YMP05B1H9KHE1
 created: 2026-12-12T10:42:23.254021Z
-updated: 2026-12-12T15:25:53.976984Z
+updated: 2026-12-13T18:39:51.165936Z
 type: task
 title: 'Inventory ▸ Devices: a "Patch status" column after EDR — Up to date (green), or how many days a patch has been missing (amber up to the limit in Settings, red after) — and "Doesn''t say" becomes "Unknown"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Raised by Steve, 12 Dec 2026, on production v0.44.0. The list shows how many patches a device is missing, but not for how long: two that came out yesterday are fine, two from six months ago aren't.
 

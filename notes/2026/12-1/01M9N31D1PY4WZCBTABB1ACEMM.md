@@ -1,7 +1,7 @@
 ---
 id: 01M9N31D1PY4WZCBTABB1ACEMM
 created: 2026-12-12T12:18:26.486682Z
-updated: 2026-12-12T15:25:18.770976Z
+updated: 2026-12-13T18:39:51.226821Z
 type: task
 title: 'Inventory ▸ Devices: one rule for old information — Managed, Compliant, Encrypted, EDR and Patch status turn purple with their age when out of date, and read Unknown once discarded, with both limits set per column in Inventory ▸ Settings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Designed by Steve, 12 Dec 2026, with six additions agreed the same day, and the filters added after. Replaces the "Missing x days" pill first planned for EDR (COM-2541).
 

@@ -1,7 +1,7 @@
 ---
 id: 01M9N0E11NVWNKMVSGRHJEE6AS
 created: 2026-12-12T11:32:54.453893Z
-updated: 2026-12-12T15:25:29.619818Z
+updated: 2026-12-13T18:39:51.215981Z
 type: task
 title: 'Inventory ▸ Devices: the EDR column says what''s wrong — Protected, "Active threats", "Agent faulty" or "No EDR" — matching the "Workstations run EDR" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,7 +45,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Asked for by Steve, 12 Dec 2026, after the production SentinelOne feed was corrected (below).
 

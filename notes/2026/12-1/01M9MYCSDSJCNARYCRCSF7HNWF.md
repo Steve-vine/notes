@@ -1,7 +1,7 @@
 ---
 id: 01M9MYCSDSJCNARYCRCSF7HNWF
 created: 2026-12-12T10:57:16.72909Z
-updated: 2026-12-13T08:44:20.833303Z
+updated: 2026-12-13T18:39:51.201802Z
 type: task
 title: 'Inventory ▸ Devices: Managed means managed by an MDM — a device no MDM feed has (only in Entra ID, Automox or EDR) is Unmanaged, in the list, the device window and the "Workstations are managed" check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -58,7 +58,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Decided by Steve, 12 Dec 2026: "Managed should mean it's managed by an MDM, therefore something that shows up in Entra or Automox without being in Intune or Jamf would be Unmanaged."
 
