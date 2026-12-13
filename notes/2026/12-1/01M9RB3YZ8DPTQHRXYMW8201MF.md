@@ -1,17 +1,40 @@
 ---
 id: 01M9RB3YZ8DPTQHRXYMW8201MF
 created: 2026-12-13T18:37:22.280405Z
-updated: 2026-12-13T18:44:34.217133Z
+updated: 2026-12-13T19:24:56.591953Z
 type: task
 title: 'Inventory ▸ Devices: simpler pills — good, bad or last seen too long ago, with one age setting; Compliant from Entra ID only; Patch status says Patches due or Patches overdue'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2546
 sprint: sajrxtp
+comments:
+- id: 01M9RDV2B8TKYH5K948EZ98RDB
+  author: Steve Vine
+  at: 2026-12-13T19:24:56.552068Z
+  text: |-
+    Built and merged to main (PR #2535). Not on staging yet: it goes with COM-2544 and COM-2545.
+
+    What changed
+    - The five pills say green, purple, red, amber or Unknown as in the tables above, in the list and the device window, and show "120d ago" from 7 days. A screen reader hears "Managed, last seen 120 days ago".
+    - Compliant follows Entra ID only, aged by the MDM that lists the laptop. Encrypted follows the MDMs. Disagree is gone: the most recent answer wins.
+    - Unmanaged and No EDR show no number when nothing lists the laptop. The hover says which source last had it and when.
+    - Settings ▸ Old information is one number, starting at 7, and a change to it is in the activity log.
+    - Filters, counts, sorting, saved links, the checks and Polaris use the same answers and words. A saved link asking for Disagree shows everything; one using an answer's old name finds it under the new one.
+
+    Decided along the way
+    - A company with no MDM feed still has Managed and Encrypted judged by whatever answers them, so its laptops don't all turn red.
+    - An MDM that lists a laptop but doesn't say it manages it counts as Unmanaged, as before.
+
+    For the release notes
+    - The ten old age limits go, with whatever was chosen in them. The new setting starts at 7 days.
+    - Counts on CHB-37, 38, 39 and 40 will move at the first run after the upgrade.
+
+    Tested: each row of each table, both sides of 7 days, MDMs that differ, a tool that dropped the laptop, and Entra ID's lagging date.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve's design, 13 Dec 2026, after going through all five columns on production (v0.45.0) and finding them confusing. Agreed with the four changes marked † below.
 
