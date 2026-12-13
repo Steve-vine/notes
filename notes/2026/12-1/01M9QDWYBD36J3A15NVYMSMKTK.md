@@ -1,7 +1,7 @@
 ---
 id: 01M9QDWYBD36J3A15NVYMSMKTK
 created: 2026-12-13T10:06:43.565804Z
-updated: 2026-12-13T19:21:18.51574Z
+updated: 2026-12-13T20:10:49.481398Z
 type: task
 title: 'Inventory ▸ Devices: a "Missing patches" section in the device window, listing each missing patch with its severity and how long it has been missing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,30 @@ comments:
   author: Steve Vine
   at: 2026-12-13T18:37:50.977606Z
   text: 'COM-2546 (simpler pills) should be built first. Nothing is discarded any more, so this section always shows the last list, saying when the source last saw the device. Use its words: a patch that counts is due within the limit and overdue past it.'
+- id: 01M9RGF2629GNKQ73RGP21VGXD
+  author: Steve Vine
+  at: 2026-12-13T20:10:48.898455Z
+  text: |-
+    Built and merged to main (PR #2537). Going to staging now with COM-2543, COM-2544 and COM-2546.
+
+    What changed
+    - The device window has a Missing patches section: each patch, its severity and how long it has been missing ("11 days, since 2 Dec 2026"). Worst severity first, then the longest missing. The number is in the heading.
+    - A patch that counts says "due", or "overdue" in red. One that doesn't says "doesn't count". This is the same judgement as Patch status and "Workstations are patched" (CHB-41).
+    - No missing patches, a source that only counts them, and no source answering are each said in words. An old answer says when its source last saw the device.
+    - A patch with no name or no date still shows, saying so.
+    - Where two sources list patches, each patch names its source. They aren't merged.
+    - Polaris can answer "which patches is MP-00557 missing?".
+    - A new fake laptop, E2E-LT-20, has eight missing patches of every kind.
+
+    Worth knowing
+    - The date is whatever the source gives. For some that is when it first listed the patch for that laptop, not when the vendor released it.
+
+    Tested: worst first, doesn't count, both sides of the limit, none missing, counts only, two sources, an old answer, and no name or date.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 Agreed with Steve, 13 Dec 2026, testing v0.45.0 on production: MP-00557 is missing 3 patches, and the only way to see which is to open Automox.
 
