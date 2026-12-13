@@ -1,17 +1,29 @@
 ---
 id: 01M9QCCMVP8VET6B95Q4BVZZ9G
 created: 2026-12-13T09:40:20.98206Z
-updated: 2026-12-13T18:40:32.840151Z
+updated: 2026-12-13T18:56:32.602487Z
 type: task
 title: 'Pills: a number of days always has a lower-case d — "[120d]", never "[120D]"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2543
 sprint: sajrxtp
+comments:
+- id: 01M9RC710BX0BXQ9WJ8HV9R5EB
+  author: Steve Vine
+  at: 2026-12-13T18:56:31.243742Z
+  text: |-
+    Built and merged to main (PR #2534).
+
+    - Wherever a number is followed by d for days in a pill, the d is lower case; the rest of the pill is still in capitals. That covers the five columns on Inventory ▸ Devices (list and device window) and the due pill on Access Control's expedited changes.
+    - All of them now use one shared way of writing it, and a test fails if a new screen writes a short day count by hand.
+    - Screen readers still hear the count in full.
+
+    Not on staging yet: it goes with COM-2546, 2544 and 2545.
 assignee: steve
 label:
 - improvement
 priority: low
-task_status: active
+task_status: review
 ---
 Asked for by Steve, 13 Dec 2026, testing v0.45.0 on production: "anywhere a number of days is shown e.g. 120D, the D is in lower case e.g. 120d."
 
