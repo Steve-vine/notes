@@ -1,7 +1,7 @@
 ---
 id: 01M9QDWYBD36J3A15NVYMSMKTK
 created: 2026-12-13T10:06:43.565804Z
-updated: 2026-12-13T18:37:50.977826Z
+updated: 2026-12-13T19:21:18.51574Z
 type: task
 title: 'Inventory ▸ Devices: a "Missing patches" section in the device window, listing each missing patch with its severity and how long it has been missing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 Agreed with Steve, 13 Dec 2026, testing v0.45.0 on production: MP-00557 is missing 3 patches, and the only way to see which is to open Automox.
 
