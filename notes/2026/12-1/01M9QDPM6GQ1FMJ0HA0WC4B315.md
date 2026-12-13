@@ -1,7 +1,7 @@
 ---
 id: 01M9QDPM6GQ1FMJ0HA0WC4B315
 created: 2026-12-13T10:03:16.560618Z
-updated: 2026-12-13T19:04:01.584321Z
+updated: 2026-12-13T20:03:16.324824Z
 type: task
 title: 'Device patching: a "No severity" tick box in Inventory ▸ Settings, and Patch status''s hover says when missing patches don''t count because they have no severity'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,26 @@ comments:
   author: Steve Vine
   at: 2026-12-13T18:37:49.817091Z
   text: 'COM-2546 (simpler pills) should be built first. It moves the days off the Patch status pill: it will read Up to date, Patches due or Patches overdue, with the days on hover. So "shows how many days the oldest has been missing" here becomes Patches due or Patches overdue. The "No severity" tick box and the hover''s "with no severity" are unchanged.'
+- id: 01M9RG17SYAEMXXFVVQV85THEJ
+  author: Steve Vine
+  at: 2026-12-13T20:03:15.902614Z
+  text: |-
+    Built and merged to main (PR #2536). Not on staging yet: it goes with COM-2545.
+
+    What changed
+    - Settings ▸ Device patching has a fifth box, No severity. Tick it and patches whose source gives no severity count towards Patch status and "Workstations are patched" (CHB-41), by the same number of days as the rest.
+    - Patch status's hover says what it counted and what it left out, so a green laptop with patches missing explains itself: "No critical or high missing", then "3 others with no severity".
+    - The check and Polaris use the same words.
+    - A new fake laptop, E2E-LT-19, is missing only patches with no severity.
+
+    Tested: the box ticked and not, a laptop missing only unrated patches, and a source that only counts its patches.
+
+    The first run of the automatic checks failed on an unrelated registers test that happened to pick the same random code twice. It passed on a rerun.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve, 13 Dec 2026, testing v0.45.0 on production. MP-00557 reads "Up to date" beside 3 missing patches, and still did after Medium and Low were ticked in Inventory ▸ Settings.
 
