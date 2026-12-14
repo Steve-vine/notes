@@ -1,12 +1,35 @@
 ---
 id: 01M9STB54X3EWPRSQFNWVQ7GFN
 created: 2026-12-14T08:22:41.053585Z
-updated: 2026-12-14T08:26:26.045687Z
+updated: 2026-12-14T08:55:00.820036Z
 type: task
 title: 'Inventory ▸ Devices: say why a laptop is Not compliant — the rules it fails, from its MDM — and whether the MDM''s answer has reached Entra ID'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2547
 sprint: sajrxtp
+comments:
+- id: 01M9SW6BEMVN38J18VMC6N4NSW
+  author: Steve Vine
+  at: 2026-12-14T08:55:00.819907Z
+  text: |-
+    Tried on the real Intune, 14 Dec, through a separate unapproved production feed ("Compliance reasons (test, don't approve)"), previewed only. DeviceManagementConfiguration.Read.All is granted and works.
+
+    WHAT WORKS (all v1.0, items "value")
+    1. /v1.0/deviceManagement/deviceCompliancePolicySettingStateSummaries: 38 settings, each with platformType and how many devices are compliant, non-compliant, in error, not applicable. Use "id" in the next path. "settingName" is empty.
+    2. .../deviceCompliancePolicySettingStateSummaries/{id}/deviceComplianceSettingStates: every device's result for one setting: deviceId (the Intune device ID), deviceName, setting, settingName, state, complianceGracePeriodExpirationDateTime.
+    3. /v1.0/deviceManagement/managedDevices/{id}/deviceCompliancePolicyStates: each policy's state for one device (displayName, state, settingCount). settingStates did not come back inline.
+
+    So one list per setting (38 reads or fewer, plus paging) gives every device's reasons, instead of 1,191 reads, one per device.
+
+    WHAT TO ALLOW FOR
+    - "error" matters as much as "nonCompliant". MP-11011 passes all six all-platform and Windows settings that had failures, but its "Windows Compliance" policy state is "error" and the device is noncompliant. Reading only "nonCompliant" would give it no reason. Word it differently: "Firewall: Intune couldn't check it".
+    - A device in error can still be compliant: Microsoft keeps its last state for up to 7 days, then marks it not compliant. MP-51954 and MP-17621 have a firewall error and read Compliant. Show reasons only on a Not compliant device.
+    - Names are codes, such as Windows10CompliancePolicy.BitLockerEnabled, never friendly names. Readable wording has to come from configuration (ADR 0147 §9).
+    - The same device and setting can appear twice (MP-11011 did for the three default settings): remove repeats.
+    - DefaultDeviceCompliancePolicy.RequireRemainContact is "hasn't checked in": 222 devices.
+    - Throttling is real: Graph refused two of seven previews made within about 20 minutes, even at 50 requests a minute.
+
+    DEVICES FAILING EACH RULE (Windows and all-platform): hasn't checked in 222; BitLocker 15; Secure Boot 13; no policy assigned 12; user doesn't exist 9; antivirus 3 (and 9 in error); firewall 0 (and 289 in error). A device can be in more than one.
 assignee: steve
 label:
 - feature
