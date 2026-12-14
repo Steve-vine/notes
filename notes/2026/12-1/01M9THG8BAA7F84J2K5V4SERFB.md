@@ -1,12 +1,29 @@
 ---
 id: 01M9THG8BAA7F84J2K5V4SERFB
 created: 2026-12-14T15:07:25.418592Z
-updated: 2026-12-14T15:30:10.774885Z
+updated: 2026-12-14T17:14:18.250156Z
 type: task
 title: An older role change that runs late never undoes a newer one
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2559
 sprint: sb9n123
+comments:
+- id: 01M9TRRJRAXJSM5FHPHHYWBV6R
+  author: Steve Vine
+  at: 2026-12-14T17:14:18.249974Z
+  text: |-
+    Merged (#2549, 047b81e2c) and on staging. Browser smoke green: 13 + 43 passed.
+
+    Pre-UAT: Couldn't check on staging (it needs approved role changes against the real directory). Every "Done when" is covered by an automated test: a retry after a newer change, one scheduled before it and due after it, a role edit's catch-up for somebody who has moved off the role, and a retry with nothing newer.
+
+    How it behaves:
+    - The older request isn't run for that person. They read "Refused", with "Not run for them: ACR-n changed their roles since this was raised. To go back to these roles, raise a new role change". Retry is gone.
+    - "Newer" means raised later. So a change scheduled for Friday won't run if a different one is raised and run on Tuesday.
+    - One that only adds or removes a role still runs.
+    - After a leaver has run, role changes, starter requests and group changes raised before it don't run for that person.
+    - A catch-up raised by a membership rule does only what the rules still say for the roles the person holds.
+
+    What to check: schedule a role change for a test person a few minutes ahead and approve it, then raise and approve a different one straight away. When the first falls due it should read Refused and name the second, and the person should stay on the second role.
 assignee: steve
 label:
 - bug
