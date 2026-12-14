@@ -1,7 +1,7 @@
 ---
 id: 01M9TE7ZN9JY8NA44S6PPQE7EX
 created: 2026-12-14T14:10:28.649189Z
-updated: 2026-12-14T15:03:57.272696Z
+updated: 2026-12-14T16:24:57.926737Z
 type: task
 title: 'Device window: the line under the name still says "Windows 10.0.26100.2605" for a Windows 11 laptop'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,6 +36,18 @@ comments:
   author: Steve Vine
   at: 2026-12-14T15:03:57.272417Z
   text: 'Testing session, staging 373d116e2, 14 Dec: **Passed**. E2E-LT-11''s window says "Windows 10 Pro 22H2, build 19045.5247", and "Windows 10.0…" no longer appears anywhere in it. Only this one laptop was opened.'
+- id: 01M9TNY7T6J4JH9C3A0Y2Q2KX6
+  author: Steve Vine
+  at: 2026-12-14T16:24:57.926565Z
+  text: |-
+    14 Dec, 16:25: Steve approved replacing staging's fake device data. Done, and the three feeds that use it have run. No device was lost, and E2E-LT-29 is new.
+
+    - **E2E-LT-29** (24H2, edition not named): reads "Windows 11 24H2" with Patch status Unknown, as intended.
+    - **E2E-LT-28** (23H2) still reads "Enterprise". Fake Automox no longer has it, but named its edition before, and Compass keeps what a source last said (COM-2549). So staging has no fake 23H2 laptop without an edition. Use the directory's own: 92 workstations read "Windows 11 23H2" with no edition, and "Out of support".
+
+    CHB-42's result still says 186 couldn't be told, not 187. A check run again on the same day keeps its wording unless its status or number of failures changes, so it should say 187 from 15 Dec.
+
+    The note on E2E-LT-28 in the test guide is being corrected in a small PR.
 assignee: steve
 label:
 - bug
