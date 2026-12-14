@@ -1,7 +1,7 @@
 ---
 id: 01M9T7X47SK6M7ZT0H2SBSMTAP
 created: 2026-12-14T12:19:41.433175Z
-updated: 2026-12-14T14:16:30.695565Z
+updated: 2026-12-14T14:20:54.489661Z
 type: task
 title: Changing page leaves you at the bottom of the list, on Devices and on lists inside a page, card or window
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,19 @@ comments:
     A check's items and Back were checked before the deploy, running this build against staging's data, and not again since. Lists in a card or window are only tested automatically.
 
     Screenshots: ~/compass-uat/sajrxtp/COM-2553/
+- id: 01M9TEV2TSRJKHNFKNHS57F8NT
+  author: Steve Vine
+  at: 2026-12-14T14:20:54.489425Z
+  text: |-
+    Testing session, staging c2561d895, 14 Dec: **Passed**, including a check's items after the deploy.
+
+    - Devices, 1440 x 900: from the bottom, Next and Previous each start at the first row. Per page 50 to 100 does too. The page bar stays put.
+    - Devices, phone width: Next starts at the first row.
+    - A check's items (Workstations report in, Workstations run EDR): from the bottom, Next brings the new page's first row into view.
+
+    Not checked: lists in a card or window.
+
+    Seen along the way, older than this task (COM-787): a page opened from its address starts where the last page opened that way was left. `trail.ts` keeps scroll positions in sessionStorage under React Router's "default" key, which every first load shares. Trails already avoid that key; scroll positions don't. Not logged as a task.
 assignee: steve
 label:
 - bug

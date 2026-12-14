@@ -1,7 +1,7 @@
 ---
 id: 01M9T719KVWY8VBYVGJ94B0ZT5
 created: 2026-12-14T12:04:29.435795Z
-updated: 2026-12-14T14:16:28.747498Z
+updated: 2026-12-14T14:21:02.58195Z
 type: task
 title: 'Devices: the page has a second scroll bar that scrolls past the list into empty space'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,10 @@ comments:
     Inventory ▸ Devices at 50 and 100 rows, desktop (1440 × 900) and phone (390 × 844): the window never scrolls past the page, and only the list scrolls. The Browser smoke, which now fails on this fault, passed.
 
     There is no 25: Per page starts at 50. Screenshots are with COM-2553.
+- id: 01M9TEVAQNWV3WCRSYZRCMQWPD
+  author: Steve Vine
+  at: 2026-12-14T14:21:02.581679Z
+  text: 'Testing session, staging c2561d895, 14 Dec: **Passed**. Devices at 1440 x 900 is exactly one screen tall (900px) with 50 and with 100 rows; it was 2,617px with 50. Phone width: also one screen tall (844px). Only the list scrolls on a desktop; on a phone the screen scrolls until the rows are in view, as COM-2453 intends. Not checked: menus and other lists.'
 assignee: steve
 label:
 - bug
