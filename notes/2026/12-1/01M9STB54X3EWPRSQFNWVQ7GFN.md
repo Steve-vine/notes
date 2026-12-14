@@ -1,7 +1,7 @@
 ---
 id: 01M9STB54X3EWPRSQFNWVQ7GFN
 created: 2026-12-14T08:22:41.053585Z
-updated: 2026-12-14T09:58:25.484064Z
+updated: 2026-12-14T09:59:13.385823Z
 type: task
 title: 'Inventory ▸ Devices: say why a laptop is Not compliant — the rules it fails, from its MDM — and whether the MDM''s answer has reached Entra ID'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -89,6 +89,21 @@ comments:
     Two Done-whens are left open: production's feeds, and a staging laptop for every case (all are loaded, but the cases above can't show).
 
     Screenshots: ~/compass-uat/sajrxtp/COM-2547/ (staging-* and local-*).
+- id: 01M9SZVXQ93YDTFGHBK0FWY0QT
+  author: Steve Vine
+  at: 2026-12-14T09:59:13.385522Z
+  text: |-
+    The Intune codes that were still missing from the feed's mapping. All were seen on the real tenant in the 14 Dec previews, so no new preview is needed for them:
+    - Windows10CompliancePolicy.ActiveFirewallRequired: Firewall
+    - Windows10CompliancePolicy.AntivirusRequired: Antivirus
+    - Windows10CompliancePolicy.SecureBootEnabled: Secure Boot
+    - DefaultDeviceCompliancePolicy.RequireDeviceCompliancePolicyAssigned: No compliance policy assigned
+    - DefaultDeviceCompliancePolicy.RequireUserExistence: User doesn't exist
+    With the four already in the mapping (BitLockerEnabled, StorageRequireEncryption, TpmRequired, RequireRemainContact), that covers every Windows and all-platform rule that had a device failing or in error on 14 Dec. A rule that starts failing later shows as its code until it's added.
+
+    Checked on staging e3984062c through Polaris, 14 Dec: E2E-LT-21 to 25 and E2E-MAC-02, 04 and 05 read as the pre-UAT comment says.
+
+    Not covered: a laptop that Entra ID calls not compliant and that isn't in any MDM gets no explanation. On production that was 368 of 521 not compliant devices not in Intune on 14 Dec (that count includes Macs, some of which are in Jamf Pro).
 assignee: steve
 label:
 - feature
