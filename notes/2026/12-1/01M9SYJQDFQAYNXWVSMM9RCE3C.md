@@ -1,17 +1,35 @@
 ---
 id: 01M9SYJQDFQAYNXWVSMM9RCE3C
 created: 2026-12-14T09:36:43.439251Z
-updated: 2026-12-14T12:37:48.555213Z
+updated: 2026-12-14T13:33:41.152521Z
 type: task
 title: '"Workstations run a supported operating system" no longer fails a laptop only because its Windows edition isn''t known; the edition comes from Intune too, if it gives one'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2549
 sprint: sajrxtp
+comments:
+- id: 01M9TC4KTKQ8GCHR6JKKZ4QAXY
+  author: Steve Vine
+  at: 2026-12-14T13:33:41.075177Z
+  text: |-
+    Merged to main in PR #2542 (b47476e0c). Not on staging yet.
+
+    - A laptop whose Windows edition no source names is judged only where every edition agrees: ended for all fails, supported for all passes, anything else couldn't be told. The check's result says why.
+    - A failing laptop's note now names its edition: "Windows 11 Pro 24H2: support ended 13 Oct 2026".
+    - A Devices feed can send the edition on its own, as "Windows edition".
+
+    Judgement calls:
+    - Where only the long-term (LTSC) edition is still supported, an unknown edition fails, and the note says "every edition but LTSC".
+    - An edition from a source that no longer has the laptop is used if no other source names one.
+
+    Checked: unit and database tests only.
+
+    Still to read on the real accounts: whether Intune gives the edition (the beta managed device's skuFamily), and what SentinelOne says for MP-38656 and MP-45277. Until something names the edition, fewer laptops will fail and more will read as couldn't be told.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found on production (v0.46.0), 14 Dec 2026, while looking at COM-2548. Steve agreed to log it.
 
