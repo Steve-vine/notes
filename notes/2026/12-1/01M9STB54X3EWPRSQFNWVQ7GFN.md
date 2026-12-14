@@ -1,7 +1,7 @@
 ---
 id: 01M9STB54X3EWPRSQFNWVQ7GFN
 created: 2026-12-14T08:22:41.053585Z
-updated: 2026-12-14T09:01:16.91851Z
+updated: 2026-12-14T09:58:25.484064Z
 type: task
 title: 'Inventory ▸ Devices: say why a laptop is Not compliant — the rules it fails, from its MDM — and whether the MDM''s answer has reached Entra ID'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,11 +41,59 @@ comments:
     For the build: choose settings where either nonCompliantDeviceCount or errorDeviceCount is above 0. Filtering on non-compliant alone misses MP-11011. The state details (the error code and its words) show in the Intune admin centre, but they aren't among the documented fields of the per-setting list.
 
     A good test on production after release: MP-11011 shows the TPM reason.
+- id: 01M9SZTEYC356VANZPXQCNQ60G
+  author: Steve Vine
+  at: 2026-12-14T09:58:25.483823Z
+  text: |-
+    Pre-UAT, 14 Dec 2026. Staging e3984062c (PR #2538), Browser smoke 43 of 43 passed. E2E Test Company, as E2E Admin A, against the fake Intune and a new fake Jamf Pro. Not released.
+
+    PASSED on staging (hover, and the device window for E2E-LT-22, E2E-LT-24 and E2E-MAC-02)
+    - One reason: E2E-LT-21, "Fake Intune says not compliant: Firewall".
+    - Several: E2E-LT-22, Minimum OS version, Firewall, Microsoft Defender Antimalware.
+    - A rule the MDM couldn't check: E2E-LT-24, "Firewall couldn't be checked".
+    - No reason given: E2E-LT-23 and E2E-MAC-05.
+    - Not registered: E2E-MAC-02, "Fake Jamf Pro says compliant, but Entra ID doesn't have that yet. Not registered with Entra ID".
+    - Reasons from Jamf Pro groups: E2E-MAC-04, "FileVault off, macOS too old".
+    - Compliant laptops show no reason (E2E-LT-01, E2E-LT-25).
+    - "Why not compliant" filter: Firewall gives E2E-LT-21 and E2E-LT-22 only.
+    - Polaris gives the same reasons.
+    - CHB-38 runs and exports on the new version.
+
+    COULDN'T CHECK on staging
+    Only Entra ID turns the pill red, and staging's Entra ID holds real people's devices, so no fake laptop may be tied to one. Every fake laptop therefore reads Unknown, with its reasons on hover. Three things can't show there:
+    - The red pill with its reasons.
+    - "Entra ID doesn't have that yet" with the date it was last sent, and a Mac joined to the right one of several Entra ID records (E2E-MAC-01, E2E-MAC-03). These, and the red pill, were seen in a browser on a local copy of Compass.
+    - A reason beside a laptop in CHB-38 and its export. This is covered by automated tests only.
+
+    NOT PROVEN on a real account
+    - Intune: the two reads are proven by the previews in the comments above, but the finished feed hasn't run against it.
+    - Jamf Pro: nothing is proven. Its registrations and group membership were built from its documents.
+
+    FOR STEVE, after a release (nothing on production has changed)
+    1. Jamf Pro: a smart group per rule, named "Not compliant: <rule>", such as "Not compliant: FileVault off". The feed's API account needs Read Device Compliance Information and to be able to read computers and their groups.
+    2. Production's Intune and Jamf Pro feeds need the new settings, then approval on screen.
+    3. First thing to look at: MP-11011 should read "TPM couldn't be checked".
+
+    INTUNE FEED, added to its managed-devices read ("match"; put /v1.0 before both paths if the feed's other paths have it):
+    {"path": "/deviceManagement/deviceCompliancePolicySettingStateSummaries", "items": "value", "choose": {"where": [{"field": "platformType", "in": ["all", "allPlatforms", "windows10AndLater"]}]}, "then": {"path": "/deviceManagement/deviceCompliancePolicySettingStateSummaries/{id}/deviceComplianceSettingStates", "items": "value", "as": "rule", "choose": {"where": [{"field": "state", "in": ["nonCompliant", "error"]}]}}, "on": "id", "key": "deviceId", "as": "states", "every": true, "on_forbidden": "skip"}
+    Mapping, failed_rules:
+    {"from": "states", "fields": {"name": {"from": "setting", "map": {"Windows10CompliancePolicy.BitLockerEnabled": "BitLocker", "Windows10CompliancePolicy.StorageRequireEncryption": "Encryption of data storage on device", "Windows10CompliancePolicy.TpmRequired": "TPM", "DefaultDeviceCompliancePolicy.RequireRemainContact": "Hasn't checked in"}}, "unchecked": {"from": "state", "map": {"error": "true"}, "default": "false"}, "grace_until": {"from": "complianceGracePeriodExpirationDateTime", "date": "iso"}}}
+    Only codes confirmed on the real tenant are named here. Firewall, antivirus, Secure Boot, "no policy assigned" and "user doesn't exist" need their exact codes from a preview; until then they show as the code.
+
+    JAMF PRO FEED: add GROUP_MEMBERSHIPS to the sections it reads. Mapping:
+    failed_rules: {"from": "groupMemberships", "fields": {"name": {"from": "groupName", "extract": "^Not compliant: (.+)"}}}
+    registrations: {"from": "compliance.complianceVendorDeviceInformation.registrations", "fields": {"id": {"from": "entraDeviceId"}, "last_sent": {"from": "lastSynced", "date": "iso"}}}
+
+    The fake feed still uses version 1 of Jamf Pro's inventory read, which is deprecated. Moving to version 4 wasn't done.
+
+    Two Done-whens are left open: production's feeds, and a staging laptop for every case (all are loaded, but the cases above can't show).
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2547/ (staging-* and local-*).
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 Steve, 14 Dec 2026, looking at MP-11011 on production: "when a device is marked non-compliant, does Entra ID provide the reason why?" It doesn't: it holds yes or no. The reason is in the MDM. Steve's wider goal is to sync Jamf Pro's status to Entra ID so Conditional Access policies can be used with Macs.
 
@@ -70,19 +118,19 @@ About 500 laptops read Not compliant on 13 Dec.
 **Whether it reached Entra ID**: Jamf Pro's compliance answer, which our feed already reads, also documents each registration's Entra ID device ID, its state, when it last changed and when it last synced.
 
 ## Check first, against the real accounts
-- [ ] Which Intune read gives the reasons most cheaply for about 1,200 devices. The feed already makes one follow-on read per device (installed apps), at 50 a minute.
+- [x] Which Intune read gives the reasons most cheaply for about 1,200 devices. The feed already makes one follow-on read per device (installed apps), at 50 a minute.
 - [ ] What Jamf Pro really returns for registrations on our Macs, and what it returns for a Mac that isn't registered.
 - [ ] That Jamf Pro's inventory read gives smart group membership, with which section and permission. Version 1 of that read was deprecated on 30 June 2025; version 4 replaces it. Moving to it may belong here.
 
 ## Done when
-- [ ] The Devices area can take the rules a device fails, and its registration in the directory (ID, last synced), from any feed.
-- [ ] Hover, window, filter, CHB-38, Polaris and the export show the reasons.
-- [ ] A device that becomes compliant loses its reasons at the next read. A source that can't say keeps none.
-- [ ] Compliant devices never show reasons. A setting the MDM marks not applicable, or in its grace period, isn't a reason.
+- [x] The Devices area can take the rules a device fails, and its registration in the directory (ID, last synced), from any feed.
+- [x] Hover, window, filter, CHB-38, Polaris and the export show the reasons.
+- [x] A device that becomes compliant loses its reasons at the next read. A source that can't say keeps none.
+- [x] Compliant devices never show reasons. A setting the MDM marks not applicable, or in its grace period, isn't a reason.
 - [ ] The Intune and Jamf Pro feeds are changed on staging first, then production, and approved by Steve.
-- [ ] Jamf Pro's Entra ID device ID joins a Mac to its Entra ID record exactly.
-- [ ] Amendment to ADR 0195.
-- [ ] Tests for one reason, several, none given, an MDM that differs from Entra ID, not registered, and several registrations.
+- [x] Jamf Pro's Entra ID device ID joins a Mac to its Entra ID record exactly.
+- [x] Amendment to ADR 0195.
+- [x] Tests for one reason, several, none given, an MDM that differs from Entra ID, not registered, and several registrations.
 - [ ] Staging: an E2E laptop for each case.
 
 ## What production shows now (14 Dec)
