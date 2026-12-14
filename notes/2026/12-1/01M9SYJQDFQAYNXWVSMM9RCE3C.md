@@ -1,7 +1,7 @@
 ---
 id: 01M9SYJQDFQAYNXWVSMM9RCE3C
 created: 2026-12-14T09:36:43.439251Z
-updated: 2026-12-14T13:33:41.152521Z
+updated: 2026-12-14T14:16:36.485922Z
 type: task
 title: '"Workstations run a supported operating system" no longer fails a laptop only because its Windows edition isn''t known; the edition comes from Intune too, if it gives one'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,20 @@ comments:
     Checked: unit and database tests only.
 
     Still to read on the real accounts: whether Intune gives the edition (the beta managed device's skuFamily), and what SentinelOne says for MP-38656 and MP-45277. Until something names the edition, fewer laptops will fail and more will read as couldn't be told.
+- id: 01M9TEK6W5NDE0QGY6J24N85V2
+  author: Steve Vine
+  at: 2026-12-14T14:16:36.48567Z
+  text: |-
+    Pre-UAT on staging c2561d895, E2E Test Company: **Passed**.
+
+    - Ran CHB-42: 28 of 939 fail, and 208 couldn't be told. The result says why for 187 of them, 186 being "Windows 11 24H2: support has ended for Home and Pro, but not Enterprise, and no source says which this is". The other 21 get no reason.
+    - E2E-LT-28, whose edition is known, fails with "Windows 11 Enterprise 23H2: support ended 10 Nov 2026".
+
+    I meant E2E-LT-28 to have no edition, but fake Automox names it. COM-2556 corrects that and adds E2E-LT-29 on 24H2. Until the fake data is reloaded, use the directory's own 24H2 laptops for that case.
+
+    **Couldn't check:** whether Intune gives the edition on the real account.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2549/
 assignee: steve
 label:
 - bug

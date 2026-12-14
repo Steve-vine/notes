@@ -1,7 +1,7 @@
 ---
 id: 01M9SY6NH10W8ERGFCN1WPZV8R
 created: 2026-12-14T09:30:08.289468Z
-updated: 2026-12-14T13:11:32.567186Z
+updated: 2026-12-14T14:16:33.436346Z
 type: task
 title: 'Inventory ▸ Devices: one operating system name, whatever each source calls it ("Windows 11 Enterprise 21H2, build 22000.3260"), taken from the source that saw the device last'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,19 @@ comments:
     Checked: 33 tests on the names, including MP-23680's and MAC-00013's values as you gave them, plus the fleet database tests and the window's tests.
 
     Not checked: the real MP-23680 and MAC-00013. That needs production.
+- id: 01M9TEK3WW9N3CVRP6VPCHN5HD
+  author: Steve Vine
+  at: 2026-12-14T14:16:33.435972Z
+  text: |-
+    Pre-UAT on staging c2561d895, E2E Test Company: **Passed, with one defect** now in COM-2556.
+
+    - E2E-LT-01, which its three sources each word differently, has one line: "Windows 11 Enterprise 24H2, build 26100.2605", badged with all three. The list reads "Windows 11 Enterprise 24H2".
+    - E2E-MAC-01 reads "macOS 15.2".
+    - **Defect:** the line under the name at the top of the device window still says "Windows 10.0.26100.2605". Fixed in COM-2556, not on staging yet.
+
+    **Couldn't check:** sources that really disagree, as no device on staging has that. MP-23680 and MAC-00013 need production.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2548/
 assignee: steve
 label:
 - bug

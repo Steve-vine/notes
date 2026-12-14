@@ -1,7 +1,7 @@
 ---
 id: 01M9T3T6N18CJWRTYCPE8X5M8M
 created: 2026-12-14T11:08:11.29717Z
-updated: 2026-12-14T13:35:30.314019Z
+updated: 2026-12-14T14:16:39.445374Z
 type: task
 title: 'Inventory ▸ Devices: when a source has a second record for the same laptop, the newer one replaces the older, instead of leaving two rows'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,20 @@ comments:
     - If more than four devices share a serial number, none are suggested.
 
     Checked: database tests for replaced, both live, old one gone, old one comes back, refused by a person, and three records.
+- id: 01M9TEK9RN2R9GN15YTNFATHRM
+  author: Steve Vine
+  at: 2026-12-14T14:16:39.445115Z
+  text: |-
+    Pre-UAT on staging c2561d895, E2E Test Company: **Passed**.
+
+    - E2E-LT-26 (agent reinstalled): one row, Protected, no active threats. Its older SentinelOne record, which had a threat, is under Sources as "Replaced by a newer record", last seen 7 Dec.
+    - E2E-LT-27 (two records, both still seen): two rows, each suggesting the other for "the same serial number, two records in Fake SentinelOne".
+    - E2E-LT-09 (placeholder serial number): still not joined.
+    - No row disappeared. The list has the four new ones and the 2,125 it had before.
+
+    **Couldn't check here, only tested automatically:** a replaced record that comes back, rows already apart joining at the next read, and a person's split or "Not the same" holding.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2550/
 assignee: steve
 label:
 - bug

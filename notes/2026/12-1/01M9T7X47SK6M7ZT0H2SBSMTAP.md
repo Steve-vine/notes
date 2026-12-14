@@ -1,7 +1,7 @@
 ---
 id: 01M9T7X47SK6M7ZT0H2SBSMTAP
 created: 2026-12-14T12:19:41.433175Z
-updated: 2026-12-14T12:55:46.45467Z
+updated: 2026-12-14T14:16:30.695565Z
 type: task
 title: Changing page leaves you at the bottom of the list, on Devices and on lists inside a page, card or window
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,17 @@ comments:
     - Back lands in the same place with and without this change. On Vulnerabilities that isn't exactly where you were: scrolled to 700, it came back to 213 on a desktop and 983 on a phone. Today's build does the same, so it's not from this change.
 
     Covered by tests, not in a browser: lists in a card or window, and the rule that fails a page bar placed among its rows.
+- id: 01M9TEK177S5WKRHZKBTG6G4SK
+  author: Steve Vine
+  at: 2026-12-14T14:16:30.695261Z
+  text: |-
+    Pre-UAT on staging c2561d895, E2E Test Company: **Passed** on Devices.
+
+    From the bottom of the list, Next and Previous each showed the new page from its first row, on desktop and phone. The page bar stayed at the bottom. Changing Per page did the same.
+
+    A check's items and Back were checked before the deploy, running this build against staging's data, and not again since. Lists in a card or window are only tested automatically.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2553/
 assignee: steve
 label:
 - bug
