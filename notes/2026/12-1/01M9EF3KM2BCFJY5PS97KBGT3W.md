@@ -1,7 +1,7 @@
 ---
 id: 01M9EF3KM2BCFJY5PS97KBGT3W
 created: 2026-12-09T22:34:40.642791Z
-updated: 2026-12-12T12:22:29.587271Z
+updated: 2026-12-14T11:29:52.43573Z
 type: task
 title: 'Automox and SentinelOne: Devices feeds on the existing integrations (no new integration, no service code), adding patch state and EDR state to each workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -166,11 +166,24 @@ comments:
     **Still unanswered:** whether the laptops that aren't in SentinelOne really have no agent, or the feed can't see them. Look up MP-62572 or MP-96194 in its console.
 
     Later changes to these feeds belong to COM-2539 and COM-2540, not here.
+- id: 01M9T51X69966NSVCHJBXETYE6
+  author: Steve Vine
+  at: 2026-12-14T11:29:52.329592Z
+  text: |-
+    14 Dec (testing session): the last open Done-when, reviewing the suggestions, is finished.
+    - MP-40738 and MP-69794: Steve confirmed each is two different laptops. Both marked "Not the same" on production.
+    - MP-83442: Steve confirmed it's one laptop. The two rows are merged on production. They were apart because SentinelOne's API sent two records for serial H5QV814 and Compass never joins two records from one source; COM-2550 fixes that.
+    - MP-24144: cleared itself earlier.
+    - MP-93086 (not part of this task): probably a stale Entra ID record. Left for Steve to clear up in Entra ID, not merged.
+
+    Moved to Review at Steve's request.
+
+    Still worth a look in the SentinelOne console, but not holding this up: whether MP-62572 or MP-96194 is there. Both still read No EDR on 14 Dec. If either is, the feed misses some laptops and needs widening.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: backlog
+task_status: review
 ---
 ADR 0195 §5. Steve, 9 Dec: review the Automox and SentinelOne integrations. Can they discover devices without a code change, and do they need a separate devices integration? Then adapt them to add context.
 
