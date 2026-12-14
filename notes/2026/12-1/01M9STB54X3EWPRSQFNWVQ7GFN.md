@@ -1,7 +1,7 @@
 ---
 id: 01M9STB54X3EWPRSQFNWVQ7GFN
 created: 2026-12-14T08:22:41.053585Z
-updated: 2026-12-14T10:50:37.800468Z
+updated: 2026-12-14T12:05:11.146137Z
 type: task
 title: 'Inventory ▸ Devices: say why a laptop is Not compliant — the rules it fails, from its MDM — and whether the MDM''s answer has reached Entra ID'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -104,6 +104,21 @@ comments:
     Checked on staging e3984062c through Polaris, 14 Dec: E2E-LT-21 to 25 and E2E-MAC-02, 04 and 05 read as the pre-UAT comment says.
 
     Not covered: a laptop that Entra ID calls not compliant and that isn't in any MDM gets no explanation. On production that was 368 of 521 not compliant devices not in Intune on 14 Dec (that count includes Macs, some of which are in Jamf Pro).
+- id: 01M9T72JBAQSR3FR58DPQJ733A
+  author: Steve Vine
+  at: 2026-12-14T12:05:11.145823Z
+  text: |-
+    14 Dec (testing session): Intune's reasons proven on the real account, production v0.47.0.
+
+    - The run that started at 11:34 applied with no errors: 1,192 laptops read.
+    - MP-11011 reads "TPM couldn't be checked".
+    - 523 devices are Not compliant. The list gives 200 at a time; of those, 55 are in Intune and 53 show a reason.
+      - Hasn't checked in 48, Secure Boot 3, Firewall couldn't be checked 2, and one each of TPM couldn't be checked, No compliance policy assigned, User doesn't exist, Antivirus, BitLocker, and Encryption of data storage couldn't be checked. A laptop can have more than one.
+    - Two in Intune give no reason: MP-08617 (last seen 19 May) and MP-27121 (last seen 2 Feb).
+    - The other 145 aren't in Intune, so Intune has nothing to say about them.
+    - CHB-38 still shows the old wording, "Intune · Devices gives no reason", until it next runs.
+
+    Still to prove on a real account: Jamf Pro's reasons, which need the smart groups and extra read permissions.
 assignee: steve
 label:
 - feature

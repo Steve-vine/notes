@@ -1,12 +1,24 @@
 ---
 id: 01M9T56216C1VEKW0TMWPW7GPJ
 created: 2026-12-14T11:32:08.358494Z
-updated: 2026-12-14T11:52:42.809777Z
+updated: 2026-12-14T12:05:07.659295Z
 type: task
 title: 'Collection feeds: a second list that''s refused or slow no longer fails the whole feed; it keeps its last answers, has its own pace, and can be narrowed with "any of" conditions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2551
 sprint: sajrxtp
+comments:
+- id: 01M9T72EYB2VA9Q9N03V4PKFJY
+  author: Steve Vine
+  at: 2026-12-14T12:05:07.659091Z
+  text: |-
+    14 Dec (testing session): the real run on production, with the nine named rules.
+
+    - Started 11:34, applied. 1,192 read and mapped, 1,191 updated, 1 new, 1,201 follow-on reads.
+    - It was asked to slow down 18 times, and waited only 36 seconds in all. So the list does get through when Compass waits; the three previews failed because they give up sooner.
+    - A preview that waits a little longer, or skips the list and says so, would have avoided a wrong "this doesn't work".
+
+    Being refused for longer than a run waits would still fail the whole feed, so the rest of this task stands.
 assignee: steve
 label:
 - improvement
