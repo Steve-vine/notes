@@ -1,7 +1,7 @@
 ---
 id: 01M9TC93C7D9JXMC1TR7SGWK3T
 created: 2026-12-14T13:36:08.071167Z
-updated: 2026-12-14T13:36:25.986021Z
+updated: 2026-12-14T14:16:15.140937Z
 type: task
 title: 'Devices: Patch status says "Out of support", not "Up to date", when a laptop''s version of Windows no longer gets updates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,28 @@ number: 2554
 sprint: sajrxtp
 blocked_by:
 - 01M9SYJQDFQAYNXWVSMM9RCE3C
+comments:
+- id: 01M9TEJH9DRMPJCF5RMNGTEFBK
+  author: Steve Vine
+  at: 2026-12-14T14:16:14.380871Z
+  text: |-
+    Merged to main in PR #2544 (8175c7019). Not on staging yet.
+
+    - Patch status reads "Out of support" in red, ahead of every other patch status, with its age like the other red pills. Hovering says what ended and when, then what is missing. The device window, the filter and Polaris say the same.
+    - "Workstations are patched" fails the laptop with the same words as "Workstations run a supported operating system". Both, and the pill, read one judgement.
+    - If no source names the edition, it's out of support only once the release has ended for every edition but LTSC.
+
+    Worth knowing:
+    - A company with no patch source at all can now fail "Workstations are patched". The result then says no feed answers the rest.
+    - A laptop every source has dropped keeps this answer, as its other pills do.
+    - There is no devices export to change. A check's own export carries the same words.
+
+    Checked: tests for each case in the task, including 24H2 with no edition, no patch source and a Mac. Not checked in a browser yet.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found by Steve on production (v0.47.0), 14 Dec 2026: MP-23680 runs Windows 11 21H2 and reads "Up to date".
 

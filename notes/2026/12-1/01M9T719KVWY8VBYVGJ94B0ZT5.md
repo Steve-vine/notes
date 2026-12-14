@@ -1,7 +1,7 @@
 ---
 id: 01M9T719KVWY8VBYVGJ94B0ZT5
 created: 2026-12-14T12:04:29.435795Z
-updated: 2026-12-14T12:55:44.621453Z
+updated: 2026-12-14T14:16:28.747498Z
 type: task
 title: 'Devices: the page has a second scroll bar that scrolls past the list into empty space'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,15 @@ comments:
     - The Browser smoke now fails any screen whose window scrolls past its page.
 
     Not checked: Devices at 25 rows.
+- id: 01M9TEJZABXM09BM5XP0FVY1AG
+  author: Steve Vine
+  at: 2026-12-14T14:16:28.747235Z
+  text: |-
+    Pre-UAT on staging c2561d895, E2E Test Company: **Passed**.
+
+    Inventory ▸ Devices at 50 and 100 rows, desktop (1440 × 900) and phone (390 × 844): the window never scrolls past the page, and only the list scrolls. The Browser smoke, which now fails on this fault, passed.
+
+    There is no 25: Per page starts at 50. Screenshots are with COM-2553.
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01M9T56216C1VEKW0TMWPW7GPJ
 created: 2026-12-14T11:32:08.358494Z
-updated: 2026-12-14T12:55:41.542081Z
+updated: 2026-12-14T14:16:26.858955Z
 type: task
 title: 'Collection feeds: a second list that''s refused or slow no longer fails the whole feed; it keeps its last answers, has its own pace, and can be narrowed with "any of" conditions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,18 @@ comments:
     Checked: 5,762 unit tests, the feed and fleet database tests, and the feed screen's tests. Nothing was run against production or the real Intune.
 
     Left for Steve: approving production's Intune feed once it uses this.
+- id: 01M9TEJXFADQZ4FMJRP635ZDMM
+  author: Steve Vine
+  at: 2026-12-14T14:16:26.858596Z
+  text: |-
+    Pre-UAT on staging c2561d895, E2E Test Company: **Passed**, on the fake Intune feed.
+
+    1. Pointed its second list at an address that doesn't exist, set to carry on. The run applied: 27 read, 27 updated, and the feed says which list it couldn't read and why. E2E-LT-05 and -22 kept their reasons, now with the date they were last read. E2E-LT-23, which never had any, says they couldn't be read, not that there are none.
+    2. A preview showed everything else, and said the list wasn't read.
+    3. Switched to "failing above 0 or in error above 0" with the list's own pace. Same reasons as before, with no date.
+    4. Put the feed back exactly as it was, and ran it. It's live.
+
+    **Couldn't check:** a list that's slowed down or refused part way, only tested automatically; "Partly read" after three days; and production's Intune feed, which needs Steve's approval once it's changed.
 assignee: steve
 label:
 - improvement
