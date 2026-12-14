@@ -1,17 +1,36 @@
 ---
 id: 01M9T3T6N18CJWRTYCPE8X5M8M
 created: 2026-12-14T11:08:11.29717Z
-updated: 2026-12-14T12:48:48.998398Z
+updated: 2026-12-14T13:35:30.314019Z
 type: task
 title: 'Inventory ▸ Devices: when a source has a second record for the same laptop, the newer one replaces the older, instead of leaving two rows'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2550
 sprint: sajrxtp
+comments:
+- id: 01M9TC7XY58PV77N7M0PT2KMTT
+  author: Steve Vine
+  at: 2026-12-14T13:35:29.733493Z
+  text: |-
+    Merged to main in PR #2543 (c2561d895). Not on staging yet.
+
+    For two records in one source with the same real serial number:
+    - If the older is gone, or was last seen before the newer first appeared, they become one row. The newer record's answers count. The older is listed under Sources as "Replaced by a newer record" and counts nowhere.
+    - If both are still seen, they stay two rows and each suggests the other. A replaced record that's seen again gets its own row back.
+    - A person's split or "Not the same" always stands.
+    - Rows already apart join at the next read.
+
+    Worth knowing:
+    - Where each row has an Entra ID device of its own, only the replaced record moves. The old Entra ID device keeps its row.
+    - Two records merged by hand follow the same rule, so the older one's answers stop counting. That includes MP-83442.
+    - If more than four devices share a serial number, none are suggested.
+
+    Checked: database tests for replaced, both live, old one gone, old one comes back, refused by a person, and three records.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve on production (v0.47.0), 14 Dec 2026. MP-83442 is one laptop, serial H5QV814, but has two rows in Inventory ▸ Devices.
 
