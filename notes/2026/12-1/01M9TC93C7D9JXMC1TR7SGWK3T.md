@@ -1,7 +1,7 @@
 ---
 id: 01M9TC93C7D9JXMC1TR7SGWK3T
 created: 2026-12-14T13:36:08.071167Z
-updated: 2026-12-14T15:02:30.931882Z
+updated: 2026-12-14T15:04:03.130938Z
 type: task
 title: 'Devices: Patch status says "Out of support", not "Up to date", when a laptop''s version of Windows no longer gets updates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,6 +45,18 @@ comments:
     The Browser smoke hasn't passed on this build: its run at 15:00 was cancelled.
 
     Screenshots: ~/compass-uat/sajrxtp/COM-2554/
+- id: 01M9THA2ST560TZB0AMVM18XH0
+  author: Steve Vine
+  at: 2026-12-14T15:04:03.130679Z
+  text: |-
+    Testing session, staging 373d116e2, 14 Dec: **Passed**.
+
+    - E2E-LT-11: the pill is red and reads "Out of support". Hovering says "Windows 10 Pro 22H2: support ended 14 Oct 2025", then the missing patches, then when it was last seen.
+    - The device window, Polaris, CHB-41 and CHB-42 give the same words.
+    - The Patch status filter has "Out of support" (257 of 1,588). The first 50 rows all match, and none runs 24H2.
+    - CHB-41 fails 30 of 50: 28 out of support, the same 28 CHB-42 fails, and 2 with overdue patches. MP-23680 is one of the 28.
+
+    Not checked: the export, a Mac's pill, and the ten other laptops on production.
 assignee: steve
 label:
 - bug
