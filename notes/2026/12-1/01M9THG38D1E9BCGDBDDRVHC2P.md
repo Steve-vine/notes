@@ -1,7 +1,7 @@
 ---
 id: 01M9THG38D1E9BCGDBDDRVHC2P
 created: 2026-12-14T15:07:20.205745Z
-updated: 2026-12-14T15:07:31.747834Z
+updated: 2026-12-14T15:30:03.288983Z
 type: task
 title: A new starter whose role changes before their account reaches Entra keeps the new role, not the one they started with
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 Follows COM-2555 and COM-2557. Found by reading the code on 14 Dec 2026; not yet reproduced.
 

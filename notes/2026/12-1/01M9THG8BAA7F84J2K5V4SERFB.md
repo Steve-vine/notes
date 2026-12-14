@@ -1,7 +1,7 @@
 ---
 id: 01M9THG8BAA7F84J2K5V4SERFB
 created: 2026-12-14T15:07:25.418592Z
-updated: 2026-12-14T15:07:32.294129Z
+updated: 2026-12-14T15:30:10.774885Z
 type: task
 title: An older role change that runs late never undoes a newer one
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 Follows COM-2555 and COM-2557. Found by reading the code on 14 Dec 2026; not yet reproduced. The catch-up case still needs confirming.
 
