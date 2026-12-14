@@ -1,7 +1,7 @@
 ---
 id: 01M9STB54X3EWPRSQFNWVQ7GFN
 created: 2026-12-14T08:22:41.053585Z
-updated: 2026-12-14T08:55:00.820036Z
+updated: 2026-12-14T09:01:16.91851Z
 type: task
 title: 'Inventory ▸ Devices: say why a laptop is Not compliant — the rules it fails, from its MDM — and whether the MDM''s answer has reached Entra ID'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,17 @@ comments:
     - Throttling is real: Graph refused two of seven previews made within about 20 minutes, even at 50 requests a minute.
 
     DEVICES FAILING EACH RULE (Windows and all-platform): hasn't checked in 222; BitLocker 15; Secure Boot 13; no policy assigned 12; user doesn't exist 9; antivirus 3 (and 9 in error); firewall 0 (and 289 in error). A device can be in more than one.
+- id: 01M9SWHTQP1YZTSYAZX36MS1AH
+  author: Steve Vine
+  at: 2026-12-14T09:01:16.918331Z
+  text: |-
+    Correction to the comment above (14 Dec). MP-11011's failing check is the TPM, not the firewall. Steve read it in Intune: "Trusted Platform Module (TPM)", state Error, details 2016281112 (Remediation failed). So its reason should read "TPM: Intune couldn't check it".
+
+    The table above left out rules with errors but no outright failures. The four rules with errors now: firewall 287 (289 half an hour ago), antivirus 9, encryption of data storage 9 (Windows10CompliancePolicy.StorageRequireEncryption), TPM 1 (Windows10CompliancePolicy.TpmRequired).
+
+    For the build: choose settings where either nonCompliantDeviceCount or errorDeviceCount is above 0. Filtering on non-compliant alone misses MP-11011. The state details (the error code and its words) show in the Intune admin centre, but they aren't among the documented fields of the per-setting list.
+
+    A good test on production after release: MP-11011 shows the TPM reason.
 assignee: steve
 label:
 - feature
