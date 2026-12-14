@@ -1,15 +1,17 @@
 ---
 id: 01M9TE6T1CPJ0FKMGB1QZEZJNN
 created: 2026-12-14T14:09:50.124851Z
-updated: 2026-12-14T14:09:50.124851Z
+updated: 2026-12-14T14:10:08.415963Z
 type: task
 title: A role change takes away everything the old roles gave, even when somebody changes role again before the next directory sync
-priority: high
-task_status: active
-assignee: steve
-label: bug
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2555
+sprint: sb9n123
+assignee: steve
+label:
+- bug
+priority: high
+task_status: active
 ---
 Found by Steve on production, 14 Dec 2026, with the test account Dave Lister.
 
