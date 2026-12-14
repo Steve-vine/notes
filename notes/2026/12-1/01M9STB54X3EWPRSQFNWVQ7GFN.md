@@ -1,7 +1,7 @@
 ---
 id: 01M9STB54X3EWPRSQFNWVQ7GFN
 created: 2026-12-14T08:22:41.053585Z
-updated: 2026-12-14T08:22:42.822356Z
+updated: 2026-12-14T08:26:26.045687Z
 type: task
 title: 'Inventory ▸ Devices: say why a laptop is Not compliant — the rules it fails, from its MDM — and whether the MDM''s answer has reached Entra ID'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 Steve, 14 Dec 2026, looking at MP-11011 on production: "when a device is marked non-compliant, does Entra ID provide the reason why?" It doesn't: it holds yes or no. The reason is in the MDM. Steve's wider goal is to sync Jamf Pro's status to Entra ID so Conditional Access policies can be used with Macs.
 
