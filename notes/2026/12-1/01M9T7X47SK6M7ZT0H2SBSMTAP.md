@@ -1,7 +1,7 @@
 ---
 id: 01M9T7X47SK6M7ZT0H2SBSMTAP
 created: 2026-12-14T12:19:41.433175Z
-updated: 2026-12-14T12:19:53.904507Z
+updated: 2026-12-14T12:29:18.164144Z
 type: task
 title: Changing page leaves you at the bottom of the list, on Devices and on lists inside a page, card or window
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Reported by Steve on production (v0.47.0), 14 Dec 2026, who suspected every list. Checked on staging (`e3984062c`) in E2E Test Company.
 
