@@ -1,17 +1,32 @@
 ---
 id: 01M9T719KVWY8VBYVGJ94B0ZT5
 created: 2026-12-14T12:04:29.435795Z
-updated: 2026-12-14T12:18:45.058162Z
+updated: 2026-12-14T12:55:44.621453Z
 type: task
 title: 'Devices: the page has a second scroll bar that scrolls past the list into empty space'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2552
 sprint: sajrxtp
+comments:
+- id: 01M9T9Z2TEF9SCYTK89HF3Q8DD
+  author: Steve Vine
+  at: 2026-12-14T12:55:42.670523Z
+  text: |-
+    Merged to main in PR #2540, with COM-2553. Not on staging yet.
+
+    Cause: text hidden for screen readers was placed against the window, not the list, so it stretched the page. The list's own scroll area now holds it.
+
+    Checked in a browser, running this build against staging's data in E2E Test Company:
+    - Devices at 50 and 100 rows, desktop and phone: one scroll bar. Headings stay put; menus, tooltips and column resizing work.
+    - I measured 140 screens, tabs and detail pages. 11 had the same fault, including Vulnerabilities, Incidents and Risk assessments overviews, several Admin tabs and a check's own page. All read 0 with the fix.
+    - The Browser smoke now fails any screen whose window scrolls past its page.
+
+    Not checked: Devices at 25 rows.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Reported by Steve on production (v0.47.0), 14 Dec 2026. Reproduced on staging (`e3984062c`) in E2E Test Company.
 

@@ -1,17 +1,30 @@
 ---
 id: 01M9T7X47SK6M7ZT0H2SBSMTAP
 created: 2026-12-14T12:19:41.433175Z
-updated: 2026-12-14T12:29:18.164144Z
+updated: 2026-12-14T12:55:46.45467Z
 type: task
 title: Changing page leaves you at the bottom of the list, on Devices and on lists inside a page, card or window
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2553
 sprint: sajrxtp
+comments:
+- id: 01M9T9Z5WQGRZPFRB9PMWJ3T3V
+  author: Steve Vine
+  at: 2026-12-14T12:55:45.815349Z
+  text: |-
+    Merged to main in PR #2540, with COM-2552. Not on staging yet.
+
+    Checked in a browser, running this build against staging's data in E2E Test Company, desktop and phone:
+    - Devices: Next, Previous and Per page each start at the first row, and the page bar stays at the bottom.
+    - A check's items: Next brings the top of the list into view.
+    - Back lands in the same place with and without this change. On Vulnerabilities that isn't exactly where you were: scrolled to 700, it came back to 213 on a desktop and 983 on a phone. Today's build does the same, so it's not from this change.
+
+    Covered by tests, not in a browser: lists in a card or window, and the rule that fails a page bar placed among its rows.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Reported by Steve on production (v0.47.0), 14 Dec 2026, who suspected every list. Checked on staging (`e3984062c`) in E2E Test Company.
 

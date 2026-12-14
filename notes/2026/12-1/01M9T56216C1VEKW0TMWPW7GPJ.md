@@ -1,7 +1,7 @@
 ---
 id: 01M9T56216C1VEKW0TMWPW7GPJ
 created: 2026-12-14T11:32:08.358494Z
-updated: 2026-12-14T12:05:07.659295Z
+updated: 2026-12-14T12:55:41.542081Z
 type: task
 title: 'Collection feeds: a second list that''s refused or slow no longer fails the whole feed; it keeps its last answers, has its own pace, and can be narrowed with "any of" conditions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,11 +19,24 @@ comments:
     - A preview that waits a little longer, or skips the list and says so, would have avoided a wrong "this doesn't work".
 
     Being refused for longer than a run waits would still fail the whole feed, so the rest of this task stands.
+- id: 01M9T9YZGJS2RJRDKR0DJ2PFVB
+  author: Steve Vine
+  at: 2026-12-14T12:55:39.282344Z
+  text: |-
+    Merged to main in PR #2539 (0560f548b). Not on staging yet.
+
+    - A second list can fail the run, or carry on and keep the answers it last gave. Only Devices feeds can keep last answers; Vulnerabilities, Inventory and Secrets refuse it.
+    - It can have its own pace and time limit, and a condition can say "any of".
+    - A preview now waits within the list's two minutes, then says it left that list out, instead of reading as "this doesn't work".
+
+    Checked: 5,762 unit tests, the feed and fleet database tests, and the feed screen's tests. Nothing was run against production or the real Intune.
+
+    Left for Steve: approving production's Intune feed once it uses this.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 Found on production (v0.47.0), 14 Dec 2026, setting up the Intune feed for COM-2547's compliance reasons.
 
