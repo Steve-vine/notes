@@ -1,7 +1,7 @@
 ---
 id: 01M9TE7ZN9JY8NA44S6PPQE7EX
 created: 2026-12-14T14:10:28.649189Z
-updated: 2026-12-14T14:25:34.143305Z
+updated: 2026-12-14T15:02:33.353385Z
 type: task
 title: 'Device window: the line under the name still says "Windows 10.0.26100.2605" for a Windows 11 laptop'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,19 @@ comments:
     - Fake laptops: E2E-LT-28 (23H2) and a new E2E-LT-29 (24H2) are now only in fake Intune, so no source names their edition. They appear on staging only once its fake device data is replaced, which Steve hasn't approved yet.
 
     Checked: the window's and the Devices list's tests. Not checked in a browser yet.
+- id: 01M9TH7B498NMJE2ZCE0QX5457
+  author: Steve Vine
+  at: 2026-12-14T15:02:33.353176Z
+  text: |-
+    Pre-UAT on staging 373d116e2, E2E Test Company: **Passed** for the window.
+
+    The line under the name now matches the list: E2E-LT-01 "Windows 11 Enterprise 24H2", E2E-LT-11 "Windows 10 Pro 22H2", E2E-LT-28 "Windows 11 Enterprise 23H2", E2E-MAC-01 "macOS 15.2".
+
+    **Not done:** the two fake laptops whose edition no source names. They need staging's fake device data replaced, which Steve hasn't approved yet.
+
+    **Couldn't check:** the window opened from Access by someone who can't see Inventory is only tested automatically.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2556/
 assignee: steve
 label:
 - bug

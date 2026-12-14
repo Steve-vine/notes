@@ -1,7 +1,7 @@
 ---
 id: 01M9TC93C7D9JXMC1TR7SGWK3T
 created: 2026-12-14T13:36:08.071167Z
-updated: 2026-12-14T14:16:15.140937Z
+updated: 2026-12-14T15:02:30.931882Z
 type: task
 title: 'Devices: Patch status says "Out of support", not "Up to date", when a laptop''s version of Windows no longer gets updates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,25 @@ comments:
     - There is no devices export to change. A check's own export carries the same words.
 
     Checked: tests for each case in the task, including 24H2 with no edition, no patch source and a Mac. Not checked in a browser yet.
+- id: 01M9TH78RKDVGH9SCHTDB7CN8A
+  author: Steve Vine
+  at: 2026-12-14T15:02:30.931728Z
+  text: |-
+    Pre-UAT on staging 373d116e2, E2E Test Company: **Passed**.
+
+    - E2E-LT-11 (Windows 10, nothing that counts missing) changed from "Up to date" to a red "Out of support". Hovering says "Windows 10 Pro 22H2: support ended 14 Oct 2025", then "No critical or high missing · 1 other". The device window says the same.
+    - The Patch status filter has "Out of support", and lists 257 workstations.
+    - E2E-LT-01 (24H2 Enterprise) still reads "Up to date", and E2E-MAC-01 still has no patch status.
+    - Ran "Workstations are patched" (CHB-41): 30 of 50 fail, 28 for being out of support. Those 28 are the same laptops that fail "Workstations run a supported operating system" (CHB-42), with the same words.
+    - Asked about E2E-LT-11, Polaris's device list gives the same answer.
+
+    Worth knowing: the list shows many more "Out of support" laptops than the checks fail. The checks only judge laptops seen in the last 90 days. The other 231 were last seen 102 or more days ago, or are gone.
+
+    **Couldn't check:** MP-23680 and the other ten need production. A red pill with its age, and out of support with no patch source, are only tested automatically.
+
+    The Browser smoke hasn't passed on this build: its run at 15:00 was cancelled.
+
+    Screenshots: ~/compass-uat/sajrxtp/COM-2554/
 assignee: steve
 label:
 - bug
