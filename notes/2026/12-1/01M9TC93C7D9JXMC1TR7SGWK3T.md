@@ -1,7 +1,7 @@
 ---
 id: 01M9TC93C7D9JXMC1TR7SGWK3T
 created: 2026-12-14T13:36:08.071167Z
-updated: 2026-12-14T15:04:03.130938Z
+updated: 2026-12-14T15:18:10.894002Z
 type: task
 title: 'Devices: Patch status says "Out of support", not "Up to date", when a laptop''s version of Windows no longer gets updates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ comments:
 
     **Couldn't check:** MP-23680 and the other ten need production. A red pill with its age, and out of support with no patch source, are only tested automatically.
 
-    The Browser smoke hasn't passed on this build: its run at 15:00 was cancelled.
+    The Browser smoke passed on this build, as part of the deploy. (Corrected: this first said it hadn't. The cancelled 15:00 run was a duplicate.)
 
     Screenshots: ~/compass-uat/sajrxtp/COM-2554/
 - id: 01M9THA2ST560TZB0AMVM18XH0
