@@ -1,17 +1,32 @@
 ---
 id: 01M9SY6NH10W8ERGFCN1WPZV8R
 created: 2026-12-14T09:30:08.289468Z
-updated: 2026-12-14T12:29:18.214879Z
+updated: 2026-12-14T13:11:32.567186Z
 type: task
 title: 'Inventory ▸ Devices: one operating system name, whatever each source calls it ("Windows 11 Enterprise 21H2, build 22000.3260"), taken from the source that saw the device last'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2548
 sprint: sajrxtp
+comments:
+- id: 01M9TAW2D7NNJ0FA3AAKM0TW9N
+  author: Steve Vine
+  at: 2026-12-14T13:11:32.51972Z
+  text: |-
+    Merged to main in PR #2541. Not on staging yet.
+
+    - Sources that agree are one line: "Windows 11 Enterprise 21H2, build 22000.3260" or "macOS 27.2.1". Where they differ, the source that saw the device last comes first and the others follow with their date. Hovering a badge gives its own words.
+    - The list, its filter and sort, Polaris and CHB-42 all use the first line.
+    - For one release, the higher build counts as the newer, whichever source saw the laptop last.
+    - The list now names the edition, so a saved filter on "Windows 11 24H2" finds only laptops whose edition no source gives.
+
+    Checked: 33 tests on the names, including MP-23680's and MAC-00013's values as you gave them, plus the fleet database tests and the window's tests.
+
+    Not checked: the real MP-23680 and MAC-00013. That needs production.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve on production (v0.46.0), 14 Dec 2026, on MP-23680. Its window shows three operating systems for one laptop:
 
