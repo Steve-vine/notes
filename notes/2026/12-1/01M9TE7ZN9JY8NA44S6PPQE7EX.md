@@ -1,7 +1,7 @@
 ---
 id: 01M9TE7ZN9JY8NA44S6PPQE7EX
 created: 2026-12-14T14:10:28.649189Z
-updated: 2026-12-14T15:02:33.353385Z
+updated: 2026-12-14T15:03:57.272696Z
 type: task
 title: 'Device window: the line under the name still says "Windows 10.0.26100.2605" for a Windows 11 laptop'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,10 @@ comments:
     **Couldn't check:** the window opened from Access by someone who can't see Inventory is only tested automatically.
 
     Screenshots: ~/compass-uat/sajrxtp/COM-2556/
+- id: 01M9TH9X2RPXEFMFY9B0ETZ2YE
+  author: Steve Vine
+  at: 2026-12-14T15:03:57.272417Z
+  text: 'Testing session, staging 373d116e2, 14 Dec: **Passed**. E2E-LT-11''s window says "Windows 10 Pro 22H2, build 19045.5247", and "Windows 10.0…" no longer appears anywhere in it. Only this one laptop was opened.'
 assignee: steve
 label:
 - bug
