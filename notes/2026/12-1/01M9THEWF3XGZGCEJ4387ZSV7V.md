@@ -1,15 +1,17 @@
 ---
 id: 01M9THEWF3XGZGCEJ4387ZSV7V
 created: 2026-12-14T15:06:40.48379Z
-updated: 2026-12-14T15:06:40.48379Z
+updated: 2026-12-14T15:07:15.585985Z
 type: task
 title: A to-do left by an earlier request is withdrawn when a later role change or leaver means it's no longer wanted
-task_status: active
-assignee: steve
-label: bug
-priority: high
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2557
+sprint: sb9n123
+assignee: steve
+label:
+- bug
+priority: high
+task_status: active
 ---
 Follows COM-2555. Found by reading the code on 14 Dec 2026; not yet reproduced.
 
