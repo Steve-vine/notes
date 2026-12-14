@@ -1,17 +1,29 @@
 ---
 id: 01M9TE7ZN9JY8NA44S6PPQE7EX
 created: 2026-12-14T14:10:28.649189Z
-updated: 2026-12-14T14:10:32.165829Z
+updated: 2026-12-14T14:25:34.143305Z
 type: task
 title: 'Device window: the line under the name still says "Windows 10.0.26100.2605" for a Windows 11 laptop'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2556
 sprint: sajrxtp
+comments:
+- id: 01M9TF3K6167JDE3ENRGASFDR7
+  author: Steve Vine
+  at: 2026-12-14T14:25:33.377542Z
+  text: |-
+    Merged to main in PR #2546 (83dc14f4c). Not on staging yet.
+
+    - The line under the name at the top of the device window now reads as the list does: "Windows 11 Enterprise 24H2".
+    - Opened from Access by someone who can't see Inventory, it still shows Entra ID's own words.
+    - Fake laptops: E2E-LT-28 (23H2) and a new E2E-LT-29 (24H2) are now only in fake Intune, so no source names their edition. They appear on staging only once its fake device data is replaced, which Steve hasn't approved yet.
+
+    Checked: the window's and the Devices list's tests. Not checked in a browser yet.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found on staging (`c2561d895`), 14 Dec 2026, while checking COM-2548 before handing it over.
 
