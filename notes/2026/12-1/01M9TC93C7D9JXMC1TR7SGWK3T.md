@@ -1,0 +1,48 @@
+---
+id: 01M9TC93C7D9JXMC1TR7SGWK3T
+created: 2026-12-14T13:36:08.071167Z
+updated: 2026-12-14T13:36:25.986021Z
+type: task
+title: 'Devices: Patch status says "Out of support", not "Up to date", when a laptop''s version of Windows no longer gets updates'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2554
+sprint: sajrxtp
+blocked_by:
+- 01M9SYJQDFQAYNXWVSMM9RCE3C
+assignee: steve
+label:
+- bug
+priority: high
+task_status: active
+---
+Found by Steve on production (v0.47.0), 14 Dec 2026: MP-23680 runs Windows 11 21H2 and reads "Up to date".
+
+## What's wrong
+"Up to date" means no source lists a missing patch of a severity that counts. Windows 11 21H2 left support on 8 Oct 2024. No new patches come out for it, so none is ever missing. Automox lists two for MP-23680 (Twingate, and the Malicious Software Removal Tool), neither with a severity.
+
+"Workstations run a supported operating system" (CHB-42) fails it, but the pill and "Workstations are patched" (CHB-41) say it's fine.
+
+On 14 Dec, 11 laptops read "Up to date" on an unsupported version: MP-23680 (21H2), and on 23H2, which ended 10 Nov 2026, MP-35494, MP-48417, MP-53550, MP-62650, MP-63984, MP-69636, MP-7033, MP-80827, MPB-47485 and MPB-82989. Nine on 24H2 also fail CHB-42 and read "Up to date", but may only be failing because their edition isn't known (COM-2549).
+
+## What people see
+- **Patch status reads "Out of support", red.** Hovering says which version and when: "Windows 11 21H2: support ended 8 Oct 2024". Any missing patches are still listed underneath.
+- It comes before every other patch status, so "Patches due" or "Patches overdue" doesn't hide it.
+- It shows even when no source counts the laptop's patches, as the answer is already known.
+- **CHB-41 "Workstations are patched"** fails the laptop, with the same words.
+- The Patch status filter has "Out of support".
+- Polaris, the device window and exports say the same.
+
+## Done when
+- [ ] The pill, its hover, the filter, the device window, the export, Polaris and CHB-41 all agree.
+- [ ] It uses the same judgement as CHB-42, worked out in one place, so the two can't disagree.
+- [ ] A laptop is never called out of support on a guess. If its edition isn't known and the editions end on different dates, it counts as out of support only once the last of them has ended (COM-2549).
+- [ ] Macs, and anything else whose support Compass doesn't know, are unchanged.
+- [ ] A laptop not seen lately shows its age, as the other red pills do.
+- [ ] Tests: 21H2 with nothing missing; 23H2 Enterprise; 24H2 with no edition known; out of support with patches overdue; out of support with no patch source; a Mac.
+- [ ] Staging has a fake laptop for it.
+
+## Notes
+- After COM-2548 and COM-2549: it needs one operating system per laptop and the edition rule.
+- It may change the API (a new patch status). If so it joins the chain.
+- Code: `patching()` in `core/inventory_device_answers.py`; `_support`, `_supported` and `_patched` in `core/checks/devices.py`.
+- Extended Security Updates: no source says a laptop is enrolled, so a Windows 10 22H2 laptop that is would read "Out of support". CHB-42 does the same today.
