@@ -1,7 +1,7 @@
 ---
 id: 01M4WY7VJTRJ8X8KGXA9VS64PN
 created: 2026-10-14T10:10:01.434555Z
-updated: 2026-12-14T08:50:49.712274Z
+updated: 2026-12-14T08:51:02.434371Z
 type: memo
 title: 2027 Objectives
 category:
@@ -28,7 +28,7 @@ scope:
 Joe
 - Shadow IT (Atlassian Loom and other applications, what strategies can we put in place)
 - Post Quantum Cryptograph - Plan
-- Admin 
+- Admin network/jumpbox
 
 John
 - Find an out-of-band system for on-call phones
