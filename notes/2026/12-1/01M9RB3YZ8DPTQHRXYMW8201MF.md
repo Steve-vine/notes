@@ -1,7 +1,7 @@
 ---
 id: 01M9RB3YZ8DPTQHRXYMW8201MF
 created: 2026-12-13T18:37:22.280405Z
-updated: 2026-12-13T20:36:04.297403Z
+updated: 2026-12-14T10:50:37.791719Z
 type: task
 title: 'Inventory ▸ Devices: simpler pills — good, bad or last seen too long ago, with one age setting; Compliant from Entra ID only; Patch status says Patches due or Patches overdue'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -56,7 +56,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Steve's design, 13 Dec 2026, after going through all five columns on production (v0.45.0) and finding them confusing. Agreed with the four changes marked † below.
 

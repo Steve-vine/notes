@@ -1,7 +1,7 @@
 ---
 id: 01M9QDPM6GQ1FMJ0HA0WC4B315
 created: 2026-12-13T10:03:16.560618Z
-updated: 2026-12-13T20:36:07.617934Z
+updated: 2026-12-14T10:50:37.76859Z
 type: task
 title: 'Device patching: a "No severity" tick box in Inventory ▸ Settings, and Patch status''s hover says when missing patches don''t count because they have no severity'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -47,7 +47,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve, 13 Dec 2026, testing v0.45.0 on production. MP-00557 reads "Up to date" beside 3 missing patches, and still did after Medium and Low were ticked in Inventory ▸ Settings.
 
