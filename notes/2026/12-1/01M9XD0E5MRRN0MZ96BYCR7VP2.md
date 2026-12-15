@@ -1,7 +1,7 @@
 ---
 id: 01M9XD0E5MRRN0MZ96BYCR7VP2
 created: 2026-12-15T17:46:36.084926Z
-updated: 2026-12-15T17:46:54.721245Z
+updated: 2026-12-15T18:26:31.146513Z
 type: task
 title: 'Server agent: a server that reports its full name (mptestdb.moneypenny.local) is still listed as "without the agent" under its directory name, and new assets take the full name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found checking production for Steve, 15 Dec 2026, after he put the agent on more servers.
 
