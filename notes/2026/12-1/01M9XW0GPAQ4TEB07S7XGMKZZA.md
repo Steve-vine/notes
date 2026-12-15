@@ -1,17 +1,35 @@
 ---
 id: 01M9XW0GPAQ4TEB07S7XGMKZZA
 created: 2026-12-15T22:08:47.306445Z
-updated: 2026-12-15T22:58:07.361494Z
+updated: 2026-12-15T23:37:09.862891Z
 type: task
 title: 'Discovered ▸ Software: searching for the name as shown ("SQL Server 2017") finds nothing, because the version isn''t searched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2568
 sprint: szastez
+comments:
+- id: 01M9Y127VCPK1NN0HD0SH9T80Q
+  author: Steve Vine
+  at: 2026-12-15T23:37:06.668427Z
+  text: |-
+    Done — merged in PR #2556 (27c60c1dd). Not on staging yet; it goes with the rest of the sprint.
+
+    What people see
+    - Discovered ▸ Software now finds a name typed as the screen shows it: "SQL Server 2017", "sql server 2017", ".NET 8". The edition shown after a name counts too ("Windows Server 2019 Datacenter").
+    - Part of a name still works ("SQL", "2017", "Server 2017"); case and extra spaces don't matter.
+    - Works in Awaiting decision, In Inventory, Discarded and "On this asset", and in Polaris's search of discovered software. The link from an asset's Software tab still lands.
+    - Searching doesn't change a row's counts (technology assets, servers, devices).
+
+    The other two searches
+    - The Software register's own search already matched the full shown name, so nothing to change there.
+    - Devices ▸ Installed software search matches name and publisher; the version is its own column, so "Datadog Agent 7" won't find a device's "Datadog Agent". Left as it is — a small change if you'd like the version included.
+
+    Checks: a new test against a real database covers name + version, case, part of a name, a version alone, the edition, the other views and Polaris's search (it fails on the old code); the unit suite, lint and type checks pass; CI green.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Technology Assets, 15 Dec 2026.
 
