@@ -1,17 +1,33 @@
 ---
 id: 01M9XBKSY02NBFGYNB6FDF9J4M
 created: 2026-12-15T17:22:13.568272Z
-updated: 2026-12-15T18:45:57.485508Z
+updated: 2026-12-15T19:26:25.887048Z
 type: task
 title: 'Devices: no linking to technology assets on the tab (no tick boxes, Linked asset column, link filters or Suggested match switch), as on Data and Software assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2561
 sprint: szastez
+comments:
+- id: 01M9XJQ3XDBVRZK7PRXJDHY4VW
+  author: Steve Vine
+  at: 2026-12-15T19:26:22.125485Z
+  text: |-
+    Done: merged to main in PR #2553. Front end only, no API change.
+
+    What people see on Inventory › Devices now:
+    - No tick boxes, no "Select all" and no selection bar, so Accept suggestions, Move to another asset, Unlink and Clear selection are gone from the tab.
+    - No Linked asset column, so no suggestion buttons on a row and no "No Entra ID device to link". It's gone from the Columns list too. A saved layout that had it opens without it.
+    - No Linked asset or How linked filters, no Suggested match only switch, and no "Nothing here has a suggested match" message.
+    - The yellow "Serial numbers aren't read" notice is gone.
+    - An old link carrying dlinked, dhow or dsuggested opens the full list, not an empty one.
+    - Unchanged: the views, search, other filters and columns, paging, the device window, Merge / Same device? and Mark as a server. On a technology asset's own page the Entra ID device section (Link / Change / Unlink) is as before.
+
+    Checked: tests for a manager and a reader confirm none of the linking shows, including in the Columns list, and that an old link opens unfiltered. The asset page's Entra ID device tests are untouched and pass. 1773 tests passed across Inventory, Access, pages and components; tsc, eslint and prettier are clean. No Browser smoke step used the removed pieces.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Technology Assets, 15 Dec 2026, comparing the Devices tab with Technology assets.
 
