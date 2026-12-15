@@ -1,7 +1,7 @@
 ---
 id: 01M9T3T6N18CJWRTYCPE8X5M8M
 created: 2026-12-14T11:08:11.29717Z
-updated: 2026-12-14T14:16:39.445374Z
+updated: 2026-12-15T17:12:23.813675Z
 type: task
 title: 'Inventory ▸ Devices: when a source has a second record for the same laptop, the newer one replaces the older, instead of leaving two rows'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve on production (v0.47.0), 14 Dec 2026. MP-83442 is one laptop, serial H5QV814, but has two rows in Inventory ▸ Devices.
 

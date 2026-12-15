@@ -1,7 +1,7 @@
 ---
 id: 01M9TE7ZN9JY8NA44S6PPQE7EX
 created: 2026-12-14T14:10:28.649189Z
-updated: 2026-12-14T16:24:57.926737Z
+updated: 2026-12-15T17:12:23.861809Z
 type: task
 title: 'Device window: the line under the name still says "Windows 10.0.26100.2605" for a Windows 11 laptop'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -52,7 +52,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found on staging (`c2561d895`), 14 Dec 2026, while checking COM-2548 before handing it over.
 

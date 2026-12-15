@@ -1,7 +1,7 @@
 ---
 id: 01M9T56216C1VEKW0TMWPW7GPJ
 created: 2026-12-14T11:32:08.358494Z
-updated: 2026-12-14T14:16:26.858955Z
+updated: 2026-12-15T17:12:23.824532Z
 type: task
 title: 'Collection feeds: a second list that''s refused or slow no longer fails the whole feed; it keeps its last answers, has its own pace, and can be narrowed with "any of" conditions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -48,7 +48,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: review
+task_status: done
 ---
 Found on production (v0.47.0), 14 Dec 2026, setting up the Intune feed for COM-2547's compliance reasons.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M9T719KVWY8VBYVGJ94B0ZT5
 created: 2026-12-14T12:04:29.435795Z
-updated: 2026-12-14T14:21:02.58195Z
+updated: 2026-12-15T17:12:23.834649Z
 type: task
 title: 'Devices: the page has a second scroll bar that scrolls past the list into empty space'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Reported by Steve on production (v0.47.0), 14 Dec 2026. Reproduced on staging (`e3984062c`) in E2E Test Company.
 

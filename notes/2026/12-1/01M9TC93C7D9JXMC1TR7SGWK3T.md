@@ -1,7 +1,7 @@
 ---
 id: 01M9TC93C7D9JXMC1TR7SGWK3T
 created: 2026-12-14T13:36:08.071167Z
-updated: 2026-12-14T15:18:10.894002Z
+updated: 2026-12-15T17:12:23.853331Z
 type: task
 title: 'Devices: Patch status says "Out of support", not "Up to date", when a laptop''s version of Windows no longer gets updates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -61,7 +61,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found by Steve on production (v0.47.0), 14 Dec 2026: MP-23680 runs Windows 11 21H2 and reads "Up to date".
 

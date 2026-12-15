@@ -1,7 +1,7 @@
 ---
 id: 01M9SYJQDFQAYNXWVSMM9RCE3C
 created: 2026-12-14T09:36:43.439251Z
-updated: 2026-12-14T14:16:36.485922Z
+updated: 2026-12-15T17:12:23.799411Z
 type: task
 title: '"Workstations run a supported operating system" no longer fails a laptop only because its Windows edition isn''t known; the edition comes from Intune too, if it gives one'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,7 +43,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found on production (v0.46.0), 14 Dec 2026, while looking at COM-2548. Steve agreed to log it.
 

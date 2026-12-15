@@ -1,7 +1,7 @@
 ---
 id: 01M9SY6NH10W8ERGFCN1WPZV8R
 created: 2026-12-14T09:30:08.289468Z
-updated: 2026-12-14T14:16:33.436346Z
+updated: 2026-12-15T17:12:23.783927Z
 type: task
 title: 'Inventory ▸ Devices: one operating system name, whatever each source calls it ("Windows 11 Enterprise 21H2, build 22000.3260"), taken from the source that saw the device last'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve on production (v0.46.0), 14 Dec 2026, on MP-23680. Its window shows three operating systems for one laptop:
 
