@@ -1,7 +1,7 @@
 ---
 id: 01M9XBCB2WM841ENBB75P4G4PJ
 created: 2026-12-15T17:18:08.988071Z
-updated: 2026-12-15T19:46:44.13601Z
+updated: 2026-12-15T21:12:26.464297Z
 type: task
 title: 'Devices: five filters in the row, the rest behind "More filters (n)", as on Technology assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,19 @@ comments:
     Checked: new tests for the five-filter row and the eight behind More filters, choosing one then Clear filters, and a link that sets a hidden filter. Devices: 74 passed. Full front end: 6337 passed, plus one canvas timing test that failed only under load and passes alone. tsc, eslint and prettier are clean. Also checked combined with COM-2562 (DEV-n), whose PR touches the same tab: 105 passed.
 
     The five are a one-line change if you'd like different ones in the row.
+- id: 01M9XRSB30EQZQ3QFC3J3HCW9V
+  author: Steve Vine
+  at: 2026-12-15T21:12:26.464144Z
+  text: |-
+    Pre-UAT: Passed. Staging 2df0f59e8, Browser smoke green, E2E Test Company, as E2E Admin A.
+
+    - Inventory › Devices (All) opens with exactly five filters after the search box: OS, Managed, Compliant, Encrypted, EDR, plus "More filters (8)".
+    - I chose Patch status from More filters. It joined the row, already open with its values (Up to date 18, Patches due 2, Patches overdue 2, Out of support 5, Not seen for 7 days 3, Unknown 9), and the count dropped to (7).
+    - A link with Patch status = Out of support opened with "Patch status: Out of support" in the row and 5 devices.
+    - Clear filters put the row back to the five and "More filters (8)", with 36 devices.
+    - At 820 px wide the row wraps, with no sideways scroll.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2560/
 assignee: steve
 label:
 - improvement

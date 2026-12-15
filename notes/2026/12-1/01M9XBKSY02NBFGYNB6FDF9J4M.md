@@ -1,7 +1,7 @@
 ---
 id: 01M9XBKSY02NBFGYNB6FDF9J4M
 created: 2026-12-15T17:22:13.568272Z
-updated: 2026-12-15T19:26:25.887048Z
+updated: 2026-12-15T21:12:31.567245Z
 type: task
 title: 'Devices: no linking to technology assets on the tab (no tick boxes, Linked asset column, link filters or Suggested match switch), as on Data and Software assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,20 @@ comments:
     - Unchanged: the views, search, other filters and columns, paging, the device window, Merge / Same device? and Mark as a server. On a technology asset's own page the Entra ID device section (Link / Change / Unlink) is as before.
 
     Checked: tests for a manager and a reader confirm none of the linking shows, including in the Columns list, and that an old link opens unfiltered. The asset page's Entra ID device tests are untouched and pass. 1773 tests passed across Inventory, Access, pages and components; tsc, eslint and prettier are clean. No Browser smoke step used the removed pieces.
+- id: 01M9XRSG2FAG9N2XE9NV8AXWW7
+  author: Steve Vine
+  at: 2026-12-15T21:12:31.567035Z
+  text: |-
+    Pre-UAT: Passed, with one point Couldn't check. Staging 2df0f59e8, Browser smoke green, E2E Test Company, as E2E Admin A.
+
+    - Devices tab: no tick boxes, no selection bar, no Suggested match only switch, and no serial-number notice. Columns are Ref, Device, Kind, OS, Serial number, Sources, Managed, Compliant, Encrypted, EDR, Patch status, Missing patches, Last seen. The Columns list has no Linked asset.
+    - An old link with dlinked=linked&dhow=person&dsuggested=1 opened the full list (36 devices), with no filter set.
+    - A technology asset's Entra ID device section (AST-85, CND1335C81) still shows Change device and Unlink. Change device opens "Link AST-85 to its Entra ID device" with the current device marked "Linked to this asset". I closed it without changing anything.
+    - Merge with another device opens its picker (find the device, Reason). I cancelled rather than merge test data.
+    - The Same device? filter lists 4 devices: the two pairs E2E-LT-09 and E2E-LT-27.
+    - Couldn't check "This is a server…": it shows only on a device with an Entra ID source, and none of E2E Test Company's devices has one (staging's directory devices belong to Test Company). Steve: open any directory device on Devices in a company with Entra ID and check the button is still there.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2561/
 assignee: steve
 label:
 - improvement

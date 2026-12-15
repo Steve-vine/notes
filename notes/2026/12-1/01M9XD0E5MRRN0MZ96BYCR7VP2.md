@@ -1,7 +1,7 @@
 ---
 id: 01M9XD0E5MRRN0MZ96BYCR7VP2
 created: 2026-12-15T17:46:36.084926Z
-updated: 2026-12-15T19:14:09.523964Z
+updated: 2026-12-15T21:12:44.459432Z
 type: task
 title: 'Server agent: a server that reports its full name (mptestdb.moneypenny.local) is still listed as "without the agent" under its directory name, and new assets take the full name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,18 @@ comments:
     Checked: 5 new integration tests (moving onto the directory's entry, never onto another asset's entry, the case-duplicate listing, the Name update and alias, cross-domain matching); the server agent, waiting update and Discovered suites (53 passed); unit suite 5841 passed; mypy, ruff, tsc, eslint, prettier clean; the asset page's vitest passed.
 
     For production: the 11 Moneypenny servers move by themselves at their next read once this is released. Nothing to do by hand.
+- id: 01M9XRSWNBWPEDNGMH2AWT8T7Q
+  author: Steve Vine
+  at: 2026-12-15T21:12:44.459099Z
+  text: |-
+    Pre-UAT: Couldn't check on staging. Staging 2df0f59e8, Browser smoke green.
+
+    E2E Test Company's server agent shows three servers reporting: srv-rig-rocky, srv-rig-ubuntu, and mpwxautomate.moneypenny.local. That last one is a full-named test server, but it last checked in on 30 Nov, and E2E's directory doesn't list an MPWXAUTOMATE. Joining up happens at a server's next read, so nothing on staging can show it. "Without the agent" is empty for E2E. The 5 integration tests cover each Done-when point.
+
+    What Steve should look at on production after the release, once each server has had a read (within a day):
+    - Admin › Integrations › Server agent: "without the agent" lists only the servers really without it (12 on 15 Dec), with MPWXVEEAMBR once.
+    - The 11 servers (MPTESTDB, MPWXAUTOMATE and the rest) show by their short name, against the directory's entry.
+    - AST-168, 169, 170, 171 and 177 each offer "Name: mpwx….moneypenny.local → short name" as a waiting update. Update renames the asset and keeps the old name as an alias.
 assignee: steve
 label:
 - bug

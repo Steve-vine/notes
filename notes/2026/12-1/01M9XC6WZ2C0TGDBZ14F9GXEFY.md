@@ -1,7 +1,7 @@
 ---
 id: 01M9XC6WZ2C0TGDBZ14F9GXEFY
 created: 2026-12-15T17:32:39.266486Z
-updated: 2026-12-15T20:41:01.506522Z
+updated: 2026-12-15T21:12:36.958964Z
 type: task
 title: 'Devices: every device has a reference, DEV-n, shown first in the list, in its window, and found by search and Polaris'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,20 @@ comments:
     - DEV is now a reserved register prefix. I checked first: no register uses it on production or staging.
 
     Checked: new tests for the references, the migration's numbering of existing devices, search, and Polaris finding a device by reference. The restore tests pass (restore keeps the new counter ahead by itself). Unit suite 5848 passed; the full CI suite passed; tsc, eslint, prettier, mypy and ruff are clean. One catch along the way: COM-2561 had removed a piece the new Ref column needs. It merged cleanly but would have broken main, so I restored it before this landed and tested it combined with COM-2560.
+- id: 01M9XRSNAYZ6Q9TH3PE790JWZ9
+  author: Steve Vine
+  at: 2026-12-15T21:12:36.958733Z
+  text: |-
+    Pre-UAT: Passed for what's on screen. Staging 2df0f59e8, Browser smoke green, E2E Test Company, as E2E Admin A.
+
+    - The upgrade numbered every device: all 36 of E2E Test Company's devices show a DEV-n in the Ref column (first, sortable, listed in Columns), none missing or repeated.
+    - Searching the list for "DEV-997" leaves one row: DEV-997 E2E-LT-01.
+    - A link with ddevice=DEV-997 opens the device window, with "DEV-997" under the name.
+    - Global search for DEV-997: "1 result", in a Devices group, "DEV-997 · E2E-LT-01". Clicking it opens that device's window on the Devices tab.
+    - Not done on staging: merge, split and a restore. Merging would use up the E2E-LT-09 pair that the Same device? checks rely on, and a split hands out new numbers, so neither can be put back. The integration tests cover the kept number, the old number still opening the kept device, a split's new number, a gone device keeping its number, and a restore keeping the counter ahead.
+    - Couldn't check Polaris on screen (it needs the AI provider). Its tool tests pass: reference shown, found by current and former reference.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2562/
 assignee: steve
 label:
 - improvement
