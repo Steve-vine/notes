@@ -1,7 +1,7 @@
 ---
 id: 01M9XNCP1S1VY74TF1Q5GQ855F
 created: 2026-12-15T20:13:05.977161Z
-updated: 2026-12-15T20:13:12.165963Z
+updated: 2026-12-15T22:58:02.34458Z
 type: task
 title: 'Technology assets: an Encrypted column and filter, from the server agent for servers and from AWS, Azure or Google Cloud for their VMs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026.
 
