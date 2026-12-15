@@ -1,7 +1,7 @@
 ---
 id: 01M9XBCB2WM841ENBB75P4G4PJ
 created: 2026-12-15T17:18:08.988071Z
-updated: 2026-12-15T17:18:22.519709Z
+updated: 2026-12-15T17:20:15.605821Z
 type: task
 title: 'Devices: five filters in the row, the rest behind "More filters (n)", as on Technology assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
