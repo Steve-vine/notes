@@ -1,17 +1,35 @@
 ---
 id: 01M9XC6WZ2C0TGDBZ14F9GXEFY
 created: 2026-12-15T17:32:39.266486Z
-updated: 2026-12-15T17:51:36.741504Z
+updated: 2026-12-15T20:41:01.506522Z
 type: task
 title: 'Devices: every device has a reference, DEV-n, shown first in the list, in its window, and found by search and Polaris'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2562
 sprint: szastez
+comments:
+- id: 01M9XPZSKX1Z174QAD9X1Z6HM8
+  author: Steve Vine
+  at: 2026-12-15T20:41:00.797176Z
+  text: |-
+    Done: merged to main in PR #2551. On the chain: it adds a migration (1037_fleet_device_number) and changes the API.
+
+    What people see:
+    - Every device has a reference, DEV-n, numbered once and never reused. Devices that already exist are numbered oldest first, by when a source first saw them.
+    - Inventory › Devices has a Ref column first, sortable. Search finds a device by its DEV-n, and a link with ddevice=DEV-n opens it.
+    - The device window shows DEV-n in its header. Software pages (Discovered software, a software asset's devices) show "DEV-n · name".
+    - When two devices are merged, the one kept also answers to the merged one's reference ("was DEV-n"). Search and Polaris find it by either. The activity log says "merged DEV-5 … into DEV-2 …", and a split says which DEV-n the part became.
+    - Compass's search box has a Devices group: "DEV-n · name", opening the device on the Devices tab.
+    - Check results list a device as "DEV-n · name".
+    - Polaris shows each device's reference, finds a device by its reference or a former one, and asks for the reference when two devices share a name.
+    - DEV is now a reserved register prefix. I checked first: no register uses it on production or staging.
+
+    Checked: new tests for the references, the migration's numbering of existing devices, search, and Polaris finding a device by reference. The restore tests pass (restore keeps the new counter ahead by itself). Unit suite 5848 passed; the full CI suite passed; tsc, eslint, prettier, mypy and ruff are clean. One catch along the way: COM-2561 had removed a piece the new Ref column needs. It merged cleanly but would have broken main, so I restored it before this landed and tested it combined with COM-2560.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Technology Assets, 15 Dec 2026.
 
