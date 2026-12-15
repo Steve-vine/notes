@@ -1,0 +1,39 @@
+---
+id: 01M9XWVW2A4TZ1VA6SDTMSNFWY
+created: 2026-12-15T22:23:43.690563Z
+updated: 2026-12-15T22:23:46.552745Z
+type: task
+title: 'Asset pages (Technology, Data, Software): the tab bar sits under the header, and the fact tiles move into the Overview tab'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2569
+sprint: szastez
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
+---
+Asked for by Steve testing Technology Assets, 15 Dec 2026.
+
+## What's wrong
+On each asset page, the row of fact tiles sits between the header and the tab bar, so every tab shows it. That covers technology (Environment, Criticality, Classification, Vulnerabilities, RTO / RPO, Owner, Last seen), data and software assets. On Software, Security, Relationships, Access and History the tiles push the tab's own content down and repeat what Overview already shows.
+
+## What people see
+On a **technology asset**, a **data asset** and a **software asset** page:
+- The **tab bar comes straight under the header** (name, reference, status, actions).
+- The **fact tiles are the first thing on the Overview tab**, above its cards. They're unchanged: the same tiles, values, colours and links, and the RTO / RPO tiles still offer Update or Discard for a value waiting from the BIA.
+- **Every other tab** (Software, Security, Relationships, Access, History, and each page's own tabs) **has no tiles**. Its content starts right under the tab bar.
+- Switching tabs no longer moves the tab bar up or down.
+- A link that opens a page on a tab other than Overview (e.g. `?tab=security`) lands with the tab's content at the top.
+
+## Done when
+- [ ] On all three pages, tabs are directly under the header, the tiles show only on Overview, at its top.
+- [ ] Nothing that was in a tile is lost from the page: each still shows on Overview, and its waiting value can still be settled there.
+- [ ] Narrow screens: the tiles wrap at the top of Overview as they do now.
+- [ ] `brief/information-architecture.md` → *Screen conventions* (*An asset page*) updated: header, tabs, then on Overview the facts row.
+- [ ] Page and kit tests updated; the Browser smoke still passes every tab for each test account.
+
+## Notes
+- **Independent**, front end only.
+- Code: `pages/ContainerDetailPage.tsx` (`<TechnologyFacts>` before `<DetailTabs>`), `pages/DataAssetDetailPage.tsx` (`<DataAssetFacts>`), `pages/SoftwareAssetDetailPage.tsx` (`<SoftwareFacts>`). Move each into its Overview panel, above `DetailColumns`. `components/kit/DetailTabs.tsx` is used only by these three pages.
+- Touches the same pages as COM-2565 (Encrypted fact on technology assets) and COM-2567 (Overview's right-hand column). Merge after those or rebase onto them.
