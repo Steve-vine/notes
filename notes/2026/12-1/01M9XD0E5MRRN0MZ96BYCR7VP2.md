@@ -1,17 +1,34 @@
 ---
 id: 01M9XD0E5MRRN0MZ96BYCR7VP2
 created: 2026-12-15T17:46:36.084926Z
-updated: 2026-12-15T18:26:31.146513Z
+updated: 2026-12-15T19:14:09.523964Z
 type: task
 title: 'Server agent: a server that reports its full name (mptestdb.moneypenny.local) is still listed as "without the agent" under its directory name, and new assets take the full name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2564
 sprint: szastez
+comments:
+- id: 01M9XJ0KVV6HFDE94YKG2ZE5WP
+  author: Steve Vine
+  at: 2026-12-15T19:14:04.79161Z
+  text: |-
+    Done — merged to main in PR #2552 (independent: no migration, no API change).
+
+    What changes for people:
+    - A server that joined by its full name (mptestdb.moneypenny.local) before the directory listed it, or that someone accepted by hand, now reports for the directory's entry (MPTESTDB) from its next read. What it said goes with it (answers, check exclusions, patch level, custom check results, findings, software), the directory's entry takes its place beneath its technology asset, its own entry goes, and the asset's activity says so.
+    - Matching is by short name with case ignored. A server in another domain with the same short name is never matched. It never moves onto an entry that sits beneath a different asset, was discarded, or that another server already reports for: those stay for a person to decide.
+    - "Without the agent" no longer lists the directory's entry for a server like this, and a server the directory lists twice in different cases (MPWXVEEAMBR) is listed once.
+    - A server reporting on its own is named by its short name. Its full name is kept, and an asset made from it or attached to it gets the full name as an alias, so search still finds it.
+    - An asset named with its server's full name gets a "Name" waiting update: "mpwxautomate.moneypenny.local → mpwxautomate", with Update or Discard. Update keeps the old name as an alias. Assets someone gave their own name aren't offered anything. Polaris can settle it too.
+
+    Checked: 5 new integration tests (moving onto the directory's entry, never onto another asset's entry, the case-duplicate listing, the Name update and alias, cross-domain matching); the server agent, waiting update and Discovered suites (53 passed); unit suite 5841 passed; mypy, ruff, tsc, eslint, prettier clean; the asset page's vitest passed.
+
+    For production: the 11 Moneypenny servers move by themselves at their next read once this is released. Nothing to do by hand.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found checking production for Steve, 15 Dec 2026, after he put the agent on more servers.
 
