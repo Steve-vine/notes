@@ -1,12 +1,14 @@
 ---
 id: 01M9XXC1QAJJ4ZVJKNCE9YVHS1
 created: 2026-12-15T22:32:33.770899Z
-updated: 2026-12-15T22:32:38.50982Z
+updated: 2026-12-15T22:32:40.868237Z
 type: task
 title: 'Technology asset ▸ Software tab: the standard list layout, with the header and filters staying put, rows scrolling, and the page bar fixed at the bottom'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2570
 sprint: szastez
+blocked_by:
+- 01M9XWVW2A4TZ1VA6SDTMSNFWY
 assignee: steve
 label:
 - improvement
