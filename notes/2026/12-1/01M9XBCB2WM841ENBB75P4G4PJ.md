@@ -1,7 +1,7 @@
 ---
 id: 01M9XBCB2WM841ENBB75P4G4PJ
 created: 2026-12-15T17:18:08.988071Z
-updated: 2026-12-15T17:29:11.626974Z
+updated: 2026-12-15T18:58:40.049248Z
 type: task
 title: 'Devices: five filters in the row, the rest behind "More filters (n)", as on Technology assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by Steve testing Technology Assets, 15 Dec 2026.
 
