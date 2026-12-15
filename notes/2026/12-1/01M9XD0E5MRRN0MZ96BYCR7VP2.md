@@ -1,15 +1,17 @@
 ---
 id: 01M9XD0E5MRRN0MZ96BYCR7VP2
 created: 2026-12-15T17:46:36.084926Z
-updated: 2026-12-15T17:46:36.084926Z
+updated: 2026-12-15T17:46:54.721245Z
 type: task
 title: 'Server agent: a server that reports its full name (mptestdb.moneypenny.local) is still listed as "without the agent" under its directory name, and new assets take the full name'
-label: bug
-priority: medium
-task_status: todo
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2564
+sprint: szastez
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: todo
 ---
 Found checking production for Steve, 15 Dec 2026, after he put the agent on more servers.
 
@@ -34,7 +36,7 @@ The other 28 agents report as their short name (e.g. MPATLHVHOST1 for MPATLHVHOS
 
 Knock-on effects:
 - These 11 appear in Discovered as separate agent rows, and five became technology assets **named with the full name**: AST-168 mpwxautomate.moneypenny.local, AST-169 mpazdocshare…, AST-170 mpwxaadc…, AST-171 mpwxscript…, AST-177 mpwxexchange…. Every other server is named by its short name.
-- "Servers the directory found without the agent" overstates the work left: 24 listed, really 13 (MPATLISE01, MPWXISE01 and MPWXISE02 are appliances; the Windows ones still without it are MPWXBACKUPGW, MPWXCSYNC01, MPWXINJIXO, MPWXVEEAMBR, MPWXVEEAMENT, MPWXWEB03, MPAZSQLTEST4, MPAZSQLVM4 and MPAZUSMC; MPWXVEEAMBR is listed twice, in two cases).
+- "Servers the directory found without the agent" overstates the work left. Of its 24 lines, 13 are right, and they are 12 servers, because MPWXVEEAMBR is listed twice (in two cases). Three are appliances that can't take the agent (MPATLISE01, MPWXISE01, MPWXISE02). The nine Windows servers really without it are MPWXBACKUPGW, MPWXCSYNC01, MPWXINJIXO, MPWXVEEAMBR, MPWXVEEAMENT, MPWXWEB03, MPAZSQLTEST4, MPAZSQLVM4 and MPAZUSMC.
 
 ## What people see
 - A server's name is compared without its domain and without case, everywhere the agent is matched with the directory: **mptestdb.moneypenny.local is MPTESTDB**. The agent page's "without the agent" list then shows only servers really without it.
@@ -44,7 +46,7 @@ Knock-on effects:
 - The same directory server isn't listed twice because its name appears in two cases (MPWXVEEAMBR / mpwxveeambr).
 
 ## Done when
-- [ ] On production, the "without the agent" list drops to the 13 servers above (fewer if Steve adds more agents first).
+- [ ] On production, the "without the agent" list drops to the 12 servers above, each once (fewer if Steve adds more agents first).
 - [ ] The 11 servers show as reporting against their directory entry, and their Discovered rows join the directory's as the other 28 do, with no asset changing which record it is.
 - [ ] Each of AST-168, 169, 170, 171 and 177 offers the short name as a waiting update, and Update renames it.
 - [ ] A new server joining with a full name gets a short-named asset.
