@@ -1,9 +1,9 @@
 ---
 id: 01M9XBKSY02NBFGYNB6FDF9J4M
 created: 2026-12-15T17:22:13.568272Z
-updated: 2026-12-15T17:26:16.598335Z
+updated: 2026-12-15T17:28:57.136294Z
 type: task
-title: 'Devices: no tick boxes and no selection bar; a wrong link is fixed on the asset''s own page'
+title: 'Devices: no linking to technology assets on the tab (no tick boxes, Linked asset column, link filters or Suggested match switch), as on Data and Software assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2561
 sprint: szastez
@@ -16,25 +16,29 @@ task_status: todo
 Found by Steve testing Technology Assets, 15 Dec 2026, comparing the Devices tab with Technology assets.
 
 ## What's wrong
-Every Entra ID device on Inventory › Devices has a tick box. Ticking one opens a selection bar ("Decide for the selection"), but usually the only thing in it is **Clear selection**. Its only buttons are for linking a device to a technology asset (Accept suggestions, or Move / Unlink for exactly one linked device). Technology assets has no tick boxes.
+Every Entra ID device on Inventory › Devices has a tick box. Ticking one opens a selection bar ("Decide for the selection") that usually holds only **Clear selection**: its buttons are only for linking a device to a technology asset. The tab also carries a Linked asset column, Linked asset and How linked filters, and a "Suggested match only" switch, all for the same linking.
 
-**Steve's decision (15 Dec):** the tick boxes go. A device is never really linked to a technology asset unless it was categorised wrongly, so a list-wide selection for it isn't worth its place.
+**Steve's decision (15 Dec):** all of it goes. A device is never really linked to a technology asset unless it was categorised wrongly. Technology assets, Data assets and Software assets have no tick boxes or linking of this kind, so Devices shouldn't either.
 
 ## What people see
-- No tick box on any device row and no "Select all" in the header. The table starts with the device's name, as Technology assets starts with its Ref.
-- No selection bar under the filters ("Decide for the selection", Accept suggestions, Move to another asset, Unlink, Clear selection all go).
-- A suggested asset can still be accepted or dismissed on that device's own row, with the buttons in the Linked asset column, as now.
-- A device linked by mistake is moved or unlinked from the technology asset's own page, in its **Entra ID device** section (Link / Change / Unlink), as now. Nothing about linking changes there.
-- Everything else on the tab (views, search, filters, columns, result bar, paging, the device window) is unchanged.
+- **No tick boxes**, no "Select all", and no selection bar. Accept suggestions, Move to another asset, Unlink and Clear selection all go from the tab.
+- **No Linked asset column** (and so no suggestion buttons on a row, and no "No Entra ID device to link" text). It goes from the column picker too.
+- **No Linked asset or How linked filters**, and no **Suggested match only** switch, nor its "Nothing here has a suggested match" empty message.
+- The yellow **"Serial numbers aren't read"** notice goes. It only explains how devices are suggested for linking.
+- A link to the tab that still carries one of the removed filters (an old bookmark) opens the list without it, not an empty list.
+- Unchanged: the views, search, the other filters, the other columns, the result bar, paging, the device window, **Merge** / **Same device?**, and **Mark as a server** (the way out for a device that really belongs among assets: it goes to Discovered with a suggested asset there).
+- On the **technology asset's own page**, the **Entra ID device** section (Link / Change / Unlink) stays as it is. Links Compass makes by itself (same name and serial number) keep happening and show there.
+- Worth knowing: suggestions Compass doesn't act on by itself are no longer shown anywhere on screen. Polaris can still list and accept them.
 
 ## Done when
-- [ ] The Devices tab shows no tick boxes and no selection bar, for every role.
-- [ ] Accepting and dismissing a suggestion from a row still works.
-- [ ] Change and Unlink from an asset's Entra ID device section still work, and the Devices list shows the result.
-- [ ] The column picker, sorting and saved column layouts still work without the selection column; a layout saved before the change opens cleanly.
-- [ ] Tests updated: the selection tests go, and the row's suggestion buttons and the asset's Entra ID device section keep theirs. The Browser smoke still passes on Devices.
+- [ ] The Devices tab has no tick boxes, selection bar, Linked asset column, Linked asset / How linked filters, Suggested match only switch or serial-number notice, for every role.
+- [ ] Saved column layouts that included Linked asset open cleanly, without it.
+- [ ] Old links with `dlinked`, `dhow` or `dsuggested` in the address open the list unfiltered.
+- [ ] Link, Change and Unlink on an asset's Entra ID device section still work.
+- [ ] Merge, Same device? and Mark as a server still work.
+- [ ] Tests updated: the linking and selection tests on the tab go; the asset page's Entra ID device tests stay. The Browser smoke still passes on Devices.
 
 ## Notes
-- Independent: front end only. No API change, no migration. Leave the bulk accept and move endpoints in place; Polaris uses them.
-- Code: in `inventory/devices/DevicesTab.tsx`, remove the selection column, `selected`, `selection` on the result bar, and the `decision` modals (`AcceptDeviceSuggestionsModal`, `DeviceChangeModal`) if nothing else uses them. `DeviceSuggestionButtons` on the row stays. The asset page's card is `inventory/EntraDeviceCard.tsx`.
-- Related: COM-2560 (Devices filters behind More filters).
+- Independent: front end only. No API change, no migration. Leave the fleet API's link fields, the suggestion filter and the accept/move/unlink endpoints in place; Polaris and the asset page use some of them. Removing them is a later clean-up if ever wanted.
+- Code: `inventory/devices/DevicesTab.tsx`: the selection column and `selected`; `selection` on the result bar; the `asset` column, its sort and `WRAPPED` entry; `linked`, `how` and `suggested` (with `useFleet`'s suggested flag); the `serials_unavailable` alert; the `decision` modals. `DeviceLinkParts.tsx` / `deviceLinkHooks.ts` may then be used only by tests: delete what nothing uses. The asset page's card is `inventory/EntraDeviceCard.tsx` (unchanged).
+- Lands alongside COM-2560 (filters behind More filters), which now has 13 filters, not 15. Either order works; the second to merge takes the other's change.
