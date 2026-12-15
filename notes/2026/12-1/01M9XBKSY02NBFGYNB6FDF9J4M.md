@@ -1,7 +1,7 @@
 ---
 id: 01M9XBKSY02NBFGYNB6FDF9J4M
 created: 2026-12-15T17:22:13.568272Z
-updated: 2026-12-15T17:28:57.136294Z
+updated: 2026-12-15T18:45:57.485508Z
 type: task
 title: 'Devices: no linking to technology assets on the tab (no tick boxes, Linked asset column, link filters or Suggested match switch), as on Data and Software assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by Steve testing Technology Assets, 15 Dec 2026, comparing the Devices tab with Technology assets.
 
