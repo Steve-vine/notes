@@ -1,15 +1,19 @@
 ---
 id: 01M9XY0T0S5A65QE1WCHEP7ZV1
 created: 2026-12-15T22:43:54.009432Z
-updated: 2026-12-15T22:43:54.009432Z
+updated: 2026-12-15T22:44:16.205611Z
 type: task
 title: 'Software asset: Deployed on in the standard list layout with the fixed page bar, and Devices as its own tab when there are any'
-priority: medium
-task_status: todo
-assignee: steve
-label: improvement
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2573
+sprint: szastez
+blocked_by:
+- 01M9XXC1QAJJ4ZVJKNCE9YVHS1
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026: "apply the same tab changes to Data and Software assets". This applies the technology asset tab changes (COM-2570, 2571, 2572) to the other two asset pages.
 
@@ -43,7 +47,7 @@ Page, search, view and sort are kept in the address, each tab under its own key,
 - [ ] On production, a widely installed software asset (e.g. SFT-32, SFT-29 .NET 10) shows Deployed on paging its technology assets with the fixed bar, and a Devices tab paging its devices.
 - [ ] Software on no device shows no Devices tab. Software installed nowhere still shows Deployed on, with its message.
 - [ ] The counts on the two tabs add up to today's single Deployed on count.
-- [ ] The Overview link "Deployed on" (out of support / support ending) still lands on Deployed on.
+- [ ] Links into Deployed on (`?tab=deployed`, the Software register's installed count) still land there.
 - [ ] `brief/information-architecture.md` (*An asset page*) updated. `screen-conventions` and the Browser smoke pass.
 
 ## Notes
