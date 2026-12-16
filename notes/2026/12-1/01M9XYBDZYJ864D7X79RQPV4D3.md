@@ -1,7 +1,7 @@
 ---
 id: 01M9XYBDZYJ864D7X79RQPV4D3
 created: 2026-12-15T22:49:42.142405Z
-updated: 2026-12-16T00:03:05.244253Z
+updated: 2026-12-16T00:53:21.225435Z
 type: task
 title: 'Technology asset with several instances (e.g. Twingate Connectors): Overview shows each live instance in its own panel, not all of them merged into one Specification'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,44 @@ number: 2574
 sprint: szastez
 blocked_by:
 - 01M9XWVW2A4TZ1VA6SDTMSNFWY
+comments:
+- id: 01M9Y5DT9Q2QW60NN1A7ABBKCS
+  author: Steve Vine
+  at: 2026-12-16T00:53:20.311654Z
+  text: |-
+    Done — merged in PR #2564. Not on staging yet; it goes with the rest of the sprint.
+
+    What people see on the Overview of a technology asset with more than one live instance (AST-183, or a cluster of agent servers):
+    - **Specification** keeps only what belongs to the whole asset:
+      - a summary line, e.g. "9 instances: 7 AWS (eu-west-2 · Production, us-east-1 · Production), 2 Azure (uksouth · CSP SoftCat)";
+      - IP addresses a person entered;
+      - Form;
+      - make/model/serial where entered;
+      - What it runs.
+    - **Instances (n)** is under it: one compact panel per live instance, two to a row where there's room. Panels are sorted by name, then where, so same-named ones read apart. Each panel shows:
+      - name, source and a Running / Stopped pill;
+      - IP addresses, Where, Instance ID, Launched and Last seen;
+      - its own OS, Processor, Memory and Size tiles;
+      - Image, public address and installed software count where reported;
+      - "Its record".
+    - Agent servers get a panel each, with the agent's facts.
+    - **Gone instances** aren't panels. A quiet line says "15 earlier instances are gone. See History ▸ Seen by", and History still lists them.
+    - The asset's **IP addresses** come from live instances only. On the next read, discovery takes off addresses it added from a gone instance, unless a live one reports them too. A person's entries stay. This covers the record, the Technology list's IP column and search, and Polaris.
+    - An asset with **one** live instance looks exactly as before.
+
+    Worth a look on staging:
+    - AST-183's gone instances' old addresses come off at the first read after deploy, not at deploy.
+    - Gone instances stay attached (listed in History). Taking them off wasn't in scope.
+    - Azure VMs report no instance ID, so their panels have no Instance ID line.
+    - An agent-only cluster's summary reads "2 instances: 2 Server agent", which is accurate but stiff.
+    - The two-to-a-row layout hasn't been seen in a real browser yet; I'll look in the pre-UAT pass.
+
+    Checks: new backend integration tests (several instances across two clouds, gone ones left out, same names, Polaris; a gone instance's addresses come off while a live one's and a person's stay); unit suite 5,849 passed; front-end Specification tests (agent cluster, several sources, gone, same names, single instance unchanged); typecheck, lint, format clean; CI green. No API change.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Technology Assets, 15 Dec 2026.
 
