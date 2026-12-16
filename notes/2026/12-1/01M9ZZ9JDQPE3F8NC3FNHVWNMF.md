@@ -1,7 +1,7 @@
 ---
 id: 01M9ZZ9JDQPE3F8NC3FNHVWNMF
 created: 2026-12-16T17:44:38.583042Z
-updated: 2026-12-16T17:44:43.634979Z
+updated: 2026-12-16T21:49:00.315605Z
 type: task
 title: 'Asset Software tab: a row not in the Software register shows its likely register entry, with Match (and Add to register) right there'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Asked for by Steve testing v0.50.0 on production, 16 Dec 2026.
 
