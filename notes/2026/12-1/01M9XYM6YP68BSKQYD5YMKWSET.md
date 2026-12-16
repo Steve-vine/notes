@@ -1,7 +1,7 @@
 ---
 id: 01M9XYM6YP68BSKQYD5YMKWSET
 created: 2026-12-15T22:54:29.84645Z
-updated: 2026-12-16T00:35:12.541932Z
+updated: 2026-12-16T01:55:52.520655Z
 type: task
 title: 'Technology asset with several instances: Software, Vulnerabilities, Configuration and Patching tabs get an Instance column and filter, and a Source filter (e.g. vulnerabilities on one EC2 instance)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,11 +10,37 @@ sprint: szastez
 blocked_by:
 - 01M9XXNTPWG167DYNQ2TY9V3VV
 - 01M9XYBDZYJ864D7X79RQPV4D3
+comments:
+- id: 01M9Y909TMWXX2V7PAREX4AFTA
+  author: Steve Vine
+  at: 2026-12-16T01:55:51.764368Z
+  text: |-
+    Done — merged in PR #2566. Going to staging with the rest of the sprint.
+
+    What people see on a technology asset with more than one live machine (e.g. AST-183 Twingate Connectors):
+    - **Vulnerabilities tab:**
+      - an **Instance** column: "tgc-connector (AWS · eu-west-2 · Production)", or "3 instances" with each on hover, or Whole system for one tied to no single machine;
+      - **Instance** and **Cloud / platform** filters, with counts. Gone machines are listed only while something is still on them, marked Gone;
+      - the filters also drive the views and their counts, and "Open in Vulnerabilities →" carries them to the register.
+    - **Software tab:** a **Found on** column, with **Instance** and **Source** filters. Software someone typed reads Whole system. Software not yet in the Software register reads Not known, because discovery doesn't say which machine for those yet.
+    - **Configuration and Patching** already name the server (Server column / view since COM-2571).
+    - **Polaris:** its list of vulnerabilities takes a machine (name, name with where, or "whole system") and a platform, and says each vulnerability's machines. A name two machines share gets the choices back.
+    - An asset with one machine looks exactly as before.
+
+    How the machine is found: Compass reads which machine each vulnerability is on from what its sources reported, and doesn't store it. It tries the cloud's own id, then an address, then a name or host name, but a name counts only where just one machine answers to it. Nothing in it knows a particular service.
+
+    **Logged separately (COM-2576, To do, this sprint):** Version match never closes a vulnerability found on a server that has since gone. A replaced connector's vulnerabilities therefore stay open, which is likely VUL-5321.
+
+    Checks:
+    - new integration tests: same-named instances in two regions, Azure and AWS, a gone instance, findings by cloud id, address, DNS name, the Version-match id, an unknown host, an ambiguous name, a hand record, a moved finding, and Polaris's filter and refusal;
+    - a new front-end page test for both tabs;
+    - backend unit suite and the related vulnerability and Polaris suites pass;
+    - full CI green, after one rerun of an unrelated flaky test.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026: "for the lists on the other tabs like software and vulnerabilities, add columns and filters for the individual assets and sources, e.g. allow Vulnerabilities to be filtered by EC2 instance or cloud." Follows COM-2574, which gives a several-instance asset one panel per live instance on Overview.
 
