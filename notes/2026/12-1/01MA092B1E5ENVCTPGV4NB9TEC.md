@@ -1,7 +1,7 @@
 ---
 id: 01MA092B1E5ENVCTPGV4NB9TEC
 created: 2026-12-16T20:35:27.406731Z
-updated: 2026-12-16T20:46:33.190338Z
+updated: 2026-12-16T20:48:57.868543Z
 type: task
 title: One set of fix-by targets, on Admin ▸ Rubrics, for vulnerabilities, server patches and device patches, with the clock starting only when a fix exists
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,18 +38,19 @@ So the same flaw gets different deadlines depending on how it's seen. A High fix
 Also, **a vulnerability's clock runs even when there is nothing to install.** Example: VUL-47233, `less` on 7 Twingate connectors. AWS says the fix is "pending" (Ubuntu hasn't released it), yet it will be overdue anyway. Some flaws will never get a fix (the vendor won't fix it, or the software is out of support). AWS says so, but Compass discards that.
 
 ## What people see after the fix
-**Admin ▸ Rubrics ▸ Fix-by targets** (renamed from "Vulnerability fix-by targets"). This is the one place, for every company, set on release to the policy's numbers:
+**Admin ▸ Rubrics ▸ Fix-by targets** (renamed from "Vulnerability fix-by targets"). This is the one place, for every company, set on release to the policy's numbers. **The rows appear in exactly this order** (Steve, 16 Dec):
 
-| Row | Target |
-|---|---|
-| Critical | **7 days** |
-| Critical, known exploited, on an internet-facing system (new) | **2 days** (the policy's 48 hours) |
-| High | **14 days** |
-| Medium | **30 days** |
-| Low | **90 days** |
-| Informational (and patches with no severity) | **none**: not counted, never overdue |
-| Where a server's missing fixes can't be told exactly: expect an update every | **35 days** (moved from the Server agent card, same wording) |
+| # | Row | Target |
+|---|---|---|
+| 1 | Critical, known exploited, on an internet-facing system (new) | **2 days** (the policy's 48 hours) |
+| 2 | Critical | **7 days** |
+| 3 | High | **14 days** |
+| 4 | Medium | **30 days** |
+| 5 | Low | **90 days** |
+| 6 | Informational (and patches with no severity) | **none**: not counted, never overdue |
+| 7 | Where a server's missing fixes can't be told exactly: expect an update every | **35 days** (moved from the Server agent card, same wording) |
 
+- This order is fixed: most urgent first. The table's sort headers go, or default to this order and return to it.
 - **There is no "known exploited, any severity" row** (Steve, 16 Dec). It is too blunt: a Low on an isolated internal system would get 7 days. Apart from the 2-day Critical row, a known-exploited flaw follows its own severity's target. Its known-exploited mark still shows, and can still be filtered and sorted on, as today.
 - The server agent's "known-exploited fixes within 7 days" setting goes and isn't carried over.
 - Each target is editable, and a blank means no target.
@@ -84,7 +85,7 @@ Also, **a vulnerability's clock runs even when there is nothing to install.** Ex
 **On release:** the rubric is set to the policy's numbers above. This tightens vulnerabilities a lot (Critical 15→7, High 30→14, Medium 90→30, Low 180→90), so **many open vulnerabilities will become overdue on the day.** The release notes give the count per severity, taken from the preview on staging and production. On release, items already open keep their first-seen date: the targets apply from first seen, so no grace period. Steve may choose a grace period instead; ask before release.
 
 ## Done when
-- [ ] Admin ▸ Rubrics ▸ Fix-by targets holds Critical 7, Critical-exploited-internet-facing 2, High 14, Medium 30, Low 90, Informational none, and the server update fallback 35, each editable. There is no any-severity known-exploited row. Its preview counts vulnerabilities, server fixes and device patches.
+- [ ] Admin ▸ Rubrics ▸ Fix-by targets lists, in this order: Critical-exploited-internet-facing 2, Critical 7, High 14, Medium 30, Low 90, Informational none, server update fallback 35, each editable. There is no any-severity known-exploited row. Its preview counts vulnerabilities, server fixes and device patches.
 - [ ] A vulnerability's fix-by date, a server's missing fix and a device's missing patch with the same severity and start date share one due date.
 - [ ] A known-exploited Critical on an internet-facing asset takes 2 days wherever it appears. Any other known-exploited flaw follows its own severity, e.g. a known-exploited Low on an internal system gets 90 days.
 - [ ] Every technology asset shows Internet-facing (Yes / No / Not known) and where it came from. The cloud fills it, and a person can set or correct it.
@@ -93,7 +94,7 @@ Also, **a vulnerability's clock runs even when there is nothing to install.** Ex
 - [ ] Figures, the Security Dashboard and Vulnerabilities show Waiting for a fix as its own number and filter.
 - [ ] VUL-47233 (`less`, fix pending) on production reads Waiting for a fix after the next AWS read.
 - [ ] Device patching and the Server agent card no longer hold days. Each points to the rubric.
-- [ ] Polaris's tools read the rubric (device settings, vulnerabilities, the server agent) and the asset's Internet-facing, and say where each is set.
+- [ ] Polaris's tools read the rubric (device settings, vulnerabilities, the server agent) and the asset's Internet-facing, and say where each is set. They list the rubric in the same order.
 - [ ] An ADR records this (it amends ADR 0129 §2).
 
 ## Notes
@@ -103,6 +104,7 @@ Also, **a vulnerability's clock runs even when there is nothing to install.** Ex
   - Vulnerabilities gain fix availability and a "waiting since" date.
   - Missing-fix records gain a release/available date where they lack one.
   - The API changes shape.
+- **Row order:** the rubric section currently uses `SortableTh` with `SEVERITY_ORDER`. Make the order fixed (most urgent first), with the new row first; the screen-conventions test accepts a table marked as not sortable.
 - **Internet-facing from discovery:** EC2 / Azure VM "Has a public address", ELB `internet_facing` (`core/discovery/aws/elb.py`), Azure container apps `internet_facing` (`azure/container_apps.py`), the Azure firewall rules, and similar. Derive it generally from those facts, not per service in Collection code (ADR 0147 §9 applies to Collection feeds).
 - **Fix availability per source.**
   - AWS Inspector: `fixAvailable` (YES/NO/PARTIAL) and `fixedInVersion` ("NotAvailable", or a version marked "(pending)"). Today `core/vulnerabilities/clouds/aws.py` uses it only for the advice text.
