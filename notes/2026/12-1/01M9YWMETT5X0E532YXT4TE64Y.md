@@ -1,7 +1,7 @@
 ---
 id: 01M9YWMETT5X0E532YXT4TE64Y
 created: 2026-12-16T07:38:55.194825Z
-updated: 2026-12-16T08:25:58.319397Z
+updated: 2026-12-16T13:52:44.017479Z
 type: task
 title: A dropped connection part-way through a Collection read is tried again, not the end of the run
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,7 @@ comments:
   at: 2026-12-16T08:25:58.319253Z
   text: 'On staging 16 Dec 08:10 GMT: c8b2e8c6c (main = this fix only on top of afa60011d), CI run 49749397787. Smoke check passed; Browser smoke green, 13 + 43 passed (finished 08:24). Pre-UAT: Couldn''t check. A dropped connection can''t be made to happen on staging, so the behaviour is covered by the four tests in test_collection_reach.py. Steve: after release, the GitHub feeds'' nightly runs (02:24) should keep going through the odd dropped connection. If one does fail, the worker log now names the network error. Not released.'
 assignee: steve
+label: null
 priority: medium
 task_status: review
 ---

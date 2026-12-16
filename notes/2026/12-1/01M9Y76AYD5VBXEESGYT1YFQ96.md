@@ -1,12 +1,17 @@
 ---
 id: 01M9Y76AYD5VBXEESGYT1YFQ96
 created: 2026-12-16T01:24:12.365673Z
-updated: 2026-12-16T01:24:14.890059Z
+updated: 2026-12-16T13:52:51.550053Z
 type: task
 title: Version match never closes a vulnerability found on a server that has since gone
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2576
 sprint: szastez
+comments:
+- id: 01M9ZJ15AYY1416S1HGTHKG59T
+  author: Steve Vine
+  at: 2026-12-16T13:52:51.549805Z
+  text: '16 Dec: Steve hit this while testing v0.49.0. The replaced Twingate connectors'' vulnerabilities still count in AST-183''s open total. COM-2578 (the Instance filter offers gone machines and errors when one is chosen) depends on this one for its count check, so build them together.'
 assignee: steve
 label:
 - bug
