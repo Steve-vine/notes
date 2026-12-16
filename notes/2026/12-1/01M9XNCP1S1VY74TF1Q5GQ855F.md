@@ -1,17 +1,39 @@
 ---
 id: 01M9XNCP1S1VY74TF1Q5GQ855F
 created: 2026-12-15T20:13:05.977161Z
-updated: 2026-12-15T22:58:02.34458Z
+updated: 2026-12-16T00:48:13.990859Z
 type: task
 title: 'Technology assets: an Encrypted column and filter, from the server agent for servers and from AWS, Azure or Google Cloud for their VMs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2565
 sprint: szastez
+comments:
+- id: 01M9Y54EJ0RF9N97Y67NJMV5BE
+  author: Steve Vine
+  at: 2026-12-16T00:48:13.375975Z
+  text: |-
+    Done — merged in PR #2557. Not on staging yet; it goes with the rest of the sprint.
+
+    What people see:
+    - **Inventory ▸ Technology** has an **Encrypted** column, in Columns and on by default: green Encrypted, red Not encrypted, grey Not known. Hovering says where the answer came from, e.g. "C: is encrypted with BitLocker" or "Encrypted by Azure (Microsoft-managed key) · BitLocker protection is off for C:".
+    - An asset of several servers shows the worst ("2 of 3 encrypted"), with each server's answer on hover. Not known never counts as Not encrypted.
+    - An **Encrypted** filter is behind More filters; sorting puts Not encrypted first.
+    - The asset page has an Encrypted fact tile (Systems only) and an Encrypted row in Specification. Polaris's technology asset tools give the answer and filter by it.
+    - Where the answer comes from: the server agent's CHB-13 check (unless excluded by hand); Azure (names the key, Microsoft-managed or the customer's own, and whether encryption at host is on); Google Cloud (Google's key or the customer's); AWS (each EBS volume).
+
+    **One thing for you:** AWS needs `ec2:DescribeVolumes` on the discovery role. Until it's granted on production's AWS role (and any other account's), AWS servers read "Not known: Compass can't read EBS volumes (ec2:DescribeVolumes)". docs/aws lists the new permission.
+
+    Assumptions made:
+    - an Azure ephemeral OS disk without encryption at host reads Not known;
+    - an agent server and a cloud VM count as one machine when each is the only one of its kind under the asset, or they share a name or IP address;
+    - scale sets and auto-scaling groups aren't counted.
+
+    Checks: backend unit suite (5,851) and new integration tests pass; full CI integration run green after one fix-forward (an AD-only server's Specification rows now include Encrypted); front-end typecheck, lint and tests on the touched files pass.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026.
 

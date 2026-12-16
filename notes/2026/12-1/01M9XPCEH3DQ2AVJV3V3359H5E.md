@@ -1,7 +1,7 @@
 ---
 id: 01M9XPCEH3DQ2AVJV3V3359H5E
 created: 2026-12-15T20:30:26.851896Z
-updated: 2026-12-15T20:30:31.768265Z
+updated: 2026-12-16T00:48:24.700348Z
 type: task
 title: 'CHB-13: a server whose cloud platform encrypts its disks passes "Servers'' system drives are encrypted", without being excluded by hand'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,29 @@ number: 2566
 sprint: szastez
 blocked_by:
 - 01M9XNCP1S1VY74TF1Q5GQ855F
+comments:
+- id: 01M9Y54S2SAEAPHWC8B44EQ28N
+  author: Steve Vine
+  at: 2026-12-16T00:48:24.15301Z
+  text: |-
+    Done — merged in PR #2560. Not on staging yet; it goes with the rest of the sprint.
+
+    What people see:
+    - CHB-13 passes a server that is also an Azure or Google Cloud VM. On AWS it passes only when every system-disk volume was read and is encrypted. The item says both answers, e.g. "Encrypted by Azure (Microsoft-managed key); BitLocker protection is off for C:".
+    - A new setting on the check, "Platform encryption counts (1 yes, 0 no)", is on by default. Switched off, the server must encrypt its own disk again.
+    - Changing that setting, or any threshold on a built-in check, now adds a line to the check's Changes, e.g. "switched Platform encryption counts off for CHB-13 · by …".
+    - The check's description now says "…or its cloud platform encrypts the disk (Azure, Google Cloud, or an encrypted EBS volume on AWS)".
+    - Exclusions made by hand stay. On-premises servers are judged as before. The Encrypted column (COM-2565) still shows the server's own answer.
+    - The "System drive isn't encrypted" vulnerability on such cloud VMs closes at the next run.
+
+    AWS servers only benefit once `ec2:DescribeVolumes` is granted on the discovery role (see COM-2565); until then they read Not known and are judged by their own encryption.
+
+    Checks: unit suite (5,859) passes, plus 8 new rule tests and a new end-to-end test; related check suites pass; full CI green. No migration.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: review
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026. Follows COM-2565.
 
