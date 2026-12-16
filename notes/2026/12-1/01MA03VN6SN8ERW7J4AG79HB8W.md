@@ -1,7 +1,7 @@
 ---
 id: 01MA03VN6SN8ERW7J4AG79HB8W
 created: 2026-12-16T19:04:25.561477Z
-updated: 2026-12-16T19:04:30.069502Z
+updated: 2026-12-16T23:05:07.093594Z
 type: task
 title: 'Technology asset ▸ Patching: one list of the security fixes missing across all its machines, with Instance, Source, Severity and Overdue filters, like the Vulnerabilities and Software tabs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Asked for by Steve testing v0.50.0 on production, 16 Dec 2026, on AST-183 Twingate Connectors. Follows COM-2571 (Patching tab) and COM-2575 (instance filters).
 
