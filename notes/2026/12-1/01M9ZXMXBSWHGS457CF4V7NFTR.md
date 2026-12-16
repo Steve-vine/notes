@@ -1,17 +1,34 @@
 ---
 id: 01M9ZXMXBSWHGS457CF4V7NFTR
 created: 2026-12-16T17:15:53.081631Z
-updated: 2026-12-16T21:26:24.929489Z
+updated: 2026-12-16T22:04:21.699048Z
 type: task
 title: 'Asset Software tab: Instance and Source filters count 0 and find nothing for software not yet in the Software register (all of Twingate Connectors'' 8)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2579
 sprint: szastez
+comments:
+- id: 01MA0E4X1SJWMEKAJTW5JSZ2WE
+  author: Steve Vine
+  at: 2026-12-16T22:04:14.264799Z
+  text: |-
+    Done — merged in PR #2571 (8b4d69551).
+
+    What people now see, on a technology asset of several machines ▸ Software:
+    - A row not in the Software register says which machines it was found on in Found on, each with its version ("billing (AWS · eu-west-2) · 1.1.1w", or "2 instances" with each on hover), as register rows already did.
+    - Instance counts and finds every row on that machine; Source every row a source reported. Whole system holds only what a person typed.
+    - A choice with nothing behind it isn't offered; a filter left with no choices isn't shown.
+    - Gone machines are never named, offered or counted (COM-2578's rule): software found only on a gone machine reads "Not known" and matches no machine.
+    - A single-machine asset is unchanged: no Found on, no filters.
+
+    How: the tab now asks the same read Discovered ▸ Software uses when you open a row, which already says each machine and version (fix (a), front end only, no API change).
+
+    Checks: a new page test (software not in the register on two machines, one found only on a gone machine, register rows, Whole system, an idle machine and its source not offered, choosing a machine, Source counts); the COM-2575 test updated for the version now shown; type check, lint and format; the full front-end suite; CI green.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found by Steve testing v0.49.0, 16 Dec 2026 (COM-2575).
 
