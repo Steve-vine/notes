@@ -1,0 +1,47 @@
+---
+id: 01M9ZXMXBSWHGS457CF4V7NFTR
+created: 2026-12-16T17:15:53.081631Z
+updated: 2026-12-16T17:15:53.081631Z
+type: task
+title: 'Asset Software tab: Instance and Source filters count 0 and find nothing for software not yet in the Software register (all of Twingate Connectors'' 8)'
+assignee: steve
+label: bug
+priority: high
+task_status: todo
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2579
+---
+Found by Steve testing v0.49.0, 16 Dec 2026 (COM-2575).
+
+## What happens
+Inventory ▸ Technology ▸ **Twingate Connectors** (AST-183) ▸ **Software** shows 8 items. Open the **Instance** or **Source** filter: every option reads **0**, and choosing any of them shows **no rows**.
+
+## Why
+None of AST-183's 8 items is in the Software register yet (the asset has no register entries installed). They are all "Not in Software register" rows: software discovery found them, but nobody has added them to the register.
+- The tab only knows which machines a **register** row was found on. For a row not in the register it reads "found on nothing", so the row matches no instance, no source and not even Whole system.
+- That's in `foundOn` in `inventory/SoftwareTab.tsx`: `if (r.kind === 'unregistered') return []`, commented "Software not in the register yet doesn't say which machines it is on".
+- The read behind those rows (`DiscoveredSoftwareOut`: name, versions, found_in, counts) carries no list of machines. The asset's own discovered-software read (`ContainerDiscoveredSoftwareOut`, COM-1087) does carry `places`: each machine that runs it, with the exact version there.
+
+So on any multi-machine asset whose software isn't registered yet, which is most cloud fleets, the new filters are useless, and the Found on column is blank for those rows.
+
+## What people see after the fix
+- Every row, in the register or not, says which machines it was found on (Found on column), with the version on each.
+- The **Instance** filter counts and finds every row on that machine. The **Source** filter counts and finds every row a source reported (AWS, Azure, Server agent…).
+- **Whole system** holds only what a person typed for the asset as a whole.
+- A filter option with nothing behind it isn't offered. If none have, the filter isn't shown.
+- On AST-183: choosing a live connector shows the items found on it. Choosing AWS shows those AWS reported, and Azure those Azure reported.
+
+## Done when
+- [ ] On production, AST-183's Software tab: the Instance and Source counts are above 0, add up sensibly against the 8 rows, and each choice lists the matching rows.
+- [ ] The Found on column fills in for rows not in the register.
+- [ ] A single-machine asset is unchanged (no filters).
+- [ ] With COM-2578's rule, gone machines aren't offered and don't count.
+- [ ] Tests: a row not in the register on two machines; a register row; a typed row (Whole system); an option with no rows isn't offered.
+
+## Notes
+- Two ways in:
+  - (a) Have the tab's unregistered rows come from, or be joined to, the asset's discovered-software read that already carries `places` (front end only, **independent**).
+  - (b) Add `places` (resource id and version) to the rows the tab uses. That's an API change, so **on the chain**.
+  Prefer (a) if it gives the same rows.
+- Same rule as COM-2578: offer and count **live** machines only.
+- Code: `inventory/SoftwareTab.tsx` (`foundOn`, `machinesOf`, the filter options and counts), `inventory/installedSoftware.ts` (`SoftwareTabRow`), the discovered-software reads (`core/discovery/software_view.py`).
