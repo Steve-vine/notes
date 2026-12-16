@@ -1,7 +1,7 @@
 ---
 id: 01M9ZJ0XGJPE9NX63NNNNPYX1P
 created: 2026-12-16T13:52:43.538706Z
-updated: 2026-12-16T15:08:52.289073Z
+updated: 2026-12-16T15:36:41.035815Z
 type: task
 title: 'Asset Vulnerabilities tab: the Instance filter offers gone machines, choosing one fails with "Couldn''t load its vulnerabilities", Clear filter doesn''t recover, and a reload signs you out'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,6 +39,23 @@ comments:
     - new page tests (old link opens the whole list; Try again; unreachable instead of sign-in);
     - backend unit suite 5,864, register and Polaris suites 55, front end 6,359 pass;
     - no API change; CI green.
+- id: 01M9ZQZ8TBTHBJKX88WKA3F91H
+  author: Steve Vine
+  at: 2026-12-16T15:36:41.035646Z
+  text: |-
+    Pre-UAT on staging (e47d21047, 16 Dec ~15:40, deploy, smoke and Browser smoke green), as E2E Admin A in E2E Test Company. Screenshots in ~/compass-uat/sprint-141/COM-2578/.
+
+    **Passed: an old address naming a machine opens the whole list.** AST-69 srv-rig-ubuntu ▸ Vulnerabilities, opened with an instance in the address that the asset never had. It shows the full list (1–50 of 59), no error, and no Clear filters because nothing is chosen. (01)
+
+    **Passed: a reload never signs you out.** I made the sign-in check fail with a 502 in my browser only, then reloaded. The page stayed on the asset and said **"Compass can't be reached just now"**, with Try again; it did not go to the sign-in page. Once the check answered, Try again brought the list back, still signed in. (02, 03)
+
+    **Passed: a failed list offers Try again.** I made the first list read fail. It showed "Couldn't load its vulnerabilities." with **Try again**, which brought back 1–50 of 59. (04, 05)
+
+    **Passed: Polaris refuses a machine that isn't the asset's.** Asked for srv-rig-ubuntu's vulnerabilities on "old-gone-machine", it answered: "'old-gone-machine' is none of its machines. They are: srv-rig-ubuntu (Server agent · Server agent)."
+
+    **Couldn't check: the Instance filter lists live machines only, and choosing each works.** None of E2E Test Company's 43 technology assets has more than one machine, and only discovery can mark a machine gone, so there's nothing on staging to show it. The tests cover it. **Steve, after the release, on production:** AST-183 Twingate Connectors ▸ Vulnerabilities ▸ Instance should list the 9 live connectors and Whole system, with no Gone ones. Each should open quickly (well under a second) with a list or "No vulnerabilities match", and Clear filters and a reload should both work.
+
+    **Couldn't check: AST-183's open count equals its live machines plus Whole system.** That's production only. It also needs COM-2576's first hourly run after the release. One thing to expect: findings AWS still reports on the terminated connectors stay open until AWS stops reporting them, and they read Whole system.
 assignee: steve
 label:
 - bug

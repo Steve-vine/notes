@@ -1,7 +1,7 @@
 ---
 id: 01M9Y76AYD5VBXEESGYT1YFQ96
 created: 2026-12-16T01:24:12.365673Z
-updated: 2026-12-16T15:08:36.409734Z
+updated: 2026-12-16T15:36:46.841046Z
 type: task
 title: Version match never closes a vulnerability found on a server that has since gone
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,18 @@ comments:
     - Other sources' findings are unchanged.
 
     Checks: 3 new integration tests (one gone server, closing and reopening when it returns; one gone and one live; one merely not read). All 12 Version match tests and 84 related source tests pass. CI green.
+- id: 01M9ZQZEFS70FGDTZ0ZVRVVJ6A
+  author: Steve Vine
+  at: 2026-12-16T15:36:46.840834Z
+  text: |-
+    Pre-UAT on staging (e47d21047, 16 Dec ~15:40, deploy, smoke and Browser smoke green).
+
+    **Couldn't check, on staging.** E2E Test Company has no server that has gone, and only discovery can mark one gone. That's on purpose: closing what's open on a server that has really gone is the whole point, so it can't be staged without a real one. The three new tests cover a gone server (closing, and reopening when it comes back), one gone and one live, and one merely not read this time.
+
+    **Steve, after the release, on production:**
+    - **After the first hourly run,** AST-183 Twingate Connectors' Version match vulnerabilities on the 15 replaced connectors should read **Fixed: the server tgc-… is gone (since 11–13 Dec 2026)**. VUL-5321 is one to open.
+    - **The live connectors' vulnerabilities stay open.**
+    - **A vulnerability AWS also reports** on a terminated connector stays open until AWS stops reporting it; that side is AWS's to close.
 assignee: steve
 label:
 - bug
