@@ -1,7 +1,7 @@
 ---
 id: 01M9XY0T0S5A65QE1WCHEP7ZV1
 created: 2026-12-15T22:43:54.009432Z
-updated: 2026-12-16T00:03:04.299953Z
+updated: 2026-12-16T00:39:34.210841Z
 type: task
 title: 'Software asset: Deployed on in the standard list layout with the fixed page bar, and Devices as its own tab when there are any'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,26 @@ number: 2573
 sprint: szastez
 blocked_by:
 - 01M9XXC1QAJJ4ZVJKNCE9YVHS1
+comments:
+- id: 01M9Y4MJZ33578W34NYHXF9X2R
+  author: Steve Vine
+  at: 2026-12-16T00:39:33.603738Z
+  text: |-
+    Done — merged in PR #2562. Not on staging yet; it goes with the rest of the sprint.
+
+    What people see on a software asset's page: the tabs are now Overview · Deployed on · Devices · Relationships · History.
+    - **Deployed on**: the technology assets it's installed on, in the standard list layout. The header, tabs, views and search stay put; the rows scroll under sticky headings; the page bar is fixed at the bottom ("1–50 of 58", page numbers, Per page). Views All · Production · Non-production (counted), search by reference or name, every heading sorts, and a row opens the technology asset. The tab is always there: installed on none, it still says it isn't checked for vulnerabilities, or "Devices list it" with a link to the Devices tab.
+    - **Devices** (new, shown only when a device lists it): the devices with the version on each, search by device name, sortable headings, the same page bar; a row opens the device as Inventory ▸ Devices does.
+    - The two counts add up to the old single Deployed on count. Each tab keeps its page, view, search and sort in the address; changing anything but the page goes back to page 1. Old ?tab=deployed links still land on Deployed on. Data assets: no change.
+
+    One thing left out, for you to decide: the task asked for the source that listed each device. The devices read only gives the device and version, so the Devices tab has Device and Version columns. Showing the source needs an API change; say if you want a follow-up task.
+
+    Checks: 4 new page tests (counts split and add up; no Devices tab; the frame with paging, views, search and sort on 58 assets; "Devices list it" with its link). Software asset, conventions, kit, Discovered and Inventory tests pass (281); typecheck, lint and format clean; CI green. IA brief updated.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026: "apply the same tab changes to Data and Software assets". This applies the technology asset tab changes (COM-2570, 2571, 2572) to the other two asset pages.
 
