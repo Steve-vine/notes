@@ -1,14 +1,15 @@
 ---
 id: 01M9YWMETT5X0E532YXT4TE64Y
 created: 2026-12-16T07:38:55.194825Z
-updated: 2026-12-16T07:38:55.194825Z
+updated: 2026-12-16T07:39:06.24556Z
 type: task
 title: A dropped connection part-way through a Collection read is tried again, not the end of the run
-priority: medium
-task_status: backlog
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2577
+sprint: sb9n123
+assignee: steve
+priority: medium
+task_status: active
 ---
 **What Steve saw (production, 16 Dec):** the GitHub integration's *Actions secrets* feed failed its 02:24 run with "Compass couldn't reach the service". The other two GitHub feeds on the same account ran fine in the same minute.
 
