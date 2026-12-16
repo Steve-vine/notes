@@ -1,7 +1,7 @@
 ---
 id: 01M9XYM6YP68BSKQYD5YMKWSET
 created: 2026-12-15T22:54:29.84645Z
-updated: 2026-12-15T22:54:35.887089Z
+updated: 2026-12-16T00:35:12.541932Z
 type: task
 title: 'Technology asset with several instances: Software, Vulnerabilities, Configuration and Patching tabs get an Instance column and filter, and a Source filter (e.g. vulnerabilities on one EC2 instance)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,7 +14,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026: "for the lists on the other tabs like software and vulnerabilities, add columns and filters for the individual assets and sources, e.g. allow Vulnerabilities to be filtered by EC2 instance or cloud." Follows COM-2574, which gives a several-instance asset one panel per live instance on Overview.
 
