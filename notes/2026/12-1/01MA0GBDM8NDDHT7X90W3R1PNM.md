@@ -1,7 +1,7 @@
 ---
 id: 01MA0GBDM8NDDHT7X90W3R1PNM
 created: 2026-12-16T22:42:45.000519Z
-updated: 2026-12-16T22:43:14.332612Z
+updated: 2026-12-16T22:49:53.322223Z
 type: task
 title: A Kubernetes cluster's managed node-group machines are listed as its instances, like its Karpenter nodes, so their vulnerabilities, software and patches show per machine instead of under "Whole system"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,6 +18,15 @@ comments:
     - env-production-us-pri (us-east-1): i-01c8d5cdce753f838 (9 Apr) and i-0705ad797822a80f8 (17 Apr)
 
     That's 6 node-group machines in production that Compass doesn't list. Their findings are all under each cluster asset's "Whole system". Test the fix against all three.
+- id: 01MA0GRFXA76MCECNXPM5A6W30
+  author: Steve Vine
+  at: 2026-12-16T22:49:53.322033Z
+  text: |-
+    Scope widened (Steve asked whether machines are hidden anywhere else, 16 Dec 23:00). The same "replaced without anyone deciding, so not listed" rule hides machines in every kind of group. Fix them all the same way: list the machines as instances of the asset the group (or cluster) is attached to.
+    - AWS: any instance in an Auto Scaling group (ec2.py line ~278, `_GROUP_TAG`), not only EKS node groups. None in production today besides the 6 node-group machines.
+    - Azure: machines in a scale set (compute.py line ~233) and AKS-managed machines (`aks_managed`). Production has scale set L8M29an (AST-251, Uniform, 5 × Standard_D2_v2, shown only as "5 servers") and AKS cluster k8-mp-dev-uks-aiv2 (AST-245, 1 node).
+    - Google Cloud: managed instance group VMs and GKE nodes (gcp/compute.py, gke.py). No Google project connected yet.
+    Keep the group's own facts (servers running, desired size) as they are. Machines come and go with the group, filed automatically onto the group's asset, never waiting in Discovered.
 assignee: steve
 label:
 - bug
