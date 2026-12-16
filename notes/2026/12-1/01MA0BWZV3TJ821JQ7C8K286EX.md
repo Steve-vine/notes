@@ -1,7 +1,7 @@
 ---
 id: 01MA0BWZV3TJ821JQ7C8K286EX
 created: 2026-12-16T21:24:57.827171Z
-updated: 2026-12-16T21:25:02.059232Z
+updated: 2026-12-16T23:45:59.045509Z
 type: task
 title: A server Compass can't yet check for missing fixes says so plainly everywhere (not "no patches"), and the Linux fixes source finishes catching up on a new release within the hour, not every two hours
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by Steve, 16 Dec 2026, on production, testing Technology Assets: Twingate Connectors ▸ Patching.
 
