@@ -1,7 +1,7 @@
 ---
 id: 01M9XXNTPWG167DYNQ2TY9V3VV
 created: 2026-12-15T22:37:54.268518Z
-updated: 2026-12-15T22:42:45.702225Z
+updated: 2026-12-16T00:18:32.517448Z
 type: task
 title: 'Technology asset: the Security tab becomes Vulnerabilities, a full list in the standard layout with the fixed page bar; Secrets get their own tab when there are any'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026. Follows COM-2570 and COM-2571. Secrets: Steve chose their own tab, shown only when the asset has any (15 Dec).
 
