@@ -1,7 +1,7 @@
 ---
 id: 01M9XXHDR2354JKAE72NZMCZY2
 created: 2026-12-15T22:35:29.922789Z
-updated: 2026-12-16T00:03:06.088189Z
+updated: 2026-12-16T00:53:36.646556Z
 type: task
 title: 'Technology asset: Configuration checks and Patch level move off the Security tab to their own tabs, Configuration and Patching, in the standard list layout'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,30 @@ number: 2571
 sprint: szastez
 blocked_by:
 - 01M9XXC1QAJJ4ZVJKNCE9YVHS1
+comments:
+- id: 01M9Y5E7XVNAFKJAJ7AKFC98BJ
+  author: Steve Vine
+  at: 2026-12-16T00:53:34.267346Z
+  text: |-
+    Done — merged in PR #2563. Not on staging yet; it goes with the rest of the sprint.
+
+    What people see on a technology asset:
+    - **Configuration** is its own tab, a list in the register frame: one row per check per server.
+      - Views: All · Failing · Couldn't tell · Not checked yet · Excluded · Passing, each counted.
+      - Search, and sortable Result, Check, Server and Seen columns. Server only shows when there's more than one server.
+      - Exclude and include work as before, and the note about checks for another platform stays.
+    - **Patching** is its own tab.
+      - The head has one summary line per server and a "Patch level details" button, which opens the full patch level.
+      - Below that is the list of missing fixes, with a Server view when several servers are judged and Severity views (All, Known exploited, Critical…Low) with counts.
+      - Columns: CVE (opens the security feed item), Severity, Exploited, Fixed by, Released. It pages 50/100/200.
+    - The Overview's configuration and patch health lines open these tabs.
+
+    Checks: front-end typecheck, lint and format clean; 584 tests passed; CI green.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026. Follows COM-2570 (the Software tab's list layout).
 
