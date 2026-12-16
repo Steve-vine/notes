@@ -1,7 +1,7 @@
 ---
 id: 01M9XXHDR2354JKAE72NZMCZY2
 created: 2026-12-15T22:35:29.922789Z
-updated: 2026-12-16T00:53:36.646556Z
+updated: 2026-12-16T02:31:44.190964Z
 type: task
 title: 'Technology asset: Configuration checks and Patch level move off the Security tab to their own tabs, Configuration and Patching, in the standard list layout'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,20 @@ comments:
     - The Overview's configuration and patch health lines open these tabs.
 
     Checks: front-end typecheck, lint and format clean; 584 tests passed; CI green.
+- id: 01M9YB1ZSYY95FR072X7V36V89
+  author: Steve Vine
+  at: 2026-12-16T02:31:44.190747Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company): **Passed, with one gap noted.**
+    srv-rig-ubuntu (AST-69):
+    - **Configuration 4** (red): views All 15 · Failing 4 · Couldn't tell 3 · Not checked yet 0 · Excluded 2 · Passing 6, which add up. Failing comes first, e.g. "CHB-17 · Administrators hold only allowed members — Not on the allowed list: ubuntu (member of sudo)". "Checked or excluded" is the last column.
+    - **Patching 56**: "BEHIND — missing 56 security fixes; the oldest was released 686 days ago · last update 3 Dec 2026", with "Patch level details" on the right.
+      - Views: All 56 · Known exploited 0 · Critical 3 · High 25 · Medium 12 · Low 9.
+      - Pages 1–50 of 56, with the page bar fixed at the foot.
+    - A hand-entered asset (AST-32) shows neither tab.
+
+    **Gap:** Patching has no search box (CVE / KB / package). The missing-fixes read can't search, and adding one would have put the task on the chain, so I left it out. Patching's headings also don't sort; it keeps worst-first order. Say if you want either as a follow-up.
+    Screenshots: ~/compass-uat/sprint-141/COM-2571/
 assignee: steve
 label:
 - improvement

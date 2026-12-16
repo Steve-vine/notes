@@ -1,7 +1,7 @@
 ---
 id: 01M9XY0T0S5A65QE1WCHEP7ZV1
 created: 2026-12-15T22:43:54.009432Z
-updated: 2026-12-16T00:39:34.210841Z
+updated: 2026-12-16T02:32:01.151124Z
 type: task
 title: 'Software asset: Deployed on in the standard list layout with the fixed page bar, and Devices as its own tab when there are any'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,18 @@ comments:
     One thing left out, for you to decide: the task asked for the source that listed each device. The devices read only gives the device and version, so the Devices tab has Device and Version columns. Showing the source needs an API change; say if you want a follow-up task.
 
     Checks: 4 new page tests (counts split and add up; no Devices tab; the frame with paging, views, search and sort on 58 assets; "Devices list it" with its link). Software asset, conventions, kit, Discovered and Inventory tests pass (281); typecheck, lint and format clean; CI green. IA brief updated.
+- id: 01M9YB2GBZMJ7HA7ZRSXXZ7MX3
+  author: Steve Vine
+  at: 2026-12-16T02:32:01.150924Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company): **Passed, apart from one Couldn't check.**
+    - Ubuntu 24.04 (SFT-35) ▸ **Deployed on 1** is a list in the register frame:
+      - Environment views All 1 · Production 1 · Non-production 0;
+      - columns Ref / Name / Kind / Environment / Version found / Licences, showing AST-69 srv-rig-ubuntu, Production, 24.04.5, marked Discovered;
+      - "1–1 of 1 technology assets" in the page bar.
+    - No Devices tab on Ubuntu or Windows 11 Pro, because no device lists them. That's right: the tab shows only when a device does.
+    - **Couldn't check:** the Devices tab itself. On staging the fake laptops belong to Test Company, not E2E, so nothing in E2E's Software register is listed by a device. The page tests cover it; look at e.g. Google Chrome on production.
+    Screenshot: ~/compass-uat/sprint-141/COM-2573/
 assignee: steve
 label:
 - improvement

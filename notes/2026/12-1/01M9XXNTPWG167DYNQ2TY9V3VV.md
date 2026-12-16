@@ -1,7 +1,7 @@
 ---
 id: 01M9XXNTPWG167DYNQ2TY9V3VV
 created: 2026-12-15T22:37:54.268518Z
-updated: 2026-12-16T01:23:50.60692Z
+updated: 2026-12-16T02:31:49.208758Z
 type: task
 title: 'Technology asset: the Security tab becomes Vulnerabilities, a full list in the standard layout with the fixed page bar; Secrets get their own tab when there are any'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,22 @@ comments:
     - The Overview's vulnerabilities health line opens the Vulnerabilities tab.
 
     Checks: typecheck, lint and format clean; 777 front-end tests passed; CI green.
+- id: 01M9YB24PRA313AQJMTMBVNM14
+  author: Steve Vine
+  at: 2026-12-16T02:31:49.20855Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company): **Passed.**
+    - srv-rig-ubuntu (AST-69) ▸ **Vulnerabilities 59**:
+      - views Open 59 · Overdue 2 · Awaiting retest 0 · Fixed 1 · All 61;
+      - Severity / Kind / Source / Owner / Age filters and a search;
+      - sortable headings;
+      - 1–50 of 59, page 2, with the page bar fixed at the foot while the rows scroll and the header and tabs stay put;
+      - Overdue shows the 2 overdue (VUL-35, VUL-45);
+      - "Open in Vulnerabilities →" opens the register on this system.
+    - An old `?tab=security` link opens Vulnerabilities. There's no Security tab any more.
+    - web-1 (AST-32) ▸ **Secrets 2**: SEC-3 Webhook secret (due in 323 days) and SEC-2 Stripe live key (Overdue by 41 days), with Ref / Secret / Kind / Last rotated / Next due. Each opens the secret.
+    - AST-69 uses no secrets, so it has no Secrets tab.
+    Screenshots: ~/compass-uat/sprint-141/COM-2572/
 assignee: steve
 label:
 - improvement

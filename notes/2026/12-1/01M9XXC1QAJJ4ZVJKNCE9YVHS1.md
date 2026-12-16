@@ -1,7 +1,7 @@
 ---
 id: 01M9XXC1QAJJ4ZVJKNCE9YVHS1
 created: 2026-12-15T22:32:33.770899Z
-updated: 2026-12-16T00:34:04.023266Z
+updated: 2026-12-16T02:31:39.340852Z
 type: task
 title: 'Technology asset ▸ Software tab: the standard list layout, with the header and filters staying put, rows scrolling, and the page bar fixed at the bottom'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,17 @@ comments:
     The frame is built into the asset page's tab kit, so any later list tab gets it by saying so; Configuration, Patching, Vulnerabilities and Secrets now use it. IA brief: the "list tab" exception added under Screen conventions.
 
     Checks: a new 60-row test covers the frame, the body table, the footer count, out-of-support first, Page 2, sort back to page 1, and Overview dropping the frame. Technology page, conventions and kit tests pass (186); typecheck and lint clean; CI green.
+- id: 01M9YB1V2CGR5K4FS7VR0MBA9J
+  author: Steve Vine
+  at: 2026-12-16T02:31:39.340653Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company): **Passed.**
+    srv-rig-ubuntu (AST-69) ▸ Software:
+    - Support views with counts: All 2 · Out of support 0 · Supported 1 · Support not recorded 1 · Not in Software register 1;
+    - a search, and sortable Ref / Software · version / Publisher / Support / Licences headings;
+    - the page bar fixed at the foot ("1–2 of 2 pieces of software");
+    - Add software at the right of the filters.
+    Screenshot: ~/compass-uat/sprint-141/COM-2570/
 assignee: steve
 label:
 - improvement

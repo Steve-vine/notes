@@ -1,7 +1,7 @@
 ---
 id: 01M9XWVW2A4TZ1VA6SDTMSNFWY
 created: 2026-12-15T22:23:43.690563Z
-updated: 2026-12-16T00:17:49.136358Z
+updated: 2026-12-16T02:31:36.684341Z
 type: task
 title: 'Asset pages (Technology, Data, Software): the tab bar sits under the header, and the fact tiles move into the Overview tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,14 @@ comments:
     - Narrow screens: the tiles wrap at the top of Overview, as before.
 
     Checks: new tests on all three pages (the tiles sit inside Overview after the tab bar, and are gone on another tab); the three page test files pass; typecheck, lint and format clean; CI green. IA brief (An asset page) updated: header, then tabs; the facts row opens Overview alone.
+- id: 01M9YB1RFCSJYK5JY0AAXBXK3R
+  author: Steve Vine
+  at: 2026-12-16T02:31:36.684079Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company): **Passed.**
+    - Technology assets AST-69 and AST-32, data assets and software asset SFT-35 put the tab bar straight under the header.
+    - The fact tiles (Environment, Criticality, Classification, Vulnerabilities, Encrypted, RTO / RPO, Owner, Last seen) sit at the top of Overview only. Switching to Software, Vulnerabilities and the other tabs leaves them behind.
+    Screenshot: ~/compass-uat/sprint-141/COM-2569/
 assignee: steve
 label:
 - improvement

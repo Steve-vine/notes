@@ -1,7 +1,7 @@
 ---
 id: 01M9XYBDZYJ864D7X79RQPV4D3
 created: 2026-12-15T22:49:42.142405Z
-updated: 2026-12-16T00:53:21.225435Z
+updated: 2026-12-16T02:32:05.450418Z
 type: task
 title: 'Technology asset with several instances (e.g. Twingate Connectors): Overview shows each live instance in its own panel, not all of them merged into one Specification'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,6 +42,14 @@ comments:
     - The two-to-a-row layout hasn't been seen in a real browser yet; I'll look in the pre-UAT pass.
 
     Checks: new backend integration tests (several instances across two clouds, gone ones left out, same names, Polaris; a gone instance's addresses come off while a live one's and a person's stay); unit suite 5,849 passed; front-end Specification tests (agent cluster, several sources, gone, same names, single instance unchanged); typecheck, lint, format clean; CI green. No API change.
+- id: 01M9YB2MJAR46TNBTHGVMV0Q8E
+  author: Steve Vine
+  at: 2026-12-16T02:32:05.450126Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company): **Couldn't check the instance panels; single-instance Passed.**
+    - An asset with one machine is unchanged: srv-rig-ubuntu (AST-69) shows one Specification as before (identity, IP address 10.42.0.18, tiles, details) and no Instances section.
+    - **Couldn't check:** the summary line, the per-instance panels, "N earlier instances are gone", and gone instances' addresses coming off. No E2E asset has more than one live machine; E2E has no cloud connection and each agent server is its own asset. I didn't attach a second server to an asset, because that would change the test data other checks rely on.
+    - Look on production after release: AST-183 Twingate Connectors should show 9 panels (2 Azure, 7 AWS) and "15 earlier instances are gone", and its IP addresses should drop to the live ones at the first read after deploy. The two-to-a-row layout hasn't been seen in a browser yet.
 assignee: steve
 label:
 - improvement
