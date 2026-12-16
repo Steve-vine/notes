@@ -1,7 +1,7 @@
 ---
 id: 01M9XPCEH3DQ2AVJV3V3359H5E
 created: 2026-12-15T20:30:26.851896Z
-updated: 2026-12-16T00:48:24.700348Z
+updated: 2026-12-16T02:31:27.345572Z
 type: task
 title: 'CHB-13: a server whose cloud platform encrypts its disks passes "Servers'' system drives are encrypted", without being excluded by hand'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,15 @@ comments:
     AWS servers only benefit once `ec2:DescribeVolumes` is granted on the discovery role (see COM-2565); until then they read Not known and are judged by their own encryption.
 
     Checks: unit suite (5,859) passes, plus 8 new rule tests and a new end-to-end test; related check suites pass; full CI green. No migration.
+- id: 01M9YB1FBHS9MGZ8JJWP79AVH0
+  author: Steve Vine
+  at: 2026-12-16T02:31:27.345393Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company): **Passed on screen; the cloud behaviour Couldn't check.**
+    - CHB-13's page shows the new description ("…or its cloud platform encrypts the disk (Azure, Google Cloud, or an encrypted EBS volume on AWS)") and the setting "Platform encryption counts (1 yes, 0 no): 1".
+    - The servers already excluded by hand stay excluded ("1 excluded").
+    - **Couldn't check:** a cloud VM passing, the setting switched off and on, and the Changes line. E2E has no cloud VM. I didn't flip the setting on staging, because it would change the check for every company there. Look on production after release: mpazdocshare should pass with the Azure wording.
+    Screenshot: ~/compass-uat/sprint-141/COM-2566/
 assignee: steve
 label:
 - improvement

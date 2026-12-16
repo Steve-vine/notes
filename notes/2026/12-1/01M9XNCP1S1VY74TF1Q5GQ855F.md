@@ -1,7 +1,7 @@
 ---
 id: 01M9XNCP1S1VY74TF1Q5GQ855F
 created: 2026-12-15T20:13:05.977161Z
-updated: 2026-12-16T00:48:13.990859Z
+updated: 2026-12-16T02:31:23.80187Z
 type: task
 title: 'Technology assets: an Encrypted column and filter, from the server agent for servers and from AWS, Azure or Google Cloud for their VMs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,16 @@ comments:
     - scale sets and auto-scaling groups aren't counted.
 
     Checks: backend unit suite (5,851) and new integration tests pass; full CI integration run green after one fix-forward (an AD-only server's Specification rows now include Encrypted); front-end typecheck, lint and tests on the touched files pass.
+- id: 01M9YB1BWSPC581S1RSY2MR8BF
+  author: Steve Vine
+  at: 2026-12-16T02:31:23.801716Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company, E2E Admin A): **Passed on screen; the cloud answers Couldn't check.**
+    - Inventory ▸ Technology has the Encrypted column on by default. Sorting by it works (address keeps sort=encrypted).
+    - srv-rig-ubuntu (AST-69) reads Encrypted **Not known**, both as the fact tile and as the Specification row. The row gives the reason: "Excluded from the check by hand: Pre-UAT COM-2251…". That is the expected answer for a server excluded from CHB-13.
+    - Hand-entered assets read Not known.
+    - **Couldn't check:** Encrypted / Not encrypted from the agent, and the Azure, Google Cloud and AWS answers. E2E's two agent servers are both excluded from CHB-13 or couldn't be told, and E2E has no cloud connection. Worth looking at on production after release: MPWXFIN01 should read Encrypted, the Azure VMs Encrypted by Azure, and AWS servers Not known until `ec2:DescribeVolumes` is granted.
+    Screenshot: ~/compass-uat/sprint-141/COM-2565/
 assignee: steve
 label:
 - improvement

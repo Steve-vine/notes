@@ -1,7 +1,7 @@
 ---
 id: 01M9XW0GPAQ4TEB07S7XGMKZZA
 created: 2026-12-15T22:08:47.306445Z
-updated: 2026-12-15T23:37:09.862891Z
+updated: 2026-12-16T02:31:31.847041Z
 type: task
 title: 'Discovered ▸ Software: searching for the name as shown ("SQL Server 2017") finds nothing, because the version isn''t searched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,18 @@ comments:
     - Devices ▸ Installed software search matches name and publisher; the version is its own column, so "Datadog Agent 7" won't find a device's "Datadog Agent". Left as it is — a small change if you'd like the version included.
 
     Checks: a new test against a real database covers name + version, case, part of a name, a version alone, the edition, the other views and Polaris's search (it fails on the old code); the unit suite, lint and type checks pass; CI green.
+- id: 01M9YB1KR79622KFPQ7AMKNKJ3
+  author: Steve Vine
+  at: 2026-12-16T02:31:31.846767Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company): **Passed.**
+    Discovered ▸ Software search now matches name and version together:
+    - "7-Zip 23" finds only 7-Zip 23;
+    - "7-Zip" finds both 19 and 23;
+    - "Google Chrome 131" finds Chrome 131;
+    - "Chrome 999" finds nothing.
+    On production, "SQL Server 2017" should now find it.
+    Screenshot: ~/compass-uat/sprint-141/COM-2568/
 assignee: steve
 label:
 - bug
