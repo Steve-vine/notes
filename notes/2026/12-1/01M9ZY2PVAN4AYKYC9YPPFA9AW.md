@@ -1,7 +1,7 @@
 ---
 id: 01M9ZY2PVAN4AYKYC9YPPFA9AW
 created: 2026-12-16T17:23:28.411731Z
-updated: 2026-12-16T17:31:53.342817Z
+updated: 2026-12-16T21:39:59.97787Z
 type: task
 title: 'Several-instance asset Overview (e.g. Twingate Connectors): Specification lists what varies across the machines, one per line; no Entra ID device section; Processor and Memory filled from the cloud size'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 ![CleanShot 2026-12-16 at 17.22.56.png](attachments/2026/12/01M9ZY2PVAN4AYKYC9YPPFA9AW/CleanShot-2026-12-16-at-17.22.56.png)
 
