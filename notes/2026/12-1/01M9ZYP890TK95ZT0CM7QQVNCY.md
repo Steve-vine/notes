@@ -1,17 +1,31 @@
 ---
 id: 01M9ZYP890TK95ZT0CM7QQVNCY
 created: 2026-12-16T17:34:07.984628Z
-updated: 2026-12-16T21:26:25.262457Z
+updated: 2026-12-16T22:02:54.950246Z
 type: task
 title: Asset edit windows (Technology, Data, Software) are wider, and each IP address stays on one line with its source and delete button
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2581
 sprint: szastez
+comments:
+- id: 01MA0E2BAXXANCPAN3JHFE7DXA
+  author: Steve Vine
+  at: 2026-12-16T22:02:50.58871Z
+  text: |-
+    Done — merged in PR #2570 (d50ef1fac).
+
+    What people now see:
+    - The Technology, Data and Software asset windows, Add and Edit alike, are one width of about 1,100 px. On a smaller screen they never grow past its edge.
+    - In IP addresses, each address sits on one line: the address, its Internal/Public choice, then where it came from ("From AWS: tg-1, last seen …"). A long source is shortened with "…" and shows in full on hover. Delete always sits at the far right of the row.
+
+    Checks: type check, lint and format are clean. A new test covers the one-line row: source shortened, full on hover, delete at the end and still working. Full front-end suite: 6,360 passed. The one failure was a known flaky flowchart test, unrelated, which passes on its own. All PR checks were green before merge.
+
+    For pre-UAT: open any technology asset ▸ Edit, add a discovered address with a long source, and narrow the window.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 ![CleanShot 2026-12-16 at 17.33.47.png](attachments/2026/12/01M9ZYP890TK95ZT0CM7QQVNCY/CleanShot-2026-12-16-at-17.33.47.png)
 
