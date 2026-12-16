@@ -1,12 +1,23 @@
 ---
 id: 01MA0GBDM8NDDHT7X90W3R1PNM
 created: 2026-12-16T22:42:45.000519Z
-updated: 2026-12-16T22:42:49.72575Z
+updated: 2026-12-16T22:43:14.332612Z
 type: task
 title: A Kubernetes cluster's managed node-group machines are listed as its instances, like its Karpenter nodes, so their vulnerabilities, software and patches show per machine instead of under "Whole system"
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2589
 sprint: szastez
+comments:
+- id: 01MA0GCA8WGPC2BAGDXSSRSZTW
+  author: Steve Vine
+  at: 2026-12-16T22:43:14.332451Z
+  text: |-
+    The same applies to every production cluster (checked 16 Dec 22:45, running instances tagged eks:nodegroup-name):
+    - env-production-uk-pri (eu-west-2): i-03087044e27015cdd and i-0baf8e667ead79a11, both launched 9 Apr
+    - mgnt-production-uk-pri (eu-west-2): i-053bb4a2a8ce3ff68 (8 Apr) and i-031c50a22e939d6e1 (16 Jun)
+    - env-production-us-pri (us-east-1): i-01c8d5cdce753f838 (9 Apr) and i-0705ad797822a80f8 (17 Apr)
+
+    That's 6 node-group machines in production that Compass doesn't list. Their findings are all under each cluster asset's "Whole system". Test the fix against all three.
 assignee: steve
 label:
 - bug
