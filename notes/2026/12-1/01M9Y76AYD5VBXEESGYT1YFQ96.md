@@ -1,7 +1,7 @@
 ---
 id: 01M9Y76AYD5VBXEESGYT1YFQ96
 created: 2026-12-16T01:24:12.365673Z
-updated: 2026-12-16T15:36:46.841046Z
+updated: 2026-12-16T17:17:48.443479Z
 type: task
 title: Version match never closes a vulnerability found on a server that has since gone
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,6 +39,10 @@ comments:
     - **After the first hourly run,** AST-183 Twingate Connectors' Version match vulnerabilities on the 15 replaced connectors should read **Fixed: the server tgc-… is gone (since 11–13 Dec 2026)**. VUL-5321 is one to open.
     - **The live connectors' vulnerabilities stay open.**
     - **A vulnerability AWS also reports** on a terminated connector stays open until AWS stops reporting it; that side is AWS's to close.
+- id: 01M9ZXRE0VHR95233JPRNFH3C3
+  author: Steve Vine
+  at: 2026-12-16T17:17:48.443238Z
+  text: '16 Dec: Steve confirmed production is on v0.50.0 and vulnerabilities now show correctly.'
 assignee: steve
 label:
 - bug

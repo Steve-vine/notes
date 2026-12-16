@@ -1,7 +1,7 @@
 ---
 id: 01M9ZJ0XGJPE9NX63NNNNPYX1P
 created: 2026-12-16T13:52:43.538706Z
-updated: 2026-12-16T15:36:41.035815Z
+updated: 2026-12-16T17:17:47.341586Z
 type: task
 title: 'Asset Vulnerabilities tab: the Instance filter offers gone machines, choosing one fails with "Couldn''t load its vulnerabilities", Clear filter doesn''t recover, and a reload signs you out'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -56,6 +56,10 @@ comments:
     **Couldn't check: the Instance filter lists live machines only, and choosing each works.** None of E2E Test Company's 43 technology assets has more than one machine, and only discovery can mark a machine gone, so there's nothing on staging to show it. The tests cover it. **Steve, after the release, on production:** AST-183 Twingate Connectors ▸ Vulnerabilities ▸ Instance should list the 9 live connectors and Whole system, with no Gone ones. Each should open quickly (well under a second) with a list or "No vulnerabilities match", and Clear filters and a reload should both work.
 
     **Couldn't check: AST-183's open count equals its live machines plus Whole system.** That's production only. It also needs COM-2576's first hourly run after the release. One thing to expect: findings AWS still reports on the terminated connectors stay open until AWS stops reporting them, and they read Whole system.
+- id: 01M9ZXRCYDG62D6D2K473GSPGT
+  author: Steve Vine
+  at: 2026-12-16T17:17:47.34136Z
+  text: '16 Dec: Steve confirmed production is on v0.50.0 and the Vulnerabilities tab now shows correctly.'
 assignee: steve
 label:
 - bug
