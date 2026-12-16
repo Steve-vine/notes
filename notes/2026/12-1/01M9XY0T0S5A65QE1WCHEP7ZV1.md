@@ -1,7 +1,7 @@
 ---
 id: 01M9XY0T0S5A65QE1WCHEP7ZV1
 created: 2026-12-15T22:43:54.009432Z
-updated: 2026-12-15T22:44:16.205611Z
+updated: 2026-12-16T00:03:04.299953Z
 type: task
 title: 'Software asset: Deployed on in the standard list layout with the fixed page bar, and Devices as its own tab when there are any'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026: "apply the same tab changes to Data and Software assets". This applies the technology asset tab changes (COM-2570, 2571, 2572) to the other two asset pages.
 

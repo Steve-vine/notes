@@ -1,7 +1,7 @@
 ---
 id: 01M9XXHDR2354JKAE72NZMCZY2
 created: 2026-12-15T22:35:29.922789Z
-updated: 2026-12-15T22:35:35.111156Z
+updated: 2026-12-16T00:03:06.088189Z
 type: task
 title: 'Technology asset: Configuration checks and Patch level move off the Security tab to their own tabs, Configuration and Patching, in the standard list layout'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026. Follows COM-2570 (the Software tab's list layout).
 

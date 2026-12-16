@@ -1,7 +1,7 @@
 ---
 id: 01M9XYBDZYJ864D7X79RQPV4D3
 created: 2026-12-15T22:49:42.142405Z
-updated: 2026-12-15T22:49:57.280375Z
+updated: 2026-12-16T00:03:05.244253Z
 type: task
 title: 'Technology asset with several instances (e.g. Twingate Connectors): Overview shows each live instance in its own panel, not all of them merged into one Specification'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by Steve testing Technology Assets, 15 Dec 2026.
 
