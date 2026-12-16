@@ -1,7 +1,7 @@
 ---
 id: 01M9XXC1QAJJ4ZVJKNCE9YVHS1
 created: 2026-12-15T22:32:33.770899Z
-updated: 2026-12-15T23:50:47.375722Z
+updated: 2026-12-16T00:34:04.023266Z
 type: task
 title: 'Technology asset ▸ Software tab: the standard list layout, with the header and filters staying put, rows scrolling, and the page bar fixed at the bottom'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,28 @@ number: 2570
 sprint: szastez
 blocked_by:
 - 01M9XWVW2A4TZ1VA6SDTMSNFWY
+comments:
+- id: 01M9Y4AFFXV48W3E2W17C7RPZA
+  author: Steve Vine
+  at: 2026-12-16T00:34:02.365172Z
+  text: |-
+    Done — merged in PR #2561. Not on staging yet; it goes with the rest of the sprint.
+
+    What people see on a technology asset's Software tab:
+    - The page takes the register's frame while Software is open. The header, the tab bar, the views (All / Out of support / …) and the search, plus Add software, stay put. The list scrolls under its column headings, and the page bar is fixed at the bottom ("1–50 of 60", page numbers, Per page).
+    - Columns Ref, Software, Publisher, Support and Licences sort. Untouched, out of support comes first.
+    - The view, search, sort and page are kept in the address (software, softwareq, software_sort, software_offset). Changing any of them goes back to page 1.
+    - Add software sits at the right of the head, outside the filters.
+    - Overview and the other card tabs read as before: the frame is only for list tabs.
+
+    The frame is built into the asset page's tab kit, so any later list tab gets it by saying so; Configuration, Patching, Vulnerabilities and Secrets now use it. IA brief: the "list tab" exception added under Screen conventions.
+
+    Checks: a new 60-row test covers the frame, the body table, the footer count, out-of-support first, Page 2, sort back to page 1, and Overview dropping the frame. Technology page, conventions and kit tests pass (186); typecheck and lint clean; CI green.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026.
 
