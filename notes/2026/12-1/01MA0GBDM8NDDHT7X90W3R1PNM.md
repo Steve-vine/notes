@@ -1,7 +1,7 @@
 ---
 id: 01MA0GBDM8NDDHT7X90W3R1PNM
 created: 2026-12-16T22:42:45.000519Z
-updated: 2026-12-16T22:49:53.322223Z
+updated: 2026-12-16T23:00:17.989092Z
 type: task
 title: A Kubernetes cluster's managed node-group machines are listed as its instances, like its Karpenter nodes, so their vulnerabilities, software and patches show per machine instead of under "Whole system"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 Found by Steve, 16 Dec 2026, on production, testing Technology Assets: env-production-us-pri (AST-180) ▸ Vulnerabilities.
 
