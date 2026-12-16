@@ -1,7 +1,7 @@
 ---
 id: 01M9XXNTPWG167DYNQ2TY9V3VV
 created: 2026-12-15T22:37:54.268518Z
-updated: 2026-12-16T00:18:32.517448Z
+updated: 2026-12-16T01:23:50.60692Z
 type: task
 title: 'Technology asset: the Security tab becomes Vulnerabilities, a full list in the standard layout with the fixed page bar; Secrets get their own tab when there are any'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,30 @@ number: 2572
 sprint: szastez
 blocked_by:
 - 01M9XXHDR2354JKAE72NZMCZY2
+comments:
+- id: 01M9Y75MZ4CPZEY5VTYE6SZ9VX
+  author: Steve Vine
+  at: 2026-12-16T01:23:49.86038Z
+  text: |-
+    Done — merged in PR #2565. Not on staging yet; it goes with the rest of the sprint.
+
+    What people see on a technology asset:
+    - The tabs are now **Overview · Software · Vulnerabilities · Configuration · Patching · Secrets · Relationships · Access · History**. The Security tab is gone, and an old Security link lands on Vulnerabilities.
+    - **Vulnerabilities** is the register for this asset, in the register frame, a page at a time from the server:
+      - views: Open · Overdue · Awaiting retest · Fixed · All, each counted;
+      - the register's filters except System (Severity, Kind, Source, Owner, Age) and a search;
+      - sortable columns, with rows like the Register's;
+      - its tab count is the open ones, coloured by the worst severity;
+      - "Open in Vulnerabilities →" opens the full register on this asset, for ticking and bulk changes.
+    - **Secrets** is its own tab, read-only, shown only when the asset uses some: Ref, Secret, Kind, Last rotated, Next due, with search and sort.
+    - The Overview's vulnerabilities health line opens the Vulnerabilities tab.
+
+    Checks: typecheck, lint and format clean; 777 front-end tests passed; CI green.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026. Follows COM-2570 and COM-2571. Secrets: Steve chose their own tab, shown only when the asset has any (15 Dec).
 
