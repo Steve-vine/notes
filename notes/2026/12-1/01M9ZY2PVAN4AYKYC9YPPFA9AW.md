@@ -1,17 +1,48 @@
 ---
 id: 01M9ZY2PVAN4AYKYC9YPPFA9AW
 created: 2026-12-16T17:23:28.411731Z
-updated: 2026-12-16T21:39:59.97787Z
+updated: 2026-12-16T23:04:17.249627Z
 type: task
 title: 'Several-instance asset Overview (e.g. Twingate Connectors): Specification lists what varies across the machines, one per line; no Entra ID device section; Processor and Memory filled from the cloud size'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2580
 sprint: szastez
+comments:
+- id: 01MA0HJSYADS1HQ0XKE281DZV4
+  author: Steve Vine
+  at: 2026-12-16T23:04:15.561729Z
+  text: |-
+    Done — merged in PR #2573 (d42832a88).
+
+    What people now see:
+    - An asset of several machines (like AST-183) shows its Specification as lists, with nothing comma-joined:
+      - Instances: how many, one line per source with where (e.g. "7 AWS (eu-west-2 · Production)", then "2 Azure (uksouth · CSP SoftCat)").
+      - Operating system, Size, Processor / memory, Public address and Last seen: each value on its own line with how many machines have it, most common first. A value they all share reads once, e.g. "t3.medium (all 7)".
+      - Machines that are gone are never counted.
+    - No Entra ID device / Link device on an asset of several machines. A device already linked still shows, read-only, with Unlink.
+    - Processor and Memory for cloud machines, on one server or several: they now come from the machine's size as the cloud publishes it, e.g. "2 vCPU (arm64)" and "8 GB", noting the size. Where the server agent reads its own, the agent's figure comes first and the size's shows on hover. Without the permission they read Not known, and the connection's last run says which permission is missing.
+    - Polaris answers with the same counts.
+    - An asset with one machine reads as before.
+
+    No migration and no change to the API.
+
+    Checks:
+    - Back end: lint, format and type checks clean. Unit suite: 5,867 passed. Discovery and Specification integration tests: 126 passed. New tests cover each cloud's size lookup, a refused permission leaving Not known and naming it, and agent-first precedence.
+    - Front end: type check, lint and format clean. Specification tests cover the lists and counts, gone machines left out, the single-machine case, and the Entra ID section on several machines. Full suite green apart from known timing flakes.
+    - All PR checks were green before merge.
+
+    Steve, these permissions need granting before Processor and Memory fill in:
+    - AWS: ec2:DescribeInstanceTypes (in the shipped policy, role and user templates; update the stack or policy on each account).
+    - Azure: Microsoft.Compute/locations/vmSizes/read. The built-in Reader role already has it; only a custom role needs updating, from docs/azure/compass-discovery-role.json.
+    - Google Cloud: compute.machineTypes.get (in docs/gcp/compass-discovery-role.yaml and compass-organisation-role.yaml).
+    Values appear after the next discovery run on each connection.
+
+    For pre-UAT: E2E Test Company has no asset of several machines. The several-machine lists are best checked on production AST-183 after release. On staging, a single cloud VM should show Processor and Memory "from its size" once the permission is in place and a run has happened.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 ![CleanShot 2026-12-16 at 17.22.56.png](attachments/2026/12/01M9ZY2PVAN4AYKYC9YPPFA9AW/CleanShot-2026-12-16-at-17.22.56.png)
 
