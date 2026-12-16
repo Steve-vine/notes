@@ -1,7 +1,7 @@
 ---
 id: 01MA092B1E5ENVCTPGV4NB9TEC
 created: 2026-12-16T20:35:27.406731Z
-updated: 2026-12-16T20:43:42.447025Z
+updated: 2026-12-16T20:46:33.190338Z
 type: task
 title: One set of fix-by targets, on Admin ▸ Rubrics, for vulnerabilities, server patches and device patches, with the clock starting only when a fix exists
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,7 +33,7 @@ Three settings decide how fast a security fix must land, and each works differen
 | Medium | 30 days | Harder to exploit, or limited impact |
 | Low | 90 days | Minimal impact |
 
-So the same flaw gets different deadlines depending on how it's seen. A High fix on an AWS server is due in 14 days as a missing patch but in 30 as a vulnerability, and the policy says 14. Only servers set a shorter deadline for known-exploited flaws. Only devices can leave out low severities. Only servers are set per company.
+So the same flaw gets different deadlines depending on how it's seen. A High fix on an AWS server is due in 14 days as a missing patch but in 30 as a vulnerability, and the policy says 14. Only servers set a shorter deadline for known-exploited flaws, and they do it for any severity, which the policy doesn't. Only devices can leave out low severities. Only servers are set per company.
 
 Also, **a vulnerability's clock runs even when there is nothing to install.** Example: VUL-47233, `less` on 7 Twingate connectors. AWS says the fix is "pending" (Ubuntu hasn't released it), yet it will be overdue anyway. Some flaws will never get a fix (the vendor won't fix it, or the software is out of support). AWS says so, but Compass discards that.
 
@@ -43,22 +43,23 @@ Also, **a vulnerability's clock runs even when there is nothing to install.** Ex
 | Row | Target |
 |---|---|
 | Critical | **7 days** |
+| Critical, known exploited, on an internet-facing system (new) | **2 days** (the policy's 48 hours) |
 | High | **14 days** |
 | Medium | **30 days** |
 | Low | **90 days** |
 | Informational (and patches with no severity) | **none**: not counted, never overdue |
-| **Known exploited** (new): anything on the known-exploited list, whatever its severity, is treated as Critical | **7 days** |
-| **Known exploited on an internet-facing system** (new) | **2 days** (the policy's 48 hours) |
 | Where a server's missing fixes can't be told exactly: expect an update every | **35 days** (moved from the Server agent card, same wording) |
 
-- Each target is editable, and a blank means no target. Where two rows apply, the shorter wins.
+- **There is no "known exploited, any severity" row** (Steve, 16 Dec). It is too blunt: a Low on an isolated internal system would get 7 days. Apart from the 2-day Critical row, a known-exploited flaw follows its own severity's target. Its known-exploited mark still shows, and can still be filtered and sorted on, as today.
+- The server agent's "known-exploited fixes within 7 days" setting goes and isn't carried over.
+- Each target is editable, and a blank means no target.
 - Each row's **Open now** count, and the existing "saving moves N dates / makes M overdue" preview, now count missing patches on servers and devices as well as vulnerabilities.
 - The section's note quotes the policy's "Typically" column for each severity. Compass doesn't re-grade severities, so it's guidance only.
 
 **Internet-facing: a new answer on each technology asset** (Yes / No / Not known), shown on Overview with where it came from:
 - **From the cloud, automatically:** Yes if any of the asset's live machines or resources has a public address, or is an internet-facing load balancer, container app or similar. Discovery already records these per resource.
 - **Entered by a person**, for on-premises systems or to correct the cloud (e.g. a server reached only through a firewall rule). What's entered wins, and the cloud's differing value shows beside it, as with other Specification values.
-- **Not known** is treated as not internet-facing for the deadline, and the asset says so ("Internet-facing not known — known-exploited flaws get 7 days, not 2").
+- **Not known** is treated as not internet-facing for the deadline, and the asset says so ("Internet-facing not known — an exploited Critical gets 7 days, not 2").
 
 **It's used everywhere a fix has a deadline:**
 - **Vulnerabilities:** each one's fix-by date.
@@ -70,26 +71,25 @@ Also, **a vulnerability's clock runs even when there is nothing to install.** Ex
 - A setting to change, an exposed secret, a code weakness or a pen-test finding: when it was first seen, because the fix is always "available".
 - **No fix yet:** the item reads **Waiting for a fix**, with no fix-by date, and isn't overdue. It still shows in every list and count, with its own figure and filter, so it can't hide. When a source later reports a fix, the clock starts from that day.
 - **No fix will come** (the vendor won't fix it, or the software is out of support): this also reads **Waiting for a fix**, noting that none is expected.
-- **Still no fix after its target:** once an item has been waiting longer than its target, it's flagged **"No fix after N days — needs a decision"** and goes on its owner's Actions queue. The owner accepts it with a review date, or records a mitigation (e.g. "wget removed from the image" or "port closed"), using the existing Accept route. A known-exploited flaw with no fix is flagged as soon as it's first seen.
-- **A flaw added to the known-exploited list later** gets its new, shorter fix-by date from the day it was added (it isn't overdue retrospectively).
-- **An asset that becomes internet-facing:** its known-exploited items move to 2 days from that day.
+- **Still no fix after its target:** once an item has been waiting longer than its target, it's flagged **"No fix after N days — needs a decision"** and goes on its owner's Actions queue. The owner accepts it with a review date, or records a mitigation (e.g. "wget removed from the image" or "port closed"), using the existing Accept route. An exploited Critical on an internet-facing system with no fix is flagged as soon as it's first seen.
+- **A Critical added to the known-exploited list later, or an asset becoming internet-facing,** moves its exploited Criticals to 2 days from that day (they aren't overdue retrospectively).
 
 **Compass records whether a fix exists, from every source that says so.** This means yes, no, or pending, with the fixed version where given. It is shown on the vulnerability ("Fix available: 1.25.0-2ubuntu4.5" / "Fix pending from Ubuntu" / "No fix expected"). A source that doesn't say is treated as "fix available", which is today's behaviour.
 
 **The old settings go:**
 - Inventory ▸ Settings ▸ Device patching loses the severity ticks and the days. "Old information" stays. A line points to Admin ▸ Rubrics ▸ Fix-by targets.
 - The Server agent company card loses its three days fields, and gets the same pointer.
-- The Patching tab (and COM-2584's Overdue view) and the Devices patch column say "Due within N days (M if known exploited) · Fix-by targets", linked for people who may change it.
+- The Patching tab (and COM-2584's Overdue view) and the Devices patch column say "Due within N days · Fix-by targets", linked for people who may change it.
 
 **On release:** the rubric is set to the policy's numbers above. This tightens vulnerabilities a lot (Critical 15→7, High 30→14, Medium 90→30, Low 180→90), so **many open vulnerabilities will become overdue on the day.** The release notes give the count per severity, taken from the preview on staging and production. On release, items already open keep their first-seen date: the targets apply from first seen, so no grace period. Steve may choose a grace period instead; ask before release.
 
 ## Done when
-- [ ] Admin ▸ Rubrics ▸ Fix-by targets holds Critical 7, High 14, Medium 30, Low 90, Informational none, Known exploited 7, Known exploited internet-facing 2, and the server update fallback 35, each editable. Its preview counts vulnerabilities, server fixes and device patches.
+- [ ] Admin ▸ Rubrics ▸ Fix-by targets holds Critical 7, Critical-exploited-internet-facing 2, High 14, Medium 30, Low 90, Informational none, and the server update fallback 35, each editable. There is no any-severity known-exploited row. Its preview counts vulnerabilities, server fixes and device patches.
 - [ ] A vulnerability's fix-by date, a server's missing fix and a device's missing patch with the same severity and start date share one due date.
-- [ ] A known-exploited item takes 7 days, or 2 on an internet-facing asset, wherever it appears.
+- [ ] A known-exploited Critical on an internet-facing asset takes 2 days wherever it appears. Any other known-exploited flaw follows its own severity, e.g. a known-exploited Low on an internal system gets 90 days.
 - [ ] Every technology asset shows Internet-facing (Yes / No / Not known) and where it came from. The cloud fills it, and a person can set or correct it.
 - [ ] A fix reported "pending" or "no fix" reads Waiting for a fix and isn't overdue. When the fix appears, the clock starts that day.
-- [ ] An item waiting longer than its target (a known-exploited one: at once) is flagged for a decision on its owner's Actions queue. Accepting it or recording a mitigation clears the flag.
+- [ ] An item waiting longer than its target (an exploited internet-facing Critical: at once) is flagged for a decision on its owner's Actions queue. Accepting it or recording a mitigation clears the flag.
 - [ ] Figures, the Security Dashboard and Vulnerabilities show Waiting for a fix as its own number and filter.
 - [ ] VUL-47233 (`less`, fix pending) on production reads Waiting for a fix after the next AWS read.
 - [ ] Device patching and the Server agent card no longer hold days. Each points to the rubric.
@@ -98,7 +98,7 @@ Also, **a vulnerability's clock runs even when there is nothing to install.** Ex
 
 ## Notes
 - **On the chain:**
-  - The settings move (server agent `fix_days` / `exploited_fix_days` / `update_days`, inventory settings `device_patch_severities` / `device_patch_days`) into the fix-target rubric (`VulnerabilityFixTarget`, plus two known-exploited rows and the update fallback).
+  - The settings move (server agent `fix_days` / `update_days`; `exploited_fix_days` is dropped; inventory settings `device_patch_severities` / `device_patch_days`) into the fix-target rubric (`VulnerabilityFixTarget`, plus the Critical-exploited-internet-facing row and the update fallback).
   - The technology asset gains Internet-facing (entered value plus derived).
   - Vulnerabilities gain fix availability and a "waiting since" date.
   - Missing-fix records gain a release/available date where they lack one.
