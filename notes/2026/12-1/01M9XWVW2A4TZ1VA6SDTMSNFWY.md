@@ -1,17 +1,31 @@
 ---
 id: 01M9XWVW2A4TZ1VA6SDTMSNFWY
 created: 2026-12-15T22:23:43.690563Z
-updated: 2026-12-15T23:45:28.613074Z
+updated: 2026-12-16T00:17:49.136358Z
 type: task
 title: 'Asset pages (Technology, Data, Software): the tab bar sits under the header, and the fact tiles move into the Overview tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2569
 sprint: szastez
+comments:
+- id: 01M9Y3CPVYPJH39R3WA81NJ7X2
+  author: Steve Vine
+  at: 2026-12-16T00:17:46.878154Z
+  text: |-
+    Done — merged in PR #2559. Not on staging yet; it goes with the rest of the sprint.
+
+    What people see, on a technology, data and software asset page:
+    - The tab bar comes straight under the header (name, reference, status, actions).
+    - The fact tiles are the first thing on Overview, above its cards — the same tiles, values, colours and links; RTO / RPO still offer Update or Discard for a value waiting from the BIA.
+    - Every other tab starts right under the tab bar, with no tiles. Switching tabs no longer moves the tab bar, and a link such as ?tab=history lands with that tab's content at the top.
+    - Narrow screens: the tiles wrap at the top of Overview, as before.
+
+    Checks: new tests on all three pages (the tiles sit inside Overview after the tab bar, and are gone on another tab); the three page test files pass; typecheck, lint and format clean; CI green. IA brief (An asset page) updated: header, then tabs; the facts row opens Overview alone.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026.
 
