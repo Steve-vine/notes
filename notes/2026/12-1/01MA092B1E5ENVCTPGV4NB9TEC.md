@@ -1,7 +1,7 @@
 ---
 id: 01MA092B1E5ENVCTPGV4NB9TEC
 created: 2026-12-16T20:35:27.406731Z
-updated: 2026-12-16T20:48:57.868543Z
+updated: 2026-12-16T21:26:26.147947Z
 type: task
 title: One set of fix-by targets, on Admin ▸ Rubrics, for vulnerabilities, server patches and device patches, with the clock starting only when a fix exists
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: todo
+task_status: active
 ---
 Asked for by Steve, 16 Dec 2026, while testing the asset Patching tab. **Replaces COM-2585** (cancelled), which only moved the server patching days.
 
