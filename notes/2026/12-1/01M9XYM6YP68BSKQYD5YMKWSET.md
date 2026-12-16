@@ -1,7 +1,7 @@
 ---
 id: 01M9XYM6YP68BSKQYD5YMKWSET
 created: 2026-12-15T22:54:29.84645Z
-updated: 2026-12-16T01:55:52.520655Z
+updated: 2026-12-16T02:32:09.346997Z
 type: task
 title: 'Technology asset with several instances: Software, Vulnerabilities, Configuration and Patching tabs get an Instance column and filter, and a Source filter (e.g. vulnerabilities on one EC2 instance)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,6 +36,14 @@ comments:
     - a new front-end page test for both tabs;
     - backend unit suite and the related vulnerability and Polaris suites pass;
     - full CI green, after one rerun of an unrelated flaky test.
+- id: 01M9YB2RC2HWSTXK9R0Z4XEV30
+  author: Steve Vine
+  at: 2026-12-16T02:32:09.346713Z
+  text: |-
+    Pre-UAT on staging afa60011d (E2E Test Company): **Couldn't check the several-machine view; single-machine Passed.**
+    - Single machine unchanged: on srv-rig-ubuntu (AST-69), Vulnerabilities has no Instance column or filter (Ref · Title · Severity · Kind · Sources · State · Owner · First seen · Fix by), and Software has no Found on column or Instance / Source filters.
+    - **Couldn't check:** the Instance column and filters, Cloud / platform, Found on, and Polaris's instance filter on a real asset. No E2E asset has more than one live machine (see COM-2574). The page test and the integration tests cover them.
+    - Look on production after release: AST-183 ▸ Vulnerabilities. Filter to one AWS connector, then to AWS, then to an Azure VM; each machine's count should be at most the total. Then check Software ▸ Found on. You'll still see vulnerabilities on the gone connectors, marked Gone, until COM-2576 is fixed.
 assignee: steve
 label:
 - improvement
