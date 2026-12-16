@@ -1,7 +1,7 @@
 ---
 id: 01M9YWMETT5X0E532YXT4TE64Y
 created: 2026-12-16T07:38:55.194825Z
-updated: 2026-12-16T07:42:32.501332Z
+updated: 2026-12-16T08:00:41.79026Z
 type: task
 title: A dropped connection part-way through a Collection read is tried again, not the end of the run
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,7 +14,7 @@ comments:
   text: 'PR #2567 (feature/com-2577-retry-dropped-connection), auto-merge on. Backend only: core/collection/client.py retries ReadError/WriteError/CloseError/RemoteProtocolError on reads with the existing back-off, logs host + error class on every retry and failure; ConnectError still fails at once. 4 new tests in test_collection_reach.py; 704 collection/feed unit tests pass locally, ruff + mypy clean. Production: the feed was re-run by hand at 07:37 and applied (57 items, 1 gone), so it is Live again. Can''t be shown in the browser: a dropped connection can''t be staged, so pre-UAT will be "Couldn''t check" beyond the tests.'
 assignee: steve
 priority: medium
-task_status: active
+task_status: review
 ---
 **What Steve saw (production, 16 Dec):** the GitHub integration's *Actions secrets* feed failed its 02:24 run with "Compass couldn't reach the service". The other two GitHub feeds on the same account ran fine in the same minute.
 
