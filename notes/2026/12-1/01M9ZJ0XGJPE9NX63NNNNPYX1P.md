@@ -1,17 +1,49 @@
 ---
 id: 01M9ZJ0XGJPE9NX63NNNNPYX1P
 created: 2026-12-16T13:52:43.538706Z
-updated: 2026-12-16T14:04:47.191177Z
+updated: 2026-12-16T15:08:52.289073Z
 type: task
 title: 'Asset Vulnerabilities tab: the Instance filter offers gone machines, choosing one fails with "Couldn''t load its vulnerabilities", Clear filter doesn''t recover, and a reload signs you out'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2578
 sprint: szastez
+comments:
+- id: 01M9ZPC9PWSHW6BWC0VP4EJ1CC
+  author: Steve Vine
+  at: 2026-12-16T15:08:50.780613Z
+  text: |-
+    Done — merged in PR #2569. Going to staging with COM-2576.
+
+    **Why it failed** (from production's logs): choosing an instance on AST-183 (6,944 vulnerabilities) fired four reads at once: the list, two sets of counts and the machine list. Each worked out every vulnerability's machines on its own, and both API pods died and restarted (13:48–13:50). That's why:
+    - the list showed "Couldn't load its vulnerabilities";
+    - Clear filter couldn't bring it back, because the API was down;
+    - the reload sent you to sign in: the sign-in check failed, and the page took any failure for "signed out".
+
+    What people see now:
+    - **Fast, and once:**
+      - an asset's machines are worked out once and shared by everyone's reads while nothing changes;
+      - on a test asset the size of AST-183, the list went from 5.9 s to 0.2 s and the counts from 12.5 s to 0.5 s.
+    - **Live machines only:**
+      - the Instance filter and column offer live machines and Whole system;
+      - a vulnerability found only on a gone machine reads Whole system;
+      - an old link naming a gone machine (or one the asset never had) opens the whole list, with nothing chosen;
+      - Polaris refuses a gone machine by name and lists the live ones.
+    - **Recovering:**
+      - a failed list shows Try again;
+      - if Compass can't be reached, the page says so, with Try again, and tries by itself every 5 seconds. It never sends a signed-in person to the sign-in page; only a real "not signed in" does that.
+
+    **One thing to know for the count check:** many of AST-183's vulnerabilities on the gone connectors are also seen by AWS, as well as Version match. COM-2576 closes the Version match side. The AWS side closes only when AWS stops reporting the terminated instances. Until then they stay open and read Whole system.
+
+    Checks:
+    - new integration tests (gone or unknown machine ignored; findings only on a gone machine read Whole system; machine list without gone ones; a new finding shows at once; Polaris refusal);
+    - new page tests (old link opens the whole list; Try again; unreachable instead of sign-in);
+    - backend unit suite 5,864, register and Polaris suites 55, front end 6,359 pass;
+    - no API change; CI green.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found by Steve testing v0.49.0, 16 Dec 2026 (COM-2575). Related: **COM-2576** (Version match never closes a finding on a gone server).
 
