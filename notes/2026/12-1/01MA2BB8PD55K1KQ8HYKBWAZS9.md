@@ -1,17 +1,32 @@
 ---
 id: 01MA2BB8PD55K1KQ8HYKBWAZS9
 created: 2026-12-17T15:53:45.933466Z
-updated: 2026-12-17T17:02:21.892466Z
+updated: 2026-12-17T18:24:02.943398Z
 type: task
 title: Access Control's remaining list tabs use the standard list view with the fixed bottom bar and paging (Role matrix, Requests, Validation, Recertification, Coverage, Reports, Conditional Access)
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2596
 sprint: s7jttha
+comments:
+- id: 01MA2KYDR0KGYNYGFFTCCFF6PW
+  author: Steve Vine
+  at: 2026-12-17T18:24:02.304462Z
+  text: |-
+    Built and merged: PR #2588.
+
+    - All seven tabs (Role matrix, Requests, Validation, Recertification, Coverage, Reports, Conditional Access) are now the standard list: headings and filters stay put, the rows scroll, and the fixed bar at the bottom has the position, pages and Per page.
+    - The page is in the address, so a refresh or Back returns to it. Changing a filter, search or sort goes to page 1.
+    - Validation shows one list at a time: Expedited, Unrequested, Adopted, Recorded, each with its count. It opens on the first with something waiting. Actions, notifications and Polaris link straight to the right list, and old links still work.
+    - Conditional Access has Policies and Exclusions views, a search, and filters for state, policy and whether a reason has been given.
+    - Recertification and Coverage gain a search, and Coverage a Kind filter.
+    - On a phone each list folds its columns into one, with labels, so nothing pans sideways. The tab strip also ran slightly off the edge on Conditional Access; that is fixed.
+
+    Two small changes to notice: in Recorded changes you click the group's name to open it (there was a View group button), and a report group that runs onto the next page repeats its heading.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve, 17 Dec 2026.
 
