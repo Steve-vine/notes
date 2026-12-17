@@ -1,0 +1,63 @@
+---
+id: 01MA2GMCS54ZGXPR64CY0PF2QP
+created: 2026-12-17T17:26:07.909662Z
+updated: 2026-12-17T17:26:07.909662Z
+type: task
+title: 'Software assets: each one is Approved Yes, No or Exception, set on the entry or when adding it from Discovered, so unapproved software can be filtered and found'
+assignee: steve
+label: feature
+task_status: todo
+priority: high
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2601
+---
+Asked for by Steve on 2026-12-17, while adding software from Discovered on production (v0.51.0).
+
+## What's wrong
+The Software register says what the company runs, but not whether it's allowed. ExpressVPN, WaveBrowser and SQL Server 2019 all look the same in the list. There is no way to mark software as not approved, list it, or see which devices and systems still have it.
+
+## What people see after the fix
+
+**The setting**
+- Every software asset has **Approved**: **Yes**, **No** or **Exception**.
+- **Exception** means it isn't generally approved but is allowed in this case. It needs a reason, and can have an "until" date. *(Claude's assumption, Steve to confirm.)*
+- **No** can have a reason, but doesn't need one.
+- Entries already in the register, and any added without a choice, read **Not set** until someone decides. Nothing is assumed to be approved. *(Claude's assumption.)*
+- The entry's page shows it with any reason and date, who set it and when. Every change is in the activity log.
+
+**Setting it**
+- On the software asset's add and edit form.
+- For several existing entries at once from the Software assets tab: tick them, then **Set approved**. There are over 110 on production, so one at a time isn't practical.
+- When adding from Discovered ▸ Software: on **Add**, and once for all of them on **Add each to Software**.
+- On a software rule that adds to the register, so what it adds arrives already decided. A rule that adds a new version of an entry carries that entry's setting over.
+- Software matched to an entry takes that entry's setting. Matching never changes it.
+- In the CSV import, as an optional column.
+- Through Polaris, wherever Polaris can already add or change software.
+
+**Finding unapproved software**
+- The Software assets tab has an **Approved** column and filter: Yes, No, Exception, Not set. More than one can be picked.
+- With **No** picked, each row shows how many technology assets **and how many devices** it's on, and opens to name them. Much unapproved software is only on laptops, where the technology asset count alone reads 0.
+- A technology asset's Software tab and a device's software list show **Not approved** or **Exception** beside the title. The technology asset's tab can be filtered by it.
+- An exception past its "until" date reads **Exception ended** and is included when **No** is picked.
+
+## Done when
+- [ ] Approved can be set to Yes, No or Exception on an entry, and existing entries read Not set
+- [ ] Exception can't be saved without a reason
+- [ ] Several entries can be set at once from the Software assets tab
+- [ ] It can be set when adding one or several from Discovered ▸ Software, and on a rule that adds software
+- [ ] A new version added by a rule takes the setting of the entry it's a version of
+- [ ] The Software assets tab filters by Approved, and unapproved software shows the devices it's on as well as the technology assets
+- [ ] A technology asset's Software tab and a device's software list mark unapproved software
+- [ ] An exception past its date shows as ended and is found with the No filter
+- [ ] Changes are in the activity log, with the old and new value
+- [ ] The CSV import and Polaris can set it, and Polaris can list unapproved software and where it is
+
+## Notes
+- **On the chain:** adds a migration and changes the API.
+- Record is `models/software_asset.py`; the form is `SoftwareAssetModal.tsx`; the list is `SoftwareRegister` in `pages/InventoryPage.tsx`. The add flows are `DiscoveredSoftware.tsx`, `SoftwareSuggestions.tsx` and `api/v1/discovered_several.py`. Rules are `models/software_rule.py` and `SoftwareRules.tsx`.
+- The Software assets tab has no tick boxes today. They were removed from Devices (COM-2547's follow-ups in this sprint) because they did nothing there; here they'd have a use.
+- The register opens on **Deployed**. Check that software found only on devices still shows when the Approved filter is used.
+- COM-2599 groups Discovered software by product. Approval is per register entry, but **Add** on a whole product should set it for every version in one go.
+- **Discarded** and **Awaiting a decision** software has no approval setting: it isn't in the register. Not approved software should be added and marked **No**, not discarded, or it won't be found.
+- Supports control **ASM.12** (unauthorised software found on corporate devices is removed) and CIS 2.3. A check that fails while unapproved software is installed would be a natural follow-up, but isn't part of this task.
+- Good first test on production: SFT-102 to SFT-107 (ExpressVPN, VPN Unlimited, ngrok, WaveBrowser, Zoho Assist Unattended Agent, Tftpd32), added on 2026-12-17 for Steve to look into.
