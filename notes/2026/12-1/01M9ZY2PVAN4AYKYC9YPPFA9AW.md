@@ -1,7 +1,7 @@
 ---
 id: 01M9ZY2PVAN4AYKYC9YPPFA9AW
 created: 2026-12-16T17:23:28.411731Z
-updated: 2026-12-16T23:04:17.249627Z
+updated: 2026-12-17T03:02:04.823095Z
 type: task
 title: 'Several-instance asset Overview (e.g. Twingate Connectors): Specification lists what varies across the machines, one per line; no Entra ID device section; Processor and Memory filled from the cloud size'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,6 +38,19 @@ comments:
     Values appear after the next discovery run on each connection.
 
     For pre-UAT: E2E Test Company has no asset of several machines. The several-machine lists are best checked on production AST-183 after release. On staging, a single cloud VM should show Processor and Memory "from its size" once the permission is in place and a run has happened.
+- id: 01MA0Z68RQ3R6ESZQJWMERWDVC
+  author: Steve Vine
+  at: 2026-12-17T03:02:04.822893Z
+  text: |-
+    Pre-UAT (staging fffb4e7a8, 17 Dec, E2E Test Company): **Couldn't check**.
+
+    - **Why:** E2E Test Company has no asset of several machines and no cloud discovery, so neither the per-value lists nor cloud-size processor and memory can show there.
+    - **For you on production after release:**
+      1. An asset of several machines (e.g. Twingate Connectors or AST-183) should list what varies, one value per line with counts, and have no Entra ID device section.
+      2. A cloud machine's Processor and Memory come from its size, once production's discovery roles can read sizes:
+         - AWS `ec2:DescribeInstanceTypes`
+         - Azure `Microsoft.Compute/locations/vmSizes/read`
+         - GCP `compute.machineTypes.get`
 assignee: steve
 label:
 - improvement

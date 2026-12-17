@@ -1,7 +1,7 @@
 ---
 id: 01M9ZYP890TK95ZT0CM7QQVNCY
 created: 2026-12-16T17:34:07.984628Z
-updated: 2026-12-16T22:02:54.950246Z
+updated: 2026-12-17T03:01:53.037061Z
 type: task
 title: Asset edit windows (Technology, Data, Software) are wider, and each IP address stays on one line with its source and delete button
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,17 @@ comments:
     Checks: type check, lint and format are clean. A new test covers the one-line row: source shortened, full on hover, delete at the end and still working. Full front-end suite: 6,360 passed. The one failure was a known flaky flowchart test, unrelated, which passes on its own. All PR checks were green before merge.
 
     For pre-UAT: open any technology asset ▸ Edit, add a discovered address with a long source, and narrow the window.
+- id: 01MA0Z5X8D0QEXN3VKY2A84G6D
+  author: Steve Vine
+  at: 2026-12-17T03:01:53.036893Z
+  text: |-
+    Pre-UAT (staging fffb4e7a8, 17 Dec, E2E Test Company, E2E Admin A): **Passed**.
+
+    - **AST-71 ▸ Edit:** the window measures 1,100 px (viewport 1,440). ✔
+    - **IP addresses:** each address is one row, 31 px high: address, Public / Internal, then "From Server agent: mpwxautomate.moneypenny.local, last seen 29 Nov 2026", with Remove pinned at the right edge. Both rows end at the same x. ✔
+    - **Couldn't check:** the long AWS source text shortened with a hover for the full text. E2E's addresses all come from the server agent, whose source text is short.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2581/
 assignee: steve
 label:
 - improvement

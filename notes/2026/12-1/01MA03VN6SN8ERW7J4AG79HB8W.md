@@ -1,7 +1,7 @@
 ---
 id: 01MA03VN6SN8ERW7J4AG79HB8W
 created: 2026-12-16T19:04:25.561477Z
-updated: 2026-12-17T01:04:33.757149Z
+updated: 2026-12-17T03:01:39.750654Z
 type: task
 title: 'Technology asset ▸ Patching: one list of the security fixes missing across all its machines, with Instance, Source, Severity and Overdue filters, like the Vulnerabilities and Software tabs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,26 @@ comments:
     - Polaris can read an asset's list with the same filters ("what's overdue on Twingate Connectors?").
 
     For pre-UAT (once on staging): open Twingate Connectors ▸ Patching — one row per fix across the machines, the Overdue view, the Instance filter, and the panels' Patching lines in Overview.
+- id: 01MA0Z5G96VWB090CV6FTS5A6D
+  author: Steve Vine
+  at: 2026-12-17T03:01:39.750435Z
+  text: |-
+    Pre-UAT (staging fffb4e7a8, 17 Dec, E2E Test Company, E2E Admin A): **Passed**.
+
+    - **AST-71 (mpwxautomate) ▸ Patching:** one list of 654 missing fixes, one row per fix, with these columns:
+      - Fix
+      - Severity
+      - What fixes it (e.g. "10.0.17763.9487 → KB5134640")
+      - Released
+      - Due by ("Overdue · 15 Dec 2026 · Due within 7 days")
+
+      ✔
+    - **Views:** All 654 · Overdue 58 · Within deadline 596. Severity and Known exploited filters, a Patch level details button, and the line "Due: Critical 7 · High 14 · Medium 30 · Low 90 days. Fix-by targets", which comes from COM-2586's rubric. ✔
+    - **AST-70 (srv-rig-rocky, Linux):** the same list (57: Overdue 14 / Within deadline 43). Package fixes read "curl-minimal … → … (RLSA-2026:100686)". ✔
+    - **Overview:** the asset's Patching line reads "Behind: missing 654 security fixes". ✔
+    - **Couldn't check:** the Instance, Source and Cloud filters and the Instances column need an asset of several machines, and E2E has none (its 3 servers are one machine each). Worth a look on production's Twingate Connectors after release.
+
+    Screenshot: ~/compass-uat/sprint-141/COM-2584/
 assignee: steve
 label:
 - improvement

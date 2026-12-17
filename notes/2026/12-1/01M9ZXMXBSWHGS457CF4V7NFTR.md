@@ -1,7 +1,7 @@
 ---
 id: 01M9ZXMXBSWHGS457CF4V7NFTR
 created: 2026-12-16T17:15:53.081631Z
-updated: 2026-12-16T22:04:21.699048Z
+updated: 2026-12-17T03:02:01.770566Z
 type: task
 title: 'Asset Software tab: Instance and Source filters count 0 and find nothing for software not yet in the Software register (all of Twingate Connectors'' 8)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,15 @@ comments:
     How: the tab now asks the same read Discovered ▸ Software uses when you open a row, which already says each machine and version (fix (a), front end only, no API change).
 
     Checks: a new page test (software not in the register on two machines, one found only on a gone machine, register rows, Whole system, an idle machine and its source not offered, choosing a machine, Source counts); the COM-2575 test updated for the version now shown; type check, lint and format; the full front-end suite; CI green.
+- id: 01MA0Z65SA28MFYKK8C307AKZV
+  author: Steve Vine
+  at: 2026-12-17T03:02:01.770309Z
+  text: |-
+    Pre-UAT (staging fffb4e7a8, 17 Dec, E2E Test Company): **Couldn't check**, except that a single-machine asset is unchanged.
+
+    - **What I saw:** AST-71 is one machine. Its Software tab is as before: register rows say where they run, unregistered rows don't, and there are no Instance or Source filters. That's as designed for a single machine. ✔
+    - **Why I couldn't check the rest:** the fix applies to an asset of several machines, and E2E Test Company has none. Its discovered assets are 3 agent servers and 2 CRM accounts.
+    - **For you on production after release:** open AST-183's Software tab. Each "Not in Software register" row should say Found on (machine · version), and every Instance and Source option should count and find its rows. No option should show 0.
 assignee: steve
 label:
 - bug

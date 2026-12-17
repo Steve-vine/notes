@@ -1,7 +1,7 @@
 ---
 id: 01M9ZZ9JDQPE3F8NC3FNHVWNMF
 created: 2026-12-16T17:44:38.583042Z
-updated: 2026-12-16T22:47:27.815048Z
+updated: 2026-12-17T03:01:49.891128Z
 type: task
 title: 'Asset Software tab: a row not in the Software register shows its likely register entry, with Match (and Add to register) right there'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,20 @@ comments:
     Checks: three new screen tests (Match and recount; Add, and Other… → Add as new; a viewer sees no buttons), type check, lint, and the full front-end suite. Its few failures were timing-only, in unrelated flowchart tests on a heavily loaded machine. CI went green before the merge.
 
     For the pre-UAT: it needs an E2E Test Company asset that has software not yet in the register. I haven't checked staging data for one.
+- id: 01MA0Z5T63ZKY6TANKMRF49VTZ
+  author: Steve Vine
+  at: 2026-12-17T03:01:49.890942Z
+  text: |-
+    Pre-UAT (staging fffb4e7a8, 17 Dec, E2E Test Company, E2E Admin A): **Passed**.
+
+    - **AST-71 ▸ Software** (46 rows, 43 "Not in Software register"):
+      - **With a likely entry:** "Microsoft OLE DB Driver 19 for SQL Server", "SQL Server 2012 Native Client", "SQL Server 2019 LocalDB" and "SQL Server Management Studio 18" each read "Likely Microsoft SQL Server 2016 Standard 13.0 (SFT-18) · the same publisher and a similar name", with **Match** and **Other…**. ✔
+      - **With none:** e.g. Automox Agent, Datadog Agent, Microsoft Edge. Each offers **Add to register…** instead. ✔
+    - **Other…** opens the existing match window: the suggested entry pre-chosen, plus Add to Software as new… and Match. I cancelled it.
+    - **A note for you:** that window's heading reads "Microsoft OLE DB Driver 19 for SQL Server is already in the register". It's the wording the Discovered match window has always used (meaning "it's an entry you already have"). It may read oddly here, so say if you want it changed.
+    - Discard stays on Discovered only. ✔
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2582/
 assignee: steve
 label:
 - improvement
