@@ -1,12 +1,31 @@
 ---
 id: 01MA2HH7TCEZVSRA3FK9AE2GQT
 created: 2026-12-17T17:41:53.100606Z
-updated: 2026-12-17T17:57:56.794943Z
+updated: 2026-12-17T19:35:10.117354Z
 type: task
 title: 'Software: the operating systems on devices reach Discovered ▸ Software and the register (e.g. Windows 11 Enterprise 26H2), with how many devices run each'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2603
 sprint: szastez
+comments:
+- id: 01MA2R0NH5CBJ52A37RBJFNFTH
+  author: Steve Vine
+  at: 2026-12-17T19:35:10.117218Z
+  text: |-
+    Done: merged in PR #2591 (54d282909).
+
+    What changed
+    - Discovered ▸ Software now lists the operating systems on devices, beside those on servers. Each device counts once.
+    - Where a device doesn't say, the row says so: "Release not known", "Edition not known" or "Version not known".
+    - macOS shows no support dates, because Apple publishes none.
+    - A row that is only "Windows" or "macOS", with nothing more known, can't be added to the register.
+    - Entries already in the register are matched, not listed again. On production, SFT-123 and SFT-124 should match.
+
+    Worth knowing
+    - The counts fill in after the next feed run or directory sync, not at once.
+    - Migration 1044. ADR 0195 amended.
+
+    Not on staging yet: it goes with the rest of the batch. My browser pass follows then.
 assignee: steve
 label:
 - improvement
