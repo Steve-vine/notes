@@ -1,17 +1,29 @@
 ---
 id: 01MA2NT29ZRH9X8RFQ4KZEPV1R
 created: 2026-12-17T18:56:36.671177Z
-updated: 2026-12-17T19:10:32.253762Z
+updated: 2026-12-17T19:21:58.446712Z
 type: task
 title: Access Control's lists pan sideways on a phone when a name is one long word
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2606
 sprint: s7jttha
+comments:
+- id: 01MA2Q8FSV5ERX5HAWB213FCPD
+  author: Steve Vine
+  at: 2026-12-17T19:21:57.819567Z
+  text: |-
+    Built and merged: PR #2593.
+
+    - On a phone, a long name with no spaces now breaks onto a new line in every Access Control list, including Role matrix's owner and group chips.
+    - Measured at phone width with long names in every list: 10 of the 12 lists slid sideways before, none does now.
+    - Nothing changes on a desktop.
+
+    Not on staging yet: it goes with COM-2605.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 Found in Claude's pre-UAT pass of COM-2596 on staging, 17 Dec 2026.
 
