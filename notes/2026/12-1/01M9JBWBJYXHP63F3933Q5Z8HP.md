@@ -1,11 +1,11 @@
 ---
 id: 01M9JBWBJYXHP63F3933Q5Z8HP
 created: 2026-12-11T10:55:15.038078Z
-updated: 2026-12-12T09:45:02.222486Z
+updated: 2026-12-17T13:22:49.765111Z
 type: project
 title: SOC2 Audit Readiness
 identifier: S2AR
-next_task_number: 3
+next_task_number: 4
 sprints:
 - id: skxqm4s
   title: Vendor Management
