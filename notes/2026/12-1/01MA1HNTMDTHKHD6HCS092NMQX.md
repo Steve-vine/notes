@@ -1,17 +1,32 @@
 ---
 id: 01MA1HNTMDTHKHD6HCS092NMQX
 created: 2026-12-17T08:25:09.005139Z
-updated: 2026-12-17T16:43:48.789003Z
+updated: 2026-12-17T17:55:17.823146Z
 type: task
 title: Validation names the person behind a PIM role change, and the reason they gave, instead of "MS-PIM"
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2594
 sprint: s7jttha
+comments:
+- id: 01MA2J9S3VFAYMPA0C3YG0FTJ3
+  author: Steve Vine
+  at: 2026-12-17T17:55:17.243518Z
+  text: |-
+    Built and merged: PR #2585.
+
+    - A role change made through PIM now names the person behind it, whether they activated it, assigned it, or it ended on its own, with the reason and ticket they gave. It carries a "Through PIM" badge.
+    - When Compass can't name the person it says why: still looking, no matching record in Entra's log, or too old (Entra keeps 30 days).
+    - Changes already waiting are filled in at the next directory sync if they are under 30 days old.
+    - Polaris gives the same answer, and you can find a change by the person's name.
+
+    To check on staging: the activity names come from Microsoft's published list and a public sample of real log entries. That sample had no expiry, deactivation or ticket entries, so those need confirming against the real tenant's log.
+
+    Not switched on: trusted accounts (ADR 0180) don't apply to the person behind a PIM change, so a trusted person's admin role changes still wait for a decision. Steve to say if he wants that.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 **On the chain** (migration + API). Raised by Steve on production, 17 Dec 2026, from HubSpot gaining Cloud Application Administrator for 17 minutes on 9 Dec.
 
