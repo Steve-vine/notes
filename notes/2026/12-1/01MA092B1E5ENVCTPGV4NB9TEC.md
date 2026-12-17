@@ -1,17 +1,43 @@
 ---
 id: 01MA092B1E5ENVCTPGV4NB9TEC
 created: 2026-12-16T20:35:27.406731Z
-updated: 2026-12-16T21:26:26.147947Z
+updated: 2026-12-17T00:44:26.862548Z
 type: task
 title: One set of fix-by targets, on Admin ▸ Rubrics, for vulnerabilities, server patches and device patches, with the clock starting only when a fix exists
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2586
 sprint: szastez
+comments:
+- id: 01MA0QA36DCRQD8ASVE5HBE2PN
+  author: Steve Vine
+  at: 2026-12-17T00:44:21.581643Z
+  text: |-
+    Done — merged to main in PR #2574 (0030d4644). Not on staging yet; it goes with the rest of the sprint.
+
+    What changes:
+    - Admin ▸ Rubrics ▸ Fix-by targets is the one place for every deadline, in this fixed order: Critical known-exploited on an internet-facing system 2 days, Critical 7, High 14, Medium 30, Low 90, Informational (and no severity) none, and "expect a server update every" 35 (never blank). Release sets the policy's numbers, with no grace period.
+    - Saving a row first shows what moves and what becomes overdue, by severity, separately for vulnerabilities, server fixes and device patches.
+    - A vulnerability, a server's missing fix and a device's missing patch with the same severity and start share one due date. The clock starts at the later of first seen and a fix becoming available.
+    - Waiting for a fix: where AWS (Inspector / Security Hub), a version match or a Collection feed says a fix is pending or never coming, the vulnerability has no fix-by date and isn't overdue.
+      - It has its own Register filter ("Waiting for a fix only"), a tile on Vulnerabilities ▸ Overview and a figure on the Security Dashboard.
+      - Its page says "Fix available: 1.2.3", "Fix pending since …" or "No fix expected since …".
+      - When a fix appears, the clock starts that day.
+      - Once it has waited past its target (an exploited internet-facing Critical: at once), its owner gets "Decide: no fix yet" on Actions. Accepting it clears that.
+    - Internet-facing on each technology asset (Yes / No / Not known, and where it came from) shows on the asset's Hosting / Resilience card. The edit window sets it ("As discovery finds" / Yes / No); otherwise it comes from discovery's public addresses and internet-facing load balancers and the like. Not known counts as no, and the asset says "An exploited Critical gets 7 days, not 2".
+    - The server agent's company card and Inventory ▸ Settings ▸ Device patching no longer hold days. Each says what applies and links to the rubric. The patch level says "past their fix-by targets".
+    - Polaris reads the rubric (in the same order), Waiting for a fix and an asset's Internet-facing, can set Internet-facing, and says where each is set.
+    - ADR 0196 records this (it amends ADR 0129 §2).
+
+    Two decisions to know:
+    - A fix with no severity has no target (the Informational row), so it is never late. On production today that's 4 of the 1,447 missing server fixes.
+    - A device source that only counts critical and high together still answers by that count, as today. Otherwise many devices would have read Not known on release.
+
+    Before release I'll give you the per-severity count of vulnerabilities that would become overdue, from the preview, and ask.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 Asked for by Steve, 16 Dec 2026, while testing the asset Patching tab. **Replaces COM-2585** (cancelled), which only moved the server patching days.
 
