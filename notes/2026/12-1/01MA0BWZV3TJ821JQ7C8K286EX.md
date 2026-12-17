@@ -1,17 +1,34 @@
 ---
 id: 01MA0BWZV3TJ821JQ7C8K286EX
 created: 2026-12-16T21:24:57.827171Z
-updated: 2026-12-16T23:45:59.045509Z
+updated: 2026-12-17T01:48:42.567068Z
 type: task
 title: A server Compass can't yet check for missing fixes says so plainly everywhere (not "no patches"), and the Linux fixes source finishes catching up on a new release within the hour, not every two hours
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2588
 sprint: szastez
+comments:
+- id: 01MA0TZTK26SXWD7RYWSCEWJG3
+  author: Steve Vine
+  at: 2026-12-17T01:48:39.394703Z
+  text: |-
+    Done — merged in PR #2579 (1c3af202f).
+
+    A server Compass can't check yet now says so, everywhere its patch level shows:
+    - A grey "Not checked yet" pill in place of Behind / Up to date, with the reason in plain words: its release's fixes are still being read, the Linux distributions source is switched off, Compass doesn't hold fixes for that release, or nothing reports its installed software (e.g. Azure without Change Tracking). It is never shown as Up to date or "no fixes missing"; its last update reads "Last updated 〈date〉".
+    - Shown on: the server's patch level, the company's Server agent card (reason on hover), each machine's Patching line in Overview ▸ Instances, and the Patching tab.
+    - While a release's fixes are being read, the reason says how far it has got and roughly when it'll finish: "(about 2,100 of 4,800 read; done by about 23:40)".
+    - The Patching tab has a "Not checked yet" view with a count, listing each such machine and why. It is separate from Overdue and from "Waiting for a fix".
+    - The asset's Overview Patching line counts them apart: "… · 7 servers checked · 2 not checked yet".
+    - Polaris names every server it couldn't check, with why, alongside those it checked; asked about one such server it says "not checked yet, because…", never 0 fixes.
+    - Catching up: while the Linux distributions source still has advisories left for a new release, it reads again at each 10-minute check instead of waiting two hours, then goes back to its normal interval; when it finishes, every server is checked again. Security Feed ▸ Sources shows "Catching up: X of Y advisories read".
+
+    For pre-UAT (once on staging): a server on a release the Linux source hasn't finished reading (or an Azure machine with no software reported) shows Not checked yet with its reason on its Patching tab and in Overview; the Patching tab's Not checked yet view lists it; Security Feed ▸ Sources shows Catching up while reading; Polaris's missing-fixes answer names it.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve, 16 Dec 2026, on production, testing Technology Assets: Twingate Connectors ▸ Patching.
 
