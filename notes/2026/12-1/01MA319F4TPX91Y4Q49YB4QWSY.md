@@ -1,15 +1,17 @@
 ---
 id: 01MA319F4TPX91Y4Q49YB4QWSY
 created: 2026-12-17T22:17:15.674934Z
-updated: 2026-12-17T22:17:15.674934Z
+updated: 2026-12-17T22:20:10.369566Z
 type: task
 title: 'Discovered ▸ Software: SQL Server Management Studio 18 isn''t offered the SQL Server 2016 entry'
-assignee: steve
-label: bug
-priority: medium
-task_status: active
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2610
+sprint: szastez
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: active
 ---
 Found by Claude on staging while retesting COM-2607 (17 Dec 2026).
 
