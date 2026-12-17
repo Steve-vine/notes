@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-17T02:57:18.675847Z
+updated: 2026-12-17T08:24:32.234053Z
 type: project
 title: Compass
 identifier: COM
@@ -1136,6 +1136,9 @@ sprints:
 - id: szastez
   title: Technology Assets - Fixes and Improvements
   description: Fixes and improvements Steve finds while fully testing Technology Assets (Inventory). Tasks are logged as he finds them; no code changes until testing is finished and Steve says go.
+- id: s7jttha
+  title: Access control improvements
+  description: Improvements to Access Control that Steve finds while using it on production, starting with two from a HubSpot admin role query on 17 Dec 2026.
 assignee: steve
 priority: medium
 project_status: active
