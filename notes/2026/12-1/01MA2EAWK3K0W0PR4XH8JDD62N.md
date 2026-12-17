@@ -1,12 +1,36 @@
 ---
 id: 01MA2EAWK3K0W0PR4XH8JDD62N
 created: 2026-12-17T16:45:59.267773Z
-updated: 2026-12-17T19:09:40.117937Z
+updated: 2026-12-17T20:43:03.502236Z
 type: task
 title: 'Discovered ▸ Software: one row and one decision per product, with its versions inside, instead of a row for every version'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2599
 sprint: szastez
+comments:
+- id: 01MA2VWZEE9FFC21KSTYSQFSPT
+  author: Steve Vine
+  at: 2026-12-17T20:43:03.502012Z
+  text: |-
+    Done. Merged in PR #2596 (0cfe80ff2).
+
+    What changed
+    - Discovered ▸ Software lists one row per product, with its versions inside, one per line. A product is its title, whoever is said to publish it, so a title listed under several publishers is one row with the publishers on it.
+    - The row says how many versions there are and from which to which, and shows the ones out of support without opening it. A product with one version reads as that version.
+    - Search, filters, sorting, paging and every count work on products. The bar also says how many versions are listed. Searching for a version finds its product.
+    - Add to Software, Match to an entry and Discard work for a whole product or for the versions you tick.
+    - When whole products are chosen, the window asks what the decision covers: every version and any found later, or only the versions there now. It says what will happen to a later version before you decide, and the row says it afterwards.
+    - Adding an application makes one entry for every version. A database, operating system or runtime, or anything whose versions have support dates, still gets an entry for each version.
+    - An entry made or matched for a whole product lists everywhere any version is installed, and vulnerability matching uses each server's or device's own version.
+    - A suggestion is now the same product in the nearest version, or nothing.
+    - Polaris lists by product and can decide about whole products.
+    - Existing entries, matches, discards and rules are unchanged.
+
+    Worth knowing
+    - A whole-product decision is an ordinary software rule, named "Every version of X". It is listed under Rules, where it can be switched off, changed or deleted. Undo or Restore for the whole product removes it too.
+    - The Actions row for discovered software now counts products, not versions, so its number drops.
+
+    Technical: ADR 0197, migration 1047.
 assignee: steve
 label:
 - improvement
