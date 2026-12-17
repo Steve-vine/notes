@@ -1,7 +1,7 @@
 ---
 id: 01MA0GBDM8NDDHT7X90W3R1PNM
 created: 2026-12-16T22:42:45.000519Z
-updated: 2026-12-16T23:00:17.989092Z
+updated: 2026-12-17T00:51:49.123652Z
 type: task
 title: A Kubernetes cluster's managed node-group machines are listed as its instances, like its Karpenter nodes, so their vulnerabilities, software and patches show per machine instead of under "Whole system"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,28 @@ comments:
     - Azure: machines in a scale set (compute.py line ~233) and AKS-managed machines (`aks_managed`). Production has scale set L8M29an (AST-251, Uniform, 5 × Standard_D2_v2, shown only as "5 servers") and AKS cluster k8-mp-dev-uks-aiv2 (AST-245, 1 node).
     - Google Cloud: managed instance group VMs and GKE nodes (gcp/compute.py, gke.py). No Google project connected yet.
     Keep the group's own facts (servers running, desired size) as they are. Machines come and go with the group, filed automatically onto the group's asset, never waiting in Discovered.
+- id: 01MA0QQR838YP5CTQKA5CC42QJ
+  author: Steve Vine
+  at: 2026-12-17T00:51:49.123461Z
+  text: |-
+    Done — PR #2575, merged to main as 0796cd16c (16–17 Dec). Changes the API (a new "how it came here" value, With its group); no migration.
+
+    What changed
+    - Every machine in a group or cluster is now discovered as itself: AWS Auto Scaling groups and EKS node groups, Azure scale sets (Flexible and Uniform) and AKS node pools, Google managed instance groups and GKE node pools.
+    - Each machine is filed automatically beneath every technology asset its group or cluster is beneath. Discovered's How column says "With its group" (by Compass), and the asset's activity reads "attached server i-0… to AST-n with its node group workers of cluster platform".
+    - A machine never waits in Discovered once its group is decided. While the group waits, its machines wait with it; when a group is discarded, its machines are discarded with it.
+    - Machines keep following their group. If the group is put beneath another asset, taken off one, or sent back to waiting, its machines go too. This happens at the moment a person decides on the group, and again at every read, so a replacement machine is filed with no one acting.
+    - What a person or a rule filed is never touched. Move and Discard are the lasting choices for a single machine: a machine that is only detached rejoins its group at the next read.
+    - Vulnerabilities on a machine land through the machine itself, beneath its group's asset, so nothing is counted on both the machine and the group.
+    - Discovered's details window shows a "Group" line ("node group workers of cluster platform"). Polaris and the How filter know "With its group".
+    - Azure's discovery role gains one read-only permission, to list a scale set's machines (Microsoft.Compute/virtualMachineScaleSets/virtualMachines/read). The shipped role file is updated. Until a subscription's role is updated, a Uniform scale set's machines simply aren't listed; nothing else is affected.
+
+    What Steve should check (after the next release and read)
+    - AST-180's EKS clusters (env-production-us-pri, env-production-uk-pri, mgnt-production-uk-pri): the 6 node-group machines are beneath the asset, How = With its group.
+    - Azure AST-251, scale set L8M29an: its 5 machines are beneath it. This needs the updated Azure role on that subscription first.
+    - AST-245, AKS cluster k8-mp-dev-uks-aiv2: its node is beneath it.
+    - Discovered: no group machines left waiting whose group is already on an asset.
+    - The production Azure role needs the new permission adding for Uniform scale sets (AKS node pools are Uniform). Until then those machines are absent rather than wrong.
 assignee: steve
 label:
 - bug
