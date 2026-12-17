@@ -1,17 +1,31 @@
 ---
 id: 01MA27R9607FBZ5R13NRKPXGV2
 created: 2026-12-17T14:50:58.112021Z
-updated: 2026-12-17T16:14:01.899661Z
+updated: 2026-12-17T17:02:21.859196Z
 type: task
 title: Adding or removing a role's holders, editing a role's groups or changing a membership rule raises a request that approves itself, for someone allowed to approve their own
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2595
 sprint: s7jttha
+comments:
+- id: 01MA2F8V6YMP17J7DR5YJYW8VJ
+  author: Steve Vine
+  at: 2026-12-17T17:02:20.894382Z
+  text: |-
+    Built and merged: PR #2583.
+
+    - Adding or removing a role's holders, changing what a role grants, and saving, changing, switching, deleting or catching up a membership rule now approve themselves for someone who holds "Approve their own requests", exactly as the request forms do. The request is marked self-approved with who and when, and runs straight away.
+    - Without that permission it waits, as before. A privileged change still needs the privileged right, and one Compass would make itself always waits for someone else.
+    - After saving, the screen says "ACR-n: approved and running" or "ACR-n: waiting for approval". The wording before you save matches what you're allowed to do. Polaris says the same.
+    - The Membership rules card says "ACR-n is running" while one runs, so nobody raises it twice.
+    - Requests that were already waiting are left as they are.
+
+    Tests cover every route with and without the permission, plus the privileged cases. Not on staging yet: it goes with the rest of sprint 142.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found by Steve on production, 17 Dec 2026.
 
