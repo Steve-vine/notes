@@ -1,17 +1,27 @@
 ---
 id: 01MA0YMB8SX13JRYG4TZVEWNRG
 created: 2026-12-17T02:52:17.561354Z
-updated: 2026-12-17T02:52:20.388764Z
+updated: 2026-12-17T03:11:41.85094Z
 type: task
 title: A technology asset's page shows Internet-facing (Yes / No / Not known, and where it came from) in Hosting and access, not only on the owner portal
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2591
 sprint: szastez
+comments:
+- id: 01MA0ZQR91DEY09NVF9Z390CKH
+  author: Steve Vine
+  at: 2026-12-17T03:11:37.761528Z
+  text: |-
+    Done — merged in PR #2581 (a0f0809f7). Front end only, no migration and no API change.
+
+    On a technology asset's Overview, **Hosting and access** now has **Internet-facing**: "Yes, from discovery (web-1)", "No, entered" or "Not known". When it's Not known, a line under it reads "An exploited Critical gets 7 days, not 2".
+
+    Checks: two new page tests (Not known with its line; Yes, entered without it), the asset page's 65 tests, the inventory and screen-convention tests (418), and tsc, eslint and prettier. CI was green before the merge.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found in the sprint 141 pre-UAT of **COM-2586** (staging fffb4e7a8, 17 Dec, E2E Test Company, AST-71).
 

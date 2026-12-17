@@ -1,17 +1,29 @@
 ---
 id: 01MA0YXHAGNB0NKF0YDDG43SKX
 created: 2026-12-17T02:57:18.672587Z
-updated: 2026-12-17T02:57:21.35802Z
+updated: 2026-12-17T03:11:50.790496Z
 type: task
 title: Inventory Overview's "Not checked yet" line names servers and devices apart, so devices whose source lists no patches don't read as servers Compass can't check
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2592
 sprint: szastez
+comments:
+- id: 01MA0ZQZ3B5ZTD7X95HTXMN6G3
+  author: Steve Vine
+  at: 2026-12-17T03:11:44.747325Z
+  text: |-
+    Done — merged in PR #2582 (e74cd8bfe). Front end only, no migration and no API change.
+
+    Inventory ▸ Overview ▸ Patching against targets now names what's left out separately, and only within the chosen Servers / Devices / All: "Not checked yet: 1 server Compass can't yet check for missing fixes · 10 devices whose source lists no patches, left out of the figures."
+    - "10 devices" opens Devices filtered to Patch status Not known.
+    - With nothing left out, it reads "Not checked yet: none."
+
+    Checks: targets.test.ts and OverviewTab.test.tsx updated (Servers alone; All with both parts and the devices link), with 11 passing; tsc, eslint and prettier are clean. CI was green before the merge.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in the sprint 141 pre-UAT of **COM-2587** and **COM-2588** (staging fffb4e7a8, 17 Dec, E2E Test Company).
 
