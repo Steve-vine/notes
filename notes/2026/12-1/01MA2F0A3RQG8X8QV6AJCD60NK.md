@@ -1,12 +1,30 @@
 ---
 id: 01MA2F0A3RQG8X8QV6AJCD60NK
 created: 2026-12-17T16:57:41.240435Z
-updated: 2026-12-17T17:08:22.094255Z
+updated: 2026-12-17T17:58:23.971957Z
 type: task
 title: Polaris matching one piece of discovered software to an entry that already has its own replaces what was there, instead of counting it as part of the entry
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2600
 sprint: szastez
+comments:
+- id: 01MA2JFFF3VSKD3WS0YASE767N
+  author: Steve Vine
+  at: 2026-12-17T17:58:23.971741Z
+  text: |-
+    Done: merged to main in PR #2587. Not on staging yet; it goes with the rest of the sprint's tasks.
+
+    What changed
+    - Matching one piece of discovered software to an entry that already has its own now counts it as part of that entry, from everywhere: the Match window, a suggestion, and Polaris. The entry keeps its own software, its support dates and where it runs.
+    - Matching still replaces the entry's software when that software is found nowhere any more (an old release without its edition).
+    - The Match window lists every entry and says beforehand when the software will be counted as part of one. Polaris's answer says which of the two happened.
+    - The entry's history records it.
+
+    Has this already gone wrong on production?
+    - I looked at 79 of the register's Software entries, including all 29 operating systems. None looks swapped: each operating system still has its own dates and servers.
+    - That isn't proof for the rest. I didn't see every entry, and the activity log can't be read over this connection. A swapped entry would show another product's dates or places.
+
+    Checked: CI passed, with tests for each way of matching. ADR 0114 is amended.
 assignee: steve
 label:
 - bug
