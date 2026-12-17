@@ -1,7 +1,7 @@
 ---
 id: 01MA2HH7TCEZVSRA3FK9AE2GQT
 created: 2026-12-17T17:41:53.100606Z
-updated: 2026-12-17T19:36:51.10639Z
+updated: 2026-12-17T21:28:56.879039Z
 type: task
 title: 'Software: the operating systems on devices reach Discovered ▸ Software and the register (e.g. Windows 11 Enterprise 26H2), with how many devices run each'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,22 @@ comments:
     - Migration 1044. ADR 0195 amended.
 
     Not on staging yet: it goes with the rest of the batch. My browser pass follows then.
+- id: 01MA2YH09FFZVSNEEJJHS08Z89
+  author: Steve Vine
+  at: 2026-12-17T21:28:56.878826Z
+  text: |-
+    Pre-UAT: Passed on staging (0cfe80ff2), E2E Test Company, 17 Dec 2026, with one question for you.
+
+    1. With device software shown, Discovered > Software lists the devices' operating systems: Windows 10, Windows 11, macOS 14 and macOS 15, each release inside its product.
+    2. The counts match Inventory > Devices: Windows 11 Enterprise 24H2 on 24, Enterprise 23H2 on 4, 24H2 with no edition on 2, Windows 10 Pro 22H2 on 1, macOS 15 on 4, macOS 14 on 1 (36 in all).
+    3. Support dates differ by edition: Enterprise and Pro releases end on different days.
+    4. Compass made one register entry for Windows 11 Enterprise 23H2 (SFT-55) when a technology asset took that release from its device. It already lists the 4 devices that run it, so assets and devices share one entry.
+
+    Question: where a device doesn't say its edition, Compass shows the earlier (Pro) end date and labels it "edition not known". That is the rule we agreed for Devices (the shorter, safer date), but this task says no dates are guessed. I've left it on the safer date. Say if you would rather it showed no date.
+
+    Found: two "24H2" dates showed on one row without saying which edition each was for. Fixed in COM-2607.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2603/
 assignee: steve
 label:
 - improvement

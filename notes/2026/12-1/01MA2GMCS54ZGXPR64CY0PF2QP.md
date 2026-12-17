@@ -1,7 +1,7 @@
 ---
 id: 01MA2GMCS54ZGXPR64CY0PF2QP
 created: 2026-12-17T17:26:07.909662Z
-updated: 2026-12-17T20:27:50.926118Z
+updated: 2026-12-17T21:28:36.206879Z
 type: task
 title: 'Software assets: each one is Approved Yes, No or Exception, set on the entry or when adding it from Discovered, so unapproved software can be filtered and found'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,24 @@ comments:
     The first ones to try it on in production are SFT-102 to SFT-107.
 
     Technical: migration 1046. ADR 0072 amended.
+- id: 01MA2YGC3EGW597NFADHBQ5PQM
+  author: Steve Vine
+  at: 2026-12-17T21:28:36.20669Z
+  text: |-
+    Pre-UAT: Passed on staging (0cfe80ff2), E2E Test Company, 17 Dec 2026, with one small fix on its way (COM-2607).
+
+    1. Software assets has an Approved column, an Approved filter (Yes, No, Exception, Not set) and sorts by it. Existing entries all start as Not set.
+    2. Ticked SFT-18 and SFT-24 > Set approved > Exception. It can't be saved without a reason ("Say why it is an exception."); an end date is optional. Both then showed Exception.
+    3. Set SFT-20 to No; filtering on No lists just that one.
+    4. SFT-18's page shows Exception, the reason, "No end date", who set it and when. Its History has "Approved: Not set > Exception" with the reason.
+    5. A technology asset's Software tab marks an entry that is an Exception, and can be filtered by Approved.
+    6. The On column opens under the row and lists the technology assets.
+
+    Found: the Set approved window ran the chosen software together with commas. It now lists one per line (COM-2607).
+
+    Two things I assumed, for you to confirm: an Exception means "allowed, with a reason and perhaps an end date", and nothing is approved until someone says so.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2601/
 assignee: steve
 label:
 - feature
