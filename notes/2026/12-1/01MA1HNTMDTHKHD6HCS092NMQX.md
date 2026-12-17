@@ -1,7 +1,7 @@
 ---
 id: 01MA1HNTMDTHKHD6HCS092NMQX
 created: 2026-12-17T08:25:09.005139Z
-updated: 2026-12-17T08:25:11.324392Z
+updated: 2026-12-17T16:43:48.789003Z
 type: task
 title: Validation names the person behind a PIM role change, and the reason they gave, instead of "MS-PIM"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: todo
+task_status: active
 ---
 **On the chain** (migration + API). Raised by Steve on production, 17 Dec 2026, from HubSpot gaining Cloud Application Administrator for 17 minutes on 9 Dec.
 
