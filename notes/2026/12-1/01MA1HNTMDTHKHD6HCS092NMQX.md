@@ -1,7 +1,7 @@
 ---
 id: 01MA1HNTMDTHKHD6HCS092NMQX
 created: 2026-12-17T08:25:09.005139Z
-updated: 2026-12-17T17:55:17.823146Z
+updated: 2026-12-17T19:15:11.042046Z
 type: task
 title: Validation names the person behind a PIM role change, and the reason they gave, instead of "MS-PIM"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,21 @@ comments:
     To check on staging: the activity names come from Microsoft's published list and a public sample of real log entries. That sample had no expiry, deactivation or ticket entries, so those need confirming against the real tenant's log.
 
     Not switched on: trusted accounts (ADR 0180) don't apply to the person behind a PIM change, so a trusted person's admin role changes still wait for a decision. Steve to say if he wants that.
+- id: 01MA2PW2J2J25H9WMF8YQ1YRP2
+  author: Steve Vine
+  at: 2026-12-17T19:15:11.041858Z
+  text: |-
+    Pre-UAT on staging (39a49677d), 17 Dec, as E2E Admin A, on Access Control ▸ Validation ▸ Unrequested changes.
+
+    PASSED on real PIM changes: an activation names the person and their reason; an assignment names who made it; a role ended early names who ended it; one that ran out reads "Ended on its own". December's PIM changes now show an answer; older ones say that Entra keeps its log for 30 days.
+
+    FAILED, one case: the Resdiary role's end read "Ended by Azure AD PIM" when it had simply run out. Fixed in COM-2605, to be checked once that is on staging.
+
+    WORTH KNOWING: two changes from 20 November read "no matching PIM record". The old matching had tied both to the same log entry, so Compass leaves them unnamed rather than guess.
+
+    COULDN'T CHECK: a change with a ticket number, as none has been recorded on staging; and Polaris's answer, which needs the AI provider. Steve, ask "who activated a directory role this week?"
+
+    Screenshots: ~/compass-uat/sprint-142/COM-2594/
 assignee: steve
 label:
 - improvement

@@ -1,7 +1,7 @@
 ---
 id: 01MA27R9607FBZ5R13NRKPXGV2
 created: 2026-12-17T14:50:58.112021Z
-updated: 2026-12-17T17:02:21.859196Z
+updated: 2026-12-17T19:15:04.787354Z
 type: task
 title: Adding or removing a role's holders, editing a role's groups or changing a membership rule raises a request that approves itself, for someone allowed to approve their own
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,20 @@ comments:
     - Requests that were already waiting are left as they are.
 
     Tests cover every route with and without the permission, plus the privileged cases. Not on staging yet: it goes with the rest of sprint 142.
+- id: 01MA2PVWEKEVB7DWDRN68EB2KP
+  author: Steve Vine
+  at: 2026-12-17T19:15:04.787146Z
+  text: |-
+    Pre-UAT on staging (39a49677d), 17 Dec, E2E Test Company.
+
+    PASSED: someone who approves their own requests. As E2E Admin A, added the test person to a temporary role that grants nothing. The window said "You approve your own requests, so this one runs as soon as you raise it, unless it touches privileged access that somebody else has to approve." ACR-327 was approved and applied straight away and is marked self-approved.
+
+    PASSED: someone who doesn't. As the E2E access manager, removed the same person. The window said "Nothing reaches Entra until somebody else approves the request — you cannot approve your own." ACR-328 waited for approval until E2E Admin A approved it, then applied.
+
+    COULDN'T CHECK: a request raised by a membership rule, as staging has no membership rules, and a request that touches privileged access. Both are covered by the automated tests.
+
+    Cleaned up: the test person is off the role and the role is deleted. ACR-327 and ACR-328 stay in the history.
+    Screenshots: ~/compass-uat/sprint-142/COM-2595/
 assignee: steve
 label:
 - bug

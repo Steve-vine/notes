@@ -1,7 +1,7 @@
 ---
 id: 01MA1HNDM1D58RCWM7M3G3RW48
 created: 2026-12-17T08:24:55.681276Z
-updated: 2026-12-17T17:30:43.557678Z
+updated: 2026-12-17T19:15:07.837189Z
 type: task
 title: A person's window in Access Control shows whether they have MFA, and which methods they have registered
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,24 @@ comments:
     - Polaris gives the same answer for a person.
 
     Not on staging yet: it goes with the rest of sprint 142. HubSpot's window on production can only be checked after a release.
+- id: 01MA2PVZDX12W1TZHYCPDE78JW
+  author: Steve Vine
+  at: 2026-12-17T19:15:07.836984Z
+  text: |-
+    Pre-UAT on staging (39a49677d), 17 Dec, as E2E Admin A, opening real people's windows on Access Control ▸ Users.
+
+    PASSED, with the time it was read shown where there is an answer:
+    - Registered, with the methods: both HubSpot accounts. One has a mobile phone (text message or call), the other has Microsoft Authenticator and an authenticator app code.
+    - Not registered.
+    - Not known: "Compass hasn't read this account: it wasn't in Microsoft's latest list of MFA registrations."
+    - Doesn't apply: an account only in on-premises Active Directory.
+
+    COULDN'T CHECK:
+    - Methods registered that policy doesn't accept: nobody on staging is in that state. Covered by the automated tests.
+    - Polaris's answer: needs the AI provider. Steve, ask "does the HubSpot account have MFA set up?"
+    - The HubSpot window on production: needs a release.
+
+    Screenshots: ~/compass-uat/sprint-142/COM-2593/
 assignee: steve
 label:
 - improvement

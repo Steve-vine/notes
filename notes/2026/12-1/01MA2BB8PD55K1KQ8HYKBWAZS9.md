@@ -1,7 +1,7 @@
 ---
 id: 01MA2BB8PD55K1KQ8HYKBWAZS9
 created: 2026-12-17T15:53:45.933466Z
-updated: 2026-12-17T18:24:02.943398Z
+updated: 2026-12-17T19:15:14.048513Z
 type: task
 title: Access Control's remaining list tabs use the standard list view with the fixed bottom bar and paging (Role matrix, Requests, Validation, Recertification, Coverage, Reports, Conditional Access)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,19 @@ comments:
     - On a phone each list folds its columns into one, with labels, so nothing pans sideways. The tab strip also ran slightly off the edge on Conditional Access; that is fixed.
 
     Two small changes to notice: in Recorded changes you click the group's name to open it (there was a View group button), and a report group that runs onto the next page repeats its heading.
+- id: 01MA2PW5G04XMWBNEWF11ZRHSV
+  author: Steve Vine
+  at: 2026-12-17T19:15:14.048185Z
+  text: |-
+    Pre-UAT on staging (39a49677d), 17 Dec, as E2E Admin A.
+
+    PASSED on a desktop: all 12 lists across the seven tabs keep the bar at the foot of the window. On Requests (254), the page survives a refresh and Back, sorting or searching returns to page 1, Per page 100 works, and the 15-second refresh keeps your place. The link Actions uses opens Validation on Unrequested changes, and an old link to the Adopted list still works.
+
+    FAILED on a phone: Coverage was 15px too wide, because a group name with no spaces couldn't wrap. Fixed in COM-2606 for every list in Access Control, to be checked once that is on staging.
+
+    COULDN'T CHECK: the buttons that change real records (adopt or reverse a change, accept or dismiss a suggestion, explain an exclusion). The directory behind staging is the real one, so I didn't press them. They are covered by the automated tests.
+
+    Screenshots: ~/compass-uat/sprint-142/COM-2596/
 assignee: steve
 label:
 - improvement
