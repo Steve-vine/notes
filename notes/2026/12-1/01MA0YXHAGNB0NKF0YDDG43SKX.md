@@ -1,7 +1,7 @@
 ---
 id: 01MA0YXHAGNB0NKF0YDDG43SKX
 created: 2026-12-17T02:57:18.672587Z
-updated: 2026-12-17T03:11:50.790496Z
+updated: 2026-12-17T03:22:24.46648Z
 type: task
 title: Inventory Overview's "Not checked yet" line names servers and devices apart, so devices whose source lists no patches don't read as servers Compass can't check
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,16 @@ comments:
     - With nothing left out, it reads "Not checked yet: none."
 
     Checks: targets.test.ts and OverviewTab.test.tsx updated (Servers alone; All with both parts and the devices link), with 11 passing; tsc, eslint and prettier are clean. CI was green before the merge.
+- id: 01MA10BFTJK6GTGANSA8XMQ1HR
+  author: Steve Vine
+  at: 2026-12-17T03:22:24.466109Z
+  text: |-
+    Pre-UAT (staging e74cd8bfe, 17 Dec, E2E Test Company, E2E Admin A): **Passed**.
+
+    - **Inventory ▸ Overview ▸ Patching against targets, under All:** "Not checked yet: 10 devices whose source lists no patches, left out of the figures." There's no server part, because all 3 servers are checked. "10 devices" opens /inventory?tab=devices&dpatching=not_known. ✔
+    - **Under Servers:** "Not checked yet: none." ✔
+
+    Screenshot: ~/compass-uat/sprint-141/COM-2592/
 assignee: steve
 label:
 - bug
