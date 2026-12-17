@@ -1,0 +1,32 @@
+---
+id: 01MA0YXHAGNB0NKF0YDDG43SKX
+created: 2026-12-17T02:57:18.672587Z
+updated: 2026-12-17T02:57:21.35802Z
+type: task
+title: Inventory Overview's "Not checked yet" line names servers and devices apart, so devices whose source lists no patches don't read as servers Compass can't check
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2592
+sprint: szastez
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: active
+---
+Found in the sprint 141 pre-UAT of **COM-2587** and **COM-2588** (staging fffb4e7a8, 17 Dec, E2E Test Company).
+
+## What's wrong
+Inventory ▸ Overview ▸ Patching against targets says "Not checked yet: 10 machines Compass can't yet check for missing fixes", under All. All 3 of E2E's servers are checked (Polaris says so too). The 10 are workstations whose patch source lists no patches (Device gaps ▸ Patch status: 10 not known). Sharing COM-2588's "Not checked yet" name makes them read as servers Compass can't judge.
+
+## After the fix
+- The line names each part, and only parts in the chosen Servers / Devices / All:
+  - "Not checked yet: 1 server Compass can't yet check for missing fixes · 10 devices whose source lists no patches, left out of the figures."
+- "10 devices" opens Devices filtered to Patch status Not known.
+- With nothing on either side it says "Not checked yet: none."
+
+## Done when
+- [ ] On staging, E2E Test Company's line under All reads "… 10 devices whose source lists no patches …", with no server part, and the link opens those 10.
+- [ ] Under Servers there's no device part.
+
+## Notes
+Front end only, independent: `inventory/targets.ts` `leftOut` and `inventory/TargetsPanel.tsx`. The API already sends `servers.not_checked` and `devices.not_checked` apart.
