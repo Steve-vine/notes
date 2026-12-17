@@ -1,7 +1,7 @@
 ---
 id: 01MA27R9607FBZ5R13NRKPXGV2
 created: 2026-12-17T14:50:58.112021Z
-updated: 2026-12-17T14:51:00.443799Z
+updated: 2026-12-17T16:14:01.899661Z
 type: task
 title: Adding or removing a role's holders, editing a role's groups or changing a membership rule raises a request that approves itself, for someone allowed to approve their own
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 Found by Steve on production, 17 Dec 2026.
 
