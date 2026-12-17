@@ -1,7 +1,7 @@
 ---
 id: 01MA2XJKAM2E52TCKRTTR3J4X0
 created: 2026-12-17T21:12:20.564733Z
-updated: 2026-12-17T21:48:26.107493Z
+updated: 2026-12-17T22:20:49.477831Z
 type: task
 title: 'Discovered ▸ Software: a suggestion never names another release or another product, and a product''s support dates say which edition each belongs to'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,22 @@ comments:
     - Set approved (COM-2601) lists the chosen software one per line.
 
     No migration, no API change. The suggestion and screen tests pass.
+- id: 01MA31FZY54NCRYHKZ8C1CSFGZ
+  author: Steve Vine
+  at: 2026-12-17T22:20:49.477576Z
+  text: |-
+    Pre-UAT: Passed on staging (4e41ec407), E2E Test Company, 17 Dec 2026, apart from one product, which COM-2610 fixes.
+
+    1. Windows 11's row names each date's edition: "24H2, edition not known: 13 Oct 2026, ended" and "24H2 Enterprise: 12 Oct 2027".
+    2. Windows 11 is offered SFT-28 Windows 11 Pro 24H2, the same release in another edition, and no longer Windows Server 2019 or another Windows 11 release.
+    3. Windows 10 Pro 22H2 has no suggestion. It used to be offered Windows Server 2019 and Windows 11.
+    4. SQL Server 2019 LocalDB, SQL Server 2012 Native Client 11 and OLE DB Driver 19 for SQL Server have no suggestion. They used to be offered SQL Server 2016.
+    5. Set approved with three ticked lists them one per line.
+    6. The Undo window says the entry "no longer lists the technology assets and devices it is found on".
+
+    Found: SQL Server Management Studio 18 is still offered SFT-18 SQL Server 2016. Its name names no release, so this rule let it through. COM-2610 counts its own version as well, so 18 doesn't fit 2016.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2607/
 assignee: steve
 label:
 - bug
