@@ -1,7 +1,7 @@
 ---
 id: 01MA0GVEF3E4DYK095BKM5PHTR
 created: 2026-12-16T22:51:30.147056Z
-updated: 2026-12-17T02:24:20.946757Z
+updated: 2026-12-17T02:24:47.12Z
 type: task
 title: The domain read names the computer accounts it leaves out as "not servers", with the reason for each, and lets a person bring one in
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,14 +24,14 @@ comments:
     - A read with nothing left out shows no link.
 
     What Steve should check (after the next deploy)
-    - The list is empty until the connection's next read after deployment. Until then the link opens to "nothing kept yet". Run Read now on Servers (moneypenny.local) to fill it.
+    - The list fills at the connection's first read after deployment. Before that, the link shows the count from the old read, but the list reads "None left out for this reason." Run Read now on Servers (moneypenny.local) to fill it.
     - On production, open the "19 left out" list and look at the "No operating system recorded" rows first. Those are the ones that could be real servers (Linux, appliances, hand-made accounts).
     - Treat one as a server, run a read, and check it appears in Discovered and stays after a further read. Leave out again, and on the next read it drops out of discovery (it goes Gone, as any server no longer read does).
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve, 16 Dec 2026, while testing Technology Assets (following COM-2589: where can machines be hidden from a technology asset?).
 
