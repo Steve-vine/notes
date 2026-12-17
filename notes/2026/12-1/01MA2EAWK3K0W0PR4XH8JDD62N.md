@@ -1,7 +1,7 @@
 ---
 id: 01MA2EAWK3K0W0PR4XH8JDD62N
 created: 2026-12-17T16:45:59.267773Z
-updated: 2026-12-17T20:43:07.116709Z
+updated: 2026-12-17T22:58:38.264988Z
 type: task
 title: 'Discovered ▸ Software: one row and one decision per product, with its versions inside, instead of a row for every version'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,26 @@ comments:
     - The Actions row for discovered software now counts products, not versions, so its number drops.
 
     Technical: ADR 0197, migration 1047.
+- id: 01MA33N7HRN99SEXNZQC5SA5TJ
+  author: Steve Vine
+  at: 2026-12-17T22:58:38.26479Z
+  text: |-
+    Pre-UAT: Passed on staging, E2E Test Company, 17 Dec 2026. First tested on 0cfe80ff2; its fix-forwards COM-2607 and COM-2610 were checked on 4e41ec407 and 84458e2ad.
+
+    1. Discovered > Software shows one row per product with its versions inside: macOS, osquery (under two publishers, still one product), Windows 11, .NET, 7-Zip. The foot counts "48 products, 52 versions".
+    2. A version out of support shows on the row without opening it. Searching "24H2" finds Windows 11.
+    3. The Discard, Match and Add windows each say what happens to versions found later. An application starts on "Every version, and any found later"; Windows 11 starts on "Only these 3 versions".
+    4. Added the whole of 7-Zip: SFT-54 was made (Approved Yes), version 23 its own and 19 counted as part of it, on 4 devices. Rules lists "Every version of 7-Zip", and the In Inventory row says what a later version will do.
+    5. Undo removed the rule and kept the entry. Discarding and restoring only macOS 14 left macOS 15 alone.
+
+    Found and fixed forward:
+    - Suggestions named another release or product: Windows 10 and 11 were offered Windows Server 2019, and the SQL Server drivers were offered SQL Server 2016. Fixed in COM-2607, with SQL Server Management Studio fixed in COM-2610.
+    - Windows 11 showed two "24H2" dates without saying which edition each was for. COM-2607 names the edition.
+    - Undo's wording now mentions devices (COM-2607).
+
+    Couldn't check: a later version arriving on its own, as no later version can be produced on staging. The automated tests cover it.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2599/
 assignee: steve
 label:
 - improvement
