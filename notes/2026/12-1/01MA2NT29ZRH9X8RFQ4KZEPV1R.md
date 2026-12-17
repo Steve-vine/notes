@@ -1,7 +1,7 @@
 ---
 id: 01MA2NT29ZRH9X8RFQ4KZEPV1R
 created: 2026-12-17T18:56:36.671177Z
-updated: 2026-12-17T19:21:58.446712Z
+updated: 2026-12-17T20:11:05.870054Z
 type: task
 title: Access Control's lists pan sideways on a phone when a name is one long word
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,17 @@ comments:
     - Nothing changes on a desktop.
 
     Not on staging yet: it goes with COM-2605.
+- id: 01MA2T2EREW3VBZZN2T7E05N3S
+  author: Steve Vine
+  at: 2026-12-17T20:11:05.869872Z
+  text: |-
+    Pre-UAT on staging (fc30462ec), 17 Dec, as E2E Admin A, at phone width (375px).
+
+    PASSED: nothing slides sideways on Role matrix, Requests, the Unrequested, Adopted and Recorded lists, Coverage, Reports, or Conditional Access's two lists. Coverage was 15px too wide before.
+
+    NOTHING TO SEE: Expedited changes and Recertification showed no rows in E2E Test Company. Both were measured locally with long names, and fit.
+
+    Screenshots: ~/compass-uat/sprint-142/COM-2606/
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01MA2NT057MSDFJY5KTGT842XR
 created: 2026-12-17T18:56:34.471636Z
-updated: 2026-12-17T19:21:26.200384Z
+updated: 2026-12-17T20:11:04.008383Z
 type: task
 title: A PIM role that runs out says it ended on its own, even when Entra names "Azure AD PIM" as the one who ended it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,6 +18,15 @@ comments:
     - Changes already showing "Azure AD PIM" are looked up again at the next directory sync, so the Resdiary one corrects itself.
 
     Not on staging yet: it goes with COM-2606.
+- id: 01MA2T2CY8N36Y3QREQ8J2J6TG
+  author: Steve Vine
+  at: 2026-12-17T20:11:04.008214Z
+  text: |-
+    Pre-UAT on staging (fc30462ec), 17 Dec, as E2E Admin A.
+
+    PASSED: after the first directory sync on the new build, Resdiary Booking's 8 December change reads "Ended on its own", with no name and no reason. The row for when it was given still names who assigned it and why. No change on the list names PIM as the person, and the role somebody ended early still names them.
+
+    Screenshot: ~/compass-uat/sprint-142/COM-2605/
 assignee: steve
 label:
 - bug
