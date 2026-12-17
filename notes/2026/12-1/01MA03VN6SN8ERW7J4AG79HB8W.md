@@ -1,17 +1,32 @@
 ---
 id: 01MA03VN6SN8ERW7J4AG79HB8W
 created: 2026-12-16T19:04:25.561477Z
-updated: 2026-12-16T23:05:07.093594Z
+updated: 2026-12-17T01:04:33.757149Z
 type: task
 title: 'Technology asset ▸ Patching: one list of the security fixes missing across all its machines, with Instance, Source, Severity and Overdue filters, like the Vulnerabilities and Software tabs'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2584
 sprint: szastez
+comments:
+- id: 01MA0RF09BS1S1PVX5B87JSBVH
+  author: Steve Vine
+  at: 2026-12-17T01:04:31.019747Z
+  text: |-
+    Done — merged in PR #2578 (4cc9a9b37).
+
+    An asset's Patching tab is now one list of every security fix its live machines lack, one row per fix however many machines lack it (an "N instances" column says which).
+    - Deadline views: All / Overdue / Within deadline, using the fix-by targets from COM-2586 (overdue once past its target; "Due within N days · Fix-by targets" links to Admin ▸ Rubrics).
+    - Filters: Severity, Known exploited and search; with several machines also Instance (each showing its overdue count), Source and Cloud platform.
+    - Above the list, never silence: a machine that needs a reboot to finish, and any machine whose fixes can't be checked, with why.
+    - Overview ▸ Instances: each machine's panel has a Patching line — "Missing N security fixes · N overdue" (red when overdue), "No security fixes missing", or why it can't be checked — and its Patch level details.
+    - Polaris can read an asset's list with the same filters ("what's overdue on Twingate Connectors?").
+
+    For pre-UAT (once on staging): open Twingate Connectors ▸ Patching — one row per fix across the machines, the Overdue view, the Instance filter, and the panels' Patching lines in Overview.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve testing v0.50.0 on production, 16 Dec 2026, on AST-183 Twingate Connectors. Follows COM-2571 (Patching tab) and COM-2575 (instance filters).
 
