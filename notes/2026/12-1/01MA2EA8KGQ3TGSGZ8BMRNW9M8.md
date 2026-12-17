@@ -1,0 +1,46 @@
+---
+id: 01MA2EA8KGQ3TGSGZ8BMRNW9M8
+created: 2026-12-17T16:45:38.800443Z
+updated: 2026-12-17T16:46:03.927623Z
+type: task
+title: 'Discovered ▸ Software: software found only on devices is kept apart from servers'' software, and a rule can say "found on Devices" or "only on Devices"'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2597
+sprint: szastez
+assignee: steve
+label:
+- improvement
+priority: high
+task_status: todo
+---
+Asked for by Steve after a review of production's Discovered software, 17 Dec 2026. First of three related tasks (this one, hiding phone and Windows parts, and one decision per product).
+
+## What's wrong
+Production has 4,035 pieces of software awaiting a decision, and 3,629 of them (about 90%) are found on devices: laptops, Macs and phones. The software on servers, which is what most needs a decision, is buried. SQL Server 2012 (out of support, on 2 technology assets) sits in the same list as phone ringtone services.
+
+Rules can't help either:
+- The rule form's **Found in** offers Server agent, AWS, Azure, Google Cloud, Directory and A Collection integration, but **not Devices**, although the list's own Found in filter does.
+- "Found in" means *includes*, so there is no way to say "only on devices". A rule for devices would also file software that is on servers too.
+- Polaris can't draft a rule for devices' software.
+
+## What people see after the fix
+- Discovered ▸ Software opens on software found on **technology assets** (including anything that's on devices as well). Software found **only on devices** is one click away, with its own count, so both numbers are always visible and nothing is silently hidden.
+- The rule form's Found in includes **Devices**, and a rule can be limited to software found **only** there.
+- The preview, the rule's description in the list and Polaris's rules all say the same thing in the same words.
+
+## Done when
+- [ ] The list opens without device-only software, and shows how many device-only titles there are and how to see them
+- [ ] Software on both a technology asset and a device stays in the main list, still showing "on 2 technology assets · 37 devices"
+- [ ] Counts elsewhere that say how much discovered software awaits a decision (the Discovered tab, Inventory ▸ Overview, actions) agree with the list, or say which part they count
+- [ ] A rule can be made on screen for software found on Devices, and for software found only on Devices
+- [ ] A rule for "only on Devices" never files software that is also on a technology asset; the preview shows this
+- [ ] Software that is first seen on devices and later found on a server comes back to the main list if it is still awaiting a decision
+- [ ] Polaris can list device-only software, see the number of devices, and draft, preview and add rules using both conditions
+- [ ] A device's own page still lists all its software, whatever is decided here
+
+## Notes
+- The fixed list on screen is `FOUND_IN_OPTIONS` in `app/frontend/src/inventory/softwareRuleDraft.ts`. The rule preview already accepts `devices` as a source through Polaris's preview tool; the drafting tool does not.
+- Grouping and `found_in` come from `core/discovery/software_view.py`; matching is in `core/discovery/software_rules.py`; the device source is `PROVIDER = "devices"` in `core/device_software.py`.
+- Relevant ADRs: 0192 (software rules), 0195 §7 (device software). Amend by a new ADR if the default view or the rule conditions change what they decided.
+- Probably on the chain (API change, possibly a migration if "only" is stored on the rule).
+- Assumption: the default view hides device-only software rather than moving it to a separate tab. Either is fine if both counts stay visible.
