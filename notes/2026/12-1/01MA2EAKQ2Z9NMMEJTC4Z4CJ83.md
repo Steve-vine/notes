@@ -1,15 +1,17 @@
 ---
 id: 01MA2EAKQ2Z9NMMEJTC4Z4CJ83
 created: 2026-12-17T16:45:50.178413Z
-updated: 2026-12-17T16:45:50.178413Z
+updated: 2026-12-17T16:46:04.541882Z
 type: task
 title: 'Discovered ▸ Software: phone and Windows built-in parts are hidden by default, as Linux packages already are, and Store and Mac apps show their proper names'
-priority: medium
-task_status: todo
-assignee: steve
-label: improvement
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2598
+sprint: szastez
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 Asked for by Steve after a review of production's Discovered software, 17 Dec 2026. Second of three related tasks.
 

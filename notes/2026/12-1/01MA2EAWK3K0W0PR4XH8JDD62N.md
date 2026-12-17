@@ -1,15 +1,17 @@
 ---
 id: 01MA2EAWK3K0W0PR4XH8JDD62N
 created: 2026-12-17T16:45:59.267773Z
-updated: 2026-12-17T16:45:59.267773Z
+updated: 2026-12-17T16:46:08.202651Z
 type: task
 title: 'Discovered ▸ Software: one row and one decision per product, with its versions inside, instead of a row for every version'
-label: improvement
-priority: medium
-assignee: steve
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2599
+sprint: szastez
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 Asked for by Steve after a review of production's Discovered software, 17 Dec 2026. Third of three related tasks; best done after the other two, which change what is listed and how it is named.
 
