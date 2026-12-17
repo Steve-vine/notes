@@ -1,7 +1,7 @@
 ---
 id: 01MA092B1E5ENVCTPGV4NB9TEC
 created: 2026-12-16T20:35:27.406731Z
-updated: 2026-12-17T00:44:26.862548Z
+updated: 2026-12-17T03:01:17.218445Z
 type: task
 title: One set of fix-by targets, on Admin ▸ Rubrics, for vulnerabilities, server patches and device patches, with the clock starting only when a fix exists
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,23 @@ comments:
     - A device source that only counts critical and high together still answers by that count, as today. Otherwise many devices would have read Not known on release.
 
     Before release I'll give you the per-severity count of vulnerabilities that would become overdue, from the preview, and ask.
+- id: 01MA0Z4T92CSM31PZPW1DG8Y3E
+  author: Steve Vine
+  at: 2026-12-17T03:01:17.218204Z
+  text: |-
+    Pre-UAT (staging fffb4e7a8, 17 Dec, E2E Test Company, E2E Admin A): **Passed, with one fix-forward (COM-2591)**.
+
+    - **Admin ▸ Rubrics ▸ Fix-by targets:** the rows are in the agreed order with the policy's numbers: Critical known-exploited internet-facing 2, Critical 7, High 14, Medium 30, Low 90, Informational blank, server update every 35. There are no sort headers. ✔
+    - **Preview:** changing High to 10 showed "4585 open vulnerabilities move; 76 become overdue (76 High)", "658 servers' missing fixes move; 9 become overdue (9 High)" and "78 devices' missing patches move". I cancelled, so it's still 14. ✔
+    - **One clock:** AST-71's exact Windows fixes released 8 Dec are due 15 Dec (7 days for Critical), and srv-rig-rocky's Rocky Critical released 21 Nov was due 28 Nov. No grace period. ✔
+    - **Vulnerabilities ▸ Overview:** the "Waiting for a fix 0 · No fix available yet: never overdue" tile opens the Register with waiting_for_fix=1. E2E has no source reporting a pending fix, so it's 0. ✔
+    - **Edit window:** Internet-facing "As discovery finds / Yes / No", described "Discovery found: Not known". ✔
+    - **Failed:** the asset page itself doesn't show Internet-facing. It's only on the owner portal's card. **COM-2591** fixes forward (Overview ▸ Hosting and access), PR #2581.
+    - **Couldn't check:**
+      - VUL-47233 (`less`, fix pending) reading Waiting for a fix needs production's next AWS read after release.
+      - The "Decide: no fix yet" action needs an item waiting past its target, and E2E has none.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2586/
 assignee: steve
 label:
 - improvement
