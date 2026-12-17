@@ -1,7 +1,7 @@
 ---
 id: 01M9XXC1QAJJ4ZVJKNCE9YVHS1
 created: 2026-12-15T22:32:33.770899Z
-updated: 2026-12-16T02:31:39.340852Z
+updated: 2026-12-17T16:45:40.848206Z
 type: task
 title: 'Technology asset ▸ Software tab: the standard list layout, with the header and filters staying put, rows scrolling, and the page bar fixed at the bottom'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,7 +41,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026.
 

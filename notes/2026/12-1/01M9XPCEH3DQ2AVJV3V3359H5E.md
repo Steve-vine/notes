@@ -1,7 +1,7 @@
 ---
 id: 01M9XPCEH3DQ2AVJV3V3359H5E
 created: 2026-12-15T20:30:26.851896Z
-updated: 2026-12-16T02:31:27.345572Z
+updated: 2026-12-17T16:45:40.818582Z
 type: task
 title: 'CHB-13: a server whose cloud platform encrypts its disks passes "Servers'' system drives are encrypted", without being excluded by hand'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,7 +40,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026. Follows COM-2565.
 

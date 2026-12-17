@@ -1,7 +1,7 @@
 ---
 id: 01M9ZXMXBSWHGS457CF4V7NFTR
 created: 2026-12-16T17:15:53.081631Z
-updated: 2026-12-17T03:02:01.770566Z
+updated: 2026-12-17T16:45:40.902055Z
 type: task
 title: 'Asset Software tab: Instance and Source filters count 0 and find nothing for software not yet in the Software register (all of Twingate Connectors'' 8)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,7 +37,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found by Steve testing v0.49.0, 16 Dec 2026 (COM-2575).
 

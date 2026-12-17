@@ -1,7 +1,7 @@
 ---
 id: 01MA0YMB8SX13JRYG4TZVEWNRG
 created: 2026-12-17T02:52:17.561354Z
-updated: 2026-12-17T03:22:22.312307Z
+updated: 2026-12-17T16:45:40.986379Z
 type: task
 title: A technology asset's page shows Internet-facing (Yes / No / Not known, and where it came from) in Hosting and access, not only on the owner portal
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,7 +32,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found in the sprint 141 pre-UAT of **COM-2586** (staging fffb4e7a8, 17 Dec, E2E Test Company, AST-71).
 

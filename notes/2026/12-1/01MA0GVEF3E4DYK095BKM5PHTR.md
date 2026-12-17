@@ -1,7 +1,7 @@
 ---
 id: 01MA0GVEF3E4DYK095BKM5PHTR
 created: 2026-12-16T22:51:30.147056Z
-updated: 2026-12-17T03:02:17.882742Z
+updated: 2026-12-17T16:45:40.979152Z
 type: task
 title: The domain read names the computer accounts it leaves out as "not servers", with the reason for each, and lets a person bring one in
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Asked for by Steve, 16 Dec 2026, while testing Technology Assets (following COM-2589: where can machines be hidden from a technology asset?).
 

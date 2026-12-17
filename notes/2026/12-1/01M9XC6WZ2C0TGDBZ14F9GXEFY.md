@@ -1,7 +1,7 @@
 ---
 id: 01M9XC6WZ2C0TGDBZ14F9GXEFY
 created: 2026-12-15T17:32:39.266486Z
-updated: 2026-12-15T21:12:36.958964Z
+updated: 2026-12-17T16:45:40.789863Z
 type: task
 title: 'Devices: every device has a reference, DEV-n, shown first in the list, in its window, and found by search and Polaris'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,7 +43,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve testing Technology Assets, 15 Dec 2026.
 

@@ -1,7 +1,7 @@
 ---
 id: 01M9ZYP890TK95ZT0CM7QQVNCY
 created: 2026-12-16T17:34:07.984628Z
-updated: 2026-12-17T03:01:53.037061Z
+updated: 2026-12-17T16:45:40.917284Z
 type: task
 title: Asset edit windows (Technology, Data, Software) are wider, and each IP address stays on one line with its source and delete button
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,7 +36,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 ![CleanShot 2026-12-16 at 17.33.47.png](attachments/2026/12/01M9ZYP890TK95ZT0CM7QQVNCY/CleanShot-2026-12-16-at-17.33.47.png)
 

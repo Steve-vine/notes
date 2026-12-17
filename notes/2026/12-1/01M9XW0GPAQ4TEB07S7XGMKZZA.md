@@ -1,7 +1,7 @@
 ---
 id: 01M9XW0GPAQ4TEB07S7XGMKZZA
 created: 2026-12-15T22:08:47.306445Z
-updated: 2026-12-16T02:31:31.847041Z
+updated: 2026-12-17T16:45:40.835381Z
 type: task
 title: 'Discovered ▸ Software: searching for the name as shown ("SQL Server 2017") finds nothing, because the version isn''t searched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,7 +41,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve testing Technology Assets, 15 Dec 2026.
 

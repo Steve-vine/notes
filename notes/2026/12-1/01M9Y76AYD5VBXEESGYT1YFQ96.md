@@ -1,7 +1,7 @@
 ---
 id: 01M9Y76AYD5VBXEESGYT1YFQ96
 created: 2026-12-16T01:24:12.365673Z
-updated: 2026-12-16T17:17:48.443479Z
+updated: 2026-12-17T16:45:40.888345Z
 type: task
 title: Version match never closes a vulnerability found on a server that has since gone
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -47,7 +47,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found while building COM-2575 (16 Dec 2026).
 

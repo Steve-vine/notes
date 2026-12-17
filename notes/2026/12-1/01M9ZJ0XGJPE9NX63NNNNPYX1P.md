@@ -1,7 +1,7 @@
 ---
 id: 01M9ZJ0XGJPE9NX63NNNNPYX1P
 created: 2026-12-16T13:52:43.538706Z
-updated: 2026-12-16T17:17:47.341586Z
+updated: 2026-12-17T16:45:40.895153Z
 type: task
 title: 'Asset Vulnerabilities tab: the Instance filter offers gone machines, choosing one fails with "Couldn''t load its vulnerabilities", Clear filter doesn''t recover, and a reload signs you out'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -64,7 +64,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found by Steve testing v0.49.0, 16 Dec 2026 (COM-2575). Related: **COM-2576** (Version match never closes a finding on a gone server).
 
