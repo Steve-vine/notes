@@ -1,12 +1,32 @@
 ---
 id: 01MA0GVEF3E4DYK095BKM5PHTR
 created: 2026-12-16T22:51:30.147056Z
-updated: 2026-12-16T23:27:09.065558Z
+updated: 2026-12-17T02:24:20.946757Z
 type: task
 title: The domain read names the computer accounts it leaves out as "not servers", with the reason for each, and lets a person bring one in
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2590
 sprint: szastez
+comments:
+- id: 01MA0X15YJ5E18C4X5VK90SZ6D
+  author: Steve Vine
+  at: 2026-12-17T02:24:20.946572Z
+  text: |-
+    Done — PR #2577, merged to main as fffb4e7a8 (17 Dec). On the chain: it adds a migration (1041_directory_left_out, after COM-2588's 1040) and changes the API (a new list, two new writes, and the connection now says which accounts are treated as servers).
+
+    What changed
+    - Each domain read now keeps the computer accounts it left out, up to 500. Each one has its name and DNS name, where it sits (OU, or its container), its operating system ("Not recorded" when empty), approximate last sign-in, whether it's enabled, and why it was left out.
+    - On the Active Directory connection's tile, "19 computer accounts left out as not servers" is now a link. It opens the list with a reason filter. The list opens on "No operating system recorded" when there are any; otherwise it shows them all. Reasons read "A workstation (Windows 11 Enterprise)", "A cluster name, not a machine" and "No operating system recorded". The table sorts like any other.
+    - Each row has **Treat as a server**. The account then counts as a server from the next read on, reaches Discovered like any other domain server, and stays in through renames (the decision is kept against the account's directory identity, not its name). A treated row shows who decided and when, with **Leave out again** to undo it. Both are written to the connection's activity log as the person.
+    - Only an inventory administrator can treat or leave out, and only accounts in the last read's list.
+    - Polaris answers "which domain computers did you leave out, and why?" with the same list, filterable by reason, and points to the screen for the change.
+    - The Entra ID counts each read as one line, as asked: "… Entra ID devices left out as not servers", "… Azure virtual machines left to the Azure subscription".
+    - A read with nothing left out shows no link.
+
+    What Steve should check (after the next deploy)
+    - The list is empty until the connection's next read after deployment. Until then the link opens to "nothing kept yet". Run Read now on Servers (moneypenny.local) to fill it.
+    - On production, open the "19 left out" list and look at the "No operating system recorded" rows first. Those are the ones that could be real servers (Linux, appliances, hand-made accounts).
+    - Treat one as a server, run a read, and check it appears in Discovered and stays after a further read. Leave out again, and on the next read it drops out of discovery (it goes Gone, as any server no longer read does).
 assignee: steve
 label:
 - improvement
