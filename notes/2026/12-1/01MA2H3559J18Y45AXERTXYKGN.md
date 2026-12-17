@@ -1,7 +1,7 @@
 ---
 id: 01MA2H3559J18Y45AXERTXYKGN
 created: 2026-12-17T17:34:11.62536Z
-updated: 2026-12-17T18:47:23.646596Z
+updated: 2026-12-17T21:28:16.877635Z
 type: task
 title: 'Discovered ▸ Software: the standard page bar, as on Resources, so every item can be reached and sorting covers the whole list, not just the first 500'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,20 @@ comments:
     - Changing a filter, the search or the sort goes back to page 1.
 
     No database change. The list's API takes "sort" and "direction".
+- id: 01MA2YFS7D9PTSZEDK2N8HZRAB
+  author: Steve Vine
+  at: 2026-12-17T21:28:16.877454Z
+  text: |-
+    Pre-UAT: Passed on staging (0cfe80ff2), E2E Test Company, 17 Dec 2026, with 324 products on the list.
+
+    1. The list shows 50 at a time, with page numbers, Next and "1-50 of 324" at the foot.
+    2. Select all ticks the page only. Moving to another page clears the ticks.
+    3. Reloading keeps the page. Going to another screen from page 3 and pressing Back returns to page 3 with the same rows.
+    4. Per page offers 50, 100, 200 and 500, and is remembered when you come back.
+    5. An address for a page past the end opens the last page.
+    6. Every column sorts across the whole list, in Awaiting a decision and In Inventory.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2602/
 assignee: steve
 label:
 - improvement

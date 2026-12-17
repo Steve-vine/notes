@@ -1,7 +1,7 @@
 ---
 id: 01MA2F0A3RQG8X8QV6AJCD60NK
 created: 2026-12-17T16:57:41.240435Z
-updated: 2026-12-17T17:59:09.921194Z
+updated: 2026-12-17T21:28:07.516513Z
 type: task
 title: Polaris matching one piece of discovered software to an entry that already has its own replaces what was there, instead of counting it as part of the entry
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,19 @@ comments:
     - That isn't proof for the rest. I didn't see every entry, and the activity log can't be read over this connection. A swapped entry would show another product's dates or places.
 
     Checked: CI passed, with tests for each way of matching. ADR 0114 is amended.
+- id: 01MA2YFG2W2KENEC252E7FNV4R
+  author: Steve Vine
+  at: 2026-12-17T21:28:07.516307Z
+  text: |-
+    Pre-UAT: Passed on staging (0cfe80ff2), E2E Test Company, 17 Dec 2026.
+
+    1. Discovered > Software > Python 3.9 > It is already here. Chose SFT-34 Linux Rocky 9, which already has its own discovered software.
+    2. Before saving, the window says: "SFT-34 already lists where its own discovered software runs, and keeps it: Python 3.9 is counted as part of it."
+    3. After Match, In Inventory lists Python 3.9 as "Part of SFT-34 Linux Rocky 9", and Rocky Linux 9 is still SFT-34's own.
+    4. SFT-34's History says "counted Python 3.9 as part of SFT-34 Linux Rocky 9".
+    5. Undo put Python 3.9 back to waiting and left SFT-34 as it was.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2600/
 assignee: steve
 label:
 - bug

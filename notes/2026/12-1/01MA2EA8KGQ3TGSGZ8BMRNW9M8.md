@@ -1,7 +1,7 @@
 ---
 id: 01MA2EA8KGQ3TGSGZ8BMRNW9M8
 created: 2026-12-17T16:45:38.800443Z
-updated: 2026-12-17T17:30:25.58485Z
+updated: 2026-12-17T21:28:03.768254Z
 type: task
 title: 'Discovered ▸ Software: software found only on devices is kept apart from servers'' software, and a rule can say "found on Devices" or "only on Devices"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,19 @@ comments:
 
     ADRs 0192 and 0195 amended. API change, no migration.
     Tests: backend unit suite and the discovery/rules integration tests, plus the frontend suite, all passed in CI.
+- id: 01MA2YFCDRFBJHNYABNKQ2KNMX
+  author: Steve Vine
+  at: 2026-12-17T21:28:03.768059Z
+  text: |-
+    Pre-UAT: Passed on staging (0cfe80ff2), E2E Test Company, 17 Dec 2026.
+
+    1. Opened Inventory > Discovered > Software. Software found only on devices isn't listed; a line says "4 found only on devices hidden". Clicking it lists only those.
+    2. New rule: Found in now offers "Devices" and "Devices only", and the window says what "Devices only" leaves alone.
+    3. Made a rule for Google Chrome, Devices only, Discard. The preview named Chrome 131 on 28 devices and nothing else.
+    4. Applied it: Chrome moved to Discarded with the rule's name. Deleted the rule, restored Chrome: back to waiting.
+    5. The Discovered tab and the Awaiting a decision count agree (48).
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2597/
 assignee: steve
 label:
 - improvement
