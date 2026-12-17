@@ -1,7 +1,7 @@
 ---
 id: 01MA0GBDM8NDDHT7X90W3R1PNM
 created: 2026-12-16T22:42:45.000519Z
-updated: 2026-12-17T00:52:48.704329Z
+updated: 2026-12-17T03:02:15.231112Z
 type: task
 title: A Kubernetes cluster's managed node-group machines are listed as its instances, like its Karpenter nodes, so their vulnerabilities, software and patches show per machine instead of under "Whole system"
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -49,6 +49,16 @@ comments:
     - AST-245, AKS cluster k8-mp-dev-uks-aiv2: its node is beneath it.
     - Discovered: no group machines left waiting whose group is already on an asset.
     - The production Azure role needs the new permission adding for Uniform scale sets (AKS node pools are Uniform). Until then those machines are absent rather than wrong.
+- id: 01MA0Z6JXZX253AQ7G799A8YDC
+  author: Steve Vine
+  at: 2026-12-17T03:02:15.230766Z
+  text: |-
+    Pre-UAT (staging fffb4e7a8, 17 Dec, E2E Test Company): **Couldn't check**.
+
+    - **Why:** E2E Test Company has no cloud discovery connection, so there are no group or cluster machines to list. The staging Collection that mirrors production belongs to Test Company, not E2E.
+    - **For you on production after release and the next discovery read:**
+      1. AST-180's EKS clusters should list their 6 node-group machines, and its "Whole system" vulnerability count should drop.
+      2. AST-251 (scale set L8M29an) should list its 5 machines, and AST-245 (AKS k8-mp-dev-uks-aiv2) its node. Both need one more read-only permission on production's Azure discovery role: `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/read`.
 assignee: steve
 label:
 - bug

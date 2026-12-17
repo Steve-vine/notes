@@ -1,7 +1,7 @@
 ---
 id: 01MA0BWZV3TJ821JQ7C8K286EX
 created: 2026-12-16T21:24:57.827171Z
-updated: 2026-12-17T01:48:42.567068Z
+updated: 2026-12-17T03:02:11.983237Z
 type: task
 title: A server Compass can't yet check for missing fixes says so plainly everywhere (not "no patches"), and the Linux fixes source finishes catching up on a new release within the hour, not every two hours
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,17 @@ comments:
     - Catching up: while the Linux distributions source still has advisories left for a new release, it reads again at each 10-minute check instead of waiting two hours, then goes back to its normal interval; when it finishes, every server is checked again. Security Feed ▸ Sources shows "Catching up: X of Y advisories read".
 
     For pre-UAT (once on staging): a server on a release the Linux source hasn't finished reading (or an Azure machine with no software reported) shows Not checked yet with its reason on its Patching tab and in Overview; the Patching tab's Not checked yet view lists it; Security Feed ▸ Sources shows Catching up while reading; Polaris's missing-fixes answer names it.
+- id: 01MA0Z6FRFF1KVSXS47E6N33V3
+  author: Steve Vine
+  at: 2026-12-17T03:02:11.983007Z
+  text: |-
+    Pre-UAT (staging fffb4e7a8, 17 Dec, E2E Test Company, E2E Admin A): **Passed for what E2E can show; Couldn't check the "Not checked yet" pill itself**.
+
+    - **Polaris** (staging's missing-fixes tool) answers "servers_checked 3, servers_not_checked_yet []" for E2E Test Company, so it names who is and isn't checked. All 3 E2E servers have a package list and a read distribution, so none are waiting. ✔
+    - **Security Feed ▸ Sources:** "Linux distributions (OSV.dev)" was last read 17 Dec 02:43. It's caught up, so there's rightly no "Catching up" line. ✔
+    - **Found:** the Inventory Overview line "Not checked yet: 10 machines" was counting 10 workstations with no patch list, not servers. COM-2592 fixes forward so servers and devices are named apart.
+    - **Couldn't check:** the grey "Not checked yet" pill with its reason on the patch level, the Server agent card, the instance panels and the Patching tab's "Not checked yet" view. It needs a server on a release OSV is still reading, or an Azure machine with no package list, and E2E has neither.
+    - **For you on production after release:** aspiring-flamingo and bipedal-sawfish (Ubuntu 22.04, Azure connectors) should show the pill with a reason, never "Up to date", until 22.04's fixes are read.
 assignee: steve
 label:
 - improvement

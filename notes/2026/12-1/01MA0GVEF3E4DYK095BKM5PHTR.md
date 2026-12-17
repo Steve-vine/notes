@@ -1,7 +1,7 @@
 ---
 id: 01MA0GVEF3E4DYK095BKM5PHTR
 created: 2026-12-16T22:51:30.147056Z
-updated: 2026-12-17T02:24:47.12Z
+updated: 2026-12-17T03:02:17.882742Z
 type: task
 title: The domain read names the computer accounts it leaves out as "not servers", with the reason for each, and lets a person bring one in
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,17 @@ comments:
     - The list fills at the connection's first read after deployment. Before that, the link shows the count from the old read, but the list reads "None left out for this reason." Run Read now on Servers (moneypenny.local) to fill it.
     - On production, open the "19 left out" list and look at the "No operating system recorded" rows first. Those are the ones that could be real servers (Linux, appliances, hand-made accounts).
     - Treat one as a server, run a read, and check it appears in Discovered and stays after a further read. Leave out again, and on the next read it drops out of discovery (it goes Gone, as any server no longer read does).
+- id: 01MA0Z6NGTDFZ6GJHGHX9MNY5N
+  author: Steve Vine
+  at: 2026-12-17T03:02:17.882523Z
+  text: |-
+    Pre-UAT (staging fffb4e7a8, 17 Dec, E2E Test Company): **Couldn't check**.
+
+    - **Why:** on Admin ▸ Integrations ▸ Active Directory ▸ Configure, "Servers from the directory" is off for E2E Test Company. The domain behind it is the shared moneypenny.local that Test Company reads, so switching it on would pull real servers into the test company. I left it off.
+    - **For you after deploy (Test Company on staging, or production after release):**
+      1. Run Read now on the Servers (moneypenny.local) connection.
+      2. Open "19 left out" and check each computer account has its reason ("No operating system recorded" first).
+      3. Try Treat as a server, then Leave out again.
 assignee: steve
 label:
 - improvement
