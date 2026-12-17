@@ -1,7 +1,7 @@
 ---
 id: 01MA2EAKQ2Z9NMMEJTC4Z4CJ83
 created: 2026-12-17T16:45:50.178413Z
-updated: 2026-12-17T18:24:54.655701Z
+updated: 2026-12-17T21:41:57.751269Z
 type: task
 title: 'Discovered ▸ Software: phone and Windows built-in parts are hidden by default, as Linux packages already are, and Store and Mac apps show their proper names'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,22 @@ comments:
     - Names on devices already read are tidied at each device's next read.
 
     ADRs 0114, 0192 and 0195 amended. Adds migration 1043. Not on staging yet: it goes with the rest of this round.
+- id: 01MA2Z8TVQYQZH1D6450F4686Y
+  author: Steve Vine
+  at: 2026-12-17T21:41:57.751099Z
+  text: |-
+    Pre-UAT: Passed on staging (0cfe80ff2), 17 Dec 2026, with one small fix on its way (COM-2609).
+
+    E2E Test Company:
+    1. Discovered > Software says "276 operating-system parts hidden"; the switch shows them (324 products in all).
+
+    Test Company, after its Intune read at 21:09 (E2E's fake devices only report ordinary applications, so the names had to be checked on real data):
+    2. 96,332 device software rows now have a tidied name, 685 different ones. For example "Microsoft.YourPhone" reads "Phone Link", "Microsoft.ScreenSketch" reads "Snipping Tool", "Microsoft.WindowsCalculator" reads "Windows Calculator".
+    3. 49,546 rows are hidden as Windows' own parts, such as VC Libs, the video extensions and the Xbox overlays.
+    4. What was listed is kept beside each tidied name, so decisions already made still hold.
+    5. About 20 rows still have raw names. They belong to five devices Intune hasn't reported since 14-15 Dec, so they'll change if those devices come back.
+
+    Found: a version inside a package name lost its dots ("Windows App Runtime 1 8"). COM-2609 keeps them ("Windows App Runtime 1.8").
 assignee: steve
 label:
 - improvement
