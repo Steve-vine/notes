@@ -1,17 +1,31 @@
 ---
 id: 01MA2EAKQ2Z9NMMEJTC4Z4CJ83
 created: 2026-12-17T16:45:50.178413Z
-updated: 2026-12-17T17:18:39.841939Z
+updated: 2026-12-17T18:24:54.655701Z
 type: task
 title: 'Discovered ▸ Software: phone and Windows built-in parts are hidden by default, as Linux packages already are, and Store and Mac apps show their proper names'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2598
 sprint: szastez
+comments:
+- id: 01MA2KZYEGVYFANZ6ZG2GCVA0B
+  author: Steve Vine
+  at: 2026-12-17T18:24:52.176752Z
+  text: |-
+    Done, merged to main in #2589.
+
+    - Discovered ▸ Software hides the parts of Windows and Android that come with the system, and says how many it hid. They can still be shown.
+    - Store, Mac and Android apps go by the name a person knows, with "Listed as …" beneath giving the name the source uses. Searching finds either.
+    - A Mac's built-in apps (Chess, Calculator) stay in the list: they are apps people can use, not parts of the system.
+    - Earlier decisions (added, matched, discarded, rules) carry on, because nothing about how software is recognised changed.
+    - Names on devices already read are tidied at each device's next read.
+
+    ADRs 0114, 0192 and 0195 amended. Adds migration 1043. Not on staging yet: it goes with the rest of this round.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve after a review of production's Discovered software, 17 Dec 2026. Second of three related tasks.
 
