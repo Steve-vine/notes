@@ -1,7 +1,7 @@
 ---
 id: 01MA2HHPWPYDMHV4SM9XNH7AM0
 created: 2026-12-17T17:42:08.534586Z
-updated: 2026-12-17T17:42:12.700644Z
+updated: 2026-12-17T18:13:29.336608Z
 type: task
 title: A technology asset that is also listed under Devices takes its operating system and release from there, and says when the two disagree
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by Steve testing Inventory on production (v0.51.0), 2026-12-17, from a Windows 11 Pro software entry with no version.
 
