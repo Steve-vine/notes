@@ -1,7 +1,7 @@
 ---
 id: 01MA2GMCS54ZGXPR64CY0PF2QP
 created: 2026-12-17T17:26:07.909662Z
-updated: 2026-12-17T17:26:35.992001Z
+updated: 2026-12-17T18:37:35.038148Z
 type: task
 title: 'Software assets: each one is Approved Yes, No or Exception, set on the entry or when adding it from Discovered, so unapproved software can be filtered and found'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: todo
+task_status: active
 ---
 Asked for by Steve on 2026-12-17, while adding software from Discovered on production (v0.51.0).
 
