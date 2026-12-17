@@ -1,7 +1,7 @@
 ---
 id: 01MA2HHPWPYDMHV4SM9XNH7AM0
 created: 2026-12-17T17:42:08.534586Z
-updated: 2026-12-17T20:03:07.706308Z
+updated: 2026-12-17T22:58:45.986865Z
 type: task
 title: A technology asset that is also listed under Devices takes its operating system and release from there, and says when the two disagree
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,23 @@ comments:
     - Polaris's link and unlink tools take any device.
 
     Technical: migration 1045. ADR 0108 amended.
+- id: 01MA33NF324GBZ8F3HXQYTP840
+  author: Steve Vine
+  at: 2026-12-17T22:58:45.986599Z
+  text: |-
+    Pre-UAT: Passed on staging, E2E Test Company, 17 Dec 2026. First tested on 0cfe80ff2; its fix-forward COM-2608 was checked on 4e41ec407.
+
+    1. Made a test asset AST-95 named E2E-LT-03, after a laptop that only the fake Automox, Intune and SentinelOne report (not Entra ID). Its page offered "Likely device: E2E-LT-03 (DEV-990)" and linked nothing by itself.
+    2. Gave the asset Windows 11 Pro 26H2 by hand, then linked it. The device says Windows 11 Enterprise 23H2, so the asset kept its own value, and Waiting updates said: "Devices says Windows 11 Enterprise 23H2; this asset says Windows 11 Pro 26H2", with Update and Discard.
+    3. Update: the asset now shows Windows 11 Enterprise 23H2, Out of support, "from its device DEV-990". Its software changed to SFT-55 Windows 11 Enterprise 23H2, the same entry the other 4 devices on that release use, and the activity log says it came from the device.
+    4. The Specification fills in the device's build, first and last seen, with each source. Make, model and serial number didn't show, because the asset had no Form recorded; COM-2608 fixed that and it now shows Lenovo, ThinkPad T14 Gen 5, E2EX0003.
+    5. The device's own window names "Technology asset AST-95 · E2E-LT-03".
+    6. Unlink kept the last operating system, read "entered" again, and offered the device to link again.
+    7. The Entra link made earlier on AST-64 still works: Windows 11 Pro 26H2 with its support dates.
+
+    AST-95 is left linked as test data.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2604/
 assignee: steve
 label:
 - improvement
