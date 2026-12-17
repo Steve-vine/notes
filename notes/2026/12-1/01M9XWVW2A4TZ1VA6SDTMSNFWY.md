@@ -1,7 +1,7 @@
 ---
 id: 01M9XWVW2A4TZ1VA6SDTMSNFWY
 created: 2026-12-15T22:23:43.690563Z
-updated: 2026-12-16T02:31:36.684341Z
+updated: 2026-12-17T16:45:40.841818Z
 type: task
 title: 'Asset pages (Technology, Data, Software): the tab bar sits under the header, and the fact tiles move into the Overview tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,7 +33,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Asked for by Steve testing Technology Assets, 15 Dec 2026.
 

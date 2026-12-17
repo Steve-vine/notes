@@ -1,7 +1,7 @@
 ---
 id: 01MA0YXHAGNB0NKF0YDDG43SKX
 created: 2026-12-17T02:57:18.672587Z
-updated: 2026-12-17T03:22:24.46648Z
+updated: 2026-12-17T16:45:40.993555Z
 type: task
 title: Inventory Overview's "Not checked yet" line names servers and devices apart, so devices whose source lists no patches don't read as servers Compass can't check
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,7 +33,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in the sprint 141 pre-UAT of **COM-2587** and **COM-2588** (staging fffb4e7a8, 17 Dec, E2E Test Company).
 
