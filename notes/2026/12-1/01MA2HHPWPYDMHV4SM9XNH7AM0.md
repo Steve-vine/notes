@@ -1,17 +1,34 @@
 ---
 id: 01MA2HHPWPYDMHV4SM9XNH7AM0
 created: 2026-12-17T17:42:08.534586Z
-updated: 2026-12-17T18:13:29.336608Z
+updated: 2026-12-17T20:03:07.706308Z
 type: task
 title: A technology asset that is also listed under Devices takes its operating system and release from there, and says when the two disagree
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2604
 sprint: szastez
+comments:
+- id: 01MA2SKT8Q2904QTYSDRSK53GB
+  author: Steve Vine
+  at: 2026-12-17T20:03:06.133708Z
+  text: |-
+    Done. Merged in PR #2594 (8a71bfff4). Not on staging yet: it goes with the rest of this batch.
+
+    What changed
+    - A technology asset now follows its device whatever reports the device, not only Entra. Links already made through Entra carry on as they were.
+    - Where no device is linked, the asset offers the likely ones. A name alone never links by itself. The same name and the same serial number together do, and that is now also checked after a Collection feed runs.
+    - Where the asset has a typed operating system that differs from the device's, the new one waits on the asset for Update or Discard. A typed entry that only says less (for example "Windows 11 Enterprise" with no release) is filled in without asking.
+    - macOS devices are followed too.
+    - When two devices are merged, the asset stays linked to the one that is kept.
+    - Servers are unaffected.
+    - Polaris's link and unlink tools take any device.
+
+    Technical: migration 1045. ADR 0108 amended.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.51.0), 2026-12-17, from a Windows 11 Pro software entry with no version.
 
