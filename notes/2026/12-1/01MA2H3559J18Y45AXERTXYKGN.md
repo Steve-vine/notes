@@ -1,17 +1,31 @@
 ---
 id: 01MA2H3559J18Y45AXERTXYKGN
 created: 2026-12-17T17:34:11.62536Z
-updated: 2026-12-17T17:44:38.070305Z
+updated: 2026-12-17T18:47:23.646596Z
 type: task
 title: 'Discovered ▸ Software: the standard page bar, as on Resources, so every item can be reached and sorting covers the whole list, not just the first 500'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2602
 sprint: szastez
+comments:
+- id: 01MA2N9108F6DJ190BSPYK8KF5
+  author: Steve Vine
+  at: 2026-12-17T18:47:18.279862Z
+  text: |-
+    Done: merged as #2590 (30a3fc836), not on staging yet.
+
+    Discovered ▸ Software now has the same page bar as the other lists: how many there are, the page size, and first/previous/next/last.
+
+    - Sorting covers everything that was found, not just the rows on the page.
+    - The page, page size and sort are in the address, so a reload or a shared link comes back to the same place.
+    - Changing a filter, the search or the sort goes back to page 1.
+
+    No database change. The list's API takes "sort" and "direction".
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on 2026-12-17. Discovered ▸ Resources has paging (COM-2440); Discovered ▸ Software doesn't.
 
