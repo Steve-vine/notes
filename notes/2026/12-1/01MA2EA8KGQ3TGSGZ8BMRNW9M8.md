@@ -1,17 +1,33 @@
 ---
 id: 01MA2EA8KGQ3TGSGZ8BMRNW9M8
 created: 2026-12-17T16:45:38.800443Z
-updated: 2026-12-17T16:46:26.201592Z
+updated: 2026-12-17T17:30:25.58485Z
 type: task
 title: 'Discovered ▸ Software: software found only on devices is kept apart from servers'' software, and a rule can say "found on Devices" or "only on Devices"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2597
 sprint: szastez
+comments:
+- id: 01MA2GVJB1BZKAXJ2F22Y3GGJ2
+  author: Steve Vine
+  at: 2026-12-17T17:30:02.976924Z
+  text: |-
+    Done (PR #2586, merged to main; on staging with the sprint's next deploy).
+
+    What people see:
+    - Discovered ▸ Software, Awaiting a decision leaves out software found only on devices. The list says how much was left out, with a switch to show it.
+    - Found in has a new choice, Devices only.
+    - A rule can be for Devices, or for Devices only.
+    - Polaris lists, counts and drafts rules the same way.
+    - In Inventory and Discarded still list everything, wherever it was found.
+
+    ADRs 0192 and 0195 amended. API change, no migration.
+    Tests: backend unit suite and the discovery/rules integration tests, plus the frontend suite, all passed in CI.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 Asked for by Steve after a review of production's Discovered software, 17 Dec 2026. First of three related tasks (this one, hiding phone and Windows parts, and one decision per product).
 
