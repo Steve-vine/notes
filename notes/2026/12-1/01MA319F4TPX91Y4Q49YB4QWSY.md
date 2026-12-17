@@ -1,17 +1,27 @@
 ---
 id: 01MA319F4TPX91Y4Q49YB4QWSY
 created: 2026-12-17T22:17:15.674934Z
-updated: 2026-12-17T22:20:10.369566Z
+updated: 2026-12-17T22:48:02.365555Z
 type: task
 title: 'Discovered ▸ Software: SQL Server Management Studio 18 isn''t offered the SQL Server 2016 entry'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2610
 sprint: szastez
+comments:
+- id: 01MA331P1V1EG17SS11810E2CR
+  author: Steve Vine
+  at: 2026-12-17T22:47:57.755333Z
+  text: |-
+    Done: merged to main in PR #2600 (84458e2ad), deploying to staging now.
+
+    When an application is compared with an operating-system or database entry, its own version now counts as well as its name. It's offered the entry only where the two share a number: SQL Server Management Studio 18 isn't offered SQL Server 2016 (13.0), while SQL Server 2019 LocalDB is still offered SQL Server 2019. Applications offered other applications are unchanged.
+
+    No migration, no API change. The suggestion tests pass (53).
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Claude on staging while retesting COM-2607 (17 Dec 2026).
 
