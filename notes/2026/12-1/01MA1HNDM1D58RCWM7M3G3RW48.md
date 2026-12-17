@@ -1,17 +1,29 @@
 ---
 id: 01MA1HNDM1D58RCWM7M3G3RW48
 created: 2026-12-17T08:24:55.681276Z
-updated: 2026-12-17T16:35:11.399779Z
+updated: 2026-12-17T17:30:43.557678Z
 type: task
 title: A person's window in Access Control shows whether they have MFA, and which methods they have registered
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2593
 sprint: s7jttha
+comments:
+- id: 01MA2GWSXPP6C7DZ5KP0P7DBH6
+  author: Steve Vine
+  at: 2026-12-17T17:30:43.510332Z
+  text: |-
+    Built and merged: PR #2584.
+
+    - A person's window now says whether they have MFA, and lists the methods they have registered, one per line, in plain names.
+    - It tells apart: registered, methods registered that don't count as MFA, nothing registered, not known (the directory hasn't said), and accounts it doesn't apply to.
+    - Polaris gives the same answer for a person.
+
+    Not on staging yet: it goes with the rest of sprint 142. HubSpot's window on production can only be checked after a release.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (API change; no migration expected, the data is already held). Raised by Steve on production, 17 Dec 2026, looking at the HubSpot service account.
 
