@@ -1,7 +1,7 @@
 ---
 id: 01MA2GMCS54ZGXPR64CY0PF2QP
 created: 2026-12-17T17:26:07.909662Z
-updated: 2026-12-17T18:37:35.038148Z
+updated: 2026-12-17T20:27:50.926118Z
 type: task
 title: 'Software assets: each one is Approved Yes, No or Exception, set on the entry or when adding it from Discovered, so unapproved software can be filtered and found'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,33 @@ comments:
   author: Steve Vine
   at: 2026-12-17T17:26:35.991506Z
   text: 'Correction to the Notes: the tick boxes on Devices were removed in COM-2561, not "COM-2547''s follow-ups".'
+- id: 01MA2V0TW3K5KC9BGE8H1CYN3R
+  author: Steve Vine
+  at: 2026-12-17T20:27:41.315609Z
+  text: |-
+    Done. Merged in PR #2595 (62520a691). Not on staging yet: it goes with the rest of this batch.
+
+    What changed
+    - Every software asset now says whether it is approved for use: Yes, No or Exception. What is already in the register starts as Not set.
+    - An exception needs a reason and may have a last day. Past that day it reads "Exception ended" and counts with No. Who set it and when is shown, and the activity log keeps the old and new answer.
+    - It can be set on the form, on several at once (tick the rows, then Set approved: all of them or none), when adding discovered software, on a software rule that adds, and by CSV (columns approved, approved_reason, approved_until). Matching discovered software to an entry never changes it.
+    - The register has an Approved column, which sorts, and an Approved filter that takes several choices.
+    - The register's On column now counts technology assets and devices, one per line, and opens to name both.
+    - On a technology asset's Software tab and a device's software list, anything not approved, or approved by exception, carries a pill.
+    - Polaris can set it. The portal only shows it.
+
+    Two things I assumed, for you to confirm
+    1. Exception means "not approved in general, but allowed here for a stated reason, optionally until a date".
+    2. Existing entries start as Not set, not as Yes.
+
+    The first ones to try it on in production are SFT-102 to SFT-107.
+
+    Technical: migration 1046. ADR 0072 amended.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 Asked for by Steve on 2026-12-17, while adding software from Discovered on production (v0.51.0).
 
