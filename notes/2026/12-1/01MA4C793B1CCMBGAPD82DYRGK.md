@@ -1,7 +1,7 @@
 ---
 id: 01MA4C793B1CCMBGAPD82DYRGK
 created: 2026-12-18T10:47:32.715327Z
-updated: 2026-12-18T10:47:37.183448Z
+updated: 2026-12-18T12:02:00.177685Z
 type: task
 title: After Compass moves an account to another OU, the cloud read no longer puts its old AD location back, so the next request finds it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 **Independent** (no migration, no API change expected). Found on production, 18 Dec 2026, in ACR-380.
 
