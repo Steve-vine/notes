@@ -1,7 +1,7 @@
 ---
 id: 01MA4G4EQK8GX15W032WVKNH1H
 created: 2026-12-18T11:55:54.483701Z
-updated: 2026-12-18T11:56:00.622713Z
+updated: 2026-12-18T12:27:44.731395Z
 type: task
 title: 'Production''s API has room for a busy day: more than one process per copy and more memory, so one heavy screen doesn''t hold up everyone else'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: todo
+task_status: active
 ---
 **Independent** (no migration, no API change: a chart setting and production's values). Found on production, 18 Dec 2026.
 
