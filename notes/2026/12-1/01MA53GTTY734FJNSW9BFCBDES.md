@@ -1,15 +1,17 @@
 ---
 id: 01MA53GTTY734FJNSW9BFCBDES
 created: 2026-12-18T17:34:43.038198Z
-updated: 2026-12-18T17:34:43.038198Z
+updated: 2026-12-18T17:34:47.446411Z
 type: task
 title: 'Discovered ▸ Software: one product under several names (Microsoft 365 per language, "Rita - 1", "DellOptimizer", "Microsoft Word" / "Word", Adobe''s year editions) is listed once'
-priority: medium
-label: improvement
-task_status: todo
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2628
+sprint: szastez
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18. The full read of moneypenny's Devices only list found about 35 groups, roughly 110 products, that are one product under several names. Each has to be decided separately, and a rule written for one name misses the others.
 
