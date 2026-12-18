@@ -1,17 +1,41 @@
 ---
 id: 01MA4PNQM53Y02AQP930EK0J0E
 created: 2026-12-18T13:50:12.101068Z
-updated: 2026-12-18T14:30:16.955852Z
+updated: 2026-12-18T16:59:28.613706Z
 type: task
 title: A Software entry shows the vulnerabilities and security advisories that affect it, and a known-exploited one on a server we run becomes a vulnerability on that server
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2620
 sprint: szastez
+comments:
+- id: 01MA51G7VW7AFV6J373R675WKT
+  author: Steve Vine
+  at: 2026-12-18T16:59:26.460568Z
+  text: |-
+    Done: merged to main in PR #2616 (18 Dec, 16:59). It is not on staging yet; it goes out with the rest of sprint 141. (#2614 was the first PR for this. I closed it because the secret scan flagged a test fixture line, a false positive.)
+
+    What changes for people:
+    - A Software entry has a Security tab. It lists the advisories that affect a version installed somewhere, most urgent first, with known exploited marked. Each shows the affected and fixed versions, which servers and devices run an affected version, and which version each one runs.
+    - An advisory whose versions can't be compared is listed for a person to decide on Security Feed ▸ Matches. It is never hidden and never raised by itself.
+    - Below the advisories are the open vulnerabilities that concern the software. Open in Vulnerabilities goes to the Register filtered to that software.
+    - If the software has no Security Feed product linked, the tab says how to link one. If it's marked Not tracked, it says so.
+    - A known-exploited advisory now raises a vulnerability by itself when it definitely affects the version installed on a server and states the version that fixes it:
+      - one per CVE per server, from the source "Known exploited";
+      - checked every hour, and closed as Fixed once the version passes the fix or the software is gone;
+      - it follows the "raise exact matches" switch but ignores the minimum severity.
+    - A vulnerability names its software. Its page links to the Software entry, and the Register and its bulk actions can filter by it.
+    - A technology asset's Software tab marks software with advisories, in red when one is known exploited. The Software register has an "Advisories ▸ Has known-exploited advisories" filter. Polaris can list and filter by all of this.
+
+    ADR 0199 §5–7 records this; it amends ADR 0129 §1.
+
+    On production, Wing FTP (SFT-48 on MPWXPrint) shows CVE-2025-47812 and raises its vulnerability once its names are joined up (COM-2621): a manager merges "Wing FTP · Server" with "Wftpserver · Wing FTP Server" on Product names, or NVD's names for those CVEs are read in.
+
+    Checked, on the tree merged with the rest of the sprint: lint, types, a single migration head, the full unit suite (6,056 passed), the raising, software-advisory and product-name tests, and the register tests alongside COM-2622's new filters. Frontend typecheck, lint and tests pass (100 here; 308 in the builder's run). CI went green. Not yet seen in a browser: that's in the staging check.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
