@@ -1,12 +1,20 @@
 ---
 id: 01MA4DW57Z4BQ0JA2VMMCM611N
 created: 2026-12-18T11:16:25.471008Z
-updated: 2026-12-18T11:16:31.054808Z
+updated: 2026-12-18T11:17:43.002639Z
 type: task
 title: System status stops showing a job as running once the worker that was running it has gone
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2615
 sprint: s7jttha
+comments:
+- id: 01MA4DYGYT9SDBQ7R5XTDNYB4C
+  author: Steve Vine
+  at: 2026-12-18T11:17:43.002502Z
+  text: |-
+    Extra finding, 18 Dec: restarting the worker doesn't clear a leftover today. `worker_ready` in `core/worker_telemetry.py` clears running entries only when their `worker` equals the starting worker's own hostname, and on production every pod has a new name (compass-worker-<replicaset>-<id>), so it never matches. `worker_shutdown` removes the worker from the online set but leaves its running entries. Either fix closes the gap: the heartbeat cross-check in this task, or `worker_shutdown` also deleting the entries it owns.
+
+    Clearing one by hand meanwhile: in production's Valkey, find the entry in the `compass:status:running` hash (HGETALL; the one whose worker is compass-worker-557f945fc5-dg5hh) and HDEL it. Otherwise it goes by itself 6 hours after it started.
 assignee: steve
 label:
 - bug
