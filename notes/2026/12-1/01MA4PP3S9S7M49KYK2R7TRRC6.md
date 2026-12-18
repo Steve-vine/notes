@@ -1,17 +1,35 @@
 ---
 id: 01MA4PP3S9S7M49KYK2R7TRRC6
 created: 2026-12-18T13:50:24.553135Z
-updated: 2026-12-18T13:52:05.421074Z
+updated: 2026-12-18T16:27:44.735009Z
 type: task
 title: Known-exploited advisories are missed when a source names the product differently (Wing FTP is under four names; CISA's two exploited Wing FTP flaws match nothing)
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2621
 sprint: szastez
+comments:
+- id: 01MA4ZP5ZSW3VGKQ1TWMETBYH1
+  author: Steve Vine
+  at: 2026-12-18T16:27:43.993116Z
+  text: |-
+    Done: merged to main in PR #2613 (18 Dec, 16:27). It is not on staging yet; it goes out with the rest of sprint 141.
+
+    What changes for people:
+    - The Security Feed knows a product by every name its sources use. Wing FTP under its four spellings is one product, so advisories and CISA known-exploited items filed under any of those names reach it.
+    - On Security Feed ▸ Products ▸ Product names, a manager can merge two names or undo a merge. If someone undoes a name Compass learned by itself, it stays apart from then on.
+    - An item's page shows how each source names the product.
+    - For known-exploited items it hasn't read yet, Compass also asks NVD for the product names, so CISA KEV items it used to miss get linked.
+
+    ADR 0199 records this (§1–4). It amends ADR 0139.
+
+    Needs a person on production: Wing FTP (SFT-48 on MPWXPrint) joins up once a manager merges "Wing FTP · Server" with "Wftpserver · Wing FTP Server" on Product names, or once NVD's names for those CVEs are read in.
+
+    Checked: lint, types, a single migration head, the full unit suite (6,056 passed), the product-name, NVD and Security Feed integration tests (41 passed here; 487 in the builder's wider run, including migrations up and down), and the frontend typecheck and lint. CI went green.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
