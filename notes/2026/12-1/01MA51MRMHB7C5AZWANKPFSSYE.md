@@ -1,7 +1,7 @@
 ---
 id: 01MA51MRMHB7C5AZWANKPFSSYE
 created: 2026-12-18T17:01:54.705167Z
-updated: 2026-12-18T18:08:40.299062Z
+updated: 2026-12-18T19:28:42.647201Z
 type: task
 title: 'Device window: Installed software (and Updates) show every row, not the first five: the list scrolls inside its window instead of being cut off'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,21 @@ comments:
     Cause: both lists capped their scroll area in a way that clipped the rows instead of scrolling them (`mah` on Mantine's Table.ScrollContainer). They now use the container's own maxHeight, plus a sticky header. A screen-conventions rule now refuses `mah` on a Table.ScrollContainer, so this can't come back. These were the only two lists affected.
 
     Checks: the inventory device tests and the conventions test pass, and tsc and eslint are clean. The test runner can't show scrolling (no layout), so I'll check it in the browser on staging.
+- id: 01MA5A1J4QJXH52R3MFGTEP5S1
+  author: Steve Vine
+  at: 2026-12-18T19:28:42.647054Z
+  text: |-
+    Pre-UAT: Passed. Checked on staging d30745452 (Browser smoke 43/43) as E2E Admin A, E2E Test Company.
+
+    Steps: Inventory ▸ Devices ▸ E2E-LT-20 (DEV-1002), which has 8 missing patches, then Missing patches in its window.
+
+    Seen:
+    - The list stops at about 320 px and scrolls inside the window.
+    - Scrolled to the bottom, the header (Patch · Severity · Missing for) stays in place and the last row, Visual Studio Code 1.96.0, shows in full. All 8 can be reached.
+
+    Couldn't check on staging: a long Installed software list. E2E's devices list at most 3 programs each, so that list never reaches its cap here. It uses the same capped, scrolling list and header as Missing patches. Steve: on production, open a laptop with dozens of programs and scroll its Installed software to the last row.
+
+    Screenshots: ~/compass-uat/sprint-141/COM-2626/.
 assignee: steve
 label:
 - bug

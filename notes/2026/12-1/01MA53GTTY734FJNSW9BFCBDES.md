@@ -1,7 +1,7 @@
 ---
 id: 01MA53GTTY734FJNSW9BFCBDES
 created: 2026-12-18T17:34:43.038198Z
-updated: 2026-12-18T19:24:11.930635Z
+updated: 2026-12-18T19:28:53.777797Z
 type: task
 title: 'Discovered ▸ Software: one product under several names (Microsoft 365 per language, "Rita - 1", "DellOptimizer", "Microsoft Word" / "Word", Adobe''s year editions) is listed once'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,30 @@ comments:
     Not built: "A person can split a wrong grouping" needs something stored. It's logged as COM-2630 (To do, this sprint).
 
     Checks: a new end-to-end test (languages counted once, Illustrator years, Rita and Dell Optimizer both following their entries, a whole-product discard taking a waiting sibling, Restore holding), unit tests for 15 groups and 7 look-alike pairs, 188 related integration tests, the unit suite (6,118) and 440 inventory frontend tests all pass, and ruff, mypy, tsc and eslint are clean.
+- id: 01MA5A1X0HFJW2AZMKEYGSZGDW
+  author: Steve Vine
+  at: 2026-12-18T19:28:53.777459Z
+  text: |-
+    Pre-UAT: Passed for what E2E's data can show; the grouping itself couldn't be checked on staging. Staging d30745452 (Browser smoke 43/43), E2E Admin A, E2E Test Company.
+
+    Steps:
+    1. Ran Fake Intune ▸ Devices on E2E, so each laptop's list was re-tidied.
+    2. Opened E2E-LT-01's window.
+    3. Opened Inventory ▸ Discovered ▸ Software ▸ Found in: Devices only.
+
+    Seen:
+    - E2E-LT-01 lists "Microsoft 365 Apps for enterprise", with "Listed as Microsoft 365 Apps for enterprise - en-gb".
+    - Discovered ▸ Software shows one row, "Microsoft 365 Apps for enterprise 16", Listed as … - en-gb, on 23 devices, without the language in its name.
+    - Nothing already in Inventory moved: In Inventory is still 7, and Windows 11 still has 1 version in Inventory.
+
+    Couldn't check: several names folding into one product (languages, "Rita - 1", DellOptimizer, Word / Microsoft Word, Illustrator 2026/2027) and siblings following a decision. E2E's fake devices list each product under one name only. The new end-to-end test covers it.
+
+    Steve, on production after the next Devices feed run:
+    - Devices only shows one Microsoft 365 Apps for enterprise and one OneNote, each with "Listed as:" naming every language.
+    - Rita, Dell Optimizer and Dell Command Update each show once.
+    - Adobe Illustrator shows 2026 and 2027 as versions.
+
+    Screenshot: ~/compass-uat/sprint-141/COM-2628/.
 assignee: steve
 label:
 - improvement

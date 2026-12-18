@@ -1,7 +1,7 @@
 ---
 id: 01MA53G9CWBYET68MW0MKC2A3X
 created: 2026-12-18T17:34:25.180527Z
-updated: 2026-12-18T18:37:53.578798Z
+updated: 2026-12-18T19:28:48.219018Z
 type: task
 title: 'Discovered ▸ Software, Devices only: apps that come with Windows and macOS, phone apps, websites and code-only Store apps are hidden, so the list holds software someone chose to install'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,29 @@ comments:
     Production: each device's list is re-tidied at its next read, because the "part of the system" flag is in the device's digest. So expect the drop in Devices only after the next Devices feed run, not straight away.
 
     Checks: 92 related integration tests (including a new end-to-end test of Devices only, the switch, Phones and the Actions count), the unit suite (6,091) and the frontend tests pass, and ruff, mypy, tsc and eslint are clean.
+- id: 01MA5A1QJVSBK3ZF1383FQ24M4
+  author: Steve Vine
+  at: 2026-12-18T19:28:48.218826Z
+  text: |-
+    Pre-UAT: Couldn't check the main change on staging (no matching data). What could be checked passed. Staging d30745452 (Browser smoke 43/43), E2E Admin A, E2E Test Company.
+
+    Steps: Inventory ▸ Discovered ▸ Software, Found in menu, then Devices only.
+
+    Seen:
+    - Devices only still lists everything real E2E has: 7-Zip, Google Chrome, Java 8, macOS, Microsoft 365 Apps for enterprise, Windows 10 and Windows 11. Nothing real was hidden by mistake.
+    - "Hide operating-system parts" is on by default and the counts agree (7 products, 10 versions).
+
+    Couldn't check:
+    - Windows' and the Mac's own apps (Photos, Calculator, Safari…), websites saved as apps, code-only Store apps and phones. E2E's fake Intune lists none of them, its Macs list no software, and it has no phones.
+    - Found in ▸ Phones isn't offered on E2E. Like the menu's other choices, it only appears once something is found there.
+
+    Steve, on production (moneypenny) after the next Devices feed run:
+    - Devices only no longer lists Photos, Paint, Notepad, Calculator, Solitaire, 3D Viewer, Bing Weather, Cortana, Quick Assist, Activity Monitor, Safari, Mail or Disk Utility.
+    - Turning off "Hide operating-system parts" brings them back.
+    - Found in ▸ Phones lists the Samsung/Android apps.
+    - outlook.office.com, teams.microsoft.com and DC5C6510.2032887045529 are gone from the default list.
+
+    Screenshot: ~/compass-uat/sprint-141/COM-2627/.
 assignee: steve
 label:
 - improvement
