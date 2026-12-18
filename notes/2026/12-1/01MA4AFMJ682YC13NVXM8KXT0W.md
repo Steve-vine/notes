@@ -1,17 +1,42 @@
 ---
 id: 01MA4AFMJ682YC13NVXM8KXT0W
 created: 2026-12-18T10:17:09.446269Z
-updated: 2026-12-18T12:29:58.752885Z
+updated: 2026-12-18T13:24:12.240015Z
 type: task
 title: 'A person''s window in Access Control shows their activity: last sign-in, last background sign-in, last AD logon, days inactive and password last changed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2612
 sprint: s7jttha
+comments:
+- id: 01MA4N609EX41CNTQ7TTZJ1TMJ
+  author: Steve Vine
+  at: 2026-12-18T13:24:08.110597Z
+  text: |-
+    Built and merged: PR #2605 (on the chain: the person's details gain an activity block; no migration).
+
+    What changes: opening a person in Access Control shows an **Activity** section under their identity facts:
+    - **Last sign-in** and **Last background sign-in**, each with how long ago it was ("3 days ago")
+    - **Last AD logon**, for accounts AD holds, with the note that AD updates it only every 9 to 14 days
+    - **Days inactive**: the same figure as the Inactive users report, worked out the report's own way, so the two can't disagree
+    - **Password last changed**: AD's date where AD holds the account, Entra's otherwise
+    - When sign-ins were last read
+
+    Not known is never "never":
+    - *Never signed in*: read, and no sign-in.
+    - *Not known yet*: not read yet.
+    - *Not known*, with Microsoft's reason: the tenant refused the read. If a read worked before the refusal, those dates show, with a note that they may be behind.
+    - *Doesn't apply*: an account only in on-premises AD.
+
+    "Last logon" moves out of the AD account details, so it shows once. Polaris answers "when did X last sign in?" the same way.
+
+    Tests: each state on the person's details; days inactive equals the report's figure; an AD-only account and an AD logon read as never; Last logon shown once; Polaris's answer; and five screen states. Unit suite, tsc, eslint, prettier and vitest are green.
+
+    Check on staging: open a person in E2E Test Company under Access Control ▸ Users.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **On the chain** (API change; no migration expected, the data is already held). Raised by Steve, 18 Dec 2026.
 
