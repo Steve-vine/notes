@@ -1,17 +1,29 @@
 ---
 id: 01MA51MRMHB7C5AZWANKPFSSYE
 created: 2026-12-18T17:01:54.705167Z
-updated: 2026-12-18T17:38:13.840934Z
+updated: 2026-12-18T18:08:40.299062Z
 type: task
 title: 'Device window: Installed software (and Updates) show every row, not the first five: the list scrolls inside its window instead of being cut off'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2626
 sprint: szastez
+comments:
+- id: 01MA55F0BB5GMCWZJP9XPZ59ZR
+  author: Steve Vine
+  at: 2026-12-18T18:08:40.298901Z
+  text: |-
+    Done in PR #2617, merged.
+
+    What changed: a device's Installed software and Updates lists now scroll inside their own area, still about 320 px tall, with a visible scrollbar. The column headings stay in view while you scroll. A list of 129 titles shows all 129. A short list has no empty space and no scrollbar. Find installed software still narrows the list.
+
+    Cause: both lists capped their scroll area in a way that clipped the rows instead of scrolling them (`mah` on Mantine's Table.ScrollContainer). They now use the container's own maxHeight, plus a sticky header. A screen-conventions rule now refuses `mah` on a Table.ScrollContainer, so this can't come back. These were the only two lists affected.
+
+    Checks: the inventory device tests and the conventions test pass, and tsc and eslint are clean. The test runner can't show scrolling (no layout), so I'll check it in the browser on staging.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
