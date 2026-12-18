@@ -1,0 +1,46 @@
+---
+id: 01MA4QDY6VWACR03446RCGV6M1
+created: 2026-12-18T14:03:25.275393Z
+updated: 2026-12-18T14:03:28.730793Z
+type: task
+title: 'Software assets: Out of support shows only software whose support has ended; software with no recorded date gets its own "Support unknown" filter'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2622
+sprint: szastez
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
+---
+Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
+
+## What's wrong
+On Inventory ▸ Software assets, the **Out of support** filter also lists every entry whose support is **Not recorded**. On moneypenny that's 53 entries really out of support plus 130 with no date, mixed together. The real problems (Windows Server 2003 R2, SQL Server 2012 Native Client, the retired Monitoring Agent) are buried among agents and apps that simply have no published date. There's also no way to list just the ones that need a date.
+
+The Overview's "Software by support status" panel does the same thing: its Out of support figure includes Not recorded, with "(of which N not recorded)" after it.
+
+This was deliberate (COM-685: "not known to be in support" counts as out of support). It made sense when most software had dates. Now the register holds many products that publish none, and the rule hides the real out-of-support list.
+
+## What people see after the fix
+- **Software assets** has these support filters:
+  - **Out of support**: only entries whose support has ended
+  - **Support unknown**: entries with no support date recorded
+  - Mainstream support and Extended support, unchanged
+- Each filter shows its own count. Out of support and Support unknown add up to what Out of support shows today.
+- A row with no date reads **Support unknown** in its Support pill, matching the filter, instead of "Not recorded".
+- **Overview ▸ Software by support status** shows Support unknown as its own line and colour (grey), not folded into Out of support.
+- Opening Out of support from the Overview, or from a link, lands on the same list the filter shows.
+
+## Done when
+- [ ] On production, Software assets ▸ Out of support lists only entries whose support has ended (53 today), with none reading Support unknown
+- [ ] Software assets ▸ Support unknown lists the entries with no date (130 today)
+- [ ] The Overview panel shows Support unknown separately, and its Out of support figure matches the filter's count
+- [ ] Rows with no date say "Support unknown" everywhere the Support pill appears (Software assets, a technology asset's Software tab, the entry's page)
+
+## Notes
+- The merge is in `pages/InventoryPage.tsx`, where the comment reads "Out of support takes Not recorded with it, as the filter always has". `SOFTWARE_SUPPORT_FILTER_LABELS` in `inventory/labels.ts` has only mainstream / extended / out. `GET /software-assets?support=` accepts only those three (`api/v1/software_assets.py`), so add `not_recorded`, and make `out_of_support` mean ended only. The Polaris list tool already separates them (support=not_recorded).
+- `inventory/OverviewTab.tsx` `SoftwareSupport` adds `not_recorded` into the `out_of_support` chip ("the COM-685 rule").
+- **Scope: the Software register's filter, counts and label only.** Leave alone the technology asset's own support (ADR 0150: worst of itself and its software) and the "not known to be in support" summary figures (`inventory_summary.py`), unless Steve says otherwise. Check whether Technology assets ▸ "Carries out-of-support software" also counts Not recorded software, and say so in the PR.
+- Changes the meaning of an existing API filter value, so it's probably **on the chain** (OpenAPI/schema.d.ts change); no migration.
+- COM-2619 (looking up more support dates) will shrink the Support unknown list over time; the two are independent.
