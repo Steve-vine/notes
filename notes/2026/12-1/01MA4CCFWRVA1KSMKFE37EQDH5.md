@@ -1,0 +1,64 @@
+---
+id: 01MA4CCFWRVA1KSMKFE37EQDH5
+created: 2026-12-18T10:50:23.512559Z
+updated: 2026-12-18T10:50:23.512559Z
+type: task
+title: 'A failed access request says exactly what AD refused: which step, which object and where it was, from and to for a move, AD''s own error, and what to check'
+label: improvement
+assignee: steve
+priority: high
+task_status: backlog
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2614
+---
+**On the chain** (API change; no migration expected). Raised by Steve, 18 Dec 2026, after ACR-380 and ACR-326 on production.
+
+## What's wrong
+When part of a request fails in on-premises AD, the request shows one short sentence. It isn't enough to find the cause:
+- **ACR-380**: "AD could not add the member: the object is not there". It doesn't say which object was missing (the person or the group), which group it was adding them to, or the address Compass used. It took an investigation to find that Compass had used the person's old OU (COM-2613).
+- **ACR-326**: "AD refused to move the account: Compass's account has no rights there". It doesn't say where the account was moving from or to, which right was missing, or which account Compass was using.
+
+## What people see after the fix
+A failed part of a request still leads with one plain sentence, now naming the step and the things involved. For example:
+- "Couldn't add Adam Hughes to M365 - E3 Full: AD has no account at the address Compass holds for Adam Hughes."
+- "Couldn't move S Pitcher from UK to GRC Admins: Compass's AD account lacks the right to create user accounts in the destination."
+
+Under it, a **Details** section (closed until opened, with a Copy button) gives what someone troubleshooting needs:
+- **Step**: move account, add to group, remove from group, set details, enable or disable, create account, delete account, send on behalf.
+- **The objects involved**, each by name and full AD address: the account, the group, and for a move the **From** and **To** OUs.
+- **Which one AD couldn't find**, where AD says so (AD reports the deepest part of the address it could match).
+- **AD's own answer**: its result (e.g. "No such object"), its error code and text exactly as AD gave them, and the domain controller that answered.
+- **Compass's AD account**: the account it signed in as.
+- **What to check**, one line chosen by the kind of failure:
+  - Not there: "The account may have moved or been renamed since Compass last read AD. Check where it is now and retry; Compass reads AD every 5 minutes."
+  - No rights: the right that was missing, in the same words as the domain-root setup notes (for example "Create and delete user objects" for a move), and that it belongs in Compass's single domain-root delegation, not on one OU.
+  - Already exists, not allowed, or protected account: what that means and the usual fix.
+- **When** it was tried.
+
+The same details:
+- are on the request page and in the person's part of it (subject row);
+- come back from Polaris when asked why a request failed;
+- go to Admin ▸ Event log as a Warning about the request, so failures across a batch can be read in one place.
+
+A by-hand to-do raised because Compass lacked a right (ADR 0182) gets the same Details, so whoever does it by hand knows exactly what to change and where.
+
+Entra and Exchange failures keep their current wording in this task. They get the same Step / object / service's own answer layout only where Compass already has those facts to hand.
+
+## Done when
+- [ ] ACR-380's case (person not at the address Compass held) names the person and the group, shows both addresses, says it was the person's address AD couldn't find, and shows AD's code and text.
+- [ ] ACR-326's case (no rights to move) names the person, From and To OUs, the missing right in the setup notes' words, and Compass's AD account.
+- [ ] Each AD step listed above produces a headline that names the step and the objects.
+- [ ] Details are closed by default, copy as plain text, and never show passwords, one-time passwords or personal details beyond names and AD addresses.
+- [ ] Polaris's answer about a failed request includes the details.
+- [ ] Each failed AD step writes one Warning to Admin ▸ Event log about the request, with the person and the headline.
+- [ ] A failure from before this change still shows its old sentence, with no empty Details section.
+- [ ] Tests cover not there (person vs group), no rights (move and member change), already exists, and unwilling to perform.
+
+## Notes (technical)
+- Today: `core/ad_writer.py` `_refused(what, exc)` maps `LDAPNoSuchObjectResult` / `LDAPInsufficientAccessRightsResult` to a bare sentence and drops `exc.result`, `exc.description`, `exc.message` (AD's text, which carries the `0000208D` / `00002098` code and the problem) and `exc.dn` / matchedDN. `move()` doesn't pass the source or target DN into the message. `tasks/access_execute.py` `_ad_run` turns it into `GraphError(str(exc))` / `AdRefused`, and the subject's `outcome_detail` keeps only that text.
+- Proposal: give `ActiveDirectoryError` structured fields (step, objects with DNs, from/to, LDAP result, AD message, matched DN, server, bind account) and carry them through `_ad_run` to a new `outcome_details` JSON on the request subject (keep `outcome_detail` as the headline). That probably needs a migration (JSONB column): if so this task is on the chain with a migration. Decide in the PR.
+- Matched DN: AD's `matchedDN` on no-such-object tells person from group (it's the deepest existing parent). When it's the group's own DN for a member add, the member is what's missing.
+- Missing right: map each step to the right named in the domain-root dsacls block on COM-969 (see the `ad-account-central-delegation` decision: one domain-root delegation, never per-OU).
+- Event log: `core/event_log` (ADR on Admin ▸ Event log), about = `access_request`.
+- Polaris: `access_get_request` in `assistant/tools/access_*`. Screen: the request page's subject outcome (`access/RequestDetail*`). Error text uses adaptive colours.
+- Related: COM-2613 (the cause of ACR-380).
