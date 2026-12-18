@@ -1,7 +1,7 @@
 ---
 id: 01MA4W2PQAQ7TABWCKYPQF3SJC
 created: 2026-12-18T15:24:40.042894Z
-updated: 2026-12-18T15:24:43.58617Z
+updated: 2026-12-18T16:26:05.814099Z
 type: task
 title: After a deploy, a job the old worker had lined up isn't lost for an hour, and System status doesn't call the lane stuck meanwhile
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found in my pre-UAT of COM-2615 on staging 15e47d1c6, 18 Dec 2026, 15:23. **Not caused by sprint 142**: it was there before. COM-2615 itself passed.
 
