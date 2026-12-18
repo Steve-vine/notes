@@ -1,7 +1,7 @@
 ---
 id: 01MA4GPHCXN8Z1M42X2AKN6MK0
 created: 2026-12-18T12:05:47.037737Z
-updated: 2026-12-18T12:05:50.218324Z
+updated: 2026-12-18T13:52:02.977767Z
 type: task
 title: '.NET Core 2.x/3.x and .NET Framework show support dates: they''re filed by the release Microsoft publishes support for, not by the first number alone'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
