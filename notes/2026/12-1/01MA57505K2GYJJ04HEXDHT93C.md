@@ -1,17 +1,44 @@
 ---
 id: 01MA57505K2GYJJ04HEXDHT93C
 created: 2026-12-18T18:38:09.587262Z
-updated: 2026-12-18T20:05:50.458052Z
+updated: 2026-12-18T21:05:48.219557Z
 type: task
 title: 'Discovered ▸ Software: a person can split a product that was wrongly put together from several names ("Not the same")'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2630
 sprint: szastez
+comments:
+- id: 01MA5FKA39Z08AP86M3EYH267S
+  author: Steve Vine
+  at: 2026-12-18T21:05:47.113711Z
+  text: |-
+    Done: merged to main in PR #2622 (18 Dec, 21:05). It isn't on staging yet; I'm deploying it next.
+
+    What changes for people:
+    - **Splitting.** In Discovered ▸ Software, a product listed under several names has **Not the same…** under its "Listed as:" names, for anyone who can decide about Discovered software.
+      - You tick the names that are a different product and give a reason.
+      - It won't accept no names ticked, every name ticked ("Leave at least one name with the product.") or no reason.
+    - **After a split,** those names are their own product in the list, its counts and filters, the Actions count, Polaris's list and whole-product decisions.
+      - The new product goes by the name it was listed under ("Portal 2", not the "Portal" both copies were tidied to).
+      - It shows "Kept apart from Portal · Undo" and the reason.
+    - **Decisions.** Anything already decided under either name stays as it was. A whole-product decision on one part doesn't take the other.
+    - **Undo** asks you to confirm and lists the names, then puts them back as one product. If someone had set a whole-product rule just for the split part, Undo ends it, so it can't start filing the other names' versions. What it already filed stays.
+    - **A split-off product with several names can be split again.**
+    - **Both actions are in the activity log,** with the reason, and say "via Polaris" where Polaris did it.
+    - **Polaris** can keep names apart and put them back, its list says what each product is kept apart from, and it finds a split product by its name.
+
+    Worth knowing:
+    - Inventory now has 127 of the 128 tools a Copilot agent can hold (ADR 0144). The next Inventory tool will need the area split or a tool retired.
+    - A split is kept per name as the source listed it, so "Portal.app" and "Portal 2.app" can be told apart even though both tidy to "Portal".
+
+    ADR 0197 is amended (Not the same product).
+
+    Checked: lint, types, a single migration head, the unit suite (6,121 passed), 299 integration tests (split, decide, rules retrying, the register entry following, undo, splitting again, another company kept separate, Polaris agreeing with the screen, the migration), and the Inventory frontend tests (441) plus the screen-conventions test. CI went green.
 assignee: steve
 label:
 - improvement
 priority: low
-task_status: active
+task_status: review
 ---
 Follow-up from COM-2628 (one product under several names, PR #2620). Logged 18 Dec 2026 while building it.
 
