@@ -1,7 +1,7 @@
 ---
 id: 01MA4AFMJ682YC13NVXM8KXT0W
 created: 2026-12-18T10:17:09.446269Z
-updated: 2026-12-18T13:24:12.240015Z
+updated: 2026-12-18T15:33:11.279607Z
 type: task
 title: 'A person''s window in Access Control shows their activity: last sign-in, last background sign-in, last AD logon, days inactive and password last changed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,28 @@ comments:
     Tests: each state on the person's details; days inactive equals the report's figure; an AD-only account and an AD logon read as never; Last logon shown once; Polaris's answer; and five screen states. Unit suite, tsc, eslint, prettier and vitest are green.
 
     Check on staging: open a person in E2E Test Company under Access Control ▸ Users.
+- id: 01MA4WJ9ZFY073QMPN6S6R3HQV
+  author: Steve Vine
+  at: 2026-12-18T15:33:11.279438Z
+  text: |-
+    Pre-UAT, 18 Dec 15:22, staging 15e47d1c6, E2E Test Company, signed in as E2E Access Manager: **Passed**, with one fix-forward (COM-2624).
+
+    Steps:
+    - Access Control ▸ Users, opened Aaron Eagles (on-premises, enabled).
+
+    The window's Activity section shows, one per line:
+    - Last sign-in: Dec 17, 11:44 am · 1 day ago
+    - Last background sign-in: Dec 17, 5:00 pm
+    - Last AD logon: Dec 15, 7:58 am · 3 days ago, with "Approximate — Active Directory updates this only every 9 to 14 days."
+    - Days inactive: 0
+    - Password last changed: Nov 11, 7:49 am · 37 days ago
+    - Footer: "Sign-ins read Dec 18, 2026, 2:25 pm"
+
+    "Last logon" no longer appears in the account facts.
+
+    Defect: the background sign-in read "· today" though it was yesterday evening, because the label counted 24-hour periods rather than calendar days. Logged as COM-2624 and fixed (PR #2611, merged). It goes out with the next staging deploy.
+
+    Screenshot: ~/compass-uat/sprint-142/COM-2612/activity-aaron-eagles.png
 assignee: steve
 label:
 - improvement

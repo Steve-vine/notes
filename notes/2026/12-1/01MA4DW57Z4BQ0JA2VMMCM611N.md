@@ -1,7 +1,7 @@
 ---
 id: 01MA4DW57Z4BQ0JA2VMMCM611N
 created: 2026-12-18T11:16:25.471008Z
-updated: 2026-12-18T12:55:11.975083Z
+updated: 2026-12-18T15:33:18.675513Z
 type: task
 title: System status stops showing a job as running once the worker that was running it has gone
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,24 @@ comments:
     Tests: gone worker dropped and cleared, long job kept, scheduled jobs agree; no worker seen means backstop only; heartbeat throttle; shutdown and restart clean-up.
 
     Production's leftover from 18 Dec has long since gone by itself (6 h). Check on staging: Admin ▸ System status after a deploy. A worker rollout shouldn't leave a job "running".
+- id: 01MA4WJH6KSG0YFFAVK5XXM7X2
+  author: Steve Vine
+  at: 2026-12-18T15:33:18.675275Z
+  text: |-
+    Pre-UAT, 18 Dec 15:23, staging 15e47d1c6, signed in as E2E Admin A: **Passed**, with one finding that predates this sprint (COM-2625).
+
+    System status after two worker rollouts today (the deploys at ~12:40 and 14:53):
+    - "Running now: Nothing is running." No job cut off by either rollout is left showing as running.
+    - 5 workers online; scheduled jobs all Worked / On schedule.
+
+    Finding, not caused by COM-2615: General read **Stuck** ("4 queued, oldest 31 min"), with empty queues.
+    - One of the four was a job the replaced worker had lined up at 14:53:08 but never started. That worker was killed when its 30 seconds to stop ran out, so the job wasn't handed back.
+    - The broker redelivers it only after an hour, and until then System status counts it as waiting.
+    - The wait chart shows the same climb toward an hour after the earlier deploy.
+
+    Logged as COM-2625 in this sprint (To do; it needs a choice about how such jobs are handed back).
+
+    Screenshot: ~/compass-uat/sprint-142/COM-2615/system-status.png
 assignee: steve
 label:
 - bug

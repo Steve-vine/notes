@@ -1,7 +1,7 @@
 ---
 id: 01MA4G41HH0R21TCJ68EVE3BPT
 created: 2026-12-18T11:55:40.977278Z
-updated: 2026-12-18T12:55:23.29123Z
+updated: 2026-12-18T15:33:14.076017Z
 type: task
 title: 'The Role matrix opens in under a second: each group''s member count is worked out once, not once per role'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,19 @@ comments:
     - Locally, on production-sized data (60 roles, 1,100 people, shared nested groups), 5 reads each: main 353 ms median, this change 28 ms median (about 12× faster).
     - A test proves 5 roles and 50 roles cost the same number of queries, and that every listed role equals its own page (nested counts, the vanished group and its replacement).
     - Production's 7–8 s should drop accordingly once released; the real figure comes from Datadog on compass-prod after the release.
+- id: 01MA4WJCPWKKHVPG6DMCHE3Y7S
+  author: Steve Vine
+  at: 2026-12-18T15:33:14.075803Z
+  text: |-
+    Pre-UAT, 18 Dec 15:22, staging 15e47d1c6, E2E Test Company, signed in as E2E Access Manager: **Passed**.
+
+    Access Control ▸ Role matrix opened with its content unchanged:
+    - 1 role · 0 groups: E2E Starter, owner E2E Admin A, "No groups mapped", Active.
+    - The matrix read answered in 39 ms.
+
+    E2E Test Company has only one role, so the speed gain shows on production's larger matrix rather than here. The fixed query count is held by the PR's test.
+
+    Screenshot: ~/compass-uat/sprint-142/COM-2616/role-matrix.png
 assignee: steve
 label:
 - improvement
