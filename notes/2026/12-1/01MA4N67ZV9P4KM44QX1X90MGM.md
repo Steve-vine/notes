@@ -1,17 +1,41 @@
 ---
 id: 01MA4N67ZV9P4KM44QX1X90MGM
 created: 2026-12-18T13:24:15.995708Z
-updated: 2026-12-18T14:25:31.916437Z
+updated: 2026-12-18T15:11:22.724617Z
 type: task
 title: Software support dates are looked up for well-known products beyond operating systems, databases and runtimes (Microsoft's fixed lifecycle, retired tools, per-release products)
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2619
 sprint: szastez
+comments:
+- id: 01MA4VABB91SDZF2MCF2365YKA
+  author: Steve Vine
+  at: 2026-12-18T15:11:21.960878Z
+  text: |-
+    Done: merged to main in PR #2609 (18 Dec). It is not on staging yet; it goes out with the rest of sprint 141.
+
+    What changes for people:
+    - Well-known products get their published dates without anyone typing them:
+      - Microsoft's fixed lifecycle, by the year in the name: SQL Server parts and tools (Native Client, Database Engine Services, Reporting Services, LocalDB), Visual C++ 2005–2013, Visual Studio and Remote Tools, Office and its components (Office 2003 Web Components included), Lync / Skype for Business Server, Exchange Server.
+      - Retired products read Out of support from their retirement date, and the replacement is named: Microsoft Monitoring Agent and omsagent (31 Aug 2024, Azure Monitor Agent); Azure Data Studio (28 Feb 2026, the MSSQL extension for VS Code).
+      - Products supported release by release (PowerShell, Commvault, Proxmox VE) are judged per server, by the release installed there.
+    - Where an entry's servers run releases with different dates, the entry says "Mixed releases". Its Lifecycle panel lists each release with its dates and how many places run it. The entry reads its soonest-ending release, and each server's Support follows its own release.
+    - Evergreen software (Edge, WebView2, VS Code, Chrome, Firefox, Teams, OneDrive, and the 2015–2022 Visual C++ runtime) reads "No published end date (kept up to date by the publisher)" instead of Not recorded.
+    - Dates typed by hand are kept. Where a looked-up date differs, it shows underneath ("Microsoft Lifecycle: 9 Apr 2024") with Use this date to take it. Your 18 Dec dates are not overwritten.
+    - Reporting Services and other year-named products: a decision covering every version of a product no longer puts a new release with different dates on the same entry. A later Reporting Services 2022 becomes its own entry, set up like the 2019 one.
+    - Existing entries with no dates fill in at the daily support refresh after the release. No migration is involved.
+    - ADR 0198 is amended (§4–7). The list of products is configuration (`lifecycle_known.json`), not code, so adding one is an edit to that file.
+
+    Different from the task as written:
+    - Commvault: endoflife.date says 11.42 is supported until 15 Jun 2028. The 15 Jul 2026 you typed is when 11.46 came out. Your date stands, and the catalogue's date shows beside it. If Commvault confirm 11.42 maintenance ended in July, keep yours.
+    - Nessus isn't in endoflife.date, so it isn't covered yet. The on-premises data gateway's "last six monthly releases" rule isn't a fixed date, so it isn't covered either.
+
+    Checked: lint, types, the full backend unit suite (6,051 passed, including 21 new tests) and 235 integration tests. The new integration tests cover Commvault Mixed with each server reading its own release, a typed date standing, the daily fill, and Reporting Services 16 becoming its own entry. Frontend typecheck, lint and tests pass. CI went green.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
