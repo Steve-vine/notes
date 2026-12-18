@@ -1,7 +1,7 @@
 ---
 id: 01MA57505K2GYJJ04HEXDHT93C
 created: 2026-12-18T18:38:09.587262Z
-updated: 2026-12-18T21:05:48.219557Z
+updated: 2026-12-18T21:32:41.658002Z
 type: task
 title: 'Discovered ▸ Software: a person can split a product that was wrongly put together from several names ("Not the same")'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,26 @@ comments:
     ADR 0197 is amended (Not the same product).
 
     Checked: lint, types, a single migration head, the unit suite (6,121 passed), 299 integration tests (split, decide, rules retrying, the register entry following, undo, splitting again, another company kept separate, Polaris agreeing with the screen, the migration), and the Inventory frontend tests (441) plus the screen-conventions test. CI went green.
+- id: 01MA5H4JSS98CRBMFCVR2T33R7
+  author: Steve Vine
+  at: 2026-12-18T21:32:41.657821Z
+  text: |-
+    Pre-UAT on staging (86f310126, deployed 21:10; smoke check and Browser smoke green), E2E Test Company, as E2E Admin A: **Couldn't check** the split itself. Nothing is broken.
+
+    What I saw:
+    - Discovered ▸ Software ▸ Awaiting a decision loads normally: 46 products, 49 versions, 4 found only on devices hidden. Polaris's list says the same: 50 awaiting, 4 of them only on devices. ✓
+    - No product in E2E is listed under more than one name. Polaris's list has no product with several names, and the screen shows no "Listed as:" with more than one line. So the **Not the same…** link correctly doesn't appear, and there was nothing to split, decide on one part, or undo. E2E's fake devices report each product under one name only; the COM-2628 check found the same.
+
+    The split, a whole-product decision on one part, undo, splitting again and Polaris agreeing with the screen are covered by the PR's integration tests (299 passed).
+
+    Steve, on production after release (and after the next Devices feed run, so COM-2628's grouping has tidied names):
+    1. Open Discovered ▸ Software ▸ Found in: Devices only, and pick a product with several "Listed as:" names, e.g. Microsoft 365 Apps for enterprise.
+    2. Choose **Not the same…**, tick one name, give a reason. It becomes its own product reading "Kept apart from … · Undo".
+    3. Undo puts it back as one product.
+
+    Only split something that really is a different product, or undo it afterwards: the split is a real decision for moneypenny.
+
+    Screenshot: ~/compass-uat/141/COM-2630/
 assignee: steve
 label:
 - improvement
