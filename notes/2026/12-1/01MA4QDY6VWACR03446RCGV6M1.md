@@ -1,7 +1,7 @@
 ---
 id: 01MA4QDY6VWACR03446RCGV6M1
 created: 2026-12-18T14:03:25.275393Z
-updated: 2026-12-18T16:05:45.169655Z
+updated: 2026-12-18T18:02:11.508235Z
 type: task
 title: 'Software assets: Out of support shows only software whose support has ended; software with no recorded date gets its own "Support unknown" filter'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,22 @@ comments:
     COM-2619 shrinks the Support unknown list too: once it's released, the products it now knows fill in at the daily support refresh.
 
     Checked: lint, types, the full backend unit suite (6,032 passed), the register, figures and Polaris integration tests, and the frontend typecheck, lint and tests (593 passed). CI went green.
+- id: 01MA5534NM7H0CZPHFVHJRC99T
+  author: Steve Vine
+  at: 2026-12-18T18:02:11.50799Z
+  text: |-
+    Pre-UAT on staging (0f011a10d), E2E Test Company, as E2E Admin A: **Failed**, fixed forward in COM-2629.
+
+    What I did and saw:
+    1. Inventory ▸ Software assets: the support filters read All 18, Mainstream support 4, Supported, no end date 0, Extended support 3, Out of support 4, Support unknown 7. They add up.
+    2. Out of support lists only the 4 whose support has ended: .NET 8, SQL Server 2014, Windows Server 2003, Windows 11 23H2. All read Out of support. ✓
+    3. Support unknown lists the 7 with no date. ✓ But each of those rows still reads **"Not recorded"** in its Support column. ✗
+    4. Overview ▸ Software by support status shows Support unknown as its own grey line (9, deployed or not), and Out of support reads 5. Clicking the 5 opens the filter showing 5. ✓
+    5. A technology asset's Software tab (AST-32 web-1) still reads "Not recorded" in the column, and its filter chip says "Support not recorded". ✗ A Software entry's Support card does the same (it uses the same pill). ✗
+
+    Cause: the shared software support pill had "Not recorded" hard-coded. COM-2629 (PR #2618) makes all three read "Support unknown" and renames the chip.
+
+    Screenshots: ~/compass-uat/141/COM-2622/
 assignee: steve
 label:
 - improvement
