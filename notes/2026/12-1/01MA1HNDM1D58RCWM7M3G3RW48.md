@@ -1,7 +1,7 @@
 ---
 id: 01MA1HNDM1D58RCWM7M3G3RW48
 created: 2026-12-17T08:24:55.681276Z
-updated: 2026-12-17T19:15:07.837189Z
+updated: 2026-12-18T10:16:47.23755Z
 type: task
 title: A person's window in Access Control shows whether they have MFA, and which methods they have registered
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,7 +41,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **On the chain** (API change; no migration expected, the data is already held). Raised by Steve on production, 17 Dec 2026, looking at the HubSpot service account.
 
