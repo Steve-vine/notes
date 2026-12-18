@@ -1,7 +1,7 @@
 ---
 id: 01MA2YXYBGR23YKK550J44DJBH
 created: 2026-12-17T21:36:00.880033Z
-updated: 2026-12-17T22:10:10.560306Z
+updated: 2026-12-18T12:03:08.112131Z
 type: task
 title: 'A Store app''s tidied name keeps the dots in its version: "Windows App Runtime 1.8", not "1 8"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,7 +23,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 Found by Claude on staging while testing COM-2598 (17 Dec 2026), after Test Company's Intune read.
 

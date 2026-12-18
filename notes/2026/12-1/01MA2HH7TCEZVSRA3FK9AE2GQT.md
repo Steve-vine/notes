@@ -1,7 +1,7 @@
 ---
 id: 01MA2HH7TCEZVSRA3FK9AE2GQT
 created: 2026-12-17T17:41:53.100606Z
-updated: 2026-12-17T21:28:56.879039Z
+updated: 2026-12-18T12:03:08.071845Z
 type: task
 title: 'Software: the operating systems on devices reach Discovered ▸ Software and the register (e.g. Windows 11 Enterprise 26H2), with how many devices run each'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -46,7 +46,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: review
+task_status: done
 ---
 Found by Steve testing Inventory on production (v0.51.0), 2026-12-17: "there is no Windows 11 Enterprise at all despite most of the devices using it."
 

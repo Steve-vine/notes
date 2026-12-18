@@ -1,7 +1,7 @@
 ---
 id: 01MA2F0A3RQG8X8QV6AJCD60NK
 created: 2026-12-17T16:57:41.240435Z
-updated: 2026-12-17T21:28:07.516513Z
+updated: 2026-12-18T12:03:08.037987Z
 type: task
 title: Polaris matching one piece of discovered software to an entry that already has its own replaces what was there, instead of counting it as part of the entry
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found 17 Dec 2026 while matching Ubuntu's built-in Python to the Ubuntu entries in production. Found by reading the code; nothing was damaged, because "match several" was used instead.
 

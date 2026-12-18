@@ -1,7 +1,7 @@
 ---
 id: 01MA2H3559J18Y45AXERTXYKGN
 created: 2026-12-17T17:34:11.62536Z
-updated: 2026-12-17T21:28:16.877635Z
+updated: 2026-12-18T12:03:08.06211Z
 type: task
 title: 'Discovered ▸ Software: the standard page bar, as on Resources, so every item can be reached and sorting covers the whole list, not just the first 500'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: review
+task_status: done
 ---
 Found by Steve testing Inventory on 2026-12-17. Discovered ▸ Resources has paging (COM-2440); Discovered ▸ Software doesn't.
 

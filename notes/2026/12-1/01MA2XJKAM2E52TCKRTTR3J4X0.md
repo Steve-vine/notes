@@ -1,7 +1,7 @@
 ---
 id: 01MA2XJKAM2E52TCKRTTR3J4X0
 created: 2026-12-17T21:12:20.564733Z
-updated: 2026-12-17T22:20:49.477831Z
+updated: 2026-12-18T12:03:08.09239Z
 type: task
 title: 'Discovered ▸ Software: a suggestion never names another release or another product, and a product''s support dates say which edition each belongs to'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,7 +43,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found by Claude on staging while testing COM-2599 (17 Dec 2026).
 

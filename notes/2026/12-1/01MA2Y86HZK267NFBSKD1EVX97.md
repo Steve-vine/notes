@@ -1,7 +1,7 @@
 ---
 id: 01MA2Y86HZK267NFBSKD1EVX97
 created: 2026-12-17T21:24:08.383521Z
-updated: 2026-12-17T22:20:43.215799Z
+updated: 2026-12-18T12:03:08.101862Z
 type: task
 title: A technology asset linked to its device shows the device's make, model and serial number, whatever its Form says
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,7 +34,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Claude on staging while testing COM-2604 (17 Dec 2026).
 
