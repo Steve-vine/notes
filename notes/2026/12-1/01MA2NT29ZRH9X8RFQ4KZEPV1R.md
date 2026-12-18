@@ -1,7 +1,7 @@
 ---
 id: 01MA2NT29ZRH9X8RFQ4KZEPV1R
 created: 2026-12-17T18:56:36.671177Z
-updated: 2026-12-17T20:11:05.870054Z
+updated: 2026-12-18T12:00:25.454101Z
 type: task
 title: Access Control's lists pan sideways on a phone when a name is one long word
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,7 +34,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 Found in Claude's pre-UAT pass of COM-2596 on staging, 17 Dec 2026.
 

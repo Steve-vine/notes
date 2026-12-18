@@ -1,7 +1,7 @@
 ---
 id: 01MA2NT057MSDFJY5KTGT842XR
 created: 2026-12-17T18:56:34.471636Z
-updated: 2026-12-17T20:11:04.008383Z
+updated: 2026-12-18T12:00:20.542544Z
 type: task
 title: A PIM role that runs out says it ended on its own, even when Entra names "Azure AD PIM" as the one who ended it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found in Claude's pre-UAT pass of COM-2594 on staging, 17 Dec 2026.
 
