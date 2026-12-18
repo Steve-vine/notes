@@ -1,7 +1,7 @@
 ---
 id: 01MA4QDY6VWACR03446RCGV6M1
 created: 2026-12-18T14:03:25.275393Z
-updated: 2026-12-18T14:03:28.730793Z
+updated: 2026-12-18T14:57:46.853363Z
 type: task
 title: 'Software assets: Out of support shows only software whose support has ended; software with no recorded date gets its own "Support unknown" filter'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
