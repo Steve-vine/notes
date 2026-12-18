@@ -1,7 +1,7 @@
 ---
 id: 01MA51MRMHB7C5AZWANKPFSSYE
 created: 2026-12-18T17:01:54.705167Z
-updated: 2026-12-18T17:01:58.691424Z
+updated: 2026-12-18T17:38:13.840934Z
 type: task
 title: 'Device window: Installed software (and Updates) show every row, not the first five: the list scrolls inside its window instead of being cut off'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
