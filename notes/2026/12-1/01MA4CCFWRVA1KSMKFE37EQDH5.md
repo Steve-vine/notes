@@ -1,7 +1,7 @@
 ---
 id: 01MA4CCFWRVA1KSMKFE37EQDH5
 created: 2026-12-18T10:50:23.512559Z
-updated: 2026-12-18T13:55:10.484122Z
+updated: 2026-12-18T15:33:26.137641Z
 type: task
 title: 'A failed access request says exactly what AD refused: which step, which object and where it was, from and to for a move, AD''s own error, and what to check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,6 +39,18 @@ comments:
     Tests: the person missing vs the group missing; no rights on a move and on a membership change; already exists; AD unwilling; end to end through a request (ACR-380's stale address), covering the headline, both addresses, the code, the Warning and Polaris; a refusal's to-do getting the details; an old failure with no details; the migration; and the screen (closed, then opened; Copy; to-do).
 
     Check on staging: needs a real AD refusal, so it's for Steve to check against the real domain, or on production after a release. Retrying ACR-380 or ACR-326 there is the obvious case.
+- id: 01MA4WJRFSM0CN65V48MAQ7G7F
+  author: Steve Vine
+  at: 2026-12-18T15:33:26.137326Z
+  text: |-
+    Pre-UAT, 18 Dec: **Couldn't check.** It needs AD to refuse a real write, and staging has no AD that Compass writes to. There are no failed AD steps in E2E Test Company to open.
+
+    What Steve should look at on production after release:
+    - The next request whose AD step fails (or a waiting manual step after an AD refusal). It should say exactly what AD refused: the step, each object by name with its address, AD's own answer and code, the server and account, and what right to check.
+    - Details opens the full list, and Copy the details puts it on the clipboard.
+    - The same appears as a warning in Admin ▸ Event log, and Polaris can read it from the request.
+
+    Covered in the PR by stubbed refusals for every step and three end-to-end tests.
 assignee: steve
 label:
 - improvement

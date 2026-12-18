@@ -1,7 +1,7 @@
 ---
 id: 01MA4G4EQK8GX15W032WVKNH1H
 created: 2026-12-18T11:55:54.483701Z
-updated: 2026-12-18T12:55:33.732235Z
+updated: 2026-12-18T15:33:28.926709Z
 type: task
 title: 'Production''s API has room for a busy day: more than one process per copy and more memory, so one heavy screen doesn''t hold up everyone else'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,26 @@ comments:
     Database connections with that: API 2 copies × 2 processes × 15 = 60, the same as today's 2 × 30. The worker and Beat processes drop from 30 to 15 each (same setting), so the total goes down. The setting also needs the nodes to have about 2 CPU / 2 GiB room per API copy.
 
     Still open on this task: the production change above, then a working day's figures (API CPU and memory against the limits, restarts, database against its 2 cores).
+- id: 01MA4WJV6Y7CTEMYACCZT2BM3R
+  author: Steve Vine
+  at: 2026-12-18T15:33:28.926501Z
+  text: |-
+    Pre-UAT, 18 Dec: **Failed on cc1b7ad2b, fixed forward in COM-2623, now passing on 15e47d1c6.**
+
+    On cc1b7ad2b, staging's API copy ran two processes but sat at 2,020 MiB of its 2 GiB limit while idle. It was killed for running out of memory at 14:28 when I signed in.
+
+    Cause: uvicorn's supervisor loaded the whole app (~500 MB) on top of each worker's own copy.
+
+    COM-2623 (PR #2608):
+    - The supervisor now loads only a small entry point.
+    - Staging's API: request 1.5 GiB, limit 3 GiB.
+
+    On 15e47d1c6:
+    - Supervisor 31 MB; each process ~590 MB at rest.
+    - The copy at 1.1 GiB at rest, peaking at ~1.6 GiB during the full Browser smoke (43/43).
+    - No restarts; both processes answer.
+
+    **Revised production proposal** (replaces my earlier one, which said a 2 GiB limit). For two processes per copy: memory request 1.5 Gi, limit 3 Gi; CPU as proposed; pool halved per process as on staging. Not applied: production values need Steve's OK.
 assignee: steve
 label:
 - improvement

@@ -1,7 +1,7 @@
 ---
 id: 01MA4C793B1CCMBGAPD82DYRGK
 created: 2026-12-18T10:47:32.715327Z
-updated: 2026-12-18T13:24:03.158921Z
+updated: 2026-12-18T15:33:34.356685Z
 type: task
 title: After Compass moves an account to another OU, the cloud read no longer puts its old AD location back, so the next request finds it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,24 @@ comments:
     Not done: the optional "retry by objectGUID when AD says the object isn't there". COM-2614 now names the exact address in a failure, and this change stops the stale address being stored in the first place.
 
     Check on staging: a hybrid account moved between OUs in AD keeps its new OU on the person's window after the next hourly read.
+- id: 01MA4WJKJXPN4Y4RC4CCMKE0YK
+  author: Steve Vine
+  at: 2026-12-18T15:33:21.117434Z
+  text: |-
+    Pre-UAT, 18 Dec: **Couldn't check.** This needs the real AD read and the cloud read to meet the same account, which staging's E2E Test Company doesn't have.
+
+    What Steve should look at on production after release: an account that has moved OUs in AD. After the next cloud read, its "Location in AD" should keep the new OU, not go back to the old one.
+
+    Covered in the PR by tests of the order: AD read, then cloud read, then the location stays the same.
+- id: 01MA4WK0GM1GZ3ACZPRDG1K3KH
+  author: Steve Vine
+  at: 2026-12-18T15:33:34.35647Z
+  text: |-
+    Pre-UAT, 18 Dec: **Couldn't check.** This needs the real AD read and the cloud read to meet the same account, which staging's E2E Test Company doesn't have.
+
+    What Steve should look at on production after release: an account that has moved OUs in AD. After the next cloud read, its "Location in AD" should keep the new OU, not go back to the old one.
+
+    Covered in the PR by tests of the order: AD read, then cloud read, then the location stays the same.
 assignee: steve
 label:
 - bug
