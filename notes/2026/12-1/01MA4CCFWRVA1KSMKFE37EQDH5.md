@@ -1,17 +1,19 @@
 ---
 id: 01MA4CCFWRVA1KSMKFE37EQDH5
 created: 2026-12-18T10:50:23.512559Z
-updated: 2026-12-18T10:50:23.512559Z
+updated: 2026-12-18T10:50:43.216184Z
 type: task
 title: 'A failed access request says exactly what AD refused: which step, which object and where it was, from and to for a move, AD''s own error, and what to check'
-label: improvement
-assignee: steve
-priority: high
-task_status: backlog
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2614
+sprint: s7jttha
+assignee: steve
+label:
+- improvement
+priority: high
+task_status: todo
 ---
-**On the chain** (API change; no migration expected). Raised by Steve, 18 Dec 2026, after ACR-380 and ACR-326 on production.
+**On the chain** (API change, and probably a migration to keep the details: see Notes). Raised by Steve, 18 Dec 2026, after ACR-380 and ACR-326 on production.
 
 ## What's wrong
 When part of a request fails in on-premises AD, the request shows one short sentence. It isn't enough to find the cause:
@@ -56,7 +58,7 @@ Entra and Exchange failures keep their current wording in this task. They get th
 
 ## Notes (technical)
 - Today: `core/ad_writer.py` `_refused(what, exc)` maps `LDAPNoSuchObjectResult` / `LDAPInsufficientAccessRightsResult` to a bare sentence and drops `exc.result`, `exc.description`, `exc.message` (AD's text, which carries the `0000208D` / `00002098` code and the problem) and `exc.dn` / matchedDN. `move()` doesn't pass the source or target DN into the message. `tasks/access_execute.py` `_ad_run` turns it into `GraphError(str(exc))` / `AdRefused`, and the subject's `outcome_detail` keeps only that text.
-- Proposal: give `ActiveDirectoryError` structured fields (step, objects with DNs, from/to, LDAP result, AD message, matched DN, server, bind account) and carry them through `_ad_run` to a new `outcome_details` JSON on the request subject (keep `outcome_detail` as the headline). That probably needs a migration (JSONB column): if so this task is on the chain with a migration. Decide in the PR.
+- Proposal: give `ActiveDirectoryError` structured fields (step, objects with DNs, from/to, LDAP result, AD message, matched DN, server, bind account) and carry them through `_ad_run` to a new `outcome_details` JSON on the request subject (keep `outcome_detail` as the headline). That probably needs a migration (JSONB column), so expect this task to carry one. Decide in the PR.
 - Matched DN: AD's `matchedDN` on no-such-object tells person from group (it's the deepest existing parent). When it's the group's own DN for a member add, the member is what's missing.
 - Missing right: map each step to the right named in the domain-root dsacls block on COM-969 (see the `ad-account-central-delegation` decision: one domain-root delegation, never per-OU).
 - Event log: `core/event_log` (ADR on Admin ▸ Event log), about = `access_request`.
