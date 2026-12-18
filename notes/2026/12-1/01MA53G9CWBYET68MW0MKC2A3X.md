@@ -1,17 +1,34 @@
 ---
 id: 01MA53G9CWBYET68MW0MKC2A3X
 created: 2026-12-18T17:34:25.180527Z
-updated: 2026-12-18T17:41:22.072709Z
+updated: 2026-12-18T18:37:53.578798Z
 type: task
 title: 'Discovered ▸ Software, Devices only: apps that come with Windows and macOS, phone apps, websites and code-only Store apps are hidden, so the list holds software someone chose to install'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2627
 sprint: szastez
+comments:
+- id: 01MA574FFC4B9P8D08DB89AN2Z
+  author: Steve Vine
+  at: 2026-12-18T18:37:52.492041Z
+  text: |-
+    Done in PR #2619, merged as ea3a7e954. No migration.
+
+    What people see:
+    - Devices only no longer lists the apps Windows comes with: Photos, Paint, Notepad, Calculator, Solitaire, 3D Viewer, Bing Weather, Cortana, Quick Assist, Snipping Tool, Clock, Camera, Media Player, Phone Link, Mail and Calendar, Clipchamp, Windows Terminal, Dev Home and the rest. Nor does it list the apps every Mac comes with: Safari, Activity Monitor, Mail, Disk Utility, Terminal, Time Machine and so on. They count with "parts of the system" and come back with the existing switch. Apple's optional apps (Pages, Keynote, GarageBand, Xcode) stay listed.
+    - Websites saved as apps (outlook.office.com, outlook.cloud.microsoft, teams.microsoft.com, www.msn.com, "Outlook (PWA)") and Store apps known only by a code (DC5C6510.2032887045529, Microsoft.6365217CE6EB4, SynapticsIncorporated…, a bare GUID) are hidden the same way. No device feed gives a code's display name, so codes are hidden as unidentifiable, and the code stays the name in the device's own window. "monday.com" and app IDs like org.mozilla.firefox stay listed.
+    - Phones: software found only on phones and tablets is left out of the list while it awaits a decision, Devices only included. A new Found in ▸ Phones choice, with its count, shows it. A phone's own window still lists everything. The Actions count leaves phones out too.
+    - Anything already added, matched or discarded stays listed under In Inventory or Discarded, without the switch. Keys don't change, so the register and its counts don't change.
+    - Polaris's Discovered list matches the screen and can ask for found_in "phones".
+
+    Production: each device's list is re-tidied at its next read, because the "part of the system" flag is in the device's digest. So expect the drop in Devices only after the next Devices feed run, not straight away.
+
+    Checks: 92 related integration tests (including a new end-to-end test of Devices only, the switch, Phones and the Actions count), the unit suite (6,091) and the frontend tests pass, and ruff, mypy, tsc and eslint are clean.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18. The full read of moneypenny's Devices only list (all 28 pages) found 1,390 products awaiting a decision. Of the 280 products on 10 or more devices, about half are things nobody chose to install.
 
