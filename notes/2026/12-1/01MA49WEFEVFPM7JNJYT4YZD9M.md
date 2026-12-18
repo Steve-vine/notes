@@ -1,7 +1,7 @@
 ---
 id: 01MA49WEFEVFPM7JNJYT4YZD9M
 created: 2026-12-18T10:06:40.622457Z
-updated: 2026-12-18T15:39:06.722495Z
+updated: 2026-12-18T18:02:29.198539Z
 type: task
 title: '"Operating system not known" leaves Discovered ▸ Software and becomes something to fix on the technology asset, where the real answer can be recorded'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,23 @@ comments:
     Checked, on the tree merged with COM-2618 and COM-2619: lint, types, a single migration head, the full unit suite (6,053 passed), the COM-2611 behaviour, Polaris and migration tests plus the support tests (26 passed), and the builder's wider run (446 integration tests, 252 frontend tests). CI went green.
 
     Still to see: the production case (the three Azure VMs, two switched off on custom images, and the Meraki vMX) needs a real discovery read. I'll look on staging after deploy.
+- id: 01MA553NYEHTT5AV5TFXACB9HE
+  author: Steve Vine
+  at: 2026-12-18T18:02:29.19824Z
+  text: |-
+    Pre-UAT on staging (0f011a10d), E2E Test Company, as E2E Admin A: **Passed**. One part **Couldn't check**.
+
+    1. Discovered ▸ Software has no "Operating system not known" row. Neither Awaiting nor Polaris's list (52 products) shows one. ✓
+    2. Overview ▸ Software by support status has a new line, "Technology assets whose operating system isn't known: 31". It opens Technology assets ▸ Operating system: Not known, which lists 31. ✓
+    3. AST-39's Specification reads Operating system: **Not known**, "Nothing discovered reports it", with **Record what it runs**. ✓
+    4. Record what it runs → A vendor appliance → Product "Cisco Meraki vMX (pre-UAT 141)" → Record. The tile reads "Cisco Meraki vMX (pre-UAT 141) · Vendor appliance · entered". The filter drops to 30, without AST-39. ✓
+    5. Polaris's technology asset list gives each asset's "operating_system: Not known: …" with its reason. ✓
+
+    Couldn't check: a later report that disagrees waiting for Update or Discard. That needs a discovered machine to report a different OS. It's covered by the tests.
+
+    Also: the 31 are mostly hand-added E2E test systems nobody gave an OS. That's expected, because hand-added Systems count too.
+
+    Screenshots: ~/compass-uat/141/COM-2611/
 assignee: steve
 label:
 - improvement

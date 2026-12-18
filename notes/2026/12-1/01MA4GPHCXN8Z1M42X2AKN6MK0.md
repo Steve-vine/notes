@@ -1,7 +1,7 @@
 ---
 id: 01MA4GPHCXN8Z1M42X2AKN6MK0
 created: 2026-12-18T12:05:47.037737Z
-updated: 2026-12-18T14:44:08.187121Z
+updated: 2026-12-18T18:02:24.171101Z
 type: task
 title: '.NET Core 2.x/3.x and .NET Framework show support dates: they''re filed by the release Microsoft publishes support for, not by the first number alone'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,21 @@ comments:
     Checked: lint, types, the full backend unit suite (6,030 passed), the support and lifecycle integration tests, a migration test on a populated database, and the frontend typecheck, lint and tests. CI went green on the PR.
 
     One known limitation: a server that reported two .NET Core releases under the old single key showed one row. The other release appears at its next read.
+- id: 01MA553H1BDR8N5QE5GEK4QJJQ
+  author: Steve Vine
+  at: 2026-12-18T18:02:24.170861Z
+  text: |-
+    Pre-UAT on staging (0f011a10d), E2E Test Company: mostly **Couldn't check**. One part **Passed**.
+
+    - .NET 5 and later unchanged: **Passed**. SFT-32 ".NET 8" is still one entry per whole number, reading Out of support · Ended 10 Nov 2026. SFT-31 .NET 10 reads Mainstream support.
+    - .NET Core 2.x/3.x per point release, .NET Framework per release, "4.0" reading "release not reported", and SFT-79/80/84 carrying over: **Couldn't check**. Staging has no .NET Core 1–3 or .NET Framework in E2E Test Company. The migration on a populated database and the per-release filing are covered by the PR's tests.
+
+    Please look on production after the release:
+    - SFT-79 and SFT-80 should become ".NET Core 2.x" and ".NET Core 3.0" entries with their end dates, keeping owner and approval.
+    - SFT-84 should read Supported, no end date.
+    - MPWXWebApp01 and MPLonServWebVM should read Out of support.
+
+    Screenshot: ~/compass-uat/141/COM-2618/
 assignee: steve
 label:
 - bug

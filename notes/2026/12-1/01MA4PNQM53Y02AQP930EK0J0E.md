@@ -1,7 +1,7 @@
 ---
 id: 01MA4PNQM53Y02AQP930EK0J0E
 created: 2026-12-18T13:50:12.101068Z
-updated: 2026-12-18T16:59:28.613706Z
+updated: 2026-12-18T18:02:42.255389Z
 type: task
 title: A Software entry shows the vulnerabilities and security advisories that affect it, and a known-exploited one on a server we run becomes a vulnerability on that server
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,28 @@ comments:
     On production, Wing FTP (SFT-48 on MPWXPrint) shows CVE-2025-47812 and raises its vulnerability once its names are joined up (COM-2621): a manager merges "Wing FTP · Server" with "Wftpserver · Wing FTP Server" on Product names, or NVD's names for those CVEs are read in.
 
     Checked, on the tree merged with the rest of the sprint: lint, types, a single migration head, the full unit suite (6,056 passed), the raising, software-advisory and product-name tests, and the register tests alongside COM-2622's new filters. Frontend typecheck, lint and tests pass (100 here; 308 in the builder's run). CI went green. Not yet seen in a browser: that's in the staging check.
+- id: 01MA5542PFSRSE0VJ5TE3P1GYF
+  author: Steve Vine
+  at: 2026-12-18T18:02:42.255112Z
+  text: |-
+    Pre-UAT on staging (0f011a10d), E2E Test Company, as E2E Admin A: **Passed** (with E2E's FortiOS, PHP and Windows Server standing in for Wing FTP).
+
+    1. SFT-16 FortiOS 7.4.3 ▸ **Security** tab: "Security advisories · 76", "19 known exploited", "16 advisories say no versions Compass can compare: decide on Security Feed ▸ Matches". Each advisory shows severity, affected versions, fixed in, and "1 server on an affected version · E2E pre-UAT 102 web-1: 7.4.3", known exploited first. ✓
+    2. Raised by itself: the Register has **24 vulnerabilities from the source "Known exploited"**, all first seen today, one per CVE per server:
+       - 5 FortiOS and 2 PHP on web-1;
+       - 17 Windows Server 2019 on dc-1.
+       Medium ones were raised too, so minimum severity is ignored. ✓
+       The 14 known-exploited FortiOS advisories that state no versions were listed, not raised and not hidden. ✓
+    3. VUL-868 says "Raised by Compass because CISA lists it as exploited and the installed version is one the advisory says is affected. FortiOS 7.4.3; fixed in 7.4.11, 7.6.6". Under Where it names **Software: SFT-16 FortiOS 7.4.3**. Fix by 25 Dec 2026. ✓
+    4. The Security tab's "Open vulnerabilities · 5" → **Open in Vulnerabilities** opens the Register showing only those 5 ("Showing those concerning one Software entry. Show all software"). ✓
+    5. Software assets ▸ Advisories ▸ **Has known-exploited advisories** lists FortiOS, SQL Server 2016, PHP and Windows Server 2019. ✓
+    6. AST-32's Software tab marks PHP "54 advisories, 2 known exploited" and FortiOS "60 advisories, 5 known exploited", in red. These count what definitely affects that server, so they're lower than the tab's totals. ✓
+
+    A small thing: Polaris's per-server line gives the raw state ("web-1 7.4.3: versions_not_stated") instead of words. Polaris rewords it, so I've left it.
+
+    Wing FTP itself needs COM-2621's names joined up on production (see that task).
+
+    Screenshots: ~/compass-uat/141/COM-2620/
 assignee: steve
 label:
 - improvement

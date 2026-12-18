@@ -1,7 +1,7 @@
 ---
 id: 01MA4N67ZV9P4KM44QX1X90MGM
 created: 2026-12-18T13:24:15.995708Z
-updated: 2026-12-18T15:11:22.724617Z
+updated: 2026-12-18T18:02:19.401075Z
 type: task
 title: Software support dates are looked up for well-known products beyond operating systems, databases and runtimes (Microsoft's fixed lifecycle, retired tools, per-release products)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,33 @@ comments:
     - Nessus isn't in endoflife.date, so it isn't covered yet. The on-premises data gateway's "last six monthly releases" rule isn't a fixed date, so it isn't covered either.
 
     Checked: lint, types, the full backend unit suite (6,051 passed, including 21 new tests) and 235 integration tests. The new integration tests cover Commvault Mixed with each server reading its own release, a typed date standing, the daily fill, and Reporting Services 16 becoming its own entry. Frontend typecheck, lint and tests pass. CI went green.
+- id: 01MA553CC9SCQX6DHNQ7DTRG65
+  author: Steve Vine
+  at: 2026-12-18T18:02:19.40081Z
+  text: |-
+    Pre-UAT on staging (0f011a10d), E2E Test Company, as E2E Admin A: **Passed** for what staging holds. Two parts **Couldn't check** (see the end).
+
+    What I did and saw:
+    1. Discovered ▸ Software lists the known products with their dates:
+       - Azure Data Studio: 28 Feb 2026, ended. Its window says "Source: Microsoft Lifecycle (retired; replaced by the MSSQL extension for Visual Studio Code)".
+       - Microsoft Monitoring Agent: 31 Aug 2024.
+       - Visual C++ 2013 runtimes and SQL Server 2012 Native Client: Microsoft's dates, out of support.
+       - SQL Server 2019 LocalDB and VS 2017 Isolated Shell: their dates.
+       - Edge, WebView2 and the 2015–2022 Visual C++ runtimes: "No published end date (kept up to date by the publisher)". ✓
+    2. I added Azure Data Studio to the register as SFT-56. It reads **Out of support · Ended 28 Feb 2026**, with the replacement named in Lifecycle. ✓
+    3. I typed 30 Jun 2026 by hand. My date stands, and underneath it shows "Microsoft Lifecycle (…): 28 Feb 2026" with **Use this date**. Clicking it took 28 Feb 2026. ✓
+    4. I added Microsoft Edge (SFT-57). It reads **Supported, no end date** · "No published end date (kept up to date by the publisher)", not Not recorded. ✓
+    5. mpwxautomate (AST-71) now reads Out of support because of Azure Data Studio: the asset follows its worst software, as designed.
+
+    Couldn't check: staging has no Commvault (Mixed releases) and no second Reporting Services release. Both are covered by the integration tests. Look on production after release:
+    - Commvault ContentStore should list 11.42 and 11.46 under "Support by release".
+    - Your hand-set dates should show the catalogue's date beside them.
+
+    A small thing, not a defect: in Discovered ▸ Software the "Support ends" column is blank for evergreen apps. Their window and the register entry say "No published end date".
+
+    Test data left in E2E Test Company: SFT-56 Azure Data Studio and SFT-57 Microsoft Edge.
+
+    Screenshots: ~/compass-uat/141/COM-2619/
 assignee: steve
 label:
 - improvement

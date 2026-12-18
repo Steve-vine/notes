@@ -1,7 +1,7 @@
 ---
 id: 01MA4PP3S9S7M49KYK2R7TRRC6
 created: 2026-12-18T13:50:24.553135Z
-updated: 2026-12-18T16:27:44.735009Z
+updated: 2026-12-18T18:02:34.354196Z
 type: task
 title: Known-exploited advisories are missed when a source names the product differently (Wing FTP is under four names; CISA's two exploited Wing FTP flaws match nothing)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,19 @@ comments:
     Needs a person on production: Wing FTP (SFT-48 on MPWXPrint) joins up once a manager merges "Wing FTP · Server" with "Wftpserver · Wing FTP Server" on Product names, or once NVD's names for those CVEs are read in.
 
     Checked: lint, types, a single migration head, the full unit suite (6,056 passed), the product-name, NVD and Security Feed integration tests (41 passed here; 487 in the builder's wider run, including migrations up and down), and the frontend typecheck and lint. CI went green.
+- id: 01MA553TZJ1F5SQ1QZMQEQ6E1Y
+  author: Steve Vine
+  at: 2026-12-18T18:02:34.353966Z
+  text: |-
+    Pre-UAT on staging (0f011a10d): **Passed** for what can be checked. The Wing FTP case **Couldn't check yet**.
+
+    1. Security Feed ▸ Products ▸ **Product names** opens. It has Merge two names ("This name" / "Is the same product as") and a list of names Compass has learned, each saying how ("Learned from CVE-2025-62593, where two sources named it differently") with Undo. Examples: Ray-Project · RAY → Anyscale · RAY; Cisco · Multiple Products → Cisco · Asyncos. ✓
+    2. I didn't merge or undo anything. The Security Feed is shared by every company on staging, not just E2E Test Company.
+    3. Wing FTP on staging is still under four names (Wing FTP · Server, Wftpserver · Wing FTP Server, Wing Soft · Wing FTP Server, Wing FTP Server · Wing FTP Server). That's expected for now: Compass asks NVD for the known-exploited items it hasn't read 40 at a time on each two-hourly NVD read, oldest first. CVE-2025-47812 and 47813 should join up within a few days. No E2E server runs Wing FTP anyway.
+
+    On production after the release: Wing FTP joins up once a manager merges the names on Product names, or once NVD's records for those two CVEs are read in. Then SFT-48 on MPWXPrint should show both as affected.
+
+    Screenshot: ~/compass-uat/141/COM-2621/
 assignee: steve
 label:
 - bug
