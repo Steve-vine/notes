@@ -1,17 +1,31 @@
 ---
 id: 01MA4G41HH0R21TCJ68EVE3BPT
 created: 2026-12-18T11:55:40.977278Z
-updated: 2026-12-18T12:17:12.636216Z
+updated: 2026-12-18T12:55:23.29123Z
 type: task
 title: 'The Role matrix opens in under a second: each group''s member count is worked out once, not once per role'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2616
 sprint: s7jttha
+comments:
+- id: 01MA4KH5AYFCXN6YQCVKJRJHD4
+  author: Steve Vine
+  at: 2026-12-18T12:55:16.574119Z
+  text: |-
+    Built and merged: PR #2603 (independent, no migration, no API change: same response, built faster).
+
+    What changes: the Role matrix is built in a fixed number of database queries however many roles there are. A group many roles share (all staff) has its members worked out once, not once per role. Groups, mailboxes, list rights, watch settings, the roles' OUs and suggested replacements for vanished groups are each read once for the whole list. One role's own page uses the same builder, so the two can't drift. Replacements for vanished groups are matched in at most two queries, so no new index or migration was needed.
+
+    Measured:
+    - Staging can't show it: it has only 1–2 roles per company (E2E Test Company 1, Test Company 2), and the list answers in about 18 ms either way, before and after.
+    - Locally, on production-sized data (60 roles, 1,100 people, shared nested groups), 5 reads each: main 353 ms median, this change 28 ms median (about 12× faster).
+    - A test proves 5 roles and 50 roles cost the same number of queries, and that every listed role equals its own page (nested counts, the vanished group and its replacement).
+    - Production's 7–8 s should drop accordingly once released; the real figure comes from Datadog on compass-prod after the release.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 **Independent** (no migration, no API change: same response, built faster). Found on production, 18 Dec 2026.
 

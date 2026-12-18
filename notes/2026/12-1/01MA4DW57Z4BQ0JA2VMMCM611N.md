@@ -1,7 +1,7 @@
 ---
 id: 01MA4DW57Z4BQ0JA2VMMCM611N
 created: 2026-12-18T11:16:25.471008Z
-updated: 2026-12-18T12:11:40.888496Z
+updated: 2026-12-18T12:55:11.975083Z
 type: task
 title: System status stops showing a job as running once the worker that was running it has gone
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,11 +15,27 @@ comments:
     Extra finding, 18 Dec: restarting the worker doesn't clear a leftover today. `worker_ready` in `core/worker_telemetry.py` clears running entries only when their `worker` equals the starting worker's own hostname, and on production every pod has a new name (compass-worker-<replicaset>-<id>), so it never matches. `worker_shutdown` removes the worker from the online set but leaves its running entries. Either fix closes the gap: the heartbeat cross-check in this task, or `worker_shutdown` also deleting the entries it owns.
 
     Clearing one by hand meanwhile: in production's Valkey, find the entry in the `compass:status:running` hash (HGETALL; the one whose worker is compass-worker-557f945fc5-dg5hh) and HDEL it. Otherwise it goes by itself 6 hours after it started.
+- id: 01MA4KGXD4CXGWTKQGXFD135W1
+  author: Steve Vine
+  at: 2026-12-18T12:55:08.452643Z
+  text: |-
+    Built and merged: PR #2602 (independent, no migration, no API change).
+
+    What changes: a job cut off by a worker restart or rollout leaves System status's running list within a couple of minutes (the next refresh after its worker stops beating), instead of 6 hours later. Its worker isn't counted as busy, and the history chart and Scheduled jobs' "running" flag follow the same rule. A long job on a live worker stays listed. If Compass can't tell which workers are online (none seen lately), only the 6-hour backstop applies, as before.
+
+    How:
+    - Each worker now refreshes its "last seen" mark from Celery's own heartbeat (every 2 s in the worker's main process, written at most every 30 s), so a worker busy on long jobs still reads as online. Before this, the mark only moved when a job started.
+    - A running entry whose worker isn't online is dropped and cleared.
+    - A warm shutdown also clears the jobs its worker owned. Restart in place under the same name was already cleared by worker_ready, and now has a test.
+
+    Tests: gone worker dropped and cleared, long job kept, scheduled jobs agree; no worker seen means backstop only; heartbeat throttle; shutdown and restart clean-up.
+
+    Production's leftover from 18 Dec has long since gone by itself (6 h). Check on staging: Admin ▸ System status after a deploy. A worker rollout shouldn't leave a job "running".
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (no migration, no API change expected). Found on production, 18 Dec 2026.
 
