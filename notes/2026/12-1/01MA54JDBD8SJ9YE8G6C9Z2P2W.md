@@ -1,17 +1,30 @@
 ---
 id: 01MA54JDBD8SJ9YE8G6C9Z2P2W
 created: 2026-12-18T17:53:03.341893Z
-updated: 2026-12-18T17:53:07.487297Z
+updated: 2026-12-18T18:14:07.215339Z
 type: task
 title: Software with no support date reads "Support unknown" in its Support pill and filter chip, not "Not recorded" (COM-2622 fix-forward)
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2629
 sprint: szastez
+comments:
+- id: 01MA55RYMCQ0Z3MTRY5STKRS98
+  author: Steve Vine
+  at: 2026-12-18T18:14:06.220619Z
+  text: |-
+    Done: merged to main in PR #2618 (18 Dec, 18:13). It is not on staging yet; it goes out with COM-2628 once that's in Review.
+
+    What changes for people:
+    - Software with no support date reads **Support unknown** in its Support pill in three places: Software assets, a technology asset's Software tab, and a Software entry's Support card. It used to say "Not recorded", which didn't match the filter COM-2622 added.
+    - A technology asset's Software tab names its filter chip "Support unknown".
+    - A technology asset's own support (the worst of itself and its software) still reads "Not recorded", as COM-2622 scoped it.
+
+    Checked: frontend typecheck, lint and prettier, and 597 Inventory and software page tests. CI went green.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in Claude's pre-UAT pass of sprint 141 on staging (0f011a10d), 18 Dec 2026.
 
