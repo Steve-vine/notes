@@ -1,7 +1,7 @@
 ---
 id: 01MA54JDBD8SJ9YE8G6C9Z2P2W
 created: 2026-12-18T17:53:03.341893Z
-updated: 2026-12-18T18:14:07.215339Z
+updated: 2026-12-18T20:07:36.978433Z
 type: task
 title: Software with no support date reads "Support unknown" in its Support pill and filter chip, not "Not recorded" (COM-2622 fix-forward)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,21 @@ comments:
     - A technology asset's own support (the worst of itself and its software) still reads "Not recorded", as COM-2622 scoped it.
 
     Checked: frontend typecheck, lint and prettier, and 597 Inventory and software page tests. CI went green.
+- id: 01MA5C8SRJHW852R3RD02Z9KA5
+  author: Steve Vine
+  at: 2026-12-18T20:07:36.978235Z
+  text: |-
+    Pre-UAT on staging (d30745452, which includes this fix), E2E Test Company, as E2E Admin A: **Passed**.
+
+    1. AST-32 web-1 ▸ Software: the filter chip reads **Support unknown 3**, and PHP, FortiOS and FortiManager each read "Support unknown" in the Support column. ✓
+    2. Inventory ▸ Software assets ▸ **Support unknown 7**: all 7 rows read "Support unknown" (COM-2380 app, Payroll Portal, FortiManager, FortiOS, SQL Server 2016, PHP, Windows Server 2019). ✓
+    3. SFT-15 PHP 8.2.20 ▸ Overview: the Support card reads "Support unknown". ✓
+
+    The technology assets' own support (Technology assets list) still reads "Not recorded", as COM-2622 scoped it.
+
+    COM-2622's defect is fixed with this.
+
+    Screenshots: ~/compass-uat/141/COM-2629/
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01MA4QDY6VWACR03446RCGV6M1
 created: 2026-12-18T14:03:25.275393Z
-updated: 2026-12-18T18:02:11.508235Z
+updated: 2026-12-18T20:07:39.004515Z
 type: task
 title: 'Software assets: Out of support shows only software whose support has ended; software with no recorded date gets its own "Support unknown" filter'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,6 +40,10 @@ comments:
     Cause: the shared software support pill had "Not recorded" hard-coded. COM-2629 (PR #2618) makes all three read "Support unknown" and renames the chip.
 
     Screenshots: ~/compass-uat/141/COM-2622/
+- id: 01MA5C8VQWJB2D6QH86W9PX69Y
+  author: Steve Vine
+  at: 2026-12-18T20:07:39.004293Z
+  text: 'Re-check after fix-forward COM-2629 on staging d30745452: the defect is gone. Software with no support date now reads "Support unknown" in the Software assets list, on a technology asset''s Software tab (chip included) and on a Software entry''s Support card. The rest of this task passed earlier, so it now passes in full. Screenshots: ~/compass-uat/141/COM-2629/'
 assignee: steve
 label:
 - improvement
