@@ -1,17 +1,34 @@
 ---
 id: 01MA4QDY6VWACR03446RCGV6M1
 created: 2026-12-18T14:03:25.275393Z
-updated: 2026-12-18T14:57:46.853363Z
+updated: 2026-12-18T16:05:45.169655Z
 type: task
 title: 'Software assets: Out of support shows only software whose support has ended; software with no recorded date gets its own "Support unknown" filter'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2622
 sprint: szastez
+comments:
+- id: 01MA4YDXASC6H9F69DR587VCR6
+  author: Steve Vine
+  at: 2026-12-18T16:05:44.409506Z
+  text: |-
+    Done: merged to main in PR #2612 (18 Dec, 16:05). It is not on staging yet; it goes out with the rest of sprint 141.
+
+    What changes for people:
+    - The Software assets support filters are now Mainstream support, Supported (no end date), Extended support, Out of support and Support unknown. Out of support lists only entries whose support has ended. Support unknown lists those with no date recorded. Each shows its own count, and the two add up to what Out of support showed before.
+    - An entry with no date reads "Support unknown" in its Support pill: in the register, on a technology asset's Software tab, and on the entry's own page. Polaris uses the same words.
+    - Overview ▸ Software by support status shows Support unknown as its own grey line, and "(of which N not recorded)" is gone. Each line opens the filter it counts, so Out of support from the Overview lands on the same list as the filter.
+
+    Left as it was, as the task asked: the technology register's support filter, an asset's own support (worst of itself and its software) and the "not known to be in support" summary figures. Technology assets ▸ "Carries out-of-support software" never counted software with no date, so it needed no change.
+
+    COM-2619 shrinks the Support unknown list too: once it's released, the products it now knows fill in at the daily support refresh.
+
+    Checked: lint, types, the full backend unit suite (6,032 passed), the register, figures and Polaris integration tests, and the frontend typecheck, lint and tests (593 passed). CI went green.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
