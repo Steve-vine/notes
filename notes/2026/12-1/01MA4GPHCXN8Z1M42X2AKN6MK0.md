@@ -1,17 +1,39 @@
 ---
 id: 01MA4GPHCXN8Z1M42X2AKN6MK0
 created: 2026-12-18T12:05:47.037737Z
-updated: 2026-12-18T13:52:02.977767Z
+updated: 2026-12-18T14:44:08.187121Z
 type: task
 title: '.NET Core 2.x/3.x and .NET Framework show support dates: they''re filed by the release Microsoft publishes support for, not by the first number alone'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2618
 sprint: szastez
+comments:
+- id: 01MA4SRFA2NQF1WJMD7V17DP43
+  author: Steve Vine
+  at: 2026-12-18T14:44:07.618146Z
+  text: |-
+    Done: merged to main in PR #2607 (18 Dec, 14:43). It is not on staging yet; it goes out with the rest of sprint 141 once every task is in Review.
+
+    What changes for people:
+    - .NET Core 1, 2 and 3 are filed by point release, the grain Microsoft publishes support at: ".NET Core 2.0", "2.1", "2.2", "3.0", "3.1", each with its own dates. .NET 5 onwards stays one entry per number (.NET 8, .NET 10).
+    - The .NET Framework is filed per release (4.6.2, 4.7.2, 4.8, 4.8.1). 3.5 SP1 has its own dates.
+    - New support state: "Supported, no end date", with its reason. .NET Framework 4.8 and 4.8.1 read "Supported for as long as the Windows it runs on". It counts as supported. A real date always comes first.
+    - App Service's "v4.0" names no release. It now reads ".NET Framework 4.x (release not reported)" and follows the Windows it runs on, instead of Not recorded or a false Out of support.
+    - On release, moneypenny's existing entries move with nothing lost:
+      - SFT-79 ".NET 2" becomes ".NET Core 2.0" (or whichever 2.x release is installed), and each further 2.x release found gets its own entry, copied with the same owner, approval and services.
+      - SFT-80 does the same for 3.x.
+      - SFT-84 ".NET Framework 4" reads Supported, no end date.
+    - The Software register's support filter, the Overview's support chart, the software page and Polaris all show the new state.
+    - ADR 0198 records the decision.
+
+    Checked: lint, types, the full backend unit suite (6,030 passed), the support and lifecycle integration tests, a migration test on a populated database, and the frontend typecheck, lint and tests. CI went green on the PR.
+
+    One known limitation: a server that reported two .NET Core releases under the old single key showed one row. The other release appears at its next read.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
