@@ -1,7 +1,7 @@
 ---
 id: 01MA4DW57Z4BQ0JA2VMMCM611N
 created: 2026-12-18T11:16:25.471008Z
-updated: 2026-12-18T11:17:43.002639Z
+updated: 2026-12-18T12:11:40.888496Z
 type: task
 title: System status stops showing a job as running once the worker that was running it has gone
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,7 +19,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Independent** (no migration, no API change expected). Found on production, 18 Dec 2026.
 
