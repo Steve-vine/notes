@@ -1,7 +1,7 @@
 ---
 id: 01MA2EA8KGQ3TGSGZ8BMRNW9M8
 created: 2026-12-17T16:45:38.800443Z
-updated: 2026-12-17T21:28:03.768254Z
+updated: 2026-12-18T12:02:04.960634Z
 type: task
 title: 'Discovered ▸ Software: software found only on devices is kept apart from servers'' software, and a rule can say "found on Devices" or "only on Devices"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,7 +40,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: review
+task_status: done
 ---
 Asked for by Steve after a review of production's Discovered software, 17 Dec 2026. First of three related tasks (this one, hiding phone and Windows parts, and one decision per product).
 
