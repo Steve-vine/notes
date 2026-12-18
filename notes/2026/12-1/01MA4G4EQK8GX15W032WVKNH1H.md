@@ -1,17 +1,39 @@
 ---
 id: 01MA4G4EQK8GX15W032WVKNH1H
 created: 2026-12-18T11:55:54.483701Z
-updated: 2026-12-18T12:27:44.731395Z
+updated: 2026-12-18T12:55:33.732235Z
 type: task
 title: 'Production''s API has room for a busy day: more than one process per copy and more memory, so one heavy screen doesn''t hold up everyone else'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2617
 sprint: s7jttha
+comments:
+- id: 01MA4KHJWTH3DM3SJS62A3AGTT
+  author: Steve Vine
+  at: 2026-12-18T12:55:30.458523Z
+  text: |-
+    Chart part built and merged: PR #2604 (independent, no migration, no API change). Production is NOT changed yet: that needs your OK (see below).
+
+    What's in it:
+    - A new chart setting, api.workers (the number of API processes per copy). It defaults to 1, so nothing changes anywhere unless it's set. Set to 2 or more, uvicorn runs that many processes behind the one port. A dead process is restarted, and on a rollout each finishes its requests first, as one does today. The probes are unchanged. The assistant's connection is stateless, so any process can answer it.
+    - The chart's notes say how to raise it in step: memory and CPU per process, and the database budget (copies × processes × pool, plus worker and Beat, under 100).
+    - Staging now runs the proposed shape: 2 processes per copy, 2 GiB, and half the pool and concurrent requests per process (pool 5 + 10, 7 requests at once). A copy's totals are the same as one process had. Staging proves the probes and a rollout's shutdown with two processes before production.
+
+    Proposed for production (needs your agreement before I touch devops.application.compass, envs/prod-uk-compass-app.yaml), plus a release carrying this chart:
+      api:
+        workers: 2
+        resources: {requests: {cpu: 500m, memory: 1Gi}, limits: {cpu: 2000m, memory: 2Gi}}
+      config:
+        database: {poolSize: 5, maxOverflow: 10}
+        apiMaxConcurrentRequests: 7
+    Database connections with that: API 2 copies × 2 processes × 15 = 60, the same as today's 2 × 30. The worker and Beat processes drop from 30 to 15 each (same setting), so the total goes down. The setting also needs the nodes to have about 2 CPU / 2 GiB room per API copy.
+
+    Still open on this task: the production change above, then a working day's figures (API CPU and memory against the limits, restarts, database against its 2 cores).
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 **Independent** (no migration, no API change: a chart setting and production's values). Found on production, 18 Dec 2026.
 
