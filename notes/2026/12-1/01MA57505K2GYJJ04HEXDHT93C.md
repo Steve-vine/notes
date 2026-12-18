@@ -1,7 +1,7 @@
 ---
 id: 01MA57505K2GYJJ04HEXDHT93C
 created: 2026-12-18T18:38:09.587262Z
-updated: 2026-12-18T18:38:14.54498Z
+updated: 2026-12-18T20:05:50.458052Z
 type: task
 title: 'Discovered ▸ Software: a person can split a product that was wrongly put together from several names ("Not the same")'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: todo
+task_status: active
 ---
 Follow-up from COM-2628 (one product under several names, PR #2620). Logged 18 Dec 2026 while building it.
 
