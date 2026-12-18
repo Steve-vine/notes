@@ -1,17 +1,39 @@
 ---
 id: 01MA53GTTY734FJNSW9BFCBDES
 created: 2026-12-18T17:34:43.038198Z
-updated: 2026-12-18T17:53:23.513648Z
+updated: 2026-12-18T19:24:11.930635Z
 type: task
 title: 'Discovered ▸ Software: one product under several names (Microsoft 365 per language, "Rita - 1", "DellOptimizer", "Microsoft Word" / "Word", Adobe''s year editions) is listed once'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2628
 sprint: szastez
+comments:
+- id: 01MA59S7904HB8XTEPG559JDXC
+  author: Steve Vine
+  at: 2026-12-18T19:24:09.37669Z
+  text: |-
+    Done in PR #2620, merged as d30745452 and on staging (Browser smoke 43/43). No migration: keys don't change, so nothing decided moves.
+
+    What people see:
+    - One product, however it was listed. A language ("- en-us", "(pt-BR)"), a copy's number ("Rita - 1"), whose install it is ("(current user)"), a Mac's second copy ("Windows App 2"), spacing and punctuation ("DellOptimizer", "Dell Command | Update", "8x8NetworkUtility", "LogiPluginService", "MySQLWorkbench") and a maker's name in front ("Microsoft Word", "Microsoft OneDrive", "Adobe Creative Cloud") don't make another product. Nor do CultureAISensor and Brave Browser, which are on a two-name list.
+    - The year is the release: Adobe Illustrator (and InDesign, Photoshop and the rest) is one product with 2026 and 2027 as its versions.
+    - The device count covers every name, each device once: Microsoft 365 Apps for enterprise is one row across all languages.
+    - The product row says "Listed as:" with each name it arrived under, one per line, so a person can see why they were put together. Polaris's list carries the same names.
+    - Look-alikes stay apart: Teams classic vs Teams, DBeaver CE vs DBeaver Enterprise, Notepad++ vs Notepad, 1Password for Safari vs 1Password, and OneNote for Windows 10 vs OneNote.
+    - Siblings follow decisions. A version under another name is counted as part of the entry its product already has (same edition and version), so a match of Rita takes Rita - 1. A whole-product decision (Add, Match or Discard on the product) takes a version under another name that was already waiting. What a person took off with Undo, or brought back with Restore, stays where they put it.
+
+    Two things to know:
+    - On production, names are re-tidied as each device's list is next read. So the grouping is immediate (it's worked out when the list is shown), but the shorter names and the version-by-year show after the next Devices feed run.
+    - A version that was discarded one version at a time (not as a whole product) doesn't pull its siblings into Discarded. They show as the same product, with "1 discarded" beside it, waiting for a decision.
+
+    Not built: "A person can split a wrong grouping" needs something stored. It's logged as COM-2630 (To do, this sprint).
+
+    Checks: a new end-to-end test (languages counted once, Illustrator years, Rita and Dell Optimizer both following their entries, a whole-product discard taking a waiting sibling, Restore holding), unit tests for 15 groups and 7 look-alike pairs, 188 related integration tests, the unit suite (6,118) and 440 inventory frontend tests all pass, and ruff, mypy, tsc and eslint are clean.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18. The full read of moneypenny's Devices only list found about 35 groups, roughly 110 products, that are one product under several names. Each has to be decided separately, and a rule written for one name misses the others.
 
