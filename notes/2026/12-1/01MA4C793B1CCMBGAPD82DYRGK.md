@@ -1,17 +1,35 @@
 ---
 id: 01MA4C793B1CCMBGAPD82DYRGK
 created: 2026-12-18T10:47:32.715327Z
-updated: 2026-12-18T12:02:00.177685Z
+updated: 2026-12-18T13:24:03.158921Z
 type: task
 title: After Compass moves an account to another OU, the cloud read no longer puts its old AD location back, so the next request finds it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2613
 sprint: s7jttha
+comments:
+- id: 01MA4N5R8XQSMV1MJ22DSWAR56
+  author: Steve Vine
+  at: 2026-12-18T13:23:59.900713Z
+  text: |-
+    Built and merged: PR #2601 (independent, no migration, no API change).
+
+    What changes: once the AD read has met an account, only the AD read says where it lives in AD (its OU and its logon name). The hourly cloud read no longer writes Entra's older copy of that over the top. That stale copy is what sent ACR-380 to Adam Hughes's old OU. Until the AD read has met an account, Entra still fills in where it is, as before. A setup without the AD read is unchanged.
+
+    Tests:
+    - An account moved in AD after Entra last heard keeps its new OU and logon name through a cloud read.
+    - Entra still supplies the location until the AD read meets the account.
+    - Without the AD read, Entra supplies it as before.
+    - The directory and AD read suites all pass (137), as does the unit suite.
+
+    Not done: the optional "retry by objectGUID when AD says the object isn't there". COM-2614 now names the exact address in a failure, and this change stops the stale address being stored in the first place.
+
+    Check on staging: a hybrid account moved between OUs in AD keeps its new OU on the person's window after the next hourly read.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Independent** (no migration, no API change expected). Found on production, 18 Dec 2026, in ACR-380.
 
