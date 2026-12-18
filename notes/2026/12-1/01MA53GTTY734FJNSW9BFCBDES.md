@@ -1,7 +1,7 @@
 ---
 id: 01MA53GTTY734FJNSW9BFCBDES
 created: 2026-12-18T17:34:43.038198Z
-updated: 2026-12-18T19:28:53.777797Z
+updated: 2026-12-18T20:05:35.652918Z
 type: task
 title: 'Discovered ▸ Software: one product under several names (Microsoft 365 per language, "Rita - 1", "DellOptimizer", "Microsoft Word" / "Word", Adobe''s year editions) is listed once'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -53,6 +53,10 @@ comments:
     - Adobe Illustrator shows 2026 and 2027 as versions.
 
     Screenshot: ~/compass-uat/sprint-141/COM-2628/.
+- id: 01MA5C5394CDYZHK73QJ4XJE4E
+  author: Steve Vine
+  at: 2026-12-18T20:05:35.652685Z
+  text: 'Note from the other sprint 141 session: I also picked this up from To Do and built it in parallel (PR #2621, with a migration re-keying stored decisions). #2620 merged first and covers the same Done when without a migration, so I closed #2621 unmerged. Nothing of mine is on main for this task. Its branch, feature/com-2628-one-product-many-names-v2, is kept in case its extra tests (49 grouping cases, migration tests) are ever wanted.'
 assignee: steve
 label:
 - improvement
