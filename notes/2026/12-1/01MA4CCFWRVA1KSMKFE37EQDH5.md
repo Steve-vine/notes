@@ -1,17 +1,49 @@
 ---
 id: 01MA4CCFWRVA1KSMKFE37EQDH5
 created: 2026-12-18T10:50:23.512559Z
-updated: 2026-12-18T12:55:41.659048Z
+updated: 2026-12-18T13:55:10.484122Z
 type: task
 title: 'A failed access request says exactly what AD refused: which step, which object and where it was, from and to for a move, AD''s own error, and what to check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2614
 sprint: s7jttha
+comments:
+- id: 01MA4PYKPA8RKPNKYK8YYSZKC1
+  author: Steve Vine
+  at: 2026-12-18T13:55:02.986713Z
+  text: |-
+    Built and merged: PR #2606 (on the chain: migration 1048 and an API change).
+
+    What changes: when part of a request fails in on-premises AD, the person's line leads with one sentence naming the step and the things involved:
+    - ACR-380's case: "Couldn't add Adam Hughes to M365 - E3 Full: AD has no account at the address Compass holds for Adam Hughes"
+    - ACR-326's case: "Couldn't move S Pitcher from UK to GRC Admins: Compass's AD account lacks the right to create user accounts in the destination and delete them in the source (a move is both)"
+
+    Under it is a **Details** section, closed until opened, with **Copy**. It shows:
+    - the step, and each object by name and full AD address, with "AD couldn't find this" on the missing one. Compass now asks AD directly which address is missing, because the person and the group usually share every parent, so AD's own hint can't always say.
+    - AD's own result, error code and text (e.g. No such object · 0000208D), and the deepest address AD matched
+    - the domain controller that answered and the account Compass signed in as
+    - for a refusal, the right that was missing, in the setup notes' words ("Create and delete user accounts", "Change membership (write member)"…), and that it belongs in the single delegation on the domain, not on one OU
+    - what to check, by the kind of failure: not there (moved or renamed; Compass reads AD every 5 minutes), no rights, already exists, AD won't (unwilling), or a value AD refused
+    - when it was tried
+
+    Also:
+    - A to-do raised because AD refused Compass for lack of a right gets the same Details, so whoever does it by hand knows exactly what and where.
+    - Each failed or refused AD step writes one Warning to Admin ▸ Event log about the request, with the person and the headline.
+    - Polaris gives the same details when asked why a request failed.
+    - A failure from before this change shows its old sentence, with no empty Details.
+    - The Details never hold passwords or an account's personal details, only names and AD addresses (tested).
+    - Entra and Exchange failures keep their wording.
+
+    One gap: a leaver's scheduled account deletion keeps its single sentence (now naming the account) and its Event log Warning, but has no Details panel.
+
+    Tests: the person missing vs the group missing; no rights on a move and on a membership change; already exists; AD unwilling; end to end through a request (ACR-380's stale address), covering the headline, both addresses, the code, the Warning and Polaris; a refusal's to-do getting the details; an old failure with no details; the migration; and the screen (closed, then opened; Copy; to-do).
+
+    Check on staging: needs a real AD refusal, so it's for Steve to check against the real domain, or on production after a release. Retrying ACR-380 or ACR-326 there is the obvious case.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 **On the chain** (API change, and probably a migration to keep the details: see Notes). Raised by Steve, 18 Dec 2026, after ACR-380 and ACR-326 on production.
 
