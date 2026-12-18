@@ -1,7 +1,7 @@
 ---
 id: 01MA2BB8PD55K1KQ8HYKBWAZS9
 created: 2026-12-17T15:53:45.933466Z
-updated: 2026-12-17T19:15:14.048513Z
+updated: 2026-12-18T12:00:16.358861Z
 type: task
 title: Access Control's remaining list tabs use the standard list view with the fixed bottom bar and paging (Role matrix, Requests, Validation, Recertification, Coverage, Reports, Conditional Access)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Asked for by Steve, 17 Dec 2026.
 
