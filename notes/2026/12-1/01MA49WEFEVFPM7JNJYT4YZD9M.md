@@ -1,17 +1,42 @@
 ---
 id: 01MA49WEFEVFPM7JNJYT4YZD9M
 created: 2026-12-18T10:06:40.622457Z
-updated: 2026-12-18T13:52:09.049196Z
+updated: 2026-12-18T15:39:06.722495Z
 type: task
 title: '"Operating system not known" leaves Discovered ▸ Software and becomes something to fix on the technology asset, where the real answer can be recorded'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2611
 sprint: szastez
+comments:
+- id: 01MA4WX3J7M54F67ZD890WZ8QW
+  author: Steve Vine
+  at: 2026-12-18T15:39:05.159577Z
+  text: |-
+    Done: merged to main in PR #2610 (18 Dec, 15:38). It is not on staging yet; it goes out with the rest of sprint 141.
+
+    The task said "Don't start yet". It was in the sprint's To Do when you asked for every To Do task to be picked up, so I built it. If you meant to hold it, it can be reverted on main before the release.
+
+    What changes for people:
+    - Discovered ▸ Software no longer has an "Operating system not known" row, so it can reach zero. The rows already there are removed when this is released.
+    - An open System whose operating system nothing names reads Operating system: Not known on its Specification, with the reason underneath: switched off, built from a custom image, built from a vendor's image nothing can see inside (e.g. "cisco · cisco-meraki-vmx"), or nothing discovered reports it.
+    - Someone who manages the register clicks Record what it runs, then either picks an operating system from the Software register (it goes on the asset's Software tab) or marks it a vendor appliance and names the product ("Cisco Meraki vMX"). Either answer ends the gap. The edit window also has a Vendor appliance field.
+    - If a machine later reports a different operating system, it waits under Waiting updates: Update takes the reported one, Discard keeps yours and isn't asked again.
+    - The Operating system tile also shows an operating system read from the machine's image ("from its image") when nothing else names it.
+    - Technology Assets has a new More filter, Operating system: Not known. The Overview's software panel has a line that opens it. Polaris can list these assets with the reason, record or clear a vendor appliance, and settle the waiting value.
+    - Only open Systems are flagged.
+
+    One call I made: a device's bare "Windows" or "macOS" row stays in Discovered ▸ Software. It names the product and only the release is missing, and the device page already shows what it reports. So the new filter and the Overview count cover servers and hand-added Systems only.
+
+    ADR 0200 records the decision; it amends ADR 0114 §2.
+
+    Checked, on the tree merged with COM-2618 and COM-2619: lint, types, a single migration head, the full unit suite (6,053 passed), the COM-2611 behaviour, Polaris and migration tests plus the support tests (26 passed), and the builder's wider run (446 integration tests, 252 frontend tests). CI went green.
+
+    Still to see: the production case (the three Azure VMs, two switched off on custom images, and the Meraki vMX) needs a real discovery read. I'll look on staging after deploy.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18. Clearing Discovered ▸ Software went from 396 products to 1, and the one left over was this row.
 
