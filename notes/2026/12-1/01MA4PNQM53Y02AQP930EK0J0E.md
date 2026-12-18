@@ -1,0 +1,47 @@
+---
+id: 01MA4PNQM53Y02AQP930EK0J0E
+created: 2026-12-18T13:50:12.101068Z
+updated: 2026-12-18T13:50:28.07518Z
+type: task
+title: A Software entry shows the vulnerabilities and security advisories that affect it, and a known-exploited one on a server we run becomes a vulnerability on that server
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2620
+sprint: szastez
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: todo
+---
+Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
+
+## What's wrong
+Nothing joins a Software entry to the vulnerabilities that affect it:
+- A **Software entry's page** says nothing about security. SFT-48 Wing FTP Server (7.3.7 on MPWXPrint) shows no advisories and no vulnerabilities. Meanwhile the Security Feed holds 10 Wing FTP items, including two on CISA's known-exploited list (CVE-2025-47812, remote code execution, likelihood of exploitation 94%; CVE-2025-47813). Both affect every release before 7.4.4.
+- **Vulnerabilities on the Register attach to a system only.** You can't ask "what's open against Wing FTP / Visual C++ 2013 / SQL Server 2012 Native Client, and where?"
+- **The Security Feed matches advisories to software, but stops at a match.** A known-exploited item that clearly affects a server's installed version becomes nothing on the Register until someone notices it under Security Feed ▸ Matches and raises it by hand. The Wing FTP items that did match read only "Possibly affects us" (1 system), although 7.3.7 is plainly below every fixed version ("before 8.2.8").
+
+The worst case is the one above: an internet-facing service type, known exploited, on a production server, and nothing in Inventory, Vulnerabilities or the asset's page says so.
+
+## What people see after the fix
+- **A Software entry has a Security section** showing:
+  - the advisories that affect the versions installed, with how many of its servers and devices are on an affected version (most urgent first, known exploited marked)
+  - the open vulnerabilities on the Register for this software, wherever they are
+- **A technology asset's Software tab** marks each piece of software with open advisories against the version on that server.
+- **A known-exploited advisory whose fixed version is above what's installed** raises a vulnerability on each server running it, owned by the system's owner, with the fix-by date from the company's targets. An advisory that doesn't state comparable versions is still listed for a person to decide, as Matches does today; nothing is guessed.
+- **A vulnerability on the Register says which Software entry it concerns** where it is a software flaw. "Fixing it" means updating that software, and the entry links back.
+- **Filters:** Software can be filtered to "Has known-exploited advisories". Vulnerabilities can be filtered by Software entry.
+
+## Done when
+- [ ] SFT-48 Wing FTP Server shows CVE-2025-47812 and CVE-2025-47813 as known exploited and affecting MPWXPrint's 7.3.7, fixed in 7.4.4 (needs the naming fix in the companion task)
+- [ ] MPWXPrint gets a vulnerability for each automatically, without anyone raising it by hand
+- [ ] The Vulnerabilities register can be filtered to one Software entry, and each software-flaw vulnerability links to its entry
+- [ ] An advisory with no comparable version is listed for a person to decide, not raised and not hidden
+- [ ] Software ▸ "Has known-exploited advisories" lists Wing FTP
+
+## Notes
+- The join already half exists. `SoftwareProductLink` (Security Feed ▸ Products, ADR 0139 §5) ties a Software entry to the feed's vendor:product, and `core/security_feed/matching.py` matches confirmed links against watch lists. What's missing is showing it on the Software entry and the asset, and turning a definite known-exploited match into a Register vulnerability.
+- `security_feed_raise_vulnerability` already raises one from a feed item by hand. The automatic version should reuse it and must be idempotent: one vulnerability per item per system, closed when the installed version passes the fixed one.
+- `models/vulnerability.py` has no software reference. Adding one is a migration, so this is **on the chain**.
+- Probably needs an ADR amendment to 0139 (when a match becomes a vulnerability automatically).
+- Depends on the companion naming bug (the same product under four vendor names) for the Wing FTP case to work.
