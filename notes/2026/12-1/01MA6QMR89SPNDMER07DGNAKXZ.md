@@ -1,7 +1,7 @@
 ---
 id: 01MA6QMR89SPNDMER07DGNAKXZ
 created: 2026-12-19T08:45:37.417359Z
-updated: 2026-12-19T08:46:10.446981Z
+updated: 2026-12-19T09:32:45.766842Z
 type: task
 title: 'What''s new: on a person''s first visit after a release, a window shows its version, date and changes, with one link to the full change log'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 Sprint 143 (Change log). Follows ADR 0201 (COM-2631) and the page (COM-2633).
 
