@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-18T18:38:09.589861Z
+updated: 2026-12-19T08:34:04.356245Z
 type: project
 title: Compass
 identifier: COM
@@ -1139,6 +1139,9 @@ sprints:
 - id: s7jttha
   title: Access control improvements
   description: Improvements to Access Control that Steve finds while using it on production, starting with two from a HubSpot admin role query on 17 Dec 2026.
+- id: sjwgmjf
+  title: Change log
+  description: A Change log page in Admin listing every release (version and date) with one line per new feature, improvement or fix it included, and a one-time What's new window each person sees on their first visit after a release, linking to the full change log. Planning started 19 Dec 2026.
 assignee: steve
 priority: medium
 project_status: active
