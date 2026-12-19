@@ -1,12 +1,17 @@
 ---
 id: 01MA6RTN6RWD7VQBF977V388NV
 created: 2026-12-19T09:06:19.480928Z
-updated: 2026-12-19T09:06:22.841259Z
+updated: 2026-12-19T09:10:28.837492Z
 type: task
 title: '"Windows Unknown" leaves Discovered ▸ Software: a device that doesn''t say its Windows version reads "Not known" on its own page, and an empty duplicate sighting adds nothing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2638
 sprint: szastez
+comments:
+- id: 01MA6S28Q5XYDY6ERXQYFX2YM6
+  author: Steve Vine
+  at: 2026-12-19T09:10:28.837351Z
+  text: 'Production fixed by hand (19 Dec, at Steve''s request): DEV-2116 has been merged into DEV-724 (MP-94206), and "Windows Unknown" no longer appears in Discovered ▸ Software. The code change is still needed for the next laptop like this. The merged device now also shows "Operating system otherwise: Windows Unknown (Automox · Devices, never seen)". A sighting that has never reported shouldn''t raise a disagreement either; that''s covered by the third "Done when" point.'
 assignee: steve
 label:
 - improvement
