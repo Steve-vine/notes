@@ -1,7 +1,7 @@
 ---
 id: 01MA6QMR89SPNDMER07DGNAKXZ
 created: 2026-12-19T08:45:37.417359Z
-updated: 2026-12-19T10:09:08.818563Z
+updated: 2026-12-19T10:09:11.96117Z
 type: task
 title: 'What''s new: on a person''s first visit after a release, a window shows its version, date and changes, with one link to the full change log'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,18 @@ number: 2635
 sprint: sjwgmjf
 blocked_by:
 - 01MA6QM3KYEH9ZMQ7WFR2QK9F6
+comments:
+- id: 01MA6WDS8SCVJQAPX1XNP4AZ98
+  author: Steve Vine
+  at: 2026-12-19T10:09:11.960991Z
+  text: |-
+    Done: merged in PR #2627 (f836717f4), 19 Dec.
+    - After a release, an internal person sees "What's new in Compass" once: each release they haven't seen, newest first, with its date and its New, Improved and Fixed lines. It has one link, "See the full change log", and a Close button.
+    - Closing it (the button, the cross, Escape or a click outside) or following the link counts as seen. Compass remembers that for the person, so another browser doesn't bring it back.
+    - A person added after the release, or a release with no lines, shows no window. When it is first switched on, existing people see only the running release.
+    - Portal accounts never see it, and the API refuses them.
+    - On staging it shows the build's lines since the last release. After you close it, only lines merged since then appear.
+    - Browser smoke: sign-in marks every test account as seen, so the window covers no screen. A dedicated check shows it with a made-up release, checks the link, and checks that closing it is sent.
 assignee: steve
 label:
 - feature
