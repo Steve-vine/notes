@@ -1,7 +1,7 @@
 ---
 id: 01MA4VRJ13JDFKKTBE91BD72M8
 created: 2026-12-18T15:19:07.555688Z
-updated: 2026-12-18T16:00:25.195247Z
+updated: 2026-12-19T08:58:34.470998Z
 type: task
 title: 'A person''s Activity counts calendar days: yesterday evening reads "1 day ago", not "today"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,7 +25,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (frontend only). Fix-forward from my pre-UAT of COM-2612, 18 Dec 2026, on staging 15e47d1c6.
 

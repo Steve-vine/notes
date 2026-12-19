@@ -1,7 +1,7 @@
 ---
 id: 01MA4CCFWRVA1KSMKFE37EQDH5
 created: 2026-12-18T10:50:23.512559Z
-updated: 2026-12-18T15:33:26.137641Z
+updated: 2026-12-19T08:58:34.396819Z
 type: task
 title: 'A failed access request says exactly what AD refused: which step, which object and where it was, from and to for a move, AD''s own error, and what to check'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -55,7 +55,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: review
+task_status: done
 ---
 **On the chain** (API change, and probably a migration to keep the details: see Notes). Raised by Steve, 18 Dec 2026, after ACR-380 and ACR-326 on production.
 

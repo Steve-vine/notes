@@ -1,7 +1,7 @@
 ---
 id: 01MA4RQTBP23NT4YETMRWPWRF0
 created: 2026-12-18T14:26:17.59084Z
-updated: 2026-12-18T15:17:56.291958Z
+updated: 2026-12-19T08:58:34.456874Z
 type: task
 title: 'Two API processes per copy fit in their memory: uvicorn''s supervisor no longer loads the whole app, and staging has room for both'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,7 +32,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (no migration, no API change). Fix-forward from the pre-UAT pass of COM-2617, 18 Dec 2026, on staging cc1b7ad2b.
 
