@@ -1,7 +1,7 @@
 ---
 id: 01MA6QMR89SPNDMER07DGNAKXZ
 created: 2026-12-19T08:45:37.417359Z
-updated: 2026-12-19T10:09:11.96117Z
+updated: 2026-12-19T10:57:45.981245Z
 type: task
 title: 'What''s new: on a person''s first visit after a release, a window shows its version, date and changes, with one link to the full change log'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,19 @@ comments:
     - Portal accounts never see it, and the API refuses them.
     - On staging it shows the build's lines since the last release. After you close it, only lines merged since then appear.
     - Browser smoke: sign-in marks every test account as seen, so the window covers no screen. A dedicated check shows it with a made-up release, checks the link, and checks that closing it is sent.
+- id: 01MA6Z6PZX18QJEGDTY8XC5B5J
+  author: Steve Vine
+  at: 2026-12-19T10:57:45.981014Z
+  text: |-
+    Pre-UAT: Passed, with one thing for Steve to look at (staging staging-20261219-1032, 19 Dec ~11:00)
+    - The browser smoke's sign-in marks every test account as seen, so none can bring up the real window. As E2E Viewer, in a browser the smoke never used, Compass reports nothing new and no window opens. That shows a close holds in another browser.
+    - To see the window itself, I had the browser answer with this build's three real lines, as the smoke does. "What's new in Compass" showed the build name, 19 Dec 2026, the three New lines, "See the full change log" and Close.
+      - Escape closed it and sent the mark (up to the build's newest line).
+      - Following the link opened Overview ▸ Change log and the window closed.
+    - E2E Asset Owner (portal only): what's new and mark seen are both refused, and no window shows in the portal.
+    - Browser smoke green: 44 of 44 checks, including its own What's new check; 13 of 13 journeys.
+    - Couldn't check with a real person: missing two releases, someone added after a release, and the window appearing by itself. The database tests cover these. **Steve: your own staging account hasn't seen it, so on your next visit it should open with this build's three New lines. Close it, then reload or use another browser, and it shouldn't come back.**
+    Screenshots: ~/compass-uat/143/COM-2635/
 assignee: steve
 label:
 - feature

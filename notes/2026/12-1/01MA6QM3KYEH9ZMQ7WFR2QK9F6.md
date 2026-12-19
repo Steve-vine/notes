@@ -1,7 +1,7 @@
 ---
 id: 01MA6QM3KYEH9ZMQ7WFR2QK9F6
 created: 2026-12-19T08:45:16.28633Z
-updated: 2026-12-19T09:47:42.825329Z
+updated: 2026-12-19T10:57:40.600568Z
 type: task
 title: 'Overview ▸ Change log: every release by version and date, opening to one line per new feature, improvement or fix'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,19 @@ comments:
     - The version at the foot of the Compass menu opens the page.
     - The opening row is a new piece of the shared list kit, ready for other lists.
     - The screen-conventions tests pass, and the browser smoke's every-screen walk includes the page. The viewer's menu has to offer Change log.
+- id: 01MA6Z6HQRKTETHXGD3YRZG7JR
+  author: Steve Vine
+  at: 2026-12-19T10:57:40.600397Z
+  text: |-
+    Pre-UAT: Passed (staging staging-20261219-1032, 19 Dec ~11:00, as E2E Viewer and E2E Asset Owner)
+    - E2E Viewer, who has no Admin rights, sees Change log in the menu's Overview group, after Library. It opens 55 releases, newest first, each with its date and a summary.
+    - This build is at the top, marked THIS COMPASS (3 changes · 3 new), and starts open. 0.53.0 opens to its 17 lines with New, Improved and Fixed pills; 0.2.1 reads "No changes people would notice".
+    - Searching "flowchart" with Kind Fixed, typed into the address: "36 of 1,745 changes match", and only 0.32.0 (1 line) and 0.26.0 (35 lines) show, both open. The search box and Kind button show what the address asked for.
+    - The version at the menu foot ("staging · 20261219-1032") opens the Change log.
+    - E2E Asset Owner (portal only): going to /change-log sends them to the portal, and the API refuses them.
+    - Browser smoke green: 44 of 44 checks, which walk every screen.
+    - Cosmetic: on staging the long build name wraps onto three lines beside the THIS COMPASS badge. Release numbers fit on one line, so production is unaffected.
+    Screenshots: ~/compass-uat/143/COM-2633/
 assignee: steve
 label:
 - feature
