@@ -1,7 +1,7 @@
 ---
 id: 01MA6XJ7Y64EHZY8PTRSQWK334
 created: 2026-12-19T10:29:06.630167Z
-updated: 2026-12-19T11:48:12.319343Z
+updated: 2026-12-19T11:48:19.793001Z
 type: task
 title: 'One missing update on one server is one vulnerability: Azure''s "Update … (KB5139772)" recommendation and Automox''s "KB5139772 is not installed" join the same record'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,24 +11,6 @@ comments:
 - id: 01MA722PCNW7EH8C1F96MHVJE8
   author: Steve Vine
   at: 2026-12-19T11:48:00.021025Z
-  text: |-
-    Done: PR #2632 merged to main (40ce27706).
-
-    What changes
-    - One missing update on one server is one vulnerability. Azure's "Update … (KB5139772)" and the patch tool's "… (KB5139772) is not installed" become one record, with a sighting from each. It keeps the CVE, so Known exploited still lands on it. It takes the worse severity and the earlier first seen, so the earlier fix-by date, and it closes only when every source stops reporting it.
-    - Copies that already exist join the older one, which keeps its VUL number. The other closes as "Merged into VUL-n", its history and comments kept. The more cautious state wins: an open copy reopens one that was accepted or marked a false positive, and the timeline says so.
-    - The update is kept as a reference of its own, in full ("KB5139772"), so searching the Register for it finds the record, even where a long package name was cut short.
-    - A different update on the same server stays its own vulnerability.
-    - No data migration: existing duplicates join at the next read of either source. ADR 0129 amended; change-log lines added.
-
-    Production setting needed after release (not code). The Automox feed "Missing critical and high patches (Windows Servers group)" doesn't fill **Fixed by** today. It needs Fixed by = the package's display name (or name), extracting "KB\d+". Without it, Automox's records don't name the KB and nothing joins. I haven't changed production; I'll ask first.
-
-    Checks: backend unit suite 6168 passed; vulnerability, feed, Security Feed and cloud integration tests 291 passed, including the new ones (patch tool then Azure, Azure then patch tool, existing copies joining with open beating accepted, a different KB staying apart, closing only when both stop); ruff, mypy strict and drift clean.
-
-    Couldn't check on staging: needs real Azure and Automox reads of the same server. On production after release, with the feed setting above: VUL-37150 / VUL-36434 become one, and the other reads "Merged into …".
-- id: 01MA7232CZE4R3E5NCC0P8D3DR
-  author: Steve Vine
-  at: 2026-12-19T11:48:12.319122Z
   text: |-
     Done: PR #2632 merged to main (40ce27706).
 
