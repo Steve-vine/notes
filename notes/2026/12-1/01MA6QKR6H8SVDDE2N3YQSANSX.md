@@ -1,7 +1,7 @@
 ---
 id: 01MA6QKR6H8SVDDE2N3YQSANSX
 created: 2026-12-19T08:45:04.593227Z
-updated: 2026-12-19T09:27:30.30202Z
+updated: 2026-12-19T10:58:01.737154Z
 type: task
 title: Every change carries its change-log line (New, Improved or Fixed), checked on each PR, and a release files the waiting lines under its version
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,14 @@ comments:
     - A release doesn't move any files. When the image is built, it works out which release first carried each line. The release stamps its own date, so a release can still tell which waiting lines are its own.
     - How to write a line is in brief/ways-of-working.md, changelog/README.md and CLAUDE.md. The release steps (scripts/infra/RELEASE.md) say Steve reviews the waiting lines before a tag.
     - There is no separate PR template; the check's message points to the README.
+- id: 01MA6Z76C9QWEBJC9RXVE03FTB
+  author: Steve Vine
+  at: 2026-12-19T10:58:01.73691Z
+  text: |-
+    Pre-UAT: Passed (staging staging-20261219-1032, 19 Dec ~11:00)
+    - The four PRs after this one (#2625–#2628) each added their line and passed the required "changes" check. Two of them ran in parallel, adding lines without clashing.
+    - The staging image's build sorted the lines correctly. The three lines merged since v0.53.0 (COM-2633, 2635, 2636) are listed as this staging build. The three "nothing to log" files (2631, 2632, 2634) show nowhere. Every older line sits under its own release.
+    - Couldn't check: the release stamping its own date and claiming its lines only happens on a real release tag. Steve: on the next release, its top entry in the Change log should read that version and the day it was cut, with these three lines under it. You'll review those lines before the tag.
 assignee: steve
 label:
 - feature

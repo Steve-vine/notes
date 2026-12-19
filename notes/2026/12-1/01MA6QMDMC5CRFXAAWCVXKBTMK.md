@@ -1,7 +1,7 @@
 ---
 id: 01MA6QMDMC5CRFXAAWCVXKBTMK
 created: 2026-12-19T08:45:26.540671Z
-updated: 2026-12-19T09:33:02.865957Z
+updated: 2026-12-19T10:58:05.04887Z
 type: task
 title: 'Change log history: every release from v0.1.0 to the latest gets its lines, written from what it shipped'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,15 @@ comments:
     - Left out: CI, the chart and infrastructure, runners, tests, decision-only tasks, dependency bumps, and memory or performance work nobody would see.
     - Checked: every file is valid, and a scan for code words found none.
     - For Steve's skim before the release: v0.17.0 alone has 382 lines (that was a very large release). Any line can be reworded by editing its file under changelog/releases/.
+- id: 01MA6Z79KRSZAQPMWM9K8MTS47
+  author: Steve Vine
+  at: 2026-12-19T10:58:05.048613Z
+  text: |-
+    Pre-UAT: Passed (staging staging-20261219-1032, 19 Dec ~11:00, as E2E Viewer)
+    - Overview ▸ Change log lists 0.53.0 down to 0.1.0 (54 releases) below the staging build, each dated from its tag (0.1.0 is 10 Sep 2026, 0.53.0 is 19 Dec 2026).
+    - 1,745 lines in all: the 1,742 history lines plus the build's 3. v0.1.0 has 34 New lines; 0.2.1 reads "No changes people would notice"; 0.17.0 has 382.
+    - Spot check: 0.53.0's 17 lines are in on-screen words with no code names (screenshot COM-2633/02).
+    - Still to do: Steve's skim before the release.
 assignee: steve
 label:
 - feature
