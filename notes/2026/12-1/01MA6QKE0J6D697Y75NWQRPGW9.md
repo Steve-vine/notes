@@ -1,17 +1,33 @@
 ---
 id: 01MA6QKE0J6D697Y75NWQRPGW9
 created: 2026-12-19T08:44:54.162805Z
-updated: 2026-12-19T08:45:49.534195Z
+updated: 2026-12-19T08:58:59.757967Z
 type: task
 title: 'ADR 0201: the Change log — where each change''s line comes from, how a release claims its lines, and the What''s new window'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2631
 sprint: sjwgmjf
+comments:
+- id: 01MA6RD7SDT50BZVRQN7MYGYJY
+  author: Steve Vine
+  at: 2026-12-19T08:58:59.757789Z
+  text: |-
+    Done: ADR 0201 merged to main in PR #2623 (19 Dec, 08:52). It changes docs only.
+
+    What it decides, as agreed:
+    - **Where it lives:** Overview ▸ Change log, open to every internal person. The menu-foot version links to it.
+    - **Every PR carries its line** in changelog/changes/COM-NNNN.toml (its lines, or none = "why"). A required check fails a PR without one. Claude writes the lines; Steve reviews a release's lines before it is cut.
+    - **Which release a line is in** is worked out from the tags when the image is built, so files never move. Lines no tag reaches yet are the running release's.
+    - **The release's date** travels with its chart (releasedAt).
+    - **What's new** shows once per person, remembered on the person. Someone who missed several releases sees them all. Existing people see the release that brings the change log once; a person created after a release sees nothing until the next.
+    - **History** from v0.1.0 lives in changelog/releases/, with v0.1.0 summarised per feature.
+
+    One thing settled on the way: on staging, a line seen in one staging build and released later can show once more, in the window after the release. Production never repeats a line.
 assignee: steve
 label:
 - brief
 priority: medium
-task_status: todo
+task_status: review
 ---
 Sprint 143 (Change log), planned with Steve 19 Dec 2026.
 

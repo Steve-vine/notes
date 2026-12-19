@@ -1,7 +1,7 @@
 ---
 id: 01MA6QM3KYEH9ZMQ7WFR2QK9F6
 created: 2026-12-19T08:45:16.28633Z
-updated: 2026-12-19T08:46:06.990692Z
+updated: 2026-12-19T08:59:01.904114Z
 type: task
 title: 'Overview ▸ Change log: every release by version and date, opening to one line per new feature, improvement or fix'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 Sprint 143 (Change log). Follows ADR 0201 (COM-2631) and the line format from COM-2632.
 
