@@ -1,7 +1,7 @@
 ---
 id: 01MA6RTN6RWD7VQBF977V388NV
 created: 2026-12-19T09:06:19.480928Z
-updated: 2026-12-19T10:54:23.358604Z
+updated: 2026-12-19T11:38:57.035402Z
 type: task
 title: '"Windows Unknown" leaves Discovered ▸ Software: a device that doesn''t say its Windows version reads "Not known" on its own page, and an empty duplicate sighting adds nothing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,27 @@ comments:
   author: Steve Vine
   at: 2026-12-19T09:10:28.837351Z
   text: 'Production fixed by hand (19 Dec, at Steve''s request): DEV-2116 has been merged into DEV-724 (MP-94206), and "Windows Unknown" no longer appears in Discovered ▸ Software. The code change is still needed for the next laptop like this. The merged device now also shows "Operating system otherwise: Windows Unknown (Automox · Devices, never seen)". A sighting that has never reported shouldn''t raise a disagreement either; that''s covered by the third "Done when" point.'
+- id: 01MA71J2PS6CJS2Y40J25XVFQ5
+  author: Steve Vine
+  at: 2026-12-19T11:38:55.577509Z
+  text: |-
+    Done: PR #2631 merged to main.
+
+    What changes
+    - No more "Windows Unknown" row. Automox sends some devices as "Windows" with version "Unknown". A version with no number in it is now treated as not reported. A device the tools name only as Windows or Mac now reads "Windows · version not known" / "macOS · version not known", one line each, instead of a made-up version.
+    - Those "version not known" lines are left out of Discovered ▸ Software's operating-system rows, so they don't ask anyone to record a Software entry for an OS nobody named.
+    - A sighting that has never reported (no last seen, no serial, no user) doesn't add a line beside a device that has reported. On its own it still counts, so a device with only one record keeps its OS.
+    - Polaris says which sources the operating system came from.
+    - ADR 0200 amended; change-log lines added.
+
+    Checks: backend unit suite 6152 passed; device and fleet integration tests passed; ruff, mypy strict and the OpenAPI drift check clean.
+
+    To verify on staging: Inventory ▸ Devices: filter by operating system. There's no "Windows Unknown" any more, and a device whose tool sends no version reads "Windows · version not known". Discovered ▸ Software: no Windows/Unknown row.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve on production after v0.53.0 (19 Dec 2026). Follow-up to COM-2611, which moved "Operating system not known" for servers onto the technology asset, but on purpose left a device's bare "Windows" / "macOS" row in Discovered ▸ Software.
 
