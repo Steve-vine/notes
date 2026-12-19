@@ -1,15 +1,19 @@
 ---
 id: 01MA6QKR6H8SVDDE2N3YQSANSX
 created: 2026-12-19T08:45:04.593227Z
-updated: 2026-12-19T08:45:04.593227Z
+updated: 2026-12-19T08:46:05.992192Z
 type: task
 title: Every change carries its change-log line (New, Improved or Fixed), checked on each PR, and a release files the waiting lines under its version
-priority: medium
-label: feature
-assignee: steve
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2632
+sprint: sjwgmjf
+blocked_by:
+- 01MA6QKE0J6D697Y75NWQRPGW9
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 Sprint 143 (Change log). Follows ADR 0201 (COM-2631).
 

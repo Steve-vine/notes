@@ -1,15 +1,17 @@
 ---
 id: 01MA6QKE0J6D697Y75NWQRPGW9
 created: 2026-12-19T08:44:54.162805Z
-updated: 2026-12-19T08:44:54.162805Z
+updated: 2026-12-19T08:45:49.534195Z
 type: task
 title: 'ADR 0201: the Change log — where each change''s line comes from, how a release claims its lines, and the What''s new window'
-label: brief
-priority: medium
-task_status: todo
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2631
+sprint: sjwgmjf
+assignee: steve
+label:
+- brief
+priority: medium
+task_status: todo
 ---
 Sprint 143 (Change log), planned with Steve 19 Dec 2026.
 
