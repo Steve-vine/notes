@@ -1,7 +1,7 @@
 ---
 id: 01MA6QKR6H8SVDDE2N3YQSANSX
 created: 2026-12-19T08:45:04.593227Z
-updated: 2026-12-19T09:27:23.017043Z
+updated: 2026-12-19T09:27:30.30202Z
 type: task
 title: Every change carries its change-log line (New, Improved or Fixed), checked on each PR, and a release files the waiting lines under its version
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,17 @@ number: 2632
 sprint: sjwgmjf
 blocked_by:
 - 01MA6QKE0J6D697Y75NWQRPGW9
+comments:
+- id: 01MA6T1E7Y6QYWN7VAYSTM3185
+  author: Steve Vine
+  at: 2026-12-19T09:27:30.301831Z
+  text: |-
+    Done: merged in PR #2624 (88c04b6ad), 19 Dec 09:17.
+    - From now on, every PR has to add a change-log line, or say there's nothing to log. If it does neither, the required "changes" check fails and says what to add.
+    - Each line is its own file, so two PRs never clash.
+    - A release doesn't move any files. When the image is built, it works out which release first carried each line. The release stamps its own date, so a release can still tell which waiting lines are its own.
+    - How to write a line is in brief/ways-of-working.md, changelog/README.md and CLAUDE.md. The release steps (scripts/infra/RELEASE.md) say Steve reviews the waiting lines before a tag.
+    - There is no separate PR template; the check's message points to the README.
 assignee: steve
 label:
 - feature
