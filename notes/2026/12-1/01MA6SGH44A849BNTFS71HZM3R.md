@@ -1,17 +1,34 @@
 ---
 id: 01MA6SGH44A849BNTFS71HZM3R
 created: 2026-12-19T09:18:16.196363Z
-updated: 2026-12-19T10:36:23.201442Z
+updated: 2026-12-19T11:14:27.679976Z
 type: task
 title: A Software entry whose release isn't reported reads "4.x" and "Support unknown", and when a person sets the real release Compass looks up that release's support
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2639
 sprint: szastez
+comments:
+- id: 01MA7056BX1K8K053TSSA6MAMT
+  author: Steve Vine
+  at: 2026-12-19T11:14:24.765592Z
+  text: |-
+    Built and merged (#2630, f568110e3, 19 Dec). On the chain: migration 1056_release_not_reported, plus two new read-only fields on the Software entry. ADR 0198 amended.
+
+    What changed:
+    - .NET Framework found as "v4.0" now reads Support unknown, not "Supported, no end date". The reason shows on the entry's support tile, on its Discovered row, and in Polaris's answer: "Its release isn't reported: every 4.x reads as 4, and support depends on the release". It counts with Support unknown everywhere: the register and its filter, the Overview, and an asset's worst-of support.
+    - It's named ".NET Framework 4.x". The migration renames SFT-84's generated version "4.x (release not reported)" to "4.x" and takes off the old reason. A version or date somebody typed is left alone.
+    - Deployed on shows "Reported as v4.0", with "Every 4.x release is reported this way, so it isn't the release" under it.
+    - Setting the release works. Edit the version to 4.8 and it reads "Supported, no end date". Edit it to 4.6.1 and it reads Out of support, with 26 Apr 2022 filled in and followed. Put it back to "4.x" and the followed date goes, so it reads Support unknown again. The entry keeps what discovery matches it to, so the App Services stay on Deployed on, and the daily refresh leaves it as set. A typed date still wins. Only releases Microsoft publishes count: "4.9.9" is ignored.
+    - A known 4.8 entry is unchanged.
+
+    Tests: API round trip 4.x → 4.8 → 4.6.1 → 4.x plus the daily refresh; typed date wins; the migration up and down; and the existing .NET, Azure, known-support and Discovered tests updated. Backend unit suite: 6159 passed. Frontend tests for the detail page added.
+
+    To check on staging after deploy: E2E has no .NET Framework 4.x entry, so this needs production (SFT-84 under AST-184 Live Chat) after release. The migration renames SFT-84 to "4.x" at the upgrade.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by Steve on production after v0.53.0 (19 Dec 2026). A defect in COM-2618 (#2607), which is in Review.
 

@@ -1,7 +1,7 @@
 ---
 id: 01MA6XJ7Y64EHZY8PTRSQWK334
 created: 2026-12-19T10:29:06.630167Z
-updated: 2026-12-19T10:29:11.579425Z
+updated: 2026-12-19T11:14:31.05135Z
 type: task
 title: 'One missing update on one server is one vulnerability: Azure''s "Update … (KB5139772)" recommendation and Automox''s "KB5139772 is not installed" join the same record'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found with Steve on production, 19 Dec 2026, while looking at the .NET vulnerabilities on the Register.
 
