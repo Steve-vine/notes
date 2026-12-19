@@ -1,7 +1,7 @@
 ---
 id: 01MA6RTN6RWD7VQBF977V388NV
 created: 2026-12-19T09:06:19.480928Z
-updated: 2026-12-19T09:10:28.837492Z
+updated: 2026-12-19T10:54:23.358604Z
 type: task
 title: '"Windows Unknown" leaves Discovered ▸ Software: a device that doesn''t say its Windows version reads "Not known" on its own page, and an empty duplicate sighting adds nothing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by Steve on production after v0.53.0 (19 Dec 2026). Follow-up to COM-2611, which moved "Operating system not known" for servers onto the technology asset, but on purpose left a device's bare "Windows" / "macOS" row in Discovered ▸ Software.
 

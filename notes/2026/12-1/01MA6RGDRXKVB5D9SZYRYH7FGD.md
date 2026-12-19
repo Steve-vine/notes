@@ -1,17 +1,33 @@
 ---
 id: 01MA6RGDRXKVB5D9SZYRYH7FGD
 created: 2026-12-19T09:01:29.482767Z
-updated: 2026-12-19T10:33:31.604902Z
+updated: 2026-12-19T10:54:18.186806Z
 type: task
 title: 'Polaris''s suggested rules on Discovered ▸ Software are readable: each rule shows in full, and the set scrolls in its box'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2637
 sprint: szastez
+comments:
+- id: 01MA6Z091S0NKG4WH53W1N0Z2V
+  author: Steve Vine
+  at: 2026-12-19T10:54:15.097166Z
+  text: |-
+    Built and merged (#2629, 51d9dbe2d, 19 Dec). Independent: no migration, no API change.
+
+    What changed: on Discovered ▸ Software, "Rules Polaris suggests" now shows each proposed rule at its full height: its name, what it matches, what it then does, Polaris's reason, what it would file now, and Keep and Drop buttons you can click. When the set is taller than about 40% of the screen, the box scrolls instead of squashing the rules, so you can scroll down to the last rule and the "Worth a look" flags. A set of one or two is only as tall as its content. The software list below stays where it was (COM-2456).
+
+    Cause: the 40% height limit sat on the column that lays the rules out, and that column shrank every rule to fit rather than scrolling. The limit now sits on a plain box around the column, and the rules and flags can't shrink.
+
+    Test: SuggestSoftwareRules.test.tsx checks that the limit is on the plain box, the list inside has none, and the rule cards and flags box don't shrink. Typecheck and lint are clean.
+
+    Not done: the optional "Hide suggestions" collapse. It's not needed to close this task.
+
+    To check on staging: draft rules with Polaris on Discovered ▸ Software (Awaiting a decision) and scroll the panel.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 ![CleanShot 2026-12-19 at 08.59.51.png](attachments/2026/12/01MA6RGDRXKVB5D9SZYRYH7FGD/CleanShot-2026-12-19-at-08.59.51.png)
 
