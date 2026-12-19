@@ -1,7 +1,7 @@
 ---
 id: 01MA6RTN6RWD7VQBF977V388NV
 created: 2026-12-19T09:06:19.480928Z
-updated: 2026-12-19T11:38:57.035402Z
+updated: 2026-12-19T12:16:15.252347Z
 type: task
 title: '"Windows Unknown" leaves Discovered ▸ Software: a device that doesn''t say its Windows version reads "Not known" on its own page, and an empty duplicate sighting adds nothing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,18 @@ comments:
     Checks: backend unit suite 6152 passed; device and fleet integration tests passed; ruff, mypy strict and the OpenAPI drift check clean.
 
     To verify on staging: Inventory ▸ Devices: filter by operating system. There's no "Windows Unknown" any more, and a device whose tool sends no version reads "Windows · version not known". Discovered ▸ Software: no Windows/Unknown row.
+- id: 01MA73PDWM2PTWYERXDK09QZKP
+  author: Steve Vine
+  at: 2026-12-19T12:16:15.252117Z
+  text: |-
+    Pre-UAT: **Passed** as far as staging can show (staging 40ce27706, E2E Test Company, as E2E Admin A).
+
+    Steps and what I saw:
+    - Inventory ▸ Devices (All, 36). Every device's OS reads a full release: Windows 11 Enterprise 24H2 / 23H2, Windows 11 24H2, Windows 10 Pro 22H2, macOS 15.2 / 14.7.1. The OS filter lists those six, with counts adding up to 36. There's no "Windows Unknown".
+    - Single-source devices (E2E-LT-08 and -29 from Intune only, LT-16 from Automox only) and the duplicate-sighting pairs (LT-09, LT-27) still show their OS. Narrowing the never-reported rule broke nothing.
+    - Discovered ▸ Software has three operating-system rows: macOS (2 versions, 14 to 15), Windows 10 Pro 22H2, and Windows 11 (2 versions). No "Unknown" row and no bare "Windows".
+    Couldn't check here: none of the fake devices sends "Windows" with version "Unknown", or a never-seen duplicate like DEV-2116. So "Windows · version not known" itself is shown by the tests, not on staging. On production after release: the next laptop like MP-94206 reads "Windows · version not known" on its page and in the OS filter, and Discovered ▸ Software gets no row for it.
+    Screenshot: ~/compass-uat/sprint-141/COM-2638/01-devices-os-filter.png
 assignee: steve
 label:
 - improvement

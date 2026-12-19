@@ -1,7 +1,7 @@
 ---
 id: 01MA6SGH44A849BNTFS71HZM3R
 created: 2026-12-19T09:18:16.196363Z
-updated: 2026-12-19T11:14:27.679976Z
+updated: 2026-12-19T12:16:21.743445Z
 type: task
 title: A Software entry whose release isn't reported reads "4.x" and "Support unknown", and when a person sets the real release Compass looks up that release's support
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,17 @@ comments:
     Tests: API round trip 4.x → 4.8 → 4.6.1 → 4.x plus the daily refresh; typed date wins; the migration up and down; and the existing .NET, Azure, known-support and Discovered tests updated. Backend unit suite: 6159 passed. Frontend tests for the detail page added.
 
     To check on staging after deploy: E2E has no .NET Framework 4.x entry, so this needs production (SFT-84 under AST-184 Live Chat) after release. The migration renames SFT-84 to "4.x" at the upgrade.
+- id: 01MA73PM7FKCCPXNNFAFB79W7P
+  author: Steve Vine
+  at: 2026-12-19T12:16:21.743167Z
+  text: |-
+    Pre-UAT: **Couldn't check** (staging 40ce27706). Staging has no .NET Framework entry anywhere: E2E Test Company has only .NET 8 and .NET 10, and Test Company has none. Nothing on staging discovers App Service's "v4.0" ("4.x"), so the journey can't be tried here. The migration ran in the deploy without trouble; it's covered by its own test. The behaviour is covered by test_release_not_reported.py and the Software entry page test.
+
+    What Steve should look at on production after release:
+    1. Inventory ▸ Software assets ▸ the .NET Framework 4.x entries. The version reads "4.x" (no longer "4.x (release not reported)"), and support reads Support unknown with the reason "Its release isn't reported…", not "Supported, no end date".
+    2. Deployed on: each App Service shows "Reported as 4.x".
+    3. Edit one, set its version to 4.8, save. It reads "Supported, no end date" with .NET Framework 4.8's reason. Set 4.6.1 and it reads that release's end of support. A made-up release ("4.9.9") stays Support unknown.
+    4. Discovered ▸ Software: the .NET Framework 4.x row says "Support unknown" and why.
 assignee: steve
 label:
 - bug

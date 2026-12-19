@@ -1,7 +1,7 @@
 ---
 id: 01MA6RGDRXKVB5D9SZYRYH7FGD
 created: 2026-12-19T09:01:29.482767Z
-updated: 2026-12-19T10:54:18.186806Z
+updated: 2026-12-19T12:16:07.24457Z
 type: task
 title: 'Polaris''s suggested rules on Discovered ▸ Software are readable: each rule shows in full, and the set scrolls in its box'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,18 @@ comments:
     Not done: the optional "Hide suggestions" collapse. It's not needed to close this task.
 
     To check on staging: draft rules with Polaris on Discovered ▸ Software (Awaiting a decision) and scroll the panel.
+- id: 01MA73P62C6H1BY0T80TXJ7F05
+  author: Steve Vine
+  at: 2026-12-19T12:16:07.244417Z
+  text: |-
+    Pre-UAT: **Passed** (staging 40ce27706, E2E Test Company, as E2E Admin A).
+
+    Steps: Inventory ▸ Discovered ▸ Software ▸ Suggest rules. Polaris answered with 15 suggested rules, and the "Worth a look" flags from earlier were still there.
+    Seen:
+    - Every rule card shows in full: name, condition, outcome, the reason, "It would file N pieces of software" and Keep/Drop. No card is squashed. Each card's visible height equals its content (155–238px), and none shrinks.
+    - The suggestions sit in their own box, 360px high in a 900px window (40%). It scrolls through 3,416px of suggestions, and the software list stays in view beneath it.
+    - The "Worth a look" flags (out-of-support notes) also show in full.
+    Screenshot: ~/compass-uat/sprint-141/COM-2637/01-suggested-rules-full-cards-scrolling.png
 assignee: steve
 label:
 - bug
