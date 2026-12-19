@@ -1,7 +1,7 @@
 ---
 id: 01MA4AFMJ682YC13NVXM8KXT0W
 created: 2026-12-18T10:17:09.446269Z
-updated: 2026-12-18T15:33:11.279607Z
+updated: 2026-12-19T08:58:34.360393Z
 type: task
 title: 'A person''s window in Access Control shows their activity: last sign-in, last background sign-in, last AD logon, days inactive and password last changed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -58,7 +58,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **On the chain** (API change; no migration expected, the data is already held). Raised by Steve, 18 Dec 2026.
 

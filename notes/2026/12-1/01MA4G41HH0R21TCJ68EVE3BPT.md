@@ -1,7 +1,7 @@
 ---
 id: 01MA4G41HH0R21TCJ68EVE3BPT
 created: 2026-12-18T11:55:40.977278Z
-updated: 2026-12-18T15:33:14.076017Z
+updated: 2026-12-19T08:58:34.43125Z
 type: task
 title: 'The Role matrix opens in under a second: each group''s member count is worked out once, not once per role'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,7 +38,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: review
+task_status: done
 ---
 **Independent** (no migration, no API change: same response, built faster). Found on production, 18 Dec 2026.
 
