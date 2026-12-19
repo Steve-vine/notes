@@ -1,12 +1,14 @@
 ---
 id: 01MA6QMR89SPNDMER07DGNAKXZ
 created: 2026-12-19T08:45:37.417359Z
-updated: 2026-12-19T08:45:52.196657Z
+updated: 2026-12-19T08:46:10.446981Z
 type: task
 title: 'What''s new: on a person''s first visit after a release, a window shows its version, date and changes, with one link to the full change log'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2635
 sprint: sjwgmjf
+blocked_by:
+- 01MA6QM3KYEH9ZMQ7WFR2QK9F6
 assignee: steve
 label:
 - feature
