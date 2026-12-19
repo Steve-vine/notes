@@ -1,7 +1,7 @@
 ---
 id: 01MA49WEFEVFPM7JNJYT4YZD9M
 created: 2026-12-18T10:06:40.622457Z
-updated: 2026-12-18T18:02:29.198539Z
+updated: 2026-12-19T09:06:08.068958Z
 type: task
 title: '"Operating system not known" leaves Discovered ▸ Software and becomes something to fix on the technology asset, where the real answer can be recorded'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -53,7 +53,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18. Clearing Discovered ▸ Software went from 396 products to 1, and the one left over was this row.
 
