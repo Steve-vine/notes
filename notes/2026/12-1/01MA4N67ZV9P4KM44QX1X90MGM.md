@@ -1,7 +1,7 @@
 ---
 id: 01MA4N67ZV9P4KM44QX1X90MGM
 created: 2026-12-18T13:24:15.995708Z
-updated: 2026-12-18T18:02:19.401075Z
+updated: 2026-12-19T09:36:34.394325Z
 type: task
 title: Software support dates are looked up for well-known products beyond operating systems, databases and runtimes (Microsoft's fixed lifecycle, retired tools, per-release products)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -62,7 +62,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
