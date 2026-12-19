@@ -1,7 +1,7 @@
 ---
 id: 01MA6QMDMC5CRFXAAWCVXKBTMK
 created: 2026-12-19T08:45:26.540671Z
-updated: 2026-12-19T08:59:06.918747Z
+updated: 2026-12-19T09:33:02.865957Z
 type: task
 title: 'Change log history: every release from v0.1.0 to the latest gets its lines, written from what it shipped'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,11 +9,22 @@ number: 2634
 sprint: sjwgmjf
 blocked_by:
 - 01MA6QKR6H8SVDDE2N3YQSANSX
+comments:
+- id: 01MA6TBK0HM86NB7WVY5TV1QHG
+  author: Steve Vine
+  at: 2026-12-19T09:33:02.865798Z
+  text: |-
+    Done: merged in PR #2625 (e4e8c0405), 19 Dec 09:27.
+    - All 54 releases from v0.1.0 to v0.53.0 have their lines: 1,742 in all, each dated from its tag. v0.2.1 has none, as it was only a deployment fix.
+    - v0.1.0 is summarised as 34 lines, one per feature that shipped.
+    - Left out: CI, the chart and infrastructure, runners, tests, decision-only tasks, dependency bumps, and memory or performance work nobody would see.
+    - Checked: every file is valid, and a scan for code words found none.
+    - For Steve's skim before the release: v0.17.0 alone has 382 lines (that was a very large release). Any line can be reworded by editing its file under changelog/releases/.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 Sprint 143 (Change log). Uses the line format from COM-2632. Steve asked for history from v0.1.0 (19 Dec 2026).
 
