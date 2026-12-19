@@ -1,7 +1,7 @@
 ---
 id: 01MA6XJ7Y64EHZY8PTRSQWK334
 created: 2026-12-19T10:29:06.630167Z
-updated: 2026-12-19T11:48:19.793001Z
+updated: 2026-12-19T12:16:25.952028Z
 type: task
 title: 'One missing update on one server is one vulnerability: Azure''s "Update … (KB5139772)" recommendation and Automox''s "KB5139772 is not installed" join the same record'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,16 @@ comments:
     Checks: backend unit suite 6168 passed; vulnerability, feed, Security Feed and cloud integration tests 291 passed, including the new ones (patch tool then Azure, Azure then patch tool, existing copies joining with open beating accepted, a different KB staying apart, closing only when both stop); ruff, mypy strict and drift clean.
 
     Couldn't check on staging: needs real Azure and Automox reads of the same server. On production after release, with the feed setting above: VUL-37150 / VUL-36434 become one, and the other reads "Merged into …".
+- id: 01MA73PRB0AWJQVC45S3T1ZD56
+  author: Steve Vine
+  at: 2026-12-19T12:16:25.951783Z
+  text: |-
+    Pre-UAT: **Couldn't check** (staging 40ce27706). It needs real reads of the same server from Azure (Defender for Cloud system updates) and a patch tool. E2E Test Company has no cloud connection, and its fake Automox sends no CVE for a KB. The behaviour is covered by test_vulnerability_one_update.py (four journeys against a real database) and the Azure reader test.
+
+    What Steve should look at on production after release:
+    1. First add **Fixed by** to the Automox feed "Missing critical and high patches (Windows Servers group)": from the package's display name (else name), extracting KB\d+. I can make this change once you say so.
+    2. After the next Automox and Azure reads, MPWXHVHOST3 has one open vulnerability for KB5139772: critical, CVE-2026-142748, sightings from Automox and Azure. VUL-36434 reads "Merged into VUL-…", with its history kept. The same goes for MPWXHVHOST4, MPWXSQLVM1 and MPWXSQLVM2.
+    3. Searching the Register for "KB5139772" finds them. Open and overdue counts drop by the number merged.
 assignee: steve
 label:
 - bug
