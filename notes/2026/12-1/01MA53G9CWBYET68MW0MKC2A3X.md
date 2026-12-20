@@ -1,7 +1,7 @@
 ---
 id: 01MA53G9CWBYET68MW0MKC2A3X
 created: 2026-12-18T17:34:25.180527Z
-updated: 2026-12-18T19:28:48.219018Z
+updated: 2026-12-20T10:08:56.88547Z
 type: task
 title: 'Discovered ▸ Software, Devices only: apps that come with Windows and macOS, phone apps, websites and code-only Store apps are hidden, so the list holds software someone chose to install'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -51,7 +51,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18. The full read of moneypenny's Devices only list (all 28 pages) found 1,390 products awaiting a decision. Of the 280 products on 10 or more devices, about half are things nobody chose to install.
 
