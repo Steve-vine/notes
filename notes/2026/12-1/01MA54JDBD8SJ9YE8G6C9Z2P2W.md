@@ -1,7 +1,7 @@
 ---
 id: 01MA54JDBD8SJ9YE8G6C9Z2P2W
 created: 2026-12-18T17:53:03.341893Z
-updated: 2026-12-18T20:07:36.978433Z
+updated: 2026-12-20T10:09:37.045731Z
 type: task
 title: Software with no support date reads "Support unknown" in its Support pill and filter chip, not "Not recorded" (COM-2622 fix-forward)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in Claude's pre-UAT pass of sprint 141 on staging (0f011a10d), 18 Dec 2026.
 
