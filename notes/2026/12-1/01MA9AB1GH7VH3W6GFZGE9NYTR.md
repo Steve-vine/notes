@@ -1,7 +1,7 @@
 ---
 id: 01MA9AB1GH7VH3W6GFZGE9NYTR
 created: 2026-12-20T08:50:51.025639Z
-updated: 2026-12-20T09:28:48.306991Z
+updated: 2026-12-20T09:32:35.436374Z
 type: task
 title: Software ▸ Security says, for each advisory, where it is patched and where it isn't, and lists advisories patched everywhere under their own Patched view
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,11 +10,16 @@ sprint: szastez
 blocked_by:
 - 01MA9AA5PVS4R4Z2GNH710VSBY
 - 01MA9CG1KH253W787671M7R3WX
+- 01MA9CQ0DPZV7P204G1V13QNWZ
 comments:
 - id: 01MA9CGHDJHMJ7X7NG0SEPZY0D
   author: Steve Vine
   at: 2026-12-20T09:28:48.306827Z
   text: 'Changed 20 Dec (Steve): the machine list goes in the window from COM-2644, not in an expanded row. Each row keeps one compact line ("Not patched on 6 of 11 servers, 158 of 1,142 devices" / "Patched everywhere") with the count as the link. The window gains Patched alongside Affected and To check, as a Found filter, with Not patched first. Now blocked by COM-2642 and COM-2644.'
+- id: 01MA9CQF7C1PRK8G2NKJ4667W4
+  author: Steve Vine
+  at: 2026-12-20T09:32:35.436161Z
+  text: 'Changed 20 Dec (Steve): Security becomes the standard lists Advisories and Vulnerabilities in COM-2645. This task now adds Not patched (default) / Patched next to that list''s views (All · Affected · To check), with counts, paged on the server like the rest of the list. Now blocked by COM-2642, COM-2644 and COM-2645.'
 assignee: steve
 label:
 - improvement
