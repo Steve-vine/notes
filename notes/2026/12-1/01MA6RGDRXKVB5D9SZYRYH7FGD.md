@@ -1,7 +1,7 @@
 ---
 id: 01MA6RGDRXKVB5D9SZYRYH7FGD
 created: 2026-12-19T09:01:29.482767Z
-updated: 2026-12-19T12:16:07.24457Z
+updated: 2026-12-20T10:09:54.346194Z
 type: task
 title: 'Polaris''s suggested rules on Discovered ▸ Software are readable: each rule shows in full, and the set scrolls in its box'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 ![CleanShot 2026-12-19 at 08.59.51.png](attachments/2026/12/01MA6RGDRXKVB5D9SZYRYH7FGD/CleanShot-2026-12-19-at-08.59.51.png)
 
