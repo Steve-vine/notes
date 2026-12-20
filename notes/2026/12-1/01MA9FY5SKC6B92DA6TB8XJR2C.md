@@ -1,7 +1,7 @@
 ---
 id: 01MA9FY5SKC6B92DA6TB8XJR2C
 created: 2026-12-20T10:28:40.883524Z
-updated: 2026-12-20T12:50:49.644429Z
+updated: 2026-12-20T15:16:02.172488Z
 type: task
 title: A discard rule warns before it discards software that is out of support, or that an entry in the register already is
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,15 @@ comments:
     Tests: backend preview counts and row marks; when saving asks (and when it doesn't); Polaris drafts turning into flags. Front end: the warning, the marks, the Discard anyway step, devices-only saving. Unit suite (6,172), related integration files, static checks, drift and screen conventions all pass.
 
     What to check (after release, production): preview a discard of names starting "Microsoft Visual C++". Expect 2 out of support (2005, 2008), which uses the same support dates Discovered ▸ Software shows. The "looks like SFT-62 / SFT-65" count may come out below 3: "2015-2019" may not count as the same product as SFT-62's "2015-2022" under Compass's existing matching. If it doesn't, say so and I'll widen it.
+- id: 01MAA0CAZWNYRKAHC3JA5559VH
+  author: Steve Vine
+  at: 2026-12-20T15:16:02.172296Z
+  text: |-
+    Pre-UAT on staging (0ebcb9987, 20 Dec ~15:30 UTC), E2E Test Company, as E2E Admin A: **Passed** (one part couldn't be checked, below).
+    - Discovered ▸ Software ▸ Rules Polaris suggests ▸ "Visual Studio components" (a discard) shows above its list: "Check before you discard — 1 of these is out of support, on a technology asset. Discarding hides software from out-of-support counts, Software ▸ Security and approval. Match or add these instead, or narrow the rule…". The row "Microsoft Visual Studio 2010 Tools for Office Runtime 10" is marked "Out of support since 14 Jul 2020".
+    - Keep opens "Keep Polaris's rule" with the same warning. Save rule then asks "Discard software that is out of support? — This rule would discard software that is out of support on a technology asset…", with Back / Discard anyway. I pressed Back then Cancel; nothing was saved (Rules stayed at 1).
+    - Couldn't check: the "looks like SFT-x, already in the register" warning, because none of E2E's proposals match register software; and the devices-only warning without asking. Both are covered by tests. On production, Steve should preview a discard of names starting "Microsoft Visual C++" (expect 2 out of support, and the SFT-62 / SFT-65 lookalikes).
+    Screenshots: ~/compass-uat/141/COM-2648/
 assignee: steve
 label:
 - improvement

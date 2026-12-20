@@ -1,7 +1,7 @@
 ---
 id: 01MA9F03ZEA17112CJZA6Z9XNB
 created: 2026-12-20T10:12:15.982638Z
-updated: 2026-12-20T12:51:19.434222Z
+updated: 2026-12-20T15:16:09.325046Z
 type: task
 title: A server that a patch feed reads and finds nothing missing has its old missing-patch vulnerabilities closed, instead of left open forever
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,15 @@ comments:
     Tests: a new integration test covers one of two patches installed (it closes), nothing missing (the rest close, and preview counts them first), a "no permission" elsewhere (nothing closes) and a server leaving the group (its records stay, "not in run" = 1). It fails on the old code. The feed and follow-on read tests and the unit suite (6,172) pass.
 
     What to check (production, after release): the next run of "Missing critical and high patches (Windows Servers group)" should close VUL-37114 (MPTestDB) and the stale KB5139772 records. This feed has never closed anything, so that first run may close more, including patches installed since on servers that still have others missing. "Not in run" should fall to only the servers it can't read.
+- id: 01MAA0CHZD9HDEB1150Y0CHRPW
+  author: Steve Vine
+  at: 2026-12-20T15:16:09.32476Z
+  text: |-
+    Pre-UAT on staging (0ebcb9987, 20 Dec): **Couldn't check**. This needs a live patch feed with per-server follow-on reads (Automox), and E2E Test Company has none. Pre-UAT is limited to E2E. The behaviour is covered by the new integration test: patches installed close, a server with nothing missing has its records closed, a refused read closes nothing, and a server that leaves the group keeps its records.
+    What Steve should look at on production, after release: the next run of "Missing critical and high patches (Windows Servers group)".
+    - VUL-37114 (MPTestDB) and the other KB5139772 records close as fixed, with "No longer reported by Automox" in their timelines.
+    - "Not in run" falls from 39 to only the servers it couldn't read.
+    - Expect the first run to close more than usual: this feed had never closed anything.
 assignee: steve
 label:
 - bug

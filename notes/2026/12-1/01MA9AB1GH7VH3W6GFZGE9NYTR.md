@@ -1,7 +1,7 @@
 ---
 id: 01MA9AB1GH7VH3W6GFZGE9NYTR
 created: 2026-12-20T08:50:51.025639Z
-updated: 2026-12-20T13:34:18.400958Z
+updated: 2026-12-20T15:15:49.271118Z
 type: task
 title: Software ▸ Security says, for each advisory, where it is patched and where it isn't, and lists advisories patched everywhere under their own Patched view
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,6 +37,17 @@ comments:
     Tests: a backend test with two servers (one below the fix, one past it) plus an advisory fixed before either covers the views, counts, the Patched view and the order. Polaris counts have a unit test. Vitest covers the row phrases, the default view, Patched sent to the server, the window's Patched group, and a patched-everywhere row. The unit suite and the advisory, server-version and assistant integration tests pass, including after merging in COM-2649.
 
     What to check (production, after release): SFT-30 .NET 8 opens on Not patched, and each row reads "Not patched on x of 11 servers, y of 1,142 devices". CVE-2026-47304 sits under Patched once nothing older than 8.0.29 is left. For CVE-2026-105016 the window shows MPATLHVHOST1 under Patched.
+- id: 01MAA0BYCQQVFMT7A78DMZANC9
+  author: Steve Vine
+  at: 2026-12-20T15:15:49.270838Z
+  text: |-
+    Pre-UAT on staging (0ebcb9987, 20 Dec ~15:20 UTC), E2E Test Company, as E2E Admin A: **Passed**.
+    - SFT-32 .NET 8 ▸ Advisories opens on Not patched (17) by default.
+    - Each row's Installed column says where the advisory isn't patched, e.g. "Not patched on 1 of 1 server" for the Visual Studio RCE advisories fixed in 8.0.34, where the server runs 8.0.33.
+    - Patched (100) lists the advisories patched everywhere, shown as "Patched everywhere: 1 server". The URL carries adv=patched, and the default sort is newest first.
+    - With Critical and Known exploited only, Not patched 0 and Patched 2: both known-exploited criticals are patched on E2E's copy.
+    Still to see on production: SFT-30 .NET 8, where the device and server counts per advisory are larger.
+    Screenshots: ~/compass-uat/141/COM-2643/
 assignee: steve
 label:
 - improvement

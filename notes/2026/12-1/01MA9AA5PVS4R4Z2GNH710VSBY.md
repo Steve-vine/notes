@@ -1,7 +1,7 @@
 ---
 id: 01MA9AA5PVS4R4Z2GNH710VSBY
 created: 2026-12-20T08:50:22.555031Z
-updated: 2026-12-20T12:28:18.514451Z
+updated: 2026-12-20T15:15:57.224297Z
 type: task
 title: 'An advisory''s open-ended "before 10.0.14" no longer marks every .NET 8 copy as affected: each installed version is judged against the fix for its own release line'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,18 @@ comments:
     Also in this PR: a change-log test that broke on every PR from 09:00 today (it held a fixed "tomorrow" date) now dates its release a day from now.
 
     What to check (after release): SFT-30 .NET 8 ▸ Advisories: advisories with per-line fixes read Affected only on copies below their own 8.0 fix. With COM-2643, those copies count as patched.
+- id: 01MAA0C658DX2D2QV1HTRTF3R9
+  author: Steve Vine
+  at: 2026-12-20T15:15:57.224046Z
+  text: |-
+    Pre-UAT on staging (0ebcb9987, 20 Dec ~15:25 UTC), E2E Test Company, as E2E Admin A: **Passed**.
+    SFT-32 .NET 8 runs 8.0.33 on one server.
+    - CVE-2026-105016 (8.0.0 to before 8.0.32, plus open-ended "before 9.0.21", "before 10.0.14" and "before 11.0.0-rc.2") reads "Patched everywhere". The 10.x/11.x open-ended lines no longer catch 8.0.33.
+    - CVE-2026-47304 (fixed in 8.0.29, with "before 10.0.10" and .NET Framework ranges) reads Patched everywhere.
+    - CVE-2026-111497 (known exploited, fixed in 8.0.33) reads "Patched everywhere: 1 server", which is right at 8.0.33.
+    - The Visual Studio RCEs fixed in 8.0.34 read "Not patched on 1 of 1 server". The advisory list is Not patched 17 / Patched 100 of 117.
+    Still to see on production: SFT-30's per-copy counts (MPATLHVHOST1 at 8.0.34), and that no known-exploited vulnerability is raised for a server past its line's fix.
+    Screenshots: ~/compass-uat/141/COM-2642/
 assignee: steve
 label:
 - bug

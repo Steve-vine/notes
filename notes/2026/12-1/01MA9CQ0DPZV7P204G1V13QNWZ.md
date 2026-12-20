@@ -1,7 +1,7 @@
 ---
 id: 01MA9CQ0DPZV7P204G1V13QNWZ
 created: 2026-12-20T09:32:20.278928Z
-updated: 2026-12-20T13:14:32.220203Z
+updated: 2026-12-20T15:15:45.376366Z
 type: task
 title: 'Software page: Security becomes two standard lists, Advisories and Vulnerabilities, each a paged, filtered list in the register''s frame, like every other list tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,23 @@ comments:
     Tests: the backend paging, views, search, severity counts, published and sort; Polaris's Register read (and none without access); vitest for both tabs (params sent, window, not linked); page tests; screen conventions. ruff, mypy, eslint, tsc, prettier and drift are clean.
 
     What to check (staging pre-UAT, then production): open a Software entry with advisories. Both tabs are standard lists that page, filter and sort, and ?tab=security lands on Advisories.
+- id: 01MAA0BTK0540S7Y1RD252PNZG
+  author: Steve Vine
+  at: 2026-12-20T15:15:45.376149Z
+  text: |-
+    Pre-UAT on staging (0ebcb9987, 20 Dec ~15:20 UTC), E2E Test Company, as E2E Admin A: **Passed**.
+    Advisories, on SFT-32 .NET 8 (linked to Microsoft · .NET, 8.0.33 on one server):
+    - The tabs are Overview · Deployed on · Advisories · Vulnerabilities · Relationships · History, with no Security tab. ?tab=security opens Advisories.
+    - Views: Not patched 17 · Affected 17 · To check 0 · Patched 100 · All 117. Patched shows 50 rows with "1–50 of 100 advisories" in the page bar. There is no 100-row cap and no "Showing the 100 most urgent".
+    - Search "CVE-2026-118745" gives "1 of 117 advisories match". Severity Critical gives 7 of 117, and adding Known exploited only gives 2. The views agree with the result bar (Patched 7, then Patched 2).
+    - Sorting by Published works: ascending puts 21 May 2020 first, descending 8 Dec 2026. Sort and filters are kept in the address.
+    - Frame: after scrolling the rows, the tabs stay at the same height and the column headings stay visible.
+    Vulnerabilities:
+    - On SFT-17 Windows Server 2019 Standard it opens on Open 17, "1–17 of 17". Columns: Ref, Title, Severity, Kind, System, Sources, State, Owner, First seen, Fix by. Fixed 0 and All work, and sorting by Severity works.
+    - "Open in Vulnerabilities →" opens /vulnerabilities?tab=register&software=<SFT-17>.
+    - SFT-32 and SFT-35, which have none, read "Nothing open. 0 of 0".
+    Still to see on production: SFT-30 .NET 8 and the four VUL-4775x records. The screen-conventions test passed in CI.
+    Screenshots: ~/compass-uat/141/COM-2645/
 assignee: steve
 label:
 - improvement

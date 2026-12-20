@@ -1,7 +1,7 @@
 ---
 id: 01MA9PW67K4ZBA5TB5QVF3WA68
 created: 2026-12-20T12:29:55.827226Z
-updated: 2026-12-20T14:04:30.046748Z
+updated: 2026-12-20T15:16:05.973067Z
 type: task
 title: Opening Polaris's suggested software rules no longer previews every proposal at once, so it can't run the API out of memory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,16 @@ comments:
     Tests: eight previews sent together are all answered, never more than two at once. A third waits, gives back its database connection while waiting, then is turned away in plain words, and another company isn't held up. On screen, eight suggestions are checked in order, one at a time. Software-rule and Polaris rule-tool integration tests (38), the unit suite (6,174), static checks and drift all pass.
 
     What to check (staging pre-UAT, then production): with 8 or more suggested rules waiting, open Suggested rules. The network tab shows the previews going one after another, and the API's memory stays flat.
+- id: 01MAA0CEPN3VK6N2S8VTJETZK3
+  author: Steve Vine
+  at: 2026-12-20T15:16:05.972903Z
+  text: |-
+    Pre-UAT on staging (0ebcb9987, 20 Dec ~15:30 UTC), E2E Test Company, as E2E Admin A: **Passed**.
+    - Discovered ▸ Software has 15 Polaris suggested rules waiting. On reloading the page I watched the network: 15 software-rule previews were sent strictly one after another, never more than 1 in flight (the done-when allows 2). Each took 40–200 ms and all 15 finished 1.6 s after the page opened.
+    - Each card shows its preview, and COM-2648's discard warning appears on the Visual Studio card once its check returns.
+    - The staging API pod read 1.6 GiB with 0 restarts since the deploy.
+    Still to see on production: open Suggested rules with its 8+ proposals and confirm the API stays up and the previews take seconds, not ~28 s.
+    Screenshot: ~/compass-uat/141/COM-2650/
 assignee: steve
 label:
 - bug
