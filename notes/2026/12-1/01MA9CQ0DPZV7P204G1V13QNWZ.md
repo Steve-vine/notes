@@ -1,7 +1,7 @@
 ---
 id: 01MA9CQ0DPZV7P204G1V13QNWZ
 created: 2026-12-20T09:32:20.278928Z
-updated: 2026-12-20T13:14:29.265361Z
+updated: 2026-12-20T13:14:32.220203Z
 type: task
 title: 'Software page: Security becomes two standard lists, Advisories and Vulnerabilities, each a paged, filtered list in the register''s frame, like every other list tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,7 +32,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked by Steve on production, 20 Dec 2026, on Software ▸ SFT-30 .NET 8 ▸ Security: "change the security tab to use the standard paged/filtered list used everywhere else."
 
