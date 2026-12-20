@@ -1,7 +1,7 @@
 ---
 id: 01MA9AB1GH7VH3W6GFZGE9NYTR
 created: 2026-12-20T08:50:51.025639Z
-updated: 2026-12-20T12:08:08.092617Z
+updated: 2026-12-20T13:34:18.400958Z
 type: task
 title: Software ▸ Security says, for each advisory, where it is patched and where it isn't, and lists advisories patched everywhere under their own Patched view
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,11 +20,28 @@ comments:
   author: Steve Vine
   at: 2026-12-20T09:32:35.436161Z
   text: 'Changed 20 Dec (Steve): Security becomes the standard lists Advisories and Vulnerabilities in COM-2645. This task now adds Not patched (default) / Patched next to that list''s views (All · Affected · To check), with counts, paged on the server like the rest of the list. Now blocked by COM-2642, COM-2644 and COM-2645.'
+- id: 01MA9THZFZEFEMM4RSDYJJ8NZS
+  author: Steve Vine
+  at: 2026-12-20T13:34:15.55106Z
+  text: |-
+    Built and merged: PR #2639, 20 Dec 13:34 UTC (on top of COM-2642, 2644 and 2645).
+
+    What changed:
+    - Software ▸ Advisories now has the views Not patched (the default: affected or to check somewhere) · Affected · To check · Patched · All, each with its count. Patched lists the advisories every installed copy is past, newest first unless you sort.
+    - Each row's Installed column says where it stands on every copy installed, e.g. "Not patched on 6 of 11 servers, 158 of 1,142 devices", "3 to check" (under the verdict for one to decide), or "Patched everywhere: 11 servers, 1,142 devices on 8.0.33 or later". Each phrase opens the assets window from COM-2644, which now groups machines as Not patched / Patched / To check, each counted. That is where you see, for example, MPATLHVHOST1 on 8.0.34 under Patched.
+    - Not linked, Not tracked and not deployed read as before. The known-exploited vulnerabilities raised are unchanged: a patched advisory raises nothing.
+    - Polaris (inventory_get_software_asset) gets the same per advisory: not patched / patched / to check / installed counts, the not-patched and patched totals, and a choice of which advisories to list (not_patched, patched or all). No new Copilot tool.
+
+    Departures from the task text: Not patched and Patched are views on the COM-2645 list rather than a panel title, the machines are in the window rather than in an expanded row (as agreed in the comments), and the list pages on the server rather than stopping at 100.
+
+    Tests: a backend test with two servers (one below the fix, one past it) plus an advisory fixed before either covers the views, counts, the Patched view and the order. Polaris counts have a unit test. Vitest covers the row phrases, the default view, Patched sent to the server, the window's Patched group, and a patched-everywhere row. The unit suite and the advisory, server-version and assistant integration tests pass, including after merging in COM-2649.
+
+    What to check (production, after release): SFT-30 .NET 8 opens on Not patched, and each row reads "Not patched on x of 11 servers, y of 1,142 devices". CVE-2026-47304 sits under Patched once nothing older than 8.0.29 is left. For CVE-2026-105016 the window shows MPATLHVHOST1 under Patched.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked by Steve on production, 20 Dec 2026, on Software ▸ SFT-30 .NET 8 ▸ Security: "all known vulnerabilities are displayed for that software but it's not known which ones have been patched and which haven't."
 
