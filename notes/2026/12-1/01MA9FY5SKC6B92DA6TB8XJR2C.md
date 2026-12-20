@@ -1,7 +1,7 @@
 ---
 id: 01MA9FY5SKC6B92DA6TB8XJR2C
 created: 2026-12-20T10:28:40.883524Z
-updated: 2026-12-20T10:28:43.803299Z
+updated: 2026-12-20T11:32:56.270361Z
 type: task
 title: A discard rule warns before it discards software that is out of support, or that an entry in the register already is
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found on production, 20 Dec 2026, reviewing the software rules on Discovered ▸ Software.
 
