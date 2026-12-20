@@ -1,17 +1,36 @@
 ---
 id: 01MA9AA5PVS4R4Z2GNH710VSBY
 created: 2026-12-20T08:50:22.555031Z
-updated: 2026-12-20T11:32:45.646085Z
+updated: 2026-12-20T12:28:18.514451Z
 type: task
 title: 'An advisory''s open-ended "before 10.0.14" no longer marks every .NET 8 copy as affected: each installed version is judged against the fix for its own release line'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2642
 sprint: szastez
+comments:
+- id: 01MA9PS17YR9245KN0QM48MADS
+  author: Steve Vine
+  at: 2026-12-20T12:28:12.414056Z
+  text: |-
+    Built and merged: PR #2633, 20 Dec.
+
+    What changed: when an advisory gives one fix per release line (e.g. ".NET 8 before 8.0.33, .NET 9 before 9.0.12, .NET 10 before 10.0.14"), each installed version is now judged only against its own line. A .NET 8 copy is no longer called affected because the ".NET 10 before 10.0.14" line technically covers 8.0.x too. Rules:
+    - your version is on a line the advisory names: judged against that line's fix, as before
+    - your version is on another line the advisory names a fix for: not affected by that open-ended line
+    - your version is older than every line named: judged as before (still affected)
+    - otherwise (a line the advisory doesn't mention between named ones): "Its release line is affected", left for a person to decide.
+    A single "before X" with no other lines is read exactly as before.
+
+    Tests: a new test covers .NET (several lines), release candidates, a gap between lines, OpenSSL, a single range, and .NET Framework. The Security Feed product, advisory, match, raising and server-version tests all pass, as does the full unit suite.
+
+    Also in this PR: a change-log test that broke on every PR from 09:00 today (it held a fixed "tomorrow" date) now dates its release a day from now.
+
+    What to check (after release): SFT-30 .NET 8 ▸ Advisories: advisories with per-line fixes read Affected only on copies below their own 8.0 fix. With COM-2643, those copies count as patched.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found with Steve on production, 20 Dec 2026, on Software ▸ SFT-30 .NET 8 ▸ Security. He asked why every known advisory is listed with no way to tell which ones are patched.
 
