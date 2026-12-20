@@ -1,7 +1,7 @@
 ---
 id: 01MA9CQ0DPZV7P204G1V13QNWZ
 created: 2026-12-20T09:32:20.278928Z
-updated: 2026-12-20T11:48:56.418969Z
+updated: 2026-12-20T13:14:29.265361Z
 type: task
 title: 'Software page: Security becomes two standard lists, Advisories and Vulnerabilities, each a paged, filtered list in the register''s frame, like every other list tab'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,6 +10,24 @@ sprint: szastez
 blocked_by:
 - 01MA9AA5PVS4R4Z2GNH710VSBY
 - 01MA9CG1KH253W787671M7R3WX
+comments:
+- id: 01MA9SDS0HRE9SXXT4JN6V325P
+  author: Steve Vine
+  at: 2026-12-20T13:14:29.26524Z
+  text: |-
+    Built and merged: PR #2638, 20 Dec 13:07 UTC.
+
+    What changed:
+    - A Software entry's tabs are now Overview · Deployed on · Devices · Advisories · Vulnerabilities · Relationships · History. Both new tabs are the standard list: the page header and tabs stay put, views, filters and the result bar sit under them, the rows scroll under fixed headings, and the page bar sits at the foot.
+    - Advisories: views with counts (All · Affected · To check at this point; COM-2643 adds Not patched and Patched), search by CVE or title, Severity (with counts) and Published filters, a Known exploited only switch, and sortable Advisory / Severity / Published columns. It loads a page at a time from the server, so the old 100-advisory limit is gone. Each row keeps COM-2644's assets window. The product line and "n advisories say no versions Compass can compare" sit at the top. Not linked, Not tracked, not deployed and no-feed-access still say so in place of the list.
+    - Vulnerabilities: the Register's list narrowed to this software, wherever it is installed, with System as a filter and "Open in Vulnerabilities →" carrying the filters across. It's only shown to people who can see the Register.
+    - An old link to ?tab=security opens Advisories, and the advisory mark on a technology asset's Software tab now goes straight to it.
+    - Polaris (inventory_get_software_asset) now reads the open vulnerabilities from the Register, and leaves them out for someone who can't see the Register, as before.
+    - IA brief: every list on a page is the standard list, one list per tab, with Software ▸ Advisories and Vulnerabilities as the examples.
+
+    Tests: the backend paging, views, search, severity counts, published and sort; Polaris's Register read (and none without access); vitest for both tabs (params sent, window, not linked); page tests; screen conventions. ruff, mypy, eslint, tsc, prettier and drift are clean.
+
+    What to check (staging pre-UAT, then production): open a Software entry with advisories. Both tabs are standard lists that page, filter and sort, and ?tab=security lands on Advisories.
 assignee: steve
 label:
 - improvement
