@@ -1,7 +1,7 @@
 ---
 id: 01MA4PNQM53Y02AQP930EK0J0E
 created: 2026-12-18T13:50:12.101068Z
-updated: 2026-12-18T18:02:42.255389Z
+updated: 2026-12-20T09:28:54.766728Z
 type: task
 title: A Software entry shows the vulnerabilities and security advisories that affect it, and a known-exploited one on a server we run becomes a vulnerability on that server
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -57,7 +57,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
