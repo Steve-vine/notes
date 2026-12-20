@@ -1,7 +1,7 @@
 ---
 id: 01MA9JQ7976XTE0HHN8PZQHF4V
 created: 2026-12-20T11:17:18.759785Z
-updated: 2026-12-20T12:51:02.885927Z
+updated: 2026-12-20T15:16:13.080657Z
 type: task
 title: Software found on a server keeps feeding the Security Feed its version after it's moved to another entry, merged into a duplicate, or its whole-product rule is pointed elsewhere
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,18 @@ comments:
     - SFT-85 SQL Server 2017 lists MPWXDataWH and MPWXDWHTEST on 14.0.1000.169, with advisories (CVE-2019-1068 among them). SFT-90 lists MPWXSQLCLU01/02 on 13.3.6300.2. Advisories appear after the next Security Feed rematch.
     - VUL-47815 is already Fixed and keeps naming the deleted SFT-157 (closed records keep their name); VUL-47816 is probably the same.
     - SFT-62 (VC++ 2015-2022) lists the extra servers and devices where the matched 2015-2019 / 2022 copies run. SFT-65 should behave the same way.
+- id: 01MAA0CNMRBRCXB77PZANKJYDQ
+  author: Steve Vine
+  at: 2026-12-20T15:16:13.08034Z
+  text: |-
+    Pre-UAT on staging (0ebcb9987, 20 Dec): **Couldn't check**. The done-when is about production's SQL Server entries (SFT-85, SFT-90, SFT-157), which E2E Test Company doesn't have, and staging's migration had nothing of E2E's to mark. On staging:
+    - The deploy and its migration ran cleanly.
+    - E2E's Software pages (Deployed on, Advisories, Vulnerabilities) load and show each server's version, e.g. SFT-32 .NET 8 at 8.0.33.
+    - The three cases (move to an entry, retarget a whole-product rule, delete as duplicate) are covered by the new integration tests.
+    What Steve should look at on production, after release and the next Security Feed rematch:
+    - SFT-85 SQL Server 2017 lists MPWXDataWH and MPWXDWHTEST on 14.0.1000.169, with advisories including CVE-2019-1068.
+    - SFT-90 lists MPWXSQLCLU01/02 on 13.3.6300.2.
+    - SFT-62 lists the extra servers and devices where the matched VC++ 2015-2019 / 2022 copies run.
 assignee: steve
 label:
 - bug
