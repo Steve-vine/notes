@@ -1,12 +1,29 @@
 ---
 id: 01MA9FY5SKC6B92DA6TB8XJR2C
 created: 2026-12-20T10:28:40.883524Z
-updated: 2026-12-20T11:32:56.270361Z
+updated: 2026-12-20T12:50:44.002158Z
 type: task
 title: A discard rule warns before it discards software that is out of support, or that an entry in the register already is
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2648
 sprint: szastez
+comments:
+- id: 01MA9R2952YGK4DK6ZREX6KGN9
+  author: Steve Vine
+  at: 2026-12-20T12:50:44.002024Z
+  text: |-
+    Built and merged: PR #2637 (squash aa3672851), 20 Dec.
+
+    What changed:
+    - A discard rule's preview shows a warning above its list, on Discovered ▸ Software ▸ Rules, in the Apply window and on each rule Polaris suggests. It reads e.g. "1 of these is out of support, on a technology asset" or "3 of these look like SFT-62, SFT-65, already in the register". Each affected row is marked "Out of support since …" or "Looks like SFT-62".
+    - "Looks like" means the same product in this or another version, not just a similar name.
+    - Saving a discard rule that would take out-of-support software on a technology asset asks first: you choose Discard anyway. Software only on devices warns without asking. Renaming a rule or switching it off and on doesn't ask again; changing what it matches does.
+    - Polaris no longer suggests such a discard. It flags the software for a person to match or add instead. In chat it can pass Discard anyway through the existing add/change rule tools, and its preview reports the warning. No new Copilot tool.
+    - The IA brief explains the warning.
+
+    Tests: backend preview counts and row marks; when saving asks (and when it doesn't); Polaris drafts turning into flags. Front end: the warning, the marks, the Discard anyway step, devices-only saving. Unit suite (6,172), related integration files, static checks, drift and screen conventions all pass.
+
+    What to check (after release, production): preview a discard of names starting "Microsoft Visual C++". Expect 2 out of support (2005, 2008), which uses the same support dates Discovered ▸ Software shows. The "looks like SFT-62 / SFT-65" count may come out below 3: "2015-2019" may not count as the same product as SFT-62's "2015-2022" under Compass's existing matching. If it doesn't, say so and I'll widen it.
 assignee: steve
 label:
 - improvement
