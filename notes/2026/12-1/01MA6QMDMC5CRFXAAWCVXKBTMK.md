@@ -1,7 +1,7 @@
 ---
 id: 01MA6QMDMC5CRFXAAWCVXKBTMK
 created: 2026-12-19T08:45:26.540671Z
-updated: 2026-12-19T10:58:05.04887Z
+updated: 2026-12-20T08:38:15.682525Z
 type: task
 title: 'Change log history: every release from v0.1.0 to the latest gets its lines, written from what it shipped'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,7 +33,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 Sprint 143 (Change log). Uses the line format from COM-2632. Steve asked for history from v0.1.0 (19 Dec 2026).
 

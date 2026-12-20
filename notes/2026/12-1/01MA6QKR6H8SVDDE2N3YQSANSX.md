@@ -1,7 +1,7 @@
 ---
 id: 01MA6QKR6H8SVDDE2N3YQSANSX
 created: 2026-12-19T08:45:04.593227Z
-updated: 2026-12-19T10:58:01.737154Z
+updated: 2026-12-20T08:38:15.652683Z
 type: task
 title: Every change carries its change-log line (New, Improved or Fixed), checked on each PR, and a release files the waiting lines under its version
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,7 +32,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 Sprint 143 (Change log). Follows ADR 0201 (COM-2631).
 
