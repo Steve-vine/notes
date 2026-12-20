@@ -1,7 +1,7 @@
 ---
 id: 01MA6SGH44A849BNTFS71HZM3R
 created: 2026-12-19T09:18:16.196363Z
-updated: 2026-12-19T12:16:21.743445Z
+updated: 2026-12-20T10:22:21.792476Z
 type: task
 title: A Software entry whose release isn't reported reads "4.x" and "Support unknown", and when a person sets the real release Compass looks up that release's support
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve on production after v0.53.0 (19 Dec 2026). A defect in COM-2618 (#2607), which is in Review.
 
