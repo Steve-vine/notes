@@ -1,17 +1,32 @@
 ---
 id: 01MA9V3XP4WJ4AYTGPTTX8FEX8
 created: 2026-12-20T13:44:03.524518Z
-updated: 2026-12-20T13:44:15.683662Z
+updated: 2026-12-20T14:20:02.773105Z
 type: task
 title: 'Inventory ▸ Overview: "Missing patches over time" always shows the whole chosen period, empty before Compass began keeping missing patches, as "Open over time" in Vulnerabilities does'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2651
 sprint: szastez
+comments:
+- id: 01MA9X5P9EWFDWB6HQZT0A1R99
+  author: Steve Vine
+  at: 2026-12-20T14:19:58.638669Z
+  text: |-
+    Built and merged: PR #2641, 20 Dec.
+
+    What changed: "Missing patches over time" on Inventory ▸ Overview, and "Open over time" and "Found and fixed" on Vulnerabilities ▸ Overview, now always span the period chosen (30 days, 90 days, 1 year), from its first day to today. Days before Compass began keeping figures are left empty, with no line and no zero, so the line starts on the day history begins. The "History from …" note is unchanged and explains the gap. Servers / Devices / All keep the same span.
+    - "All" still starts on the first kept day: there is no period to fill before history, and three years of empty axis would mislead.
+    - "The line starts tomorrow" now shows only when fewer than two days have figures, not merely because the period's first days are empty.
+    - Found and fixed's weekly bars already skip days with no figures, so they are unchanged.
+
+    Tests: new tests for the days drawn cover history beginning inside the period (30/90/365 days, empty up to the first kept day), history reaching back past it, "All", never asking for a day before history, and when the empty message shows. The Inventory and Vulnerabilities Overview tests pass.
+
+    What to check (production, after release): Moneypenny ▸ Inventory ▸ Overview ▸ Missing patches over time at 90 days shows 90 days on the axis, empty up to the history date. Do the same at 30 and 365 days, and for Servers, Devices and All.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (frontend only: no migration, no API change). Found by Steve testing Inventory on production, 20 Dec 2026.
 
