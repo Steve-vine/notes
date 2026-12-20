@@ -1,7 +1,7 @@
 ---
 id: 01MA4G4EQK8GX15W032WVKNH1H
 created: 2026-12-18T11:55:54.483701Z
-updated: 2026-12-19T08:58:34.444547Z
+updated: 2026-12-20T12:34:34.157204Z
 type: task
 title: 'Production''s API has room for a busy day: more than one process per copy and more memory, so one heavy screen doesn''t hold up everyone else'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -49,6 +49,21 @@ comments:
     - No restarts; both processes answer.
 
     **Revised production proposal** (replaces my earlier one, which said a 2 GiB limit). For two processes per copy: memory request 1.5 Gi, limit 3 Gi; CPU as proposed; pool halved per process as on staging. Not applied: production values need Steve's OK.
+- id: 01MA9Q4P1DVW5ADWA1X0062BR6
+  author: Steve Vine
+  at: 2026-12-20T12:34:34.156998Z
+  text: |-
+    20 Dec 2026: production values STAGED for Steve to commit (Steve said "Yes, prepare the production values change", after production's API was killed for memory 3 times at 12:25–12:27 UTC, see COM-2650).
+
+    Where: worktree ~/code/devops.application.compass-com-2617, branch com-2617-prod-api-sizing from origin/main (11e73ca), one file staged: envs/prod-uk-compass-app.yaml. The main clone's staged COM-2157 work is untouched.
+
+    What it sets (the revised proposal above): api.workers 2; api.resources requests 500m / 1536Mi, limits 2000m / 3Gi; config.database poolSize 5, maxOverflow 10; config.apiMaxConcurrentRequests 7.
+
+    Validated: helm template of the published chart 0.54.0 renders cleanly. Against today's values the only differences are: DB_POOL_SIZE 10→5, DB_MAX_OVERFLOW 20→10, API_MAX_CONCURRENT_REQUESTS 15→7; the API runs compass_api.asgi:app --factory --workers 2; the API resources as above; the API stays at 2 replicas. Config checksum changes, so compass-api, compass-worker, compass-worker-backup and compass-beat roll once on sync. Converter, frontend and Valkey don't change. Possible DB connections: 150 → 105 at the theoretical maximum.
+
+    No release needed: production is on 0.54.0, which already has api.workers and the COM-2623 entry point.
+
+    Still open after Steve commits and Argo syncs: a working day's figures (API CPU and memory against the new limits, restarts, the database against its 2 cores).
 assignee: steve
 label:
 - improvement
