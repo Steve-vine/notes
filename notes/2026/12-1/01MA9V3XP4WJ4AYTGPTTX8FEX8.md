@@ -1,7 +1,7 @@
 ---
 id: 01MA9V3XP4WJ4AYTGPTTX8FEX8
 created: 2026-12-20T13:44:03.524518Z
-updated: 2026-12-20T14:20:02.773105Z
+updated: 2026-12-20T15:15:37.180361Z
 type: task
 title: 'Inventory ▸ Overview: "Missing patches over time" always shows the whole chosen period, empty before Compass began keeping missing patches, as "Open over time" in Vulnerabilities does'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,18 @@ comments:
     Tests: new tests for the days drawn cover history beginning inside the period (30/90/365 days, empty up to the first kept day), history reaching back past it, "All", never asking for a day before history, and when the empty message shows. The Inventory and Vulnerabilities Overview tests pass.
 
     What to check (production, after release): Moneypenny ▸ Inventory ▸ Overview ▸ Missing patches over time at 90 days shows 90 days on the axis, empty up to the history date. Do the same at 30 and 365 days, and for Servers, Devices and All.
+- id: 01MAA0BJJWH6HPHV55A4SA6QN0
+  author: Steve Vine
+  at: 2026-12-20T15:15:37.180159Z
+  text: |-
+    Pre-UAT on staging (0ebcb9987, 20 Dec ~15:15 UTC), E2E Test Company, as E2E Admin A: **Passed**.
+    - Inventory ▸ Overview ▸ Missing patches over time, 90 days: the axis runs 22 Sep → 20 Dec 2026. It is empty up to 17 Dec (history from 17 Dec), with the lines from there to today. "History from 17 Dec 2026: Compass kept no record…" sits under it.
+    - 30 days: 21 Nov → 20 Dec. 1 year: 21 Dec 2025 → 20 Dec 2026. Both are empty before 17 Dec.
+    - All: 17 Dec → 20 Dec, only the kept days, as intended.
+    - Servers and Devices at 90 days keep the same 22 Sep → 20 Dec span.
+    - Vulnerabilities ▸ Overview ▸ Open over time at 90 days: 22 Sep → 20 Dec. E2E has history for the whole period, so it looks as before.
+    Still to see on production: Moneypenny's Inventory chart at 90 days.
+    Screenshots: ~/compass-uat/141/COM-2651/
 assignee: steve
 label:
 - improvement
