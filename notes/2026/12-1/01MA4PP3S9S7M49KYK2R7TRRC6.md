@@ -1,7 +1,7 @@
 ---
 id: 01MA4PP3S9S7M49KYK2R7TRRC6
 created: 2026-12-18T13:50:24.553135Z
-updated: 2026-12-18T18:02:34.354196Z
+updated: 2026-12-20T09:53:20.27222Z
 type: task
 title: Known-exploited advisories are missed when a source names the product differently (Wing FTP is under four names; CISA's two exploited Wing FTP flaws match nothing)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by Steve testing Inventory on production (v0.52.0), 2026-12-18.
 
