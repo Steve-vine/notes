@@ -1,15 +1,17 @@
 ---
 id: 01MA9V3XP4WJ4AYTGPTTX8FEX8
 created: 2026-12-20T13:44:03.524518Z
-updated: 2026-12-20T13:44:03.524518Z
+updated: 2026-12-20T13:44:15.683662Z
 type: task
 title: 'Inventory ▸ Overview: "Missing patches over time" always shows the whole chosen period, empty before Compass began keeping missing patches, as "Open over time" in Vulnerabilities does'
-task_status: todo
-priority: medium
-label: improvement
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2651
+sprint: szastez
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: active
 ---
 **Independent** (frontend only: no migration, no API change). Found by Steve testing Inventory on production, 20 Dec 2026.
 
