@@ -1,17 +1,35 @@
 ---
 id: 01MA9F03ZEA17112CJZA6Z9XNB
 created: 2026-12-20T10:12:15.982638Z
-updated: 2026-12-20T11:32:51.767792Z
+updated: 2026-12-20T12:51:19.434222Z
 type: task
 title: A server that a patch feed reads and finds nothing missing has its old missing-patch vulnerabilities closed, instead of left open forever
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2647
 sprint: szastez
+comments:
+- id: 01MA9R38KEPYNXDX4AKCEXXVKN
+  author: Steve Vine
+  at: 2026-12-20T12:51:16.206674Z
+  text: |-
+    Built and merged: PR #2635 (squash 8695816d7), 20 Dec.
+
+    What was wrong: the Automox patches feed had never closed anything because it went missing, not even on servers that still had other patches missing. The run looked for each server only in the lists as Automox sent them, before each patch was given its server, so it never treated any server as looked at. The 39 "not in run" were every open record.
+
+    What changed:
+    - A patch feed that reads each server's missing patches now closes what was open on a server once nothing is missing there. It also closes a patch that stops being reported on a server it read.
+    - A server whose read was refused ("no permission") doesn't count as read, and a run with any refusal still closes nothing because something is missing, as before.
+    - A server the run didn't read at all (it left the Windows Servers group, or its group isn't chosen) keeps its records and counts in "not in run".
+    - The rule is general, not Automox-specific: anything a follow-on read was made for counts as looked at, even if its list came back empty. Preview uses the same rule. ADR 0148 has an amendment. No migration, no API change.
+
+    Tests: a new integration test covers one of two patches installed (it closes), nothing missing (the rest close, and preview counts them first), a "no permission" elsewhere (nothing closes) and a server leaving the group (its records stay, "not in run" = 1). It fails on the old code. The feed and follow-on read tests and the unit suite (6,172) pass.
+
+    What to check (production, after release): the next run of "Missing critical and high patches (Windows Servers group)" should close VUL-37114 (MPTestDB) and the stale KB5139772 records. This feed has never closed anything, so that first run may close more, including patches installed since on servers that still have others missing. "Not in run" should fall to only the servers it can't read.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found on production, 20 Dec 2026, checking the Automox feed run after adding Fixed by (COM-2641).
 

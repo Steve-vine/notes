@@ -1,17 +1,39 @@
 ---
 id: 01MA9JQ7976XTE0HHN8PZQHF4V
 created: 2026-12-20T11:17:18.759785Z
-updated: 2026-12-20T11:32:59.158213Z
+updated: 2026-12-20T12:51:02.885927Z
 type: task
 title: Software found on a server keeps feeding the Security Feed its version after it's moved to another entry, merged into a duplicate, or its whole-product rule is pointed elsewhere
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2649
 sprint: szastez
+comments:
+- id: 01MA9R2R7ZE5D0649026J1PBPH
+  author: Steve Vine
+  at: 2026-12-20T12:50:59.455574Z
+  text: |-
+    Built and merged: PR #2636 (squash 9f957ea4d), 20 Dec.
+
+    What changed:
+    - Software a person matched or moved onto an entry that already holds software of its own now counts as that entry on each server and device, at the version it runs there. The same goes for software Compass found is the same product, edition and version. Deployed on, the device count, found-on versions, Security advisories and known-exploited raising all see it.
+    - Pointing an "Every version of …" rule at another entry makes that entry cover every version, as deciding the whole product does. The entry it left stops covering every version unless another product's rule still sends versions there. Adding such a rule on Rules does the same; removing one takes it back.
+    - Deleting an entry as a duplicate carries "covers every version" across and moves its open vulnerabilities to the entry it duplicates. Closed ones keep their old name. A vulnerability naming a deleted entry is renamed the next time its source reports it.
+    - A part filed by an ordinary rule (the Visual C++ Minimum Runtime under the Redistributable) still counts only where the entry covers every version. ADR 0197 has an amendment saying so.
+    - A migration marks the live entries an "Every version of …" rule points at today (SFT-85 and SFT-90 on production) and takes nothing away.
+
+    One behaviour change to know: matching software to an entry now adds that server to the entry's Deployed on. For example, matching Windows Server 2022 (Azure) to the 2019 Datacenter entry lists that server under it. The entry's own software and support dates don't change.
+
+    Tests: new tests cover the three Done-when cases, removing a rule taking coverage back, and the migration. ~120 related integration tests and the unit suite (6,172) pass.
+
+    What to check (production, after release):
+    - SFT-85 SQL Server 2017 lists MPWXDataWH and MPWXDWHTEST on 14.0.1000.169, with advisories (CVE-2019-1068 among them). SFT-90 lists MPWXSQLCLU01/02 on 13.3.6300.2. Advisories appear after the next Security Feed rematch.
+    - VUL-47815 is already Fixed and keeps naming the deleted SFT-157 (closed records keep their name); VUL-47816 is probably the same.
+    - SFT-62 (VC++ 2015-2022) lists the extra servers and devices where the matched 2015-2019 / 2022 copies run. SFT-65 should behave the same way.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found on production, 20 Dec 2026, removing the duplicate SQL Server entries.
 
