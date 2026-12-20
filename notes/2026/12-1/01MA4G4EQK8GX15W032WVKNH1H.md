@@ -1,7 +1,7 @@
 ---
 id: 01MA4G4EQK8GX15W032WVKNH1H
 created: 2026-12-18T11:55:54.483701Z
-updated: 2026-12-20T12:34:34.157204Z
+updated: 2026-12-20T12:49:01.7841Z
 type: task
 title: 'Production''s API has room for a busy day: more than one process per copy and more memory, so one heavy screen doesn''t hold up everyone else'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -64,6 +64,18 @@ comments:
     No release needed: production is on 0.54.0, which already has api.workers and the COM-2623 entry point.
 
     Still open after Steve commits and Argo syncs: a working day's figures (API CPU and memory against the new limits, restarts, the database against its 2 cores).
+- id: 01MA9QZ5ARBY35XS3J1VCW9M98
+  author: Steve Vine
+  at: 2026-12-20T12:49:01.783862Z
+  text: |-
+    20 Dec 2026: production APPLIED. At Steve's request I committed and pushed 7c0ec01 to devops.application.compass main at 12:36:58 UTC. Argo synced at about 12:39.
+
+    Checked in Datadog at 12:48:
+    - New API pods compass-api-8bb6ff5f5-rq44j and -7qq4n. Each started two processes cleanly (two "Started server process" lines per pod, "Compass API initialised"). Memory limit 3 GiB. Peak over the first few minutes 1.26 GB and 1.05 GB. 0 restarts. Old pods gone.
+    - Worker (598866ff66-62k45) 550 MB, backup worker 374 MB, Beat 334 MB, all with 0 restarts. The directory mirror ran at 12:45 on the halved pool and finished in 46 s.
+    - No real errors since the sync. The "error" lines are INFO lines Datadog labels as errors, plus the Twingate client's usual warnings. There was one "held a database connection for a long time" warning at 12:40:52, just after start.
+
+    Still open: a working day's figures (API CPU and memory at peak against the new limits, restarts, the database against its 2 cores). Note: Datadog shows database pod compass-postgres-2 at about 2.1 GB of its 2 GiB memory limit, the same as before the change. That figure includes Postgres's file cache, so it isn't on its own a sign of trouble, but look at it alongside the database's CPU in the day's figures.
 assignee: steve
 label:
 - improvement
