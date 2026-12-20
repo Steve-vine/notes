@@ -1,15 +1,17 @@
 ---
 id: 01MA9AA5PVS4R4Z2GNH710VSBY
 created: 2026-12-20T08:50:22.555031Z
-updated: 2026-12-20T08:50:22.555031Z
+updated: 2026-12-20T08:50:32.576252Z
 type: task
 title: 'An advisory''s open-ended "before 10.0.14" no longer marks every .NET 8 copy as affected: each installed version is judged against the fix for its own release line'
-task_status: todo
-label: bug
-priority: high
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2642
+sprint: szastez
+assignee: steve
+label:
+- bug
+priority: high
+task_status: todo
 ---
 Found with Steve on production, 20 Dec 2026, on Software ▸ SFT-30 .NET 8 ▸ Security. He asked why every known advisory is listed with no way to tell which ones are patched.
 
