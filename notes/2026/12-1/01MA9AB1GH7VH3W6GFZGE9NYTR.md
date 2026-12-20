@@ -1,7 +1,7 @@
 ---
 id: 01MA9AB1GH7VH3W6GFZGE9NYTR
 created: 2026-12-20T08:50:51.025639Z
-updated: 2026-12-20T09:32:35.436374Z
+updated: 2026-12-20T12:08:08.092617Z
 type: task
 title: Software ▸ Security says, for each advisory, where it is patched and where it isn't, and lists advisories patched everywhere under their own Patched view
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,7 +24,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Asked by Steve on production, 20 Dec 2026, on Software ▸ SFT-30 .NET 8 ▸ Security: "all known vulnerabilities are displayed for that software but it's not known which ones have been patched and which haven't."
 
