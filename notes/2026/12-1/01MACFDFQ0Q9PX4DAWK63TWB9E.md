@@ -1,7 +1,7 @@
 ---
 id: 01MACFDFQ0Q9PX4DAWK63TWB9E
 created: 2026-12-21T14:17:17.280571Z
-updated: 2026-12-21T15:36:22.370285Z
+updated: 2026-12-21T17:26:37.281546Z
 type: task
 title: '[4.1] Every installed title maps to a product, confirmed once per title, instead of being triaged one by one in Discovered ▸ Software'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,11 +14,31 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:15.234203Z
   text: Track 2 (software and matching). Built by the Track 2 builder started 21 Dec.
+- id: 01MACT85F1M2XDBVSW6WDYMFMG
+  author: Steve Vine
+  at: 2026-12-21T17:26:37.281104Z
+  text: |-
+    Merged in PR #2652 (e2f12831b). Migration 1058_software_map.
+
+    What changed:
+    - Discovered has a new Products view. It has three lists:
+      - To map: installed titles with no product, the most machines first, each with its versions and sources one per line.
+      - Products: each product with how many titles and machines it covers. Clicking one shows every machine it's on, at which version and from which source.
+      - Waiting for approval.
+    - Compass ships a shared map of 34 products and 36 title rules. Each company adds its own rules (SMR-n), and can make a new product when the map has none.
+    - A rule is proposed by a person with the Inventory register right or by Polaris, and approved or rejected by someone with the Inventory admin or Vulnerabilities admin right. Proposing previews what it changes: titles newly mapped, moved or left without a product, on how many machines. A rejected proposal isn't offered again for that title.
+    - Every Monday at 04:10 a scheduled pass drafts proposals for unmapped titles through the Security Feed's product suggestions. It only drafts; a person approves.
+    - Polaris (Security Feed area) can list the queue, find products, preview, propose, approve, reject and withdraw. Approving always asks first.
+
+    Calls made:
+    - Findings don't follow the map yet. That waits for inference, COM-2676.
+    - The queue's "disagreement" and "false positive" items wait for coverage, COM-2671 and COM-2668.
+    - Fixed forward in the same PR: a test that keeps Collection feed tools from approving now leaves the Security Feed's own tools to their area.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **Route stage 4: software as layers.** Needs ADR [0.2]. On the chain.
 
