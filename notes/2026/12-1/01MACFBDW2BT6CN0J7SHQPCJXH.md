@@ -1,7 +1,7 @@
 ---
 id: 01MACFBDW2BT6CN0J7SHQPCJXH
 created: 2026-12-21T14:16:09.858572Z
-updated: 2026-12-21T15:18:01.962863Z
+updated: 2026-12-21T16:50:21.932358Z
 type: task
 title: '[2.1] Any asset can hold vulnerabilities: laptops, desktops and mobiles in the register with owners and fix-by dates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,7 +18,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: todo
+task_status: active
 ---
 **Route stage 2: one asset register.** Needs ADR [0.1]. On the chain.
 
