@@ -1,7 +1,7 @@
 ---
 id: 01MACFBJSS8F0VMQQJHBQCJQ16
 created: 2026-12-21T14:16:14.905443Z
-updated: 2026-12-21T16:08:32.979194Z
+updated: 2026-12-21T19:17:33.770488Z
 type: task
 title: '[2.2] One machine, one record: a server seen by Devices feeds joins its technology asset automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,7 +18,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **Route stage 2: one asset register.** Needs ADR [0.1]. On the chain.
 
