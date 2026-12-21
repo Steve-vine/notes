@@ -1,7 +1,7 @@
 ---
 id: 01MACFBDW2BT6CN0J7SHQPCJXH
 created: 2026-12-21T14:16:09.858572Z
-updated: 2026-12-21T14:20:14.646774Z
+updated: 2026-12-21T15:18:01.962863Z
 type: task
 title: '[2.1] Any asset can hold vulnerabilities: laptops, desktops and mobiles in the register with owners and fix-by dates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2662
 sprint: shmmcvn
 blocked_by:
 - 01MACFAAFNQ6W2B3B9PNZ7MK95
+comments:
+- id: 01MACJWPZAEEBFZ5RW7M7P1SNA
+  author: Steve Vine
+  at: 2026-12-21T15:18:01.962659Z
+  text: Track 1 (asset register). Built by the Track 1 builder started 21 Dec.
 assignee: steve
 label:
 - feature

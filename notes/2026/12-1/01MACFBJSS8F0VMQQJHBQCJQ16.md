@@ -1,7 +1,7 @@
 ---
 id: 01MACFBJSS8F0VMQQJHBQCJQ16
 created: 2026-12-21T14:16:14.905443Z
-updated: 2026-12-21T14:20:15.695591Z
+updated: 2026-12-21T15:18:03.123324Z
 type: task
 title: '[2.2] One machine, one record: a server seen by Devices feeds joins its technology asset automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2663
 sprint: shmmcvn
 blocked_by:
 - 01MACFAAFNQ6W2B3B9PNZ7MK95
+comments:
+- id: 01MACJWR3KJVRSTVZJ0P4N16JW
+  author: Steve Vine
+  at: 2026-12-21T15:18:03.123114Z
+  text: Track 1 (asset register) — first of the track's register work. Built by the Track 1 builder started 21 Dec.
 assignee: steve
 label:
 - feature

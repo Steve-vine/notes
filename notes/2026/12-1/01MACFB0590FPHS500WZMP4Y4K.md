@@ -1,12 +1,17 @@
 ---
 id: 01MACFB0590FPHS500WZMP4Y4K
 created: 2026-12-21T14:15:55.817091Z
-updated: 2026-12-21T14:19:11.912065Z
+updated: 2026-12-21T15:17:56.54763Z
 type: task
 title: '[1.3] Automox''s vulnerabilities feed reads every server group, medium severity included, so third-party apps on servers are detected'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2660
 sprint: shmmcvn
+comments:
+- id: 01MACJWHP366NJ6YYNVZG20GBN
+  author: Steve Vine
+  at: 2026-12-21T15:17:56.54731Z
+  text: Track 2 (software and matching) — quick win. Built by the Track 2 builder started 21 Dec.
 assignee: steve
 label:
 - improvement

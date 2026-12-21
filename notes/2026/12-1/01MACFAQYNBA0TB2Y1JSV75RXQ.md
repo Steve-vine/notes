@@ -1,12 +1,17 @@
 ---
 id: 01MACFAQYNBA0TB2Y1JSV75RXQ
 created: 2026-12-21T14:15:47.413893Z
-updated: 2026-12-21T14:19:10.560798Z
+updated: 2026-12-21T15:17:54.54696Z
 type: task
 title: '[1.1] A source that hasn''t seen a device for weeks makes its answers stale, never "up to date"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2658
 sprint: shmmcvn
+comments:
+- id: 01MACJWFQJXSEKT8VPNSKGKJYQ
+  author: Steve Vine
+  at: 2026-12-21T15:17:54.546821Z
+  text: Track 1 (asset register) — quick win. Built by the Track 1 builder started 21 Dec.
 assignee: steve
 label:
 - bug

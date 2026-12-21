@@ -1,7 +1,7 @@
 ---
 id: 01MACJGR3PKDEM69PZ040CCNBX
 created: 2026-12-21T15:11:29.910097Z
-updated: 2026-12-21T15:11:37.456873Z
+updated: 2026-12-21T15:18:03.958807Z
 type: task
 title: '[2.6] Transient machines (Karpenter nodes, spot and build instances) fold into their cluster by tag rule and go as soon as they''re gone'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2683
 sprint: shmmcvn
 blocked_by:
 - 01MACFAAFNQ6W2B3B9PNZ7MK95
+comments:
+- id: 01MACJWRXPCWH94D0F5EYW77VJ
+  author: Steve Vine
+  at: 2026-12-21T15:18:03.95859Z
+  text: Track 1 (asset register). Built by the Track 1 builder started 21 Dec.
 assignee: steve
 label:
 - feature

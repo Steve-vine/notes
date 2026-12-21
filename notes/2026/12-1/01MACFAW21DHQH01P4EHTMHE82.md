@@ -1,12 +1,17 @@
 ---
 id: 01MACFAW21DHQH01P4EHTMHE82
 created: 2026-12-21T14:15:51.6174Z
-updated: 2026-12-21T14:19:11.310247Z
+updated: 2026-12-21T15:17:55.647874Z
 type: task
 title: '[1.2] Automox findings say the update isn''t installed, not the software ("Microsoft Edge is not installed")'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2659
 sprint: shmmcvn
+comments:
+- id: 01MACJWGSZK2MYF1SKAFE2WPSS
+  author: Steve Vine
+  at: 2026-12-21T15:17:55.647702Z
+  text: Track 2 (software and matching) — quick win. Built by the Track 2 builder started 21 Dec.
 assignee: steve
 label:
 - bug

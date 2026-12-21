@@ -1,7 +1,7 @@
 ---
 id: 01MACFBVSDFDEJT3Q5VNJ05S6X
 created: 2026-12-21T14:16:24.109364Z
-updated: 2026-12-21T14:20:23.513276Z
+updated: 2026-12-21T15:18:07.274632Z
 type: task
 title: '[2.4] Owner, criticality, environment and business service come from rules for every asset, endpoints included'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2665
 sprint: shmmcvn
 blocked_by:
 - 01MACFAAFNQ6W2B3B9PNZ7MK95
+comments:
+- id: 01MACJWW5ACVGDYQ7GNERPD6FY
+  author: Steve Vine
+  at: 2026-12-21T15:18:07.274488Z
+  text: Track 1 (asset register). Built by the Track 1 builder started 21 Dec.
 assignee: steve
 label:
 - feature

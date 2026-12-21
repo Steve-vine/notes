@@ -1,12 +1,17 @@
 ---
 id: 01MACABZ5PAP79EZM0MM6WSKRX
 created: 2026-12-21T12:49:04.694433Z
-updated: 2026-12-21T12:49:09.361164Z
+updated: 2026-12-21T15:17:53.298373Z
 type: task
 title: 'Intune''s Devices feed has been broken since 20 Dec: Windows, iOS and Android devices are going stale'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2655
 sprint: shmmcvn
+comments:
+- id: 01MACJWEGJEPNDXQZFSA51H4GT
+  author: Steve Vine
+  at: 2026-12-21T15:17:53.298102Z
+  text: Track 1 (asset register) — first up, as a quick win. Built by the Track 1 builder started 21 Dec.
 assignee: steve
 label:
 - bug

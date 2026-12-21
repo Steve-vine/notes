@@ -1,7 +1,7 @@
 ---
 id: 01MACFBQHJC28K6XDWA90AA42W
 created: 2026-12-21T14:16:19.762852Z
-updated: 2026-12-21T14:20:16.459105Z
+updated: 2026-12-21T15:18:00.907125Z
 type: task
 title: '[2.3] Container images, code repositories and cloud accounts become assets by rule, so findings on them stop waiting on Unmatched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2664
 sprint: shmmcvn
 blocked_by:
 - 01MACFAAFNQ6W2B3B9PNZ7MK95
+comments:
+- id: 01MACJWNYBV47Y29XF0HVJTTW0
+  author: Steve Vine
+  at: 2026-12-21T15:18:00.906972Z
+  text: Track 1 (asset register). Built by the Track 1 builder started 21 Dec.
 assignee: steve
 label:
 - feature
