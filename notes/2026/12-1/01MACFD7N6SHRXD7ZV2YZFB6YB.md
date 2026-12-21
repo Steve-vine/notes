@@ -1,7 +1,7 @@
 ---
 id: 01MACFD7N6SHRXD7ZV2YZFB6YB
 created: 2026-12-21T14:17:09.03086Z
-updated: 2026-12-21T19:35:41.448623Z
+updated: 2026-12-21T22:04:43.639993Z
 type: task
 title: '[3.1] A feed says what kind of evidence it gives and what it covered on each machine, as settings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,11 +14,25 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:31.78455Z
   text: Track 2 (software and matching), once COM-2662 and COM-2663 from Track 1 are on main. Built by the Track 2 builder started 21 Dec.
+- id: 01MADA5CQQ0FVDBR8FSFBNJN6K
+  author: Steve Vine
+  at: 2026-12-21T22:04:43.639797Z
+  text: |-
+    Merged: PR #2662 (e19d8e595). Migration 1067_feed_evidence_coverage.
+
+    What changed
+    - Every Collection feed now says what kind of evidence it gives, as settings on its form: it checks machines, lists software, or both. Feeds that already raise vulnerabilities start as "checks machines".
+    - A Devices feed can also say what it checked on each machine ("What it checked"). On a device's Software tab, each app then shows which detecting sources looked at it there.
+    - A vulnerability's Sources card, a feed's list and Polaris all show each source's kind of evidence.
+
+    Staging/production change for Steve (I haven't changed any settings myself)
+    - Automox ▸ the Devices feed: set Evidence to both "checks machines" and "lists software". Then map the new "What it checked" slot from the device's packages list (every package, installed or not), with the fields name and version. Preview it before saving.
+    - Nothing else needs changing. Until a feed is marked "lists software" without "checks machines", nothing reads differently.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **Route stage 3: evidence and coverage.** Needs ADR [0.2]. On the chain.
 
