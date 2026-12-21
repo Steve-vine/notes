@@ -1,7 +1,7 @@
 ---
 id: 01MACFDFQ0Q9PX4DAWK63TWB9E
 created: 2026-12-21T14:17:17.280571Z
-updated: 2026-12-21T15:18:15.234417Z
+updated: 2026-12-21T15:36:22.370285Z
 type: task
 title: '[4.1] Every installed title maps to a product, confirmed once per title, instead of being triaged one by one in Discovered ▸ Software'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,7 +18,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: todo
+task_status: active
 ---
 **Route stage 4: software as layers.** Needs ADR [0.2]. On the chain.
 
