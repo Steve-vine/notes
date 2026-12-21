@@ -1,7 +1,7 @@
 ---
 id: 01MAA3YCE8HYDCM2P99HP6FVEX
 created: 2026-12-20T16:18:19.208105Z
-updated: 2026-12-21T12:44:28.159645Z
+updated: 2026-12-21T12:48:42.555203Z
 type: task
 title: The software rule window shows it's still working out what the rule would file, and Save rule waits for it, so a rule can't be saved before "Apply it to these now" appears
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,7 +40,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (frontend only: no migration, no API change). Found by Steve while keeping Polaris's suggested rules on production, 20 Dec 2026. Pairs with COM-2653 (the box ticked by default).
 

@@ -1,7 +1,7 @@
 ---
 id: 01MAA3FAM80X4T52TRVRZY4M4H
 created: 2026-12-20T16:10:05.832644Z
-updated: 2026-12-21T12:44:28.125945Z
+updated: 2026-12-21T12:48:42.546341Z
 type: task
 title: 'A new software rule files what it lists straight away by default: "Apply it to these now, as well as to what is newly found" starts ticked, as it does for Resources rules'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,7 +37,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Independent** (frontend only: no migration, no API change). Asked for by Steve while testing Inventory on production, 20 Dec 2026.
 

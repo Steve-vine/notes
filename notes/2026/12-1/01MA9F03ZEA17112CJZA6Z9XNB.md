@@ -1,7 +1,7 @@
 ---
 id: 01MA9F03ZEA17112CJZA6Z9XNB
 created: 2026-12-20T10:12:15.982638Z
-updated: 2026-12-20T15:16:09.325046Z
+updated: 2026-12-21T12:48:42.467959Z
 type: task
 title: A server that a patch feed reads and finds nothing missing has its old missing-patch vulnerabilities closed, instead of left open forever
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,7 +38,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found on production, 20 Dec 2026, checking the Automox feed run after adding Fixed by (COM-2641).
 
