@@ -1,12 +1,14 @@
 ---
 id: 01MACFDTR1AGW4HSBA22JXH9HD
 created: 2026-12-21T14:17:28.577317Z
-updated: 2026-12-21T14:19:36.639324Z
+updated: 2026-12-21T14:20:38.689116Z
 type: task
 title: '[4.2] A shared version lookup table reads each source''s version as Compass''s standard version and release line, or says it can''t'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2673
 sprint: shmmcvn
+blocked_by:
+- 01MACFDFQ0Q9PX4DAWK63TWB9E
 assignee: steve
 label:
 - feature

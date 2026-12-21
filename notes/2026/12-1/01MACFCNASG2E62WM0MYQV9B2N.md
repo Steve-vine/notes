@@ -1,12 +1,14 @@
 ---
 id: 01MACFCNASG2E62WM0MYQV9B2N
 created: 2026-12-21T14:16:50.265515Z
-updated: 2026-12-21T14:19:26.188773Z
+updated: 2026-12-21T14:20:33.918093Z
 type: task
 title: '[3.3] When a source stops covering an asset its findings become "No longer assessed", never Fixed, and coverage expires after N days unseen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2669
 sprint: shmmcvn
+blocked_by:
+- 01MACFD7N6SHRXD7ZV2YZFB6YB
 assignee: steve
 label:
 - feature

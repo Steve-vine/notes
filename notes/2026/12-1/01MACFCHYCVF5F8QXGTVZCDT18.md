@@ -1,12 +1,14 @@
 ---
 id: 01MACFCHYCVF5F8QXGTVZCDT18
 created: 2026-12-21T14:16:46.796148Z
-updated: 2026-12-21T14:19:25.644095Z
+updated: 2026-12-21T14:20:30.789073Z
 type: task
 title: '[3.2] Every vulnerability says how it''s known: Detected, Exact, Confirmed or Possible, and only the first three count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2668
 sprint: shmmcvn
+blocked_by:
+- 01MACFAJBEV8FP9054MA8JM8SF
 assignee: steve
 label:
 - feature

@@ -1,12 +1,14 @@
 ---
 id: 01MACFFX3RGPVE4RWEDZGY362E
 created: 2026-12-21T14:18:36.536092Z
-updated: 2026-12-21T14:19:52.289439Z
+updated: 2026-12-21T14:20:53.4525Z
 type: task
 title: '[6.2] The register reads by fix ("Update Edge on 40 machines") and groups endpoint findings, stored per machine but shown as one line'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2680
 sprint: shmmcvn
+blocked_by:
+- 01MACFBDW2BT6CN0J7SHQPCJXH
 assignee: steve
 label:
 - feature

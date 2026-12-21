@@ -1,12 +1,14 @@
 ---
 id: 01MACFC0M1EH30W1R6J1VDVK4F
 created: 2026-12-21T14:16:29.057475Z
-updated: 2026-12-21T14:19:22.716492Z
+updated: 2026-12-21T14:20:28.270667Z
 type: task
 title: '[2.5] Every asset shows its sources as pills: what each provides, when it last saw the asset, and whether it''s current, stale or broken'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2666
 sprint: shmmcvn
+blocked_by:
+- 01MACFAQYNBA0TB2Y1JSV75RXQ
 assignee: steve
 label:
 - feature

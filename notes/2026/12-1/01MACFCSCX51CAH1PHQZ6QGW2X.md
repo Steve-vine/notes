@@ -1,12 +1,15 @@
 ---
 id: 01MACFCSCX51CAH1PHQZ6QGW2X
 created: 2026-12-21T14:16:54.429064Z
-updated: 2026-12-21T14:19:27.258072Z
+updated: 2026-12-21T14:20:37.685996Z
 type: task
 title: '[3.4] A coverage view: how much of each kind of asset is checked by a tool, how much is inferred, and what nothing covers'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2670
 sprint: shmmcvn
+blocked_by:
+- 01MACFD7N6SHRXD7ZV2YZFB6YB
+- 01MACFCHYCVF5F8QXGTVZCDT18
 assignee: steve
 label:
 - feature

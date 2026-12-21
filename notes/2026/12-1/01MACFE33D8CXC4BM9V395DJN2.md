@@ -1,12 +1,14 @@
 ---
 id: 01MACFE33D8CXC4BM9V395DJN2
 created: 2026-12-21T14:17:37.13333Z
-updated: 2026-12-21T14:19:39.691015Z
+updated: 2026-12-21T14:20:41.638203Z
 type: task
 title: '[4.3] Decisions about software are made once per product (approved, not approved, not tracked) and apply by rule to whatever is installed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2674
 sprint: shmmcvn
+blocked_by:
+- 01MACFDFQ0Q9PX4DAWK63TWB9E
 assignee: steve
 label:
 - feature

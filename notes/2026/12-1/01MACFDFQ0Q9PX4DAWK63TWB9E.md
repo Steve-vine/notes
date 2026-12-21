@@ -1,12 +1,14 @@
 ---
 id: 01MACFDFQ0Q9PX4DAWK63TWB9E
 created: 2026-12-21T14:17:17.280571Z
-updated: 2026-12-21T14:19:36.601319Z
+updated: 2026-12-21T14:20:37.725275Z
 type: task
 title: '[4.1] Every installed title maps to a product, confirmed once per title, instead of being triaged one by one in Discovered ▸ Software'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2672
 sprint: shmmcvn
+blocked_by:
+- 01MACFAJBEV8FP9054MA8JM8SF
 assignee: steve
 label:
 - feature

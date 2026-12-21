@@ -1,12 +1,16 @@
 ---
 id: 01MACFEBFHMSVTEYD77YYBR2YY
 created: 2026-12-21T14:17:45.713439Z
-updated: 2026-12-21T14:19:40.442264Z
+updated: 2026-12-21T14:20:43.283198Z
 type: task
 title: '[4.4] Move today''s Software entries, rules, matches and product links into products and the catalogue, keeping every SFT- reference and its history'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2675
 sprint: shmmcvn
+blocked_by:
+- 01MACFDFQ0Q9PX4DAWK63TWB9E
+- 01MACFDTR1AGW4HSBA22JXH9HD
+- 01MACFE33D8CXC4BM9V395DJN2
 assignee: steve
 label:
 - chore

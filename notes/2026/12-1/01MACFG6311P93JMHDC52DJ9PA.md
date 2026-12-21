@@ -1,12 +1,15 @@
 ---
 id: 01MACFG6311P93JMHDC52DJ9PA
 created: 2026-12-21T14:18:45.729405Z
-updated: 2026-12-21T14:19:56.85944Z
+updated: 2026-12-21T14:20:54.706009Z
 type: task
 title: '[6.3] Configuration baselines per kind of asset: a machine that falls short (not encrypted, no EDR, unsupported OS) is a finding in the register'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2681
 sprint: shmmcvn
+blocked_by:
+- 01MACFBDW2BT6CN0J7SHQPCJXH
+- 01MACFBVSDFDEJT3Q5VNJ05S6X
 assignee: steve
 label:
 - feature

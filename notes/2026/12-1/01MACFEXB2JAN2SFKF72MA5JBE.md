@@ -1,12 +1,15 @@
 ---
 id: 01MACFEXB2JAN2SFKF72MA5JBE
 created: 2026-12-21T14:18:04.002321Z
-updated: 2026-12-21T14:19:47.34953Z
+updated: 2026-12-21T14:20:47.521214Z
 type: task
 title: '[5.2] Software on a release line with no fix coming reads "Out of support, no fix", not Not patched forever'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2677
 sprint: shmmcvn
+blocked_by:
+- 01MACFDTR1AGW4HSBA22JXH9HD
+- 01MACFE33D8CXC4BM9V395DJN2
 assignee: steve
 label:
 - feature
