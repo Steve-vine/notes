@@ -1,7 +1,7 @@
 ---
 id: 01MA9PW67K4ZBA5TB5QVF3WA68
 created: 2026-12-20T12:29:55.827226Z
-updated: 2026-12-20T15:16:05.973067Z
+updated: 2026-12-21T12:48:42.510697Z
 type: task
 title: Opening Polaris's suggested software rules no longer previews every proposal at once, so it can't run the API out of memory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found on production, 20 Dec 2026 12:24–12:27 UTC (0.54.0). Steve said "Compass just went very slow while I was opening the Vulnerability overview… I think the API restarted."
 

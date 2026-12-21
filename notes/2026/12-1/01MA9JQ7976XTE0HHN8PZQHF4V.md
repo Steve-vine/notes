@@ -1,7 +1,7 @@
 ---
 id: 01MA9JQ7976XTE0HHN8PZQHF4V
 created: 2026-12-20T11:17:18.759785Z
-updated: 2026-12-20T15:16:13.080657Z
+updated: 2026-12-21T12:48:42.498936Z
 type: task
 title: Software found on a server keeps feeding the Security Feed its version after it's moved to another entry, merged into a duplicate, or its whole-product rule is pointed elsewhere
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,7 +45,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found on production, 20 Dec 2026, removing the duplicate SQL Server entries.
 
