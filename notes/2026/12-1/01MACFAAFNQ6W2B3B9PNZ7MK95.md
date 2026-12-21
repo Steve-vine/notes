@@ -1,12 +1,17 @@
 ---
 id: 01MACFAAFNQ6W2B3B9PNZ7MK95
 created: 2026-12-21T14:15:33.621671Z
-updated: 2026-12-21T14:19:04.254174Z
+updated: 2026-12-21T15:04:08.785368Z
 type: task
 title: '[0.1] ADR: one asset register — every machine is an asset built from its sources, and any asset can hold findings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2656
 sprint: shmmcvn
+comments:
+- id: 01MACJ39AH66PAJ54EQRS7GCYZ
+  author: Steve Vine
+  at: 2026-12-21T15:04:08.785237Z
+  text: 'Drafted as ADR 0202 (Proposed), decisions/0202-one-asset-register.md, in draft PR #2646 (https://github.com/RootCause-IT/compass/pull/2646). It''s docs only, with no auto-merge. It merges only when Steve accepts it, after the five "calls made in drafting" are confirmed or changed: expiry 14 days plus retirement 30; endpoint owner defaults to the IT owner; endpoints, images and repositories reviewed by rule, not one by one; servers and cloud resources keep Discovered; a new "Code and images" view.'
 assignee: steve
 label:
 - brief
