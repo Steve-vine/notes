@@ -1,7 +1,7 @@
 ---
 id: 01MAA3YCE8HYDCM2P99HP6FVEX
 created: 2026-12-20T16:18:19.208105Z
-updated: 2026-12-21T12:19:26.44084Z
+updated: 2026-12-21T12:44:28.159645Z
 type: task
 title: The software rule window shows it's still working out what the rule would file, and Save rule waits for it, so a rule can't be saved before "Apply it to these now" appears
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,17 @@ comments:
     Tests: the checking message, Save disabled until the check is released, then the list, box and Save arriving together; re-checking after editing the name text; and a failed check that still saves without applying. The Inventory tests (57 files) and screen conventions pass.
 
     What to check (staging pre-UAT, then production): Keep a Polaris suggestion. The checking message shows briefly with Save disabled, then the list and the ticked box appear together.
+- id: 01MACA3H3ZPRCAJ6K4KMDNC47J
+  author: Steve Vine
+  at: 2026-12-21T12:44:28.15936Z
+  text: |-
+    Pre-UAT on staging (2372400fa, 21 Dec ~12:50 UTC), E2E Test Company, as E2E Admin A: **Passed**.
+    In the browser, I held each preview answer for 2.5 s so the wait could be seen. Staging's own previews come back in well under a second.
+    - Keep on "Splashtop updater": "Checking what this rule would file…" with a spinner shows in the "Awaiting a decision right now" box. Save rule is disabled, and the "Apply it to these now" box isn't shown. When the check returns, the list, the ticked box and an enabled Save rule appear together.
+    - Changing Name text from "Splashtop Software Updater" to "…Update" re-checks: the message returns, Save is disabled and the box hides, then all three come back. A change that doesn't alter the rule (a trailing space, trimmed) doesn't re-check.
+    - A failed check (500 from the preview, simulated in the browser) shows "Could not preview the rule. Compass couldn't check what this rule would file: saved now, it decides only what is newly found." Save rule stays enabled and no box is shown. I cancelled without saving.
+    - Saved straight after the list appeared, with the box ticked, the rule filed what it listed (see COM-2653: Awaiting 46 → 45).
+    Screenshots: ~/compass-uat/141/COM-2654/
 assignee: steve
 label:
 - bug
