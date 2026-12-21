@@ -1,12 +1,14 @@
 ---
 id: 01MACFBDW2BT6CN0J7SHQPCJXH
 created: 2026-12-21T14:16:09.858572Z
-updated: 2026-12-21T14:19:15.721391Z
+updated: 2026-12-21T14:20:14.646774Z
 type: task
 title: '[2.1] Any asset can hold vulnerabilities: laptops, desktops and mobiles in the register with owners and fix-by dates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2662
 sprint: shmmcvn
+blocked_by:
+- 01MACFAAFNQ6W2B3B9PNZ7MK95
 assignee: steve
 label:
 - feature

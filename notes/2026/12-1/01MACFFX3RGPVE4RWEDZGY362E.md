@@ -1,15 +1,17 @@
 ---
 id: 01MACFFX3RGPVE4RWEDZGY362E
 created: 2026-12-21T14:18:36.536092Z
-updated: 2026-12-21T14:18:36.536092Z
+updated: 2026-12-21T14:19:52.289439Z
 type: task
 title: '[6.2] The register reads by fix ("Update Edge on 40 machines") and groups endpoint findings, stored per machine but shown as one line'
-priority: high
-task_status: todo
-label: feature
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2680
+sprint: shmmcvn
+assignee: steve
+label:
+- feature
+priority: high
+task_status: todo
 ---
 **Route stage 6: device vulnerabilities live.** Needs [2.1]. Should land with or before [6.1], so the jump in endpoint records arrives in a readable shape.
 

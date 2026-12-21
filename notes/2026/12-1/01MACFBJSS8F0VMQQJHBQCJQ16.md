@@ -1,12 +1,14 @@
 ---
 id: 01MACFBJSS8F0VMQQJHBQCJQ16
 created: 2026-12-21T14:16:14.905443Z
-updated: 2026-12-21T14:19:16.324225Z
+updated: 2026-12-21T14:20:15.695591Z
 type: task
 title: '[2.2] One machine, one record: a server seen by Devices feeds joins its technology asset automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2663
 sprint: shmmcvn
+blocked_by:
+- 01MACFAAFNQ6W2B3B9PNZ7MK95
 assignee: steve
 label:
 - feature

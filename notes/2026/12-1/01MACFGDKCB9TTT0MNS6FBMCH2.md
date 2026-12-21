@@ -1,15 +1,17 @@
 ---
 id: 01MACFGDKCB9TTT0MNS6FBMCH2
 created: 2026-12-21T14:18:53.420613Z
-updated: 2026-12-21T14:18:53.420613Z
+updated: 2026-12-21T14:19:58.314943Z
 type: task
 title: '[7.1] Retire what the new model replaces: the Discovered ▸ Software queue, software rules, Unmatched as a work queue and manual device links'
-assignee: steve
-task_status: todo
-label: chore
-priority: low
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2682
+sprint: shmmcvn
+assignee: steve
+label:
+- chore
+priority: low
+task_status: todo
 ---
 **Route stage 7: retire.** Needs [2.2], [2.3], [4.4], [5.1] and [6.1], all live on production and checked by Steve.
 
