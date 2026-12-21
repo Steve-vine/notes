@@ -1,7 +1,7 @@
 ---
 id: 01MACFBDW2BT6CN0J7SHQPCJXH
 created: 2026-12-21T14:16:09.858572Z
-updated: 2026-12-21T16:50:21.932358Z
+updated: 2026-12-21T19:42:41.738624Z
 type: task
 title: '[2.1] Any asset can hold vulnerabilities: laptops, desktops and mobiles in the register with owners and fix-by dates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,11 +14,15 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:01.962659Z
   text: Track 1 (asset register). Built by the Track 1 builder started 21 Dec.
+- id: 01MAD21AJADZ48K5M5SYA6TJV6
+  author: Steve Vine
+  at: 2026-12-21T19:42:41.738465Z
+  text: 'Merged (#2657). A vulnerability can now sit on a device (a laptop or desktop) as well as on a technology asset or company-wide. It gets an owner and a fix-by date like any other: the owner is the IT owner of endpoints, which you set in Inventory ▸ Settings. Nothing raises device findings by itself yet; later tasks in the route do that. Not on staging yet; that waits for the testing session''s deploy.'
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **Route stage 2: one asset register.** Needs ADR [0.1]. On the chain.
 

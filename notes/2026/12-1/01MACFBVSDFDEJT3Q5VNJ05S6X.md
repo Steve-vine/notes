@@ -1,7 +1,7 @@
 ---
 id: 01MACFBVSDFDEJT3Q5VNJ05S6X
 created: 2026-12-21T14:16:24.109364Z
-updated: 2026-12-21T15:18:07.274632Z
+updated: 2026-12-21T19:42:47.979445Z
 type: task
 title: '[2.4] Owner, criticality, environment and business service come from rules for every asset, endpoints included'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,7 +18,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Route stage 2: one asset register.** Needs ADR [0.1].
 
