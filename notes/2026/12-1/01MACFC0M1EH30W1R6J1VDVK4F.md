@@ -1,15 +1,17 @@
 ---
 id: 01MACFC0M1EH30W1R6J1VDVK4F
 created: 2026-12-21T14:16:29.057475Z
-updated: 2026-12-21T14:16:29.057475Z
+updated: 2026-12-21T14:19:22.716492Z
 type: task
 title: '[2.5] Every asset shows its sources as pills: what each provides, when it last saw the asset, and whether it''s current, stale or broken'
-assignee: steve
-priority: high
-label: feature
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2666
+sprint: shmmcvn
+assignee: steve
+label:
+- feature
+priority: high
+task_status: todo
 ---
 **Route stage 2: one asset register.** Builds on [1.1]. Can start before the ADRs: it's display only, extending what Devices already shows.
 

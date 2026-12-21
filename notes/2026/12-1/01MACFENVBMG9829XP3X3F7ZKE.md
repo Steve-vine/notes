@@ -1,15 +1,17 @@
 ---
 id: 01MACFENVBMG9829XP3X3F7ZKE
 created: 2026-12-21T14:17:56.331228Z
-updated: 2026-12-21T14:17:56.331228Z
+updated: 2026-12-21T14:19:42.207237Z
 type: task
 title: '[5.1] Inference fills only what no tool covers, decided once per advisory and product, with Possible and its reason where it can''t be sure'
-assignee: steve
-task_status: todo
-label: feature
-priority: high
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2676
+sprint: shmmcvn
+assignee: steve
+label:
+- feature
+priority: high
+task_status: todo
 ---
 **Route stage 5: inference rebuilt.** Needs [3.1], [3.2], [4.1] and [4.2]. On the chain.
 

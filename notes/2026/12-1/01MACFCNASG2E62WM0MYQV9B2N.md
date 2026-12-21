@@ -1,15 +1,17 @@
 ---
 id: 01MACFCNASG2E62WM0MYQV9B2N
 created: 2026-12-21T14:16:50.265515Z
-updated: 2026-12-21T14:16:50.265515Z
+updated: 2026-12-21T14:19:26.188773Z
 type: task
 title: '[3.3] When a source stops covering an asset its findings become "No longer assessed", never Fixed, and coverage expires after N days unseen'
-task_status: todo
-assignee: steve
-priority: high
-label: feature
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2669
+sprint: shmmcvn
+assignee: steve
+label:
+- feature
+priority: high
+task_status: todo
 ---
 **Route stage 3: evidence and coverage.** Needs [3.1]. On the chain.
 

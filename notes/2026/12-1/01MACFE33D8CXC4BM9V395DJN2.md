@@ -1,15 +1,17 @@
 ---
 id: 01MACFE33D8CXC4BM9V395DJN2
 created: 2026-12-21T14:17:37.13333Z
-updated: 2026-12-21T14:17:37.13333Z
+updated: 2026-12-21T14:19:39.691015Z
 type: task
 title: '[4.3] Decisions about software are made once per product (approved, not approved, not tracked) and apply by rule to whatever is installed'
-task_status: todo
-priority: medium
-label: feature
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2674
+sprint: shmmcvn
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 **Route stage 4: software as layers.** Needs [4.1]. On the chain.
 

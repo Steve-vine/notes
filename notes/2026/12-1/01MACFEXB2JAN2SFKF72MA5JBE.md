@@ -1,15 +1,17 @@
 ---
 id: 01MACFEXB2JAN2SFKF72MA5JBE
 created: 2026-12-21T14:18:04.002321Z
-updated: 2026-12-21T14:18:04.002321Z
+updated: 2026-12-21T14:19:47.34953Z
 type: task
 title: '[5.2] Software on a release line with no fix coming reads "Out of support, no fix", not Not patched forever'
-assignee: steve
-priority: medium
-label: feature
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2677
+sprint: shmmcvn
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 **Route stage 5: inference rebuilt.** Needs [4.2] and [4.3].
 

@@ -1,15 +1,17 @@
 ---
 id: 01MACFFN3VMV4NNSX9AP3E5TGZ
 created: 2026-12-21T14:18:28.347344Z
-updated: 2026-12-21T14:18:28.347344Z
+updated: 2026-12-21T14:19:48.936283Z
 type: task
 title: '[6.1] Workstation vulnerabilities go live: Automox''s missing updates on every device come into the register as Detected'
-assignee: steve
-task_status: todo
-priority: high
-label: feature
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2679
+sprint: shmmcvn
+assignee: steve
+label:
+- feature
+priority: high
+task_status: todo
 ---
 **Route stage 6: device vulnerabilities live.** Needs [2.1], [3.1], [3.2] and [3.3]. Mostly settings: a feed, no service-specific code.
 

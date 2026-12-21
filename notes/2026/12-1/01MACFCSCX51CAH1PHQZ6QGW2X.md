@@ -1,15 +1,17 @@
 ---
 id: 01MACFCSCX51CAH1PHQZ6QGW2X
 created: 2026-12-21T14:16:54.429064Z
-updated: 2026-12-21T14:16:54.429064Z
+updated: 2026-12-21T14:19:27.258072Z
 type: task
 title: '[3.4] A coverage view: how much of each kind of asset is checked by a tool, how much is inferred, and what nothing covers'
-task_status: todo
-label: feature
-priority: medium
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2670
+sprint: shmmcvn
+assignee: steve
+label:
+- feature
+priority: medium
+task_status: todo
 ---
 **Route stage 3: evidence and coverage.** Needs [3.1] and [3.2].
 
