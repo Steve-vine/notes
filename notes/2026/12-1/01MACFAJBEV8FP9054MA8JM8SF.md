@@ -1,15 +1,17 @@
 ---
 id: 01MACFAJBEV8FP9054MA8JM8SF
 created: 2026-12-21T14:15:41.67826Z
-updated: 2026-12-21T14:15:41.67826Z
+updated: 2026-12-21T14:19:04.813414Z
 type: task
 title: '[0.2] ADR: evidence, coverage and inference — sources move the needle between detected and inferred, with no code'
-label: brief
-priority: high
-task_status: todo
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2657
+sprint: shmmcvn
+assignee: steve
+label:
+- brief
+priority: high
+task_status: todo
 ---
 **Route stage 0: decide.** Second ADR of the redesign agreed 21 Dec 2026.
 

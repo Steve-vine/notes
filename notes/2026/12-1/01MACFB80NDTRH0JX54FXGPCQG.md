@@ -1,15 +1,17 @@
 ---
 id: 01MACFB80NDTRH0JX54FXGPCQG
 created: 2026-12-21T14:16:03.861724Z
-updated: 2026-12-21T14:16:03.861724Z
+updated: 2026-12-21T14:19:15.06877Z
 type: task
 title: '[1.4] Correct the Security Feed product links we know are wrong (SQL drivers, Office components, Windows Server 2003, Azure PowerShell)'
-task_status: todo
-assignee: steve
-priority: medium
-label: chore
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2661
+sprint: shmmcvn
+assignee: steve
+label:
+- chore
+priority: medium
+task_status: todo
 ---
 **Route stage 1: quick win.** Production data only, no code.
 
