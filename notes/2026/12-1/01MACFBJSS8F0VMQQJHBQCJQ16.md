@@ -1,7 +1,7 @@
 ---
 id: 01MACFBJSS8F0VMQQJHBQCJQ16
 created: 2026-12-21T14:16:14.905443Z
-updated: 2026-12-21T19:17:33.770488Z
+updated: 2026-12-21T19:17:35.411303Z
 type: task
 title: '[2.2] One machine, one record: a server seen by Devices feeds joins its technology asset automatically'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,6 +14,10 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:03.123114Z
   text: Track 1 (asset register) — first of the track's register work. Built by the Track 1 builder started 21 Dec.
+- id: 01MAD0KBHKPYQ3DV610360AZS2
+  author: Steve Vine
+  at: 2026-12-21T19:17:35.411108Z
+  text: 'Merged (#2654). One machine, one record: when a server the Devices feed reports is a technology asset already, it joins that asset by itself and no longer turns up as a separate device. If two records look like the same machine but aren''t, a person can mark them apart, and Compass leaves them apart from then on. Not on staging yet; that waits for the testing session''s deploy.'
 assignee: steve
 label:
 - feature
