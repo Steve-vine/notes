@@ -1,17 +1,32 @@
 ---
 id: 01MAA3FAM80X4T52TRVRZY4M4H
 created: 2026-12-20T16:10:05.832644Z
-updated: 2026-12-21T11:52:11.629068Z
+updated: 2026-12-21T12:05:24.272023Z
 type: task
 title: 'A new software rule files what it lists straight away by default: "Apply it to these now, as well as to what is newly found" starts ticked, as it does for Resources rules'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2653
 sprint: szastez
+comments:
+- id: 01MAC7VWKAT2VQCZMK4427TY66
+  author: Steve Vine
+  at: 2026-12-21T12:05:20.61843Z
+  text: |-
+    Built and merged: PR #2644, 21 Dec ~12:00 UTC.
+
+    What changed: in the software rule window (a new rule, or Keep on one of Polaris's suggestions), "Apply it to these now, as well as to what is newly found" now starts ticked, as it does for Resources rules. Saving files what the window lists, and the rule then carries on with newly found software. Untick it to keep the rule for newly found software only.
+    - The box still appears only on a new rule where something waiting matches. Editing an existing rule never applies it.
+    - A discard of out-of-support software still stops at "Discard anyway" before anything is saved or filed.
+    - Polaris's own add-rule tool is unchanged: in chat it saves without applying, and the person applies on screen.
+
+    Tests: the box starts ticked and saving sends "apply now". Unticking it saves without applying. Keeping a Polaris suggestion shows it ticked and applies. The Inventory tests pass.
+
+    What to check (staging pre-UAT, then production): Keep a Polaris suggestion that matches waiting software. The box is ticked, and after saving those items leave "Awaiting a decision".
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Independent** (frontend only: no migration, no API change). Asked for by Steve while testing Inventory on production, 20 Dec 2026.
 
