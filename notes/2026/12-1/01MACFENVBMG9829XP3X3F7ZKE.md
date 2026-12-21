@@ -1,7 +1,7 @@
 ---
 id: 01MACFENVBMG9829XP3X3F7ZKE
 created: 2026-12-21T14:17:56.331228Z
-updated: 2026-12-21T14:20:45.353095Z
+updated: 2026-12-21T15:18:38.484283Z
 type: task
 title: '[5.1] Inference fills only what no tool covers, decided once per advisory and product, with Possible and its reason where it can''t be sure'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,11 @@ blocked_by:
 - 01MACFCHYCVF5F8QXGTVZCDT18
 - 01MACFDFQ0Q9PX4DAWK63TWB9E
 - 01MACFDTR1AGW4HSBA22JXH9HD
+comments:
+- id: 01MACJXTMMMDYJDJVH56EWN70M
+  author: Steve Vine
+  at: 2026-12-21T15:18:38.484108Z
+  text: 'End of route (stages 5–7): one session, started once both tracks are finished. Not yet assigned.'
 assignee: steve
 label:
 - feature

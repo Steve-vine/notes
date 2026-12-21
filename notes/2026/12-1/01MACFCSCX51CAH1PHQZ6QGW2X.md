@@ -1,7 +1,7 @@
 ---
 id: 01MACFCSCX51CAH1PHQZ6QGW2X
 created: 2026-12-21T14:16:54.429064Z
-updated: 2026-12-21T14:20:37.685996Z
+updated: 2026-12-21T15:18:37.290212Z
 type: task
 title: '[3.4] A coverage view: how much of each kind of asset is checked by a tool, how much is inferred, and what nothing covers'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,6 +10,11 @@ sprint: shmmcvn
 blocked_by:
 - 01MACFD7N6SHRXD7ZV2YZFB6YB
 - 01MACFCHYCVF5F8QXGTVZCDT18
+comments:
+- id: 01MACJXSFAMWG08YC89QQZBYRS
+  author: Steve Vine
+  at: 2026-12-21T15:18:37.290049Z
+  text: Track 2 (software and matching), once COM-2662 and COM-2663 from Track 1 are on main. Built by the Track 2 builder started 21 Dec.
 assignee: steve
 label:
 - feature

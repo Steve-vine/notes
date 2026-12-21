@@ -1,7 +1,7 @@
 ---
 id: 01MACFCNASG2E62WM0MYQV9B2N
 created: 2026-12-21T14:16:50.265515Z
-updated: 2026-12-21T14:20:33.918093Z
+updated: 2026-12-21T15:18:34.091642Z
 type: task
 title: '[3.3] When a source stops covering an asset its findings become "No longer assessed", never Fixed, and coverage expires after N days unseen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2669
 sprint: shmmcvn
 blocked_by:
 - 01MACFD7N6SHRXD7ZV2YZFB6YB
+comments:
+- id: 01MACJXPBB1ARWYV88NPWBVD9S
+  author: Steve Vine
+  at: 2026-12-21T15:18:34.091393Z
+  text: Track 2 (software and matching), once COM-2662 and COM-2663 from Track 1 are on main. Built by the Track 2 builder started 21 Dec.
 assignee: steve
 label:
 - feature

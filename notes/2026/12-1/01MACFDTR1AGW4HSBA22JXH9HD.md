@@ -1,7 +1,7 @@
 ---
 id: 01MACFDTR1AGW4HSBA22JXH9HD
 created: 2026-12-21T14:17:28.577317Z
-updated: 2026-12-21T14:56:24.607012Z
+updated: 2026-12-21T15:18:21.289868Z
 type: task
 title: '[4.2] A shared version lookup table reads each source''s version as Compass''s standard version and release line, or says it can''t'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2673
 sprint: shmmcvn
 blocked_by:
 - 01MACFDFQ0Q9PX4DAWK63TWB9E
+comments:
+- id: 01MACJX9V9V86JRQHVMH8S2KDN
+  author: Steve Vine
+  at: 2026-12-21T15:18:21.289683Z
+  text: Track 2 (software and matching). Built by the Track 2 builder started 21 Dec.
 assignee: steve
 label:
 - feature

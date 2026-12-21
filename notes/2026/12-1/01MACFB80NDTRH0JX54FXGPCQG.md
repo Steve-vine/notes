@@ -1,12 +1,17 @@
 ---
 id: 01MACFB80NDTRH0JX54FXGPCQG
 created: 2026-12-21T14:16:03.861724Z
-updated: 2026-12-21T14:19:15.06877Z
+updated: 2026-12-21T15:18:13.477375Z
 type: task
 title: '[1.4] Correct the Security Feed product links we know are wrong (SQL drivers, Office components, Windows Server 2003, Azure PowerShell)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2661
 sprint: shmmcvn
+comments:
+- id: 01MACJX2755T6RCAV3V65HP0YC
+  author: Steve Vine
+  at: 2026-12-21T15:18:13.477202Z
+  text: Track 2 (software and matching). Built by the Track 2 builder started 21 Dec.
 assignee: steve
 label:
 - chore

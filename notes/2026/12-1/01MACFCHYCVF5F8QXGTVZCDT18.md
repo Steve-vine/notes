@@ -1,7 +1,7 @@
 ---
 id: 01MACFCHYCVF5F8QXGTVZCDT18
 created: 2026-12-21T14:16:46.796148Z
-updated: 2026-12-21T14:20:30.789073Z
+updated: 2026-12-21T15:18:33.027716Z
 type: task
 title: '[3.2] Every vulnerability says how it''s known: Detected, Exact, Confirmed or Possible, and only the first three count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2668
 sprint: shmmcvn
 blocked_by:
 - 01MACFAJBEV8FP9054MA8JM8SF
+comments:
+- id: 01MACJXNA31S5DYA61E8CSA49P
+  author: Steve Vine
+  at: 2026-12-21T15:18:33.027538Z
+  text: Track 2 (software and matching), once COM-2662 and COM-2663 from Track 1 are on main. Built by the Track 2 builder started 21 Dec.
 assignee: steve
 label:
 - feature

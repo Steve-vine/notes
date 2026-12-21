@@ -1,7 +1,7 @@
 ---
 id: 01MACFD7N6SHRXD7ZV2YZFB6YB
 created: 2026-12-21T14:17:09.03086Z
-updated: 2026-12-21T14:20:28.929702Z
+updated: 2026-12-21T15:18:31.784725Z
 type: task
 title: '[3.1] A feed says what kind of evidence it gives and what it covered on each machine, as settings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2671
 sprint: shmmcvn
 blocked_by:
 - 01MACFAJBEV8FP9054MA8JM8SF
+comments:
+- id: 01MACJXM38MAEPA336211MV4SF
+  author: Steve Vine
+  at: 2026-12-21T15:18:31.78455Z
+  text: Track 2 (software and matching), once COM-2662 and COM-2663 from Track 1 are on main. Built by the Track 2 builder started 21 Dec.
 assignee: steve
 label:
 - feature
