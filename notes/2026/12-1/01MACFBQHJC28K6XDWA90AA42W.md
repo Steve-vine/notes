@@ -1,7 +1,7 @@
 ---
 id: 01MACFBQHJC28K6XDWA90AA42W
 created: 2026-12-21T14:16:19.762852Z
-updated: 2026-12-21T15:18:00.907125Z
+updated: 2026-12-21T17:52:14.5596Z
 type: task
 title: '[2.3] Container images, code repositories and cloud accounts become assets by rule, so findings on them stop waiting on Unmatched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,7 +18,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Route stage 2: one asset register.** Needs ADR [0.1]. On the chain.
 
