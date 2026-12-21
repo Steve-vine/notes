@@ -1,7 +1,7 @@
 ---
 id: 01MACFCNASG2E62WM0MYQV9B2N
 created: 2026-12-21T14:16:50.265515Z
-updated: 2026-12-21T21:25:04.542124Z
+updated: 2026-12-21T22:24:07.033227Z
 type: task
 title: '[3.3] When a source stops covering an asset its findings become "No longer assessed", never Fixed, and coverage expires after N days unseen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,11 +14,30 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:34.091393Z
   text: Track 2 (software and matching), once COM-2662 and COM-2663 from Track 1 are on main. Built by the Track 2 builder started 21 Dec.
+- id: 01MADB8WVSENR818CMCACCHN79
+  author: Steve Vine
+  at: 2026-12-21T22:24:07.032951Z
+  text: |-
+    Merged: PR #2665 (24c756a7b). Migration 1069_no_longer_assessed.
+
+    What changed
+    - A source stops covering an asset when its Collection feed is switched off or removed, or when it hasn't seen the asset for the days on Inventory ▸ Settings ▸ Old information (14 to start). That is the same setting Devices use for stale answers, and the card now says it does both.
+    - What that source had open there becomes **No longer assessed**: not open, not fixed, kept with its history, and counted in no figure. It has its own entry in the Register's State filter. Its reason and a Compass line on its timeline say when and why, for example "Nessus hasn't seen web-01 for 14 days (last on …)".
+    - When the source comes back, a finding it still reports reopens as the same record. A finding it no longer reports closes as Fixed, with the reason "not seen since the source returned".
+    - A failed read, a refused permission or a partial read still closes nothing.
+    - A person can reopen a No longer assessed vulnerability or call it a false positive. A person's Accepted or False positive is left as it is.
+
+    Calls worth knowing
+    - The expiry shares the Old information days rather than adding a second setting.
+    - It applies to every source, by when it last saw the asset.
+    - A feed switched off takes effect at the next hourly pass.
+    - "Inference picks those products up" waits on COM-2676, which isn't built yet. Until then, No longer assessed ones stay that way until a source sees them or a person acts.
+    - No staging or production change is needed.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **Route stage 3: evidence and coverage.** Needs [3.1]. On the chain.
 
