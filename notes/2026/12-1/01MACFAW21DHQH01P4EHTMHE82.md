@@ -1,7 +1,7 @@
 ---
 id: 01MACFAW21DHQH01P4EHTMHE82
 created: 2026-12-21T14:15:51.6174Z
-updated: 2026-12-21T15:23:15.617429Z
+updated: 2026-12-21T15:56:15.054198Z
 type: task
 title: '[1.2] Automox findings say the update isn''t installed, not the software ("Microsoft Edge is not installed")'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,33 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:17:55.647702Z
   text: Track 2 (software and matching) — quick win. Built by the Track 2 builder started 21 Dec.
+- id: 01MACN2PAEEF01Z70B1MB6S3F2
+  author: Steve Vine
+  at: 2026-12-21T15:56:15.054022Z
+  text: |-
+    Merged in PR #2648 (0a938b2f5). Not on staging yet. The testing session does the one staging deploy for both tracks.
+
+    What changed: when a Collection feed's mapping joins several values, it can now say "only if every part is there". If a part is missing, the title falls back to the next wording instead of coming out half-finished. Before this, an Automox patch with no KB number came out as "is not installed" on its own.
+
+    The wording itself is feed configuration. Steve needs to make this change on the Automox feed "Missing critical and high patches (Windows Servers group)": staging first, then production, after this is released. Replace the Title slot with:
+
+    {"first": [
+      {"join": [{"first": [{"from": "display_name"}, {"from": "name"}], "extract": "^(.*KB\\d+.*)$"}, {"value": " is not installed"}], "with": "", "every": true},
+      {"join": [{"first": [{"from": "display_name"}, {"from": "name"}]}, {"value": ": an update is not installed (version "}, {"from": "version"}, {"value": ")"}], "with": "", "every": true},
+      {"join": [{"first": [{"from": "display_name"}, {"from": "name"}]}, {"value": ": an update is not installed"}], "with": ""}
+    ]}
+
+    How the titles will read:
+    - A KB update reads "<update name with KB…> is not installed".
+    - Any other update reads "<name>: an update is not installed (version x)".
+    - An update with no version reads "<name>: an update is not installed".
+
+    Open vulnerabilities pick up the new title at the feed's next run. Closed ones, and titles a person edited, keep theirs. Preview the feed before saving.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **Route stage 1: quick win.** Production settings only, no code.
 
