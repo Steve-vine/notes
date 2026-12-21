@@ -1,11 +1,11 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-20T16:18:19.210495Z
+updated: 2026-12-21T12:49:04.69697Z
 type: project
 title: Compass
 identifier: COM
-next_task_number: 2655
+next_task_number: 2656
 roadmap:
 - id: rboze66
   title: Internal POC
@@ -1142,6 +1142,9 @@ sprints:
 - id: sjwgmjf
   title: Change log
   description: A Change log page in Admin listing every release (version and date) with one line per new feature, improvement or fix it included, and a one-time What's new window each person sees on their first visit after a release, linking to the full change log. Planning started 19 Dec 2026.
+- id: shmmcvn
+  title: Inventory and Vulnerabilities
+  description: 'Fixes and improvements to how Inventory and Vulnerabilities fit together, found while testing on production from 21 Dec 2026: feeds into Devices and Discovered, and how vulnerabilities are matched to software and devices.'
 assignee: steve
 priority: medium
 project_status: active
