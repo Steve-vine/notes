@@ -1,7 +1,7 @@
 ---
 id: 01MACABZ5PAP79EZM0MM6WSKRX
 created: 2026-12-21T12:49:04.694433Z
-updated: 2026-12-21T15:21:14.087036Z
+updated: 2026-12-21T16:08:27.465351Z
 type: task
 title: 'Intune''s Devices feed has been broken since 20 Dec: Windows, iOS and Android devices are going stale'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,24 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:17:53.298102Z
   text: Track 1 (asset register) — first up, as a quick win. Built by the Track 1 builder started 21 Dec.
+- id: 01MACNS1J9F2BF2BQFB1B6CX25
+  author: Steve Vine
+  at: 2026-12-21T16:08:27.464767Z
+  text: |-
+    Merged in PR #2650 (main a96ed4c52). Not on staging yet: the testing session coordinates that.
+
+    What was wrong: on 20 Dec the device service answered "server error" once, when Compass asked for one laptop's installed apps. Compass didn't ask again, and that single failure failed the whole Intune Devices run. Production needs no change: the feed's run at 13:39 UTC on 21 Dec read normally (1,192 devices). Optional: a slower pace would avoid the throttling waits that run noted.
+
+    What changes:
+    - When a service answers with a passing fault (server error, bad gateway or gateway timeout), Compass asks again, the same way it already does when the service says it's busy.
+    - If one device's details keep failing after that, the run still finishes. That device keeps what was last read about it, and the run's problems say how many devices it was. If more than ten fail, the run fails as before.
+    - Inventory ▸ Devices shows an orange notice at the top while a Devices feed is Broken: "A Devices feed is broken". It names the feed and the date of its last good read, with how long ago. Integration admins get a link to the feed.
+    - The integration's tile on Admin ▸ Integrations shows Needs attention with the same line while one of its feeds is Broken or hasn't read one of its lists for 3 days.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **What's wrong**
 On production, Intune's **Devices** feed (Admin ▸ Integrations ▸ Intune ▸ Feeds) shows **Broken**. Its last run, on 20 Dec 2026 at 13:24 UTC, failed with an error from Microsoft's side ("internal server error 500"). Nothing has been read since. The Intune account's sign-in test is still OK; its last read was 19 Dec 13:09.
