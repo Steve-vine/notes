@@ -1,7 +1,7 @@
 ---
 id: 01MACFDTR1AGW4HSBA22JXH9HD
 created: 2026-12-21T14:17:28.577317Z
-updated: 2026-12-21T16:11:57.723963Z
+updated: 2026-12-21T17:47:05.061885Z
 type: task
 title: '[4.2] A shared version lookup table reads each source''s version as Compass''s standard version and release line, or says it can''t'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,11 +14,28 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:21.289683Z
   text: Track 2 (software and matching). Built by the Track 2 builder started 21 Dec.
+- id: 01MACVDMF52V9MN0S8GEWBEMED
+  author: Steve Vine
+  at: 2026-12-21T17:47:05.061718Z
+  text: |-
+    Merged in PR #2653 (4046fe40c). Migration 1059_software_version_rules.
+
+    What changed:
+    - Compass reads each product's reported version by rule, as a standard version and a release line. For example, Python on Windows "3.11.9150.0" reads 3.11.9 on line 3.11, a .NET SDK 8.0.4xx is runtime line 8.0, macOS 15.7 is line 15, and Windows and SQL Server builds read as their releases. The shared table is data shipped with Compass, and each company can add its own rules.
+    - A version no rule can read is "Can't compare", with the reason, never a guess. For example, VS Code's four-part installer numbers can't be compared.
+    - A product's window shows, for each machine, the version as reported and how it reads, or why it can't be compared.
+    - Discovered ▸ Products has a new "Versions to read" list: a product's versions from one source that nothing can read, the most machines first. "Propose a rule" opens a window that previews what the rule changes.
+    - The benchmark (38 known cases from ADR 0203 §10) runs in CI and on every preview and approval. A rule that gets a case wrong can't be approved; this applies to title rules too.
+    - Polaris can propose and preview version rules and run the benchmark.
+
+    Calls made:
+    - Matching in Vulnerabilities doesn't use the table yet. Inference does that in COM-2676, so no findings moved with this.
+    - The queue items for advisories whose versions don't map to a line, and for source-versus-inference disagreements, wait for COM-2676 and COM-2671.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **Route stage 4: software as layers.** Needs [4.1]. On the chain.
 
