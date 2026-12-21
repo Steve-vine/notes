@@ -1,7 +1,7 @@
 ---
 id: 01MACJGR3PKDEM69PZ040CCNBX
 created: 2026-12-21T15:11:29.910097Z
-updated: 2026-12-21T18:45:27.523658Z
+updated: 2026-12-21T20:27:41.445602Z
 type: task
 title: '[2.6] Transient machines (Karpenter nodes, spot and build instances) fold into their cluster by tag rule and go as soon as they''re gone'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,11 +14,24 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:03.95859Z
   text: Track 1 (asset register). Built by the Track 1 builder started 21 Dec.
+- id: 01MAD4KQ053TF0W9N9C2EZQNP6
+  author: Steve Vine
+  at: 2026-12-21T20:27:41.444078Z
+  text: |-
+    Merged (#2660). Inventory ▸ Discovered ▸ Rules now has Transient rules. A rule names a tag the machines carry (karpenter.sh/nodepool, any value) and where they stand: a technology asset, or their cluster, named by another of their tags (eks:eks-cluster-name).
+
+    - Machines a rule holds are never assets of their own and never listed on Discovered. Their findings land on the cluster's asset.
+    - When a read that worked no longer sees one, it is gone at once: no "Not seen" period.
+    - Saving a rule shows first what it will take, which of the machines' own assets it folds in (with their vulnerabilities), and which gone machines it removes.
+    - The cluster's asset gets a "Machines that come and go" card with today's machines and a daily count for the past month.
+    - Propose rules (and Polaris) suggests tags from servers that come and go.
+
+    Production, read only: Moneypenny has 66 Karpenter nodes filed under AST-179/180/181, 14 live and 52 long gone. The first rule should show 14 kept and 52 removed. Steve adds it after the release. Not on staging yet; that waits for the testing session's deploy.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **Route stage 2: one asset register.** Needs ADR [0.1] (ADR 0202 §4a). On the chain.
 
