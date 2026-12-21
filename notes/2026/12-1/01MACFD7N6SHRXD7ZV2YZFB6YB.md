@@ -1,0 +1,23 @@
+---
+id: 01MACFD7N6SHRXD7ZV2YZFB6YB
+created: 2026-12-21T14:17:09.03086Z
+updated: 2026-12-21T14:17:09.03086Z
+type: task
+title: '[3.1] A feed says what kind of evidence it gives and what it covered on each machine, as settings'
+priority: high
+label: feature
+assignee: steve
+task_status: todo
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2671
+---
+**Route stage 3: evidence and coverage.** Needs ADR [0.2]. On the chain.
+
+**Why**
+Compass can't tell whether a detecting source has nothing to report about Chrome on a laptop because Chrome is up to date, or because it never looks at Chrome. Without that, inference can't step back where a real check exists.
+
+**Done when**
+- A Collection feed (and each built-in source: AWS, Azure, Nessus, Version match) declares its evidence as a setting: **checks machines** or **lists software**.
+- A detecting feed can map **what it covered** on each machine from the service's own data. For example, the packages Automox lists on a device, installed or not, or the software Defender assessed. This is a general capability of the Collection language (ADR 0148), with no code that knows a service; the ADR 0147 §9 test still passes.
+- For any asset and product, Compass can say which detecting sources covered it and when they last read it.
+- The Automox Devices feed is set up this way on staging, as the first example.
