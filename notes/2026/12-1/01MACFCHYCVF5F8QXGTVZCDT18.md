@@ -1,7 +1,7 @@
 ---
 id: 01MACFCHYCVF5F8QXGTVZCDT18
 created: 2026-12-21T14:16:46.796148Z
-updated: 2026-12-21T20:14:29.183166Z
+updated: 2026-12-21T22:17:20.24899Z
 type: task
 title: '[3.2] Every vulnerability says how it''s known: Detected, Exact, Confirmed or Possible, and only the first three count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,11 +14,28 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:33.027538Z
   text: Track 2 (software and matching), once COM-2662 and COM-2663 from Track 1 are on main. Built by the Track 2 builder started 21 Dec.
+- id: 01MADAWFKR5VT0SJ0DZN2A20A4
+  author: Steve Vine
+  at: 2026-12-21T22:17:20.24882Z
+  text: |-
+    Merged: PR #2664 (2d6187855). Migration 1068_vulnerability_evidence.
+
+    What changed
+    - Every vulnerability, and each source's sighting of it, now says how it's known: Detected (a tool found it on the machine), Exact (Version match against the distribution's own fixes), Confirmed (inferred from the software, with something confirming it, such as the Security Feed or a known-exploited advisory), or Possible (inferred from a software list alone).
+    - It shows as a pill on the Register (with an Evidence filter and column), on a vulnerability's page (per source as well), and on asset and software Vulnerabilities tabs.
+    - Possible ones are listed but count nowhere: not on the Overview, the Security Dashboard, compliance, snapshots, actions or workflows. They have no fix-by date.
+    - The Overview says "N possible open". The first time Possible ones leave the figures, a note says so for 30 days, so the drop isn't read as fixes. Polaris knows all of this.
+
+    Calls worth knowing
+    - Inventory's per-asset open counts still include Possible ones.
+    - A request to accept a Possible one still reaches the acceptors.
+    - No feed today only lists software for vulnerabilities, so nothing reads Possible until a feed is marked that way or inference (COM-2676) lands.
+    - No staging or production change is needed.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **Route stage 3: evidence and coverage.** Needs ADR [0.2]. On the chain.
 
