@@ -1,7 +1,7 @@
 ---
 id: 01MACJGR3PKDEM69PZ040CCNBX
 created: 2026-12-21T15:11:29.910097Z
-updated: 2026-12-21T15:18:03.958807Z
+updated: 2026-12-21T18:45:27.523658Z
 type: task
 title: '[2.6] Transient machines (Karpenter nodes, spot and build instances) fold into their cluster by tag rule and go as soon as they''re gone'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,7 +18,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Route stage 2: one asset register.** Needs ADR [0.1] (ADR 0202 §4a). On the chain.
 
