@@ -1,7 +1,7 @@
 ---
 id: 01MACFAJBEV8FP9054MA8JM8SF
 created: 2026-12-21T14:15:41.67826Z
-updated: 2026-12-21T15:04:10.933121Z
+updated: 2026-12-21T15:15:10.793942Z
 type: task
 title: '[0.2] ADR: evidence, coverage and inference — sources move the needle between detected and inferred, with no code'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,10 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:04:10.932977Z
   text: 'Drafted as ADR 0203 (Proposed), decisions/0203-evidence-coverage-and-inference.md, in draft PR #2647 (https://github.com/RootCause-IT/compass/pull/2647). It''s docs only, with no auto-merge. It merges only when Steve accepts it, after the six "calls made in drafting" are confirmed or changed: Possible findings have no fix-by and don''t count; manual, pen-test and Compass checks are Detected; coverage expiry shares ADR 0202''s 14 days; approving rules needs the Inventory or Vulnerabilities admin right; Known exploited raises only Exact or Confirmed, on servers and endpoints; "Not tracked" replaces "discard".'
+- id: 01MACJQFT913ES74EK4CAWCVNP
+  author: Steve Vine
+  at: 2026-12-21T15:15:10.793659Z
+  text: 'Steve accepted ADR 0203 as written on 21 Dec, including all six drafting calls. Merged to main in #2647 and added to CLAUDE.md''s key ADRs. Task left in To do for Steve to close.'
 assignee: steve
 label:
 - brief
