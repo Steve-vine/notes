@@ -1,7 +1,7 @@
 ---
 id: 01MACFDFQ0Q9PX4DAWK63TWB9E
 created: 2026-12-21T14:17:17.280571Z
-updated: 2026-12-21T14:20:37.725275Z
+updated: 2026-12-21T14:56:15.55794Z
 type: task
 title: '[4.1] Every installed title maps to a product, confirmed once per title, instead of being triaged one by one in Discovered ▸ Software'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,3 +26,15 @@ Today every title a source finds waits in Discovered ▸ Software for someone to
 - Polaris proposes the product for a new title; a person confirms once per title, never per machine or version. Titles nobody has mapped are listed, most widespread first.
 - A product shows every machine it's on, at which version, from which source.
 - Today's Software rules that only match titles to entries become entries in the map (see [4.4]).
+
+**Keeping the map up to date (added 21 Dec 2026)**
+- **A maintenance queue**, built by Compass, lists only what needs a person, sorted by how many machines each item affects:
+  - titles with no product;
+  - titles whose mapping a detecting source contradicts (for example, Automox names a different product);
+  - mappings a False positive called into question.
+
+  The same queue also carries the version-table items from [4.3] ("can't compare" versions, unclear release lines), so there's one place to work through.
+- **Polaris tools:** list the queue; propose a mapping, or a pattern covering many titles (for example, "every JetBrains IDE"), with the evidence (titles and publishers seen in the estate, vendor naming); **preview** what the mapping changes (machines, products, findings that appear, move or go); approve; reject with a reason. Rejected proposals aren't offered again for the same title.
+- **Nothing applies without a person's approval.** Polaris acts as whoever is connected, and approving needs the Inventory admin right (or the Vulnerabilities admin right), so a viewer can't change matching through Polaris. Each approval is recorded in Activity as made by that person, via Polaris.
+- **A scheduled pass** (for example, weekly) may draft proposals and leave them waiting for approval. It can never approve.
+- **The shared map is owned separately.** Compass ships the shared map, curated and changed through Compass releases. Each company's own additions are maintained in-app through Polaris. A company mapping can be put forward to join the shared map.
