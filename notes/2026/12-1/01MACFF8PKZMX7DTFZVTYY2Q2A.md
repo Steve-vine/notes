@@ -1,7 +1,7 @@
 ---
 id: 01MACFF8PKZMX7DTFZVTYY2Q2A
 created: 2026-12-21T14:18:15.635419Z
-updated: 2026-12-21T14:20:50.496607Z
+updated: 2026-12-21T15:18:46.546413Z
 type: task
 title: '[5.3] A benchmark of real cases guards matching, and an agreement figure shows how often two sources say the same thing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2678
 sprint: shmmcvn
 blocked_by:
 - 01MACFCHYCVF5F8QXGTVZCDT18
+comments:
+- id: 01MACJY2GJWKA7NM1Y4BYK88V2
+  author: Steve Vine
+  at: 2026-12-21T15:18:46.546222Z
+  text: 'End of route (stages 5–7): one session, started once both tracks are finished. Not yet assigned.'
 assignee: steve
 label:
 - feature

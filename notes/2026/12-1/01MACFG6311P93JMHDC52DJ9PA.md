@@ -1,7 +1,7 @@
 ---
 id: 01MACFG6311P93JMHDC52DJ9PA
 created: 2026-12-21T14:18:45.729405Z
-updated: 2026-12-21T14:20:54.706009Z
+updated: 2026-12-21T15:18:52.454778Z
 type: task
 title: '[6.3] Configuration baselines per kind of asset: a machine that falls short (not encrypted, no EDR, unsupported OS) is a finding in the register'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,6 +10,11 @@ sprint: shmmcvn
 blocked_by:
 - 01MACFBDW2BT6CN0J7SHQPCJXH
 - 01MACFBVSDFDEJT3Q5VNJ05S6X
+comments:
+- id: 01MACJY896YZ4K9D1EXSTSGM39
+  author: Steve Vine
+  at: 2026-12-21T15:18:52.454614Z
+  text: 'End of route (stages 5–7): one session, started once both tracks are finished. Not yet assigned.'
 assignee: steve
 label:
 - feature

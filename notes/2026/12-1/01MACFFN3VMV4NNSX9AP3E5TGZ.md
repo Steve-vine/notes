@@ -1,7 +1,7 @@
 ---
 id: 01MACFFN3VMV4NNSX9AP3E5TGZ
 created: 2026-12-21T14:18:28.347344Z
-updated: 2026-12-21T14:20:52.50005Z
+updated: 2026-12-21T15:18:47.587468Z
 type: task
 title: '[6.1] Workstation vulnerabilities go live: Automox''s missing updates on every device come into the register as Detected'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,11 @@ blocked_by:
 - 01MACFD7N6SHRXD7ZV2YZFB6YB
 - 01MACFCHYCVF5F8QXGTVZCDT18
 - 01MACFCNASG2E62WM0MYQV9B2N
+comments:
+- id: 01MACJY3H39WM74ASRC6ZQ720J
+  author: Steve Vine
+  at: 2026-12-21T15:18:47.58721Z
+  text: 'End of route (stages 5–7): one session, started once both tracks are finished. Not yet assigned.'
 assignee: steve
 label:
 - feature

@@ -1,7 +1,7 @@
 ---
 id: 01MACFFX3RGPVE4RWEDZGY362E
 created: 2026-12-21T14:18:36.536092Z
-updated: 2026-12-21T14:20:53.4525Z
+updated: 2026-12-21T15:18:49.444693Z
 type: task
 title: '[6.2] The register reads by fix ("Update Edge on 40 machines") and groups endpoint findings, stored per machine but shown as one line'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2680
 sprint: shmmcvn
 blocked_by:
 - 01MACFBDW2BT6CN0J7SHQPCJXH
+comments:
+- id: 01MACJY5B448PAQD4940TM0JV0
+  author: Steve Vine
+  at: 2026-12-21T15:18:49.444524Z
+  text: 'End of route (stages 5–7): one session, started once both tracks are finished. Not yet assigned.'
 assignee: steve
 label:
 - feature
