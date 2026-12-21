@@ -1,0 +1,23 @@
+---
+id: 01MACFBQHJC28K6XDWA90AA42W
+created: 2026-12-21T14:16:19.762852Z
+updated: 2026-12-21T14:16:19.762852Z
+type: task
+title: '[2.3] Container images, code repositories and cloud accounts become assets by rule, so findings on them stop waiting on Unmatched'
+priority: medium
+task_status: todo
+label: feature
+assignee: steve
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2664
+---
+**Route stage 2: one asset register.** Needs ADR [0.1]. On the chain.
+
+**Why**
+32,916 findings on 1,021 targets wait on Unmatched, with no owner and no fix-by date. Most are Aikido's code repositories, containers and clouds, plus AWS and Azure resources discovery didn't place.
+
+**Done when**
+- Rules (by source, kind of target, name pattern or tag) make an asset of the right kind for each target automatically: image, repository, cloud account or resource. Its owner, criticality and business service come from the rule.
+- Placing a target by hand still works for exceptions. "Ignore this target" stays.
+- Unmatched holds only targets no rule or person has placed, and the count drops accordingly.
+- Polaris can propose the rules from the targets waiting, as it does for discovery rules.
