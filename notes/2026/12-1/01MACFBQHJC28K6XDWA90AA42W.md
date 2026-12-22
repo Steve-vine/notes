@@ -1,7 +1,7 @@
 ---
 id: 01MACFBQHJC28K6XDWA90AA42W
 created: 2026-12-21T14:16:19.762852Z
-updated: 2026-12-22T10:54:16.635189Z
+updated: 2026-12-22T20:42:06.372636Z
 type: task
 title: '[2.3] Container images, code repositories and cloud accounts become assets by rule, so findings on them stop waiting on Unmatched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,6 +36,19 @@ comments:
     For Steve: on production, "Propose rules" against the Aikido and AWS/Azure targets waiting on Unmatched, and preview before saving. The Unmatched count should drop.
 
     Screenshots: ~/compass-uat/sprint-144/COM-2664/
+- id: 01MAFQTTN4P0BCAE1N2EFDAG4M
+  author: Steve Vine
+  at: 2026-12-22T20:42:06.366526Z
+  text: |-
+    Applied on staging Test Company 22 Dec: four asset rules saved (owner, criticality and business service left unset):
+    1. Aikido · Issues in code repositories → Code repository: 122 targets, 5,373 open findings, 122 assets.
+    2. Aikido · Issues in containers → Container image: 12 targets, 0 open findings, 12 assets.
+    3. Aikido · Issues in clouds → Cloud account: 25 targets, 4,850 open findings, 25 assets. Polaris proposed "System", but these are Aikido's AWS accounts and Azure subscriptions.
+    4. Any source's cloud accounts (Aikido, no longer read) → Cloud account: 6 targets, 0 findings, 6 made. Their names match rule 3's accounts.
+    - Not saved: Polaris's "AWS cloud resources → systems" (446 targets, 426 new systems with ID-like names). Cloud resources keep Discovered (ADR 0202 §4.2).
+    - Unmatched: 846 targets / 10,918 findings before, 700 / 1,579 after. Some of that is the Automox server feed's new unmatched servers.
+    - Technology assets went from 17 to 176. Look at: "technology_out_of_support" went from 15 to 174, so the new repositories, images and cloud accounts seem to count as out of support, while an asset's own Lifecycle reads Support "Not recorded". Also, the Aikido history arriving with them (fixed 14,841, accepted 7,941) lifted average days to fix to 191.
+    - Polaris's save timed out each time, but every rule saved within a couple of minutes.
 assignee: steve
 label:
 - feature

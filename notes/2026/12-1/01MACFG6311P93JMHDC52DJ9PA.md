@@ -1,7 +1,7 @@
 ---
 id: 01MACFG6311P93JMHDC52DJ9PA
 created: 2026-12-21T14:18:45.729405Z
-updated: 2026-12-22T10:56:12.067817Z
+updated: 2026-12-22T20:42:09.798694Z
 type: task
 title: '[6.3] Configuration baselines per kind of asset: a machine that falls short (not encrypted, no EDR, unsupported OS) is a finding in the register'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -57,6 +57,22 @@ comments:
     - I unticked it and saved. Within about a minute VUL-938 read "No longer assessed: the check was taken out of the endpoint baseline. Seen again, it reopens." The baseline is back to none ticked.
 
     Screenshots: ~/compass-uat/sprint-144/COM-2681/
+- id: 01MAFQTY06VD3SP7MXMV6MR6NF
+  author: Steve Vine
+  at: 2026-12-22T20:42:09.79813Z
+  text: |-
+    Applied on staging Test Company 22 Dec: all seven Endpoint baseline checks ticked and saved in Vulnerabilities ▸ Settings, in the browser. No Polaris tool covers it.
+
+    Raised: 882 Misconfigurations on endpoints in 7 issues, all source Endpoint baseline, owner Unassigned (Test Company sets no endpoint owner), 0 overdue:
+    - The device has no working EDR: 114 (high, fix by 5 Jan)
+    - Out of support OS: 27 (high)
+    - Disk isn't encrypted: 2 (high)
+    - Behind on patches: 473 (medium, fix by 21 Jan)
+    - Doesn't meet device policy: 93 (medium)
+    - No MDM manages the device: 38 (medium)
+    - Hasn't reported in to every source: 135 (low, fix by 22 Mar)
+
+    Screenshot: ~/compass-uat/sprint-144/staging-switch-on/04-register-devices-baseline.png
 assignee: steve
 label:
 - feature

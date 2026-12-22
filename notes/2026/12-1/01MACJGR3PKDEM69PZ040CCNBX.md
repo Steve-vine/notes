@@ -1,7 +1,7 @@
 ---
 id: 01MACJGR3PKDEM69PZ040CCNBX
 created: 2026-12-21T15:11:29.910097Z
-updated: 2026-12-22T10:56:19.293469Z
+updated: 2026-12-22T20:42:00.47145Z
 type: task
 title: '[2.6] Transient machines (Karpenter nodes, spot and build instances) fold into their cluster by tag rule and go as soon as they''re gone'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -47,6 +47,15 @@ comments:
     For Steve: the first rule on production, previewing the karpenter nodes before saving (the 14 kept / 52 removed you expected), then a cluster asset's "Machines that come and go" card.
 
     Screenshots: ~/compass-uat/sprint-144/COM-2683/
+- id: 01MAFQTMWQ3208HHX3N3HXTHYF
+  author: Steve Vine
+  at: 2026-12-22T20:42:00.470947Z
+  text: |-
+    Applied on staging Test Company 22 Dec: transient rule saved on Inventory ▸ Discovered ▸ Rules: karpenter.sh/nodepool (any value), standing under the cluster named by eks:eks-cluster-name.
+
+    - Preview (Polaris and the window agreed): 11 kept (7 under AST-88 env-staging-uk, 3 under AST-89 env-staging-us, 1 under AST-90 mgnt-staging-uk), 3 already-gone machines removed, 0 assets folded in, none with nowhere to stand. Production expected 14 kept and 52 removed.
+    - After saving, Polaris lists the rule with 11 machines now.
+    - AST-88 doesn't show the "Machines that come and go" card yet. It may need the next AWS read.
 assignee: steve
 label:
 - feature
