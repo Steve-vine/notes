@@ -1,7 +1,7 @@
 ---
 id: 01MACFB0590FPHS500WZMP4Y4K
 created: 2026-12-21T14:15:55.817091Z
-updated: 2026-12-21T16:06:24.459354Z
+updated: 2026-12-22T10:53:20.382262Z
 type: task
 title: '[1.3] Automox''s vulnerabilities feed reads every server group, medium severity included, so third-party apps on servers are detected'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,6 +37,22 @@ comments:
     The mapping stays as it is. With these reads the feed takes every Windows Server and Linux machine in every group, and medium-severity patches as well as critical and high.
 
     Preview the feed before saving. The servers it newly covers, and anything it can't match to an asset (Unmatched), will show in that preview. I couldn't preview on production myself: preview only works on a saved feed, and saving would have changed production.
+- id: 01MAEP4RKYEVBYCD4YJW7W0MYM
+  author: Steve Vine
+  at: 2026-12-22T10:53:20.382026Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Couldn't check the production feed change. The capability works.
+
+    Steps and what I saw:
+    - I changed the temporary Fake Automox feed's read of /servers to keep only items whose os_name matches (?i)\bWINDOWS 10 PRO\b.
+    - The preview gave 1 item, E2E-LT-11 only. That confirms the match ignores capitals.
+    - The Reads summary reads "Its level 2 follow-on read keeps only items where installed is false and severity matches (?i)^(critical|high|medium|low)$".
+    - A server-OS pattern gave 0 items. That's only because the fake server has no packages and the preview samples the first group.
+    - I deleted the feed afterwards.
+
+    For Steve: apply the reads change to production's Automox feed after the release, and preview it before saving.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2660/
 assignee: steve
 label:
 - improvement

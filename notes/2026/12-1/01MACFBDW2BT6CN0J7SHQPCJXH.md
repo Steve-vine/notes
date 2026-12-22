@@ -1,7 +1,7 @@
 ---
 id: 01MACFBDW2BT6CN0J7SHQPCJXH
 created: 2026-12-21T14:16:09.858572Z
-updated: 2026-12-21T19:42:41.738624Z
+updated: 2026-12-22T10:53:30.552612Z
 type: task
 title: '[2.1] Any asset can hold vulnerabilities: laptops, desktops and mobiles in the register with owners and fix-by dates'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,6 +18,25 @@ comments:
   author: Steve Vine
   at: 2026-12-21T19:42:41.738465Z
   text: 'Merged (#2657). A vulnerability can now sit on a device (a laptop or desktop) as well as on a technology asset or company-wide. It gets an owner and a fix-by date like any other: the owner is the IT owner of endpoints, which you set in Inventory ▸ Settings. Nothing raises device findings by itself yet; later tasks in the route do that. Not on staging yet; that waits for the testing session''s deploy.'
+- id: 01MAEP52HR24SMA87WHKREB18F
+  author: Steve Vine
+  at: 2026-12-22T10:53:30.552355Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw:
+    - I turned on the endpoint baseline's "Workstation disks are encrypted" check (COM-2681). It raised VUL-938 on DEV-994 · E2E-LT-05 and VUL-939 on DEV-2137 · E2E-MAC-04.
+      - Each has an owner (E2E Admin A) and a fix-by date (5 Jan 2027, 14 days left).
+      - The Register's System column names the device.
+    - LT-05's window has a Vulnerabilities section ("Vulnerabilities 1", VUL-938 "The device's disk isn't encrypted") and an "Open in Vulnerabilities →" link.
+      - The link opens the Register reading "1 of 899 open vulnerabilities match · Showing those on DEV-994 · E2E-LT-05", with "Show all devices".
+    - The Register's On filter offers Endpoints (2), Systems and company-wide (897), Servers (0), Cloud accounts (0), Images (0) and Repositories (0).
+
+    A question for Steve, not filed as a bug: Servers reads 0 while technology-asset servers have findings. They count under Systems and company-wide. If Servers is meant to include them, that's worth a look.
+
+    I didn't check the owner coming from the Inventory IT owner as distinct from the fallback owner: both are E2E Admin A here.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2662/
 assignee: steve
 label:
 - feature

@@ -1,7 +1,7 @@
 ---
 id: 01MACFAW21DHQH01P4EHTMHE82
 created: 2026-12-21T14:15:51.6174Z
-updated: 2026-12-21T15:56:15.054198Z
+updated: 2026-12-22T10:53:14.823907Z
 type: task
 title: '[1.2] Automox findings say the update isn''t installed, not the software ("Microsoft Edge is not installed")'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,22 @@ comments:
     - An update with no version reads "<name>: an update is not installed".
 
     Open vulnerabilities pick up the new title at the feed's next run. Closed ones, and titles a person edited, keep theirs. Preview the feed before saving.
+- id: 01MAEP4K677SSDVEJXZ5G6WZ11
+  author: Steve Vine
+  at: 2026-12-22T10:53:14.823731Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Couldn't check the production feed change. The title wording works.
+
+    Steps and what I saw:
+    - On Fake Automox I added a temporary Vulnerabilities feed for missing updates, using this task's title rule. I never approved it and deleted it afterwards.
+    - Its preview read 9 items, 9 mapped.
+    - Titles read as intended:
+      - A KB update: "… (KB5046633) is not installed".
+      - An update with no version from the service falls back to the next wording: "Microsoft Edge 131.0.2903.112: an update is not installed".
+
+    For Steve: apply the title change to production's Automox feed after the release, and look at a few titles in its preview.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2659/
 assignee: steve
 label:
 - bug

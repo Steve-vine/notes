@@ -1,7 +1,7 @@
 ---
 id: 01MACABZ5PAP79EZM0MM6WSKRX
 created: 2026-12-21T12:49:04.694433Z
-updated: 2026-12-21T16:08:27.465351Z
+updated: 2026-12-22T10:53:05.002492Z
 type: task
 title: 'Intune''s Devices feed has been broken since 20 Dec: Windows, iOS and Android devices are going stale'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,19 @@ comments:
     - If one device's details keep failing after that, the run still finishes. That device keeps what was last read about it, and the run's problems say how many devices it was. If more than ten fail, the run fails as before.
     - Inventory ▸ Devices shows an orange notice at the top while a Devices feed is Broken: "A Devices feed is broken". It names the feed and the date of its last good read, with how long ago. Integration admins get a link to the feed.
     - The integration's tile on Admin ▸ Integrations shows Needs attention with the same line while one of its feeds is Broken or hasn't read one of its lists for 3 days.
+- id: 01MAEP49KA4EPTNEC9MDC0WSH5
+  author: Steve Vine
+  at: 2026-12-22T10:53:05.002175Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Couldn't check. The tile part is seen working.
+
+    Steps and what I saw:
+    - Admin ▸ Integrations ▸ Collection: the Aikido tile reads "Needs attention" and "Issues in clouds feed is broken: what it fills is as of its last good read, 22 Dec 2026 (today)". That's right.
+    - No Devices feed is broken in E2E, so I couldn't see the orange "A Devices feed is broken" notice on Inventory ▸ Devices. The retry of a passing 500 needs a real fault from a live service.
+
+    For Steve: look at production's Intune Devices feed health after the release, and at the Devices notice the next time a Devices feed fails.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2655/
 assignee: steve
 label:
 - bug
