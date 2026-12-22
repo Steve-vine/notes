@@ -1,17 +1,30 @@
 ---
 id: 01MAERHY28FQBYKCZ93FGFS99K
 created: 2026-12-22T11:35:29.096756Z
-updated: 2026-12-22T11:41:11.761038Z
+updated: 2026-12-22T12:20:12.918117Z
 type: task
 title: 'A technology asset that is a device: its sources, "Seen by" and coverage leave out the device''s sources, and count Compass''s own findings as a detecting tool'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2691
 sprint: shmmcvn
+comments:
+- id: 01MAEV3TZPMS703691QBBR6PHB
+  author: Steve Vine
+  at: 2026-12-22T12:20:12.917969Z
+  text: |-
+    Merged: PR #2679 (0ef022ed5). No migration.
+
+    **What changed:**
+    - **A technology asset linked to its device takes the device's sources as its own.** It shows them as pills, with what each provides, when each last saw it, and Broken where the feed is. AST-95 will show Automox, Intune and SentinelOne beside Endpoint baseline. A device source that reports missing updates (Automox's patches) makes the asset detected, as it already does for the device. The asset's coverage line, the Technology assets "No detecting source" and "Stale source" filters, and the Vulnerabilities coverage card all follow from this.
+    - **Findings Compass raises itself never make an asset detected.** That covers Inferred from software, Known exploited, Endpoint baseline and Server agent. They still show as pills. An asset whose only findings come from them reads "nothing checks it".
+    - **"Seen by" on a linked asset** now reads "Seen through its device DEV-n name, by A, B and C." in place of "entered by hand".
+
+    Not on staging yet.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found by the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company; judged by the fix-forward builder.
 
