@@ -1,7 +1,7 @@
 ---
 id: 01MACFBVSDFDEJT3Q5VNJ05S6X
 created: 2026-12-21T14:16:24.109364Z
-updated: 2026-12-21T21:00:25.85281Z
+updated: 2026-12-22T10:54:23.448375Z
 type: task
 title: '[2.4] Owner, criticality, environment and business service come from rules for every asset, endpoints included'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,24 @@ comments:
     - Polaris has no tool for these rules yet, because the Inventory area is at its 128-tool limit.
 
     Not on staging yet; that waits for the testing session's deploy.
+- id: 01MAEP6P6RGT8H4G9RBT1XTD1A
+  author: Steve Vine
+  at: 2026-12-22T10:54:23.448037Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw:
+    - Inventory ▸ Discovered ▸ Rules ▸ Value rules, then Add a value rule.
+      - The window offers: Kind, Seen by, Tag / Tag's value, A fact a source reports / Fact's value, Name ("* stands for anything: LT-*") and Primary user's department.
+      - It sets: Owner, Criticality, Environment, Location and Business service.
+    - With Name E2E-LT-05 and Criticality Low, the preview before saving read "Saving this rule · Sets 1 value: DEV-994 E2E-LT-05: Criticality Low".
+    - After saving, the rules list read "1 · named E2E-LT-05: criticality Low · Values set 1 · Held by a person 0".
+    - LT-05's window has a "Values and who set them" card: Criticality "Low · Set by value rule 1"; the rest "Not set", each with "Set by hand".
+    - I removed the rule. The message reads "Rule removed; the values it set stay until another rule or a person sets them". So E2E-LT-05 still reads Criticality Low.
+
+    I didn't see the card on a technology asset: AST-77 has no rule-set values.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2665/
 assignee: steve
 label:
 - feature

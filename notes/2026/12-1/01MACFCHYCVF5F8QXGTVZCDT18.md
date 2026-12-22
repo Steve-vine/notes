@@ -1,7 +1,7 @@
 ---
 id: 01MACFCHYCVF5F8QXGTVZCDT18
 created: 2026-12-21T14:16:46.796148Z
-updated: 2026-12-21T22:17:20.24899Z
+updated: 2026-12-22T10:54:36.510346Z
 type: task
 title: '[3.2] Every vulnerability says how it''s known: Detected, Exact, Confirmed or Possible, and only the first three count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,21 @@ comments:
     - A request to accept a Possible one still reaches the acceptors.
     - No feed today only lists software for vulnerabilities, so nothing reads Possible until a feed is marked that way or inference (COM-2676) lands.
     - No staging or production change is needed.
+- id: 01MAEP72YYMGH0YMF7TGYTBHPY
+  author: Steve Vine
+  at: 2026-12-22T10:54:36.510163Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw:
+    - Vulnerabilities ▸ Register ▸ Evidence filter offers Detected (63), Exact (807), Confirmed (46) and Possible (0).
+    - Choosing Confirmed and the "Each one" view shows an Evidence column ("Confirmed" on VUL-1 and VUL-862, both Software flaw, source Security Feed).
+    - VUL-1's page:
+      - The Sources card has an Evidence column per sighting: "Lists software", "Confirmed".
+      - The side panel's Evidence reads Confirmed.
+    - VUL-938 (the endpoint baseline finding) reads "Checks machines · Detected" in its Sources card.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2668/
 assignee: steve
 label:
 - feature

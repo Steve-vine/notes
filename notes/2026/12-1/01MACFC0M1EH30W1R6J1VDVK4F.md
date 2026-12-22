@@ -1,7 +1,7 @@
 ---
 id: 01MACFC0M1EH30W1R6J1VDVK4F
 created: 2026-12-21T14:16:29.057475Z
-updated: 2026-12-21T21:07:51.318042Z
+updated: 2026-12-22T10:54:30.216131Z
 type: task
 title: '[2.5] Every asset shows its sources as pills: what each provides, when it last saw the asset, and whether it''s current, stale or broken'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,28 @@ comments:
     - Exact counts of inferred versus detected per app come with ADR 0203 stage 3.
 
     Not on staging yet; that waits for the testing session's deploy.
+- id: 01MAEP6WT8GYMZ32MWE85A0SZF
+  author: Steve Vine
+  at: 2026-12-22T10:54:30.215913Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw:
+    - E2E-LT-15's window shows source pills, each with the date it last saw the device:
+      - "Fake Automox … · 22 Dec 2026" (current)
+      - "Fake Intune … · 12 Nov 2026" (stale, amber)
+      - "Fake SentinelOne …" (current)
+    - The Intune pill's tooltip reads "Provides inventory, installed software, settings / Last saw it 12 Nov 2026 / Stale: not seen within the days Inventory ▸ Settings allows".
+    - The coverage line reads "Vulnerabilities: missing updates from Fake Automox (staging test, COM-2502) · Devices; 2 apps inferred".
+    - MAC-01 reads "Not assessed: no source checks it for vulnerabilities, so none open doesn't mean none".
+    - The Devices Sources filter offers No detecting source and Stale source. Stale source lists 4 (LT-07, 14, 15, 18), matching the coverage card.
+    - Technology assets ▸ More filters ▸ Sources offers No detecting source and Stale source.
+    - AST-77's History tab has a "Sources and coverage" card: "Nessus · 3 Dec 2026" (stale), "Vulnerabilities: detected by Nessus".
+    - Polaris returns the pills and coverage.
+
+    A small thing: in the device window, the pills and coverage line sit with no heading. The technology asset's card has one ("Sources and coverage").
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2666/
 assignee: steve
 label:
 - feature

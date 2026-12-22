@@ -1,7 +1,7 @@
 ---
 id: 01MACFBQHJC28K6XDWA90AA42W
 created: 2026-12-21T14:16:19.762852Z
-updated: 2026-12-21T20:12:33.696779Z
+updated: 2026-12-22T10:54:16.635189Z
 type: task
 title: '[2.3] Container images, code repositories and cloud accounts become assets by rule, so findings on them stop waiting on Unmatched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,6 +18,24 @@ comments:
   author: Steve Vine
   at: 2026-12-21T20:12:33.696564Z
   text: Merged (#2659). Container images, code repositories and cloud accounts that a scanner reports now become assets of their own kind by an asset rule, instead of waiting on Discovered for someone to add them one at a time. Each rule says which kind of asset it makes and can be previewed first. People still add systems, applications and datastores by hand, and the CSV import offers only those three. Not on staging yet; that waits for the testing session's deploy.
+- id: 01MAEP6FHVH53A1B65DZ9FC6RK
+  author: Steve Vine
+  at: 2026-12-22T10:54:16.634988Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed for what E2E can show. Couldn't check a rule actually making assets.
+
+    Steps and what I saw:
+    - Vulnerabilities ▸ Settings ▸ Asset rules has its text, "Propose rules" and "Add an asset rule".
+    - Propose rules says "Nothing an asset rule could take is waiting on Unmatched". That's right: Unmatched holds only 2 Nessus hosts.
+    - The Add an asset rule window has: Names like, From, Kind of target, Each becomes (Container image, Code repository, Cloud account, System, Application), Criticality, Owner and Business service.
+      - A pattern of * alone is refused: "Give a name or part of one, or a source or kind: * alone would fit everything."
+      - "e2e*" previews "Nothing waiting on Unmatched fits it now; new ones that fit get an asset as they arrive."
+      - I cancelled without saving.
+    - Technology assets ▸ Import CSV: the template's kind column offers only system | application | datastore.
+
+    For Steve: on production, "Propose rules" against the Aikido and AWS/Azure targets waiting on Unmatched, and preview before saving. The Unmatched count should drop.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2664/
 assignee: steve
 label:
 - feature
