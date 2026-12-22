@@ -1,17 +1,29 @@
 ---
 id: 01MAEZ9ESPW1AHJNN53AND1BK1
 created: 2026-12-22T13:33:11.350155Z
-updated: 2026-12-22T13:34:39.163157Z
+updated: 2026-12-22T13:53:40.555699Z
 type: task
 title: 'A technology asset linked to its device: the Overview''s "Last seen" tile still reads "Entered by hand"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2692
 sprint: shmmcvn
+comments:
+- id: 01MAF0EYA5678ZAVGWRQTHXH2G
+  author: Steve Vine
+  at: 2026-12-22T13:53:39.653265Z
+  text: |-
+    Merged: PR #2680 (feaafeb64). No migration, no API change. Not on staging yet.
+
+    What changed: the Overview's Last seen tile now shows the same thing as the Specification's Last seen just under it. That line already counts the sources of the device the asset is linked to (COM-2691). So on AST-95 the tile will read 21 Dec 2026, with Fake Automox · Devices under it, and no longer "Entered by hand". An approximate sign-in reads "about …" in both places.
+
+    An asset with no device and nothing seeing it still reads "Entered by hand". An asset with sources of its own is unchanged.
+
+    To check after the next deploy: open AST-95 E2E-LT-03 in E2E Test Company. The Last seen tile and the Specification's Last seen should give the same date and source.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in the pre-UAT recheck on 22 Dec (staging 83a6c5677), E2E Test Company, while checking COM-2691.
 
