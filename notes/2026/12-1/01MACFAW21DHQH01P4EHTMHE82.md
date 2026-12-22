@@ -1,7 +1,7 @@
 ---
 id: 01MACFAW21DHQH01P4EHTMHE82
 created: 2026-12-21T14:15:51.6174Z
-updated: 2026-12-22T10:53:14.823907Z
+updated: 2026-12-22T20:41:42.493676Z
 type: task
 title: '[1.2] Automox findings say the update isn''t installed, not the software ("Microsoft Edge is not installed")'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -50,6 +50,15 @@ comments:
     For Steve: apply the title change to production's Automox feed after the release, and look at a few titles in its preview.
 
     Screenshots: ~/compass-uat/sprint-144/COM-2659/
+- id: 01MAFQT3AXPH5YH75SYPA73M2N
+  author: Steve Vine
+  at: 2026-12-22T20:41:42.493252Z
+  text: |-
+    Applied on staging Test Company 22 Dec: the Automox server feed's Title slot now uses this task's three wordings (saved together with COM-2660's change, same feed).
+
+    - Preview (sample, 4 of 33 groups): 9 items, 9 mapped. Every sampled title was a KB update and read "<update name> (KBnnnnnnn) is not installed", as intended.
+    - Approved on screen and run once: applied, 1,131 items mapped.
+    - The new devices feed (COM-2679) uses the same wording; its preview showed the non-KB form, e.g. "Microsoft Edge: an update is not installed (version 157.0.4341.57)" and "macOS 27.3.1: an update is not installed (version 27.3.1)".
 assignee: steve
 label:
 - bug

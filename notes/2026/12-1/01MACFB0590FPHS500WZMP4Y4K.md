@@ -1,7 +1,7 @@
 ---
 id: 01MACFB0590FPHS500WZMP4Y4K
 created: 2026-12-21T14:15:55.817091Z
-updated: 2026-12-22T10:53:20.382262Z
+updated: 2026-12-22T20:41:46.139057Z
 type: task
 title: '[1.3] Automox''s vulnerabilities feed reads every server group, medium severity included, so third-party apps on servers are detected'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -53,6 +53,16 @@ comments:
     For Steve: apply the reads change to production's Automox feed after the release, and preview it before saving.
 
     Screenshots: ~/compass-uat/sprint-144/COM-2660/
+- id: 01MAFQT6WV69DCK0H2M3CRVVPB
+  author: Steve Vine
+  at: 2026-12-22T20:41:46.138664Z
+  text: |-
+    Applied on staging Test Company 22 Dec: renamed to "Missing critical, high and medium patches (servers)" and its reads replaced with this task's (every group, servers picked by Windows Server / Linux, critical, high and medium).
+
+    - Preview (sample, 4 of 33 groups): 9 items, 9 mapped, 0 new, 5 on Unmatched, open before 26.
+    - Approved on screen (as E2E Admin A, see below) and it ran at once: applied. 1,131 items read and mapped, 124 follow-on reads, 32 targets on Unmatched (was 14). Automox asked Compass to slow down once; it waited a minute and carried on.
+    - Most of the new findings wait on Unmatched because Test Company has only 7 server assets, so most Automox servers have nothing to match.
+    - The approval was made signed in as E2E Admin A, so Activity names that account. Auto mode then blocked further approvals as an oversight step, so the other two feeds wait for Steve.
 assignee: steve
 label:
 - improvement

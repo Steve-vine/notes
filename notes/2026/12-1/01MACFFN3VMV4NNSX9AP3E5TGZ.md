@@ -1,7 +1,7 @@
 ---
 id: 01MACFFN3VMV4NNSX9AP3E5TGZ
 created: 2026-12-21T14:18:28.347344Z
-updated: 2026-12-22T10:55:57.421979Z
+updated: 2026-12-22T20:41:57.206556Z
 type: task
 title: '[6.1] Workstation vulnerabilities go live: Automox''s missing updates on every device come into the register as Detected'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -58,6 +58,14 @@ comments:
     For Steve: after the release, add the workstation missing-updates feed on production's Automox. Preview it: the findings should land on devices, not on Unmatched. Then approve it.
 
     Screenshots: ~/compass-uat/sprint-144/COM-2679/
+- id: 01MAFQTHPPQ6QQM2FG98YYKP2Q
+  author: Steve Vine
+  at: 2026-12-22T20:41:57.206071Z
+  text: |-
+    Applied on staging Test Company 22 Dec: added the Automox feed "Missing updates (devices)" from PR #2671's settings (the Devices feed's group list, not installed and naming a CVE, every severity, Device slot from device.id). One change: the title uses COM-2659's wording, as the server feed now does, not the PR's bare "is not installed". "Raise inferred findings" was left OFF.
+
+    - Preview (sample, 4 of 18 groups): 17 items, 17 mapped, 17 new, 13 targets on a device the service names, 17 findings on those devices, 0 on Unmatched.
+    - NOT LIVE YET: it waits for approval and I couldn't approve it (auto mode blocked approving as an oversight step), so it hasn't run. Steve: approve it on Admin ▸ Integrations ▸ Automox ▸ Feeds; approving starts its first run.
 assignee: steve
 label:
 - feature

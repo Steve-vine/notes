@@ -1,7 +1,7 @@
 ---
 id: 01MACFD7N6SHRXD7ZV2YZFB6YB
 created: 2026-12-21T14:17:09.03086Z
-updated: 2026-12-22T10:54:57.201547Z
+updated: 2026-12-22T20:41:53.792192Z
 type: task
 title: '[3.1] A feed says what kind of evidence it gives and what it covered on each machine, as settings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,6 +43,14 @@ comments:
     For Steve: after the release, set Evidence and map "What it checked" on production's Automox Devices feed. Then open a device's Software tab and see which apps Automox checks.
 
     Screenshots: ~/compass-uat/sprint-144/COM-2671/
+- id: 01MAFQTEC092YBKQPY6P4XFWAN
+  author: Steve Vine
+  at: 2026-12-22T20:41:53.791658Z
+  text: |-
+    Applied on staging Test Company 22 Dec: the Automox Devices feed's Evidence is now "checks machines" and "lists software", and "What it checked" is mapped from each device's packages (name, version). Nothing else changed.
+
+    - Preview (sample, 4 of 18 groups): 21 items, 21 mapped, 21 updated, 0 new, 0 gone. Each sampled device carried 91 to 128 checked programs.
+    - NOT LIVE YET: the change sent the feed back to "Waiting for approval" and I couldn't approve it (auto mode blocked approving as an oversight step). Steve: approve it on Admin ▸ Integrations ▸ Automox ▸ Feeds. Until then Automox device data stays as last read (01:09 today).
 assignee: steve
 label:
 - feature
