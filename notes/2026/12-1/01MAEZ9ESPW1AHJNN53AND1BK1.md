@@ -1,7 +1,7 @@
 ---
 id: 01MAEZ9ESPW1AHJNN53AND1BK1
 created: 2026-12-22T13:33:11.350155Z
-updated: 2026-12-22T13:33:22.413177Z
+updated: 2026-12-22T13:34:39.163157Z
 type: task
 title: 'A technology asset linked to its device: the Overview''s "Last seen" tile still reads "Entered by hand"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found in the pre-UAT recheck on 22 Dec (staging 83a6c5677), E2E Test Company, while checking COM-2691.
 
