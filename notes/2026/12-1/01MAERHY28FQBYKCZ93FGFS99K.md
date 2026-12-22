@@ -1,7 +1,7 @@
 ---
 id: 01MAERHY28FQBYKCZ93FGFS99K
 created: 2026-12-22T11:35:29.096756Z
-updated: 2026-12-22T12:20:12.918117Z
+updated: 2026-12-22T13:32:41.330733Z
 type: task
 title: 'A technology asset that is a device: its sources, "Seen by" and coverage leave out the device''s sources, and count Compass''s own findings as a detecting tool'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,22 @@ comments:
     - **"Seen by" on a linked asset** now reads "Seen through its device DEV-n name, by A, B and C." in place of "entered by hand".
 
     Not on staging yet.
+- id: 01MAEZ8HFJM5Y1724K6VY5X2BW
+  author: Steve Vine
+  at: 2026-12-22T13:32:41.330561Z
+  text: |-
+    Pre-UAT recheck, 22 Dec (staging 83a6c5677), E2E Test Company as E2E Admin A: Passed, with one related defect logged separately (see below).
+
+    Steps and what I saw on AST-95 E2E-LT-03 (linked to DEV-990), History tab:
+    - Sources and coverage: four pills, Endpoint baseline · 22 Dec 2026, Fake Automox · Devices · 21 Dec 2026, Fake Intune · Devices · 21 Dec 2026, Fake SentinelOne · Devices · 21 Dec 2026, each Current. Hovering Automox: "Provides inventory, patches · Last saw it 21 Dec 2026 · Current".
+    - Coverage line: "Vulnerabilities: missing updates from Fake Automox (staging test, COM-2502) · Devices; 3 apps inferred". It no longer says "detected by Endpoint baseline": the baseline shows as a pill but doesn't make it detected.
+    - Seen by: "Seen through its device DEV-990 E2E-LT-03, by Fake Automox …, Fake Intune … and Fake SentinelOne …". No longer "entered by hand".
+    - AST-95 is not in Technology assets ▸ No detecting source (30 assets, every kind).
+    - Compass's own findings don't make an asset detected: AST-33 E2E pre-UAT 102 dc-1 has only a Known exploited pill and reads "Vulnerabilities: nothing checks it", and it is in the No detecting source list. I couldn't find an asset whose only source is Endpoint baseline to show that case alone.
+
+    Related defect: on AST-95's Overview, the "Last seen" tile at the top still reads "Entered by hand". The Specification under it says last seen 21 Dec 2026 from Fake Automox. Logged as a new task.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2691/
 assignee: steve
 label:
 - bug
