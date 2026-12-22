@@ -1,7 +1,7 @@
 ---
 id: 01MACFG6311P93JMHDC52DJ9PA
 created: 2026-12-21T14:18:45.729405Z
-updated: 2026-12-22T01:10:46.866046Z
+updated: 2026-12-22T09:59:19.465965Z
 type: task
 title: '[6.3] Configuration baselines per kind of asset: a machine that falls short (not encrypted, no EDR, unsupported OS) is a finding in the register'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,7 +38,7 @@ assignee: steve
 label:
 - feature
 priority: low
-task_status: active
+task_status: review
 ---
 **Route stage 6.** Needs [2.1] and [2.4]. Optional: the last piece of the "configuration" goal.
 
