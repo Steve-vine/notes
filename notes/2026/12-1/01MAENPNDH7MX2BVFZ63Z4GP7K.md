@@ -1,7 +1,7 @@
 ---
 id: 01MAENPNDH7MX2BVFZ63Z4GP7K
 created: 2026-12-22T10:45:38.353129Z
-updated: 2026-12-22T11:47:30.408177Z
+updated: 2026-12-22T11:47:46.354091Z
 type: task
 title: 'Vulnerabilities coverage: the Servers links ("servers with no detecting source", "stale") open an empty Technology assets list'
 project: 01KXGC5PTGYHV30VM3E78G76S1
