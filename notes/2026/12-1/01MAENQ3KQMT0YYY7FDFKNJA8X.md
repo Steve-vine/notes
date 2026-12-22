@@ -1,0 +1,26 @@
+---
+id: 01MAENQ3KQMT0YYY7FDFKNJA8X
+created: 2026-12-22T10:45:52.887087Z
+updated: 2026-12-22T10:45:56.370698Z
+type: task
+title: 'Vulnerabilities coverage: "no detecting source" counts don''t match the lists they open (Workstations 10 vs 9; Servers 36 vs 26)'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2687
+sprint: shmmcvn
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: todo
+---
+Found in the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company, while checking COM-2670. COM-2670's "Done when" says the count and the list always agree.
+
+**What happens**
+- Coverage card, Workstations: "10 devices with no detecting source". The link opens Inventory ▸ Devices filtered to No detecting source, which reads "9 of 36 devices match" (E2E-LT-08, LT-09, LT-27, LT-29, MAC-01 to MAC-05). The tenth appears to be a second E2E-LT-09 record (DEV-982, SentinelOne only) that is gone from every source (last seen 10 Dec): the card counts it but the Devices list leaves gone devices out.
+- Coverage card, Servers: "36 servers with no detecting source". Technology assets of kind System with No detecting source come to 26 across both environments (23 production, 3 non-production); 28 of every kind. (The link itself is broken, see the companion bug; this was counted by asking the list directly.)
+- The "stale" counts do match: Workstations 4 = 4, Servers 6 = 6.
+
+**Done when**
+- Each coverage count equals the number of rows in the list its link opens, for devices and for servers: either the card leaves out what the list leaves out (gone devices, decommissioned assets), or the list shows it.
+
+Screenshots: ~/compass-uat/sprint-144/COM-2670/01-coverage-card.png, 02-no-detecting-source-list-9.png
