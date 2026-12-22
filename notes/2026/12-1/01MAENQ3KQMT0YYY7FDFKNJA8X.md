@@ -1,17 +1,34 @@
 ---
 id: 01MAENQ3KQMT0YYY7FDFKNJA8X
 created: 2026-12-22T10:45:52.887087Z
-updated: 2026-12-22T11:26:43.766591Z
+updated: 2026-12-22T12:10:23.743403Z
 type: task
 title: 'Vulnerabilities coverage: "no detecting source" counts don''t match the lists they open (Workstations 10 vs 9; Servers 36 vs 26)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2687
 sprint: shmmcvn
+comments:
+- id: 01MAETHVKZDA4Y7B25VP3QPJCW
+  author: Steve Vine
+  at: 2026-12-22T12:10:23.743262Z
+  text: |-
+    Merged: PR #2677 (6214b34c1). No migration.
+
+    **Why the counts differed:**
+    - Workstations: the card counted DEV-982, the second E2E-LT-09, which is gone from every source. The Devices list leaves gone devices out.
+    - Servers: the card counted technology assets that had been deleted. E2E has 10 deleted Live ones and 3 deleted Decommissioned ones, which is the gap between 36 and 26.
+
+    **What changed:**
+    - The card now leaves out what its lists leave out: deleted assets, decommissioned assets and gone devices.
+    - The Technology assets coverage filters ("no detecting source", "stale source") also leave out decommissioned assets, so a decommissioned one can't appear in a list the card doesn't count.
+    - On E2E, each count should now equal the rows its link opens. A test checks the card against the list.
+
+    Not on staging yet.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company, while checking COM-2670. COM-2670's "Done when" says the count and the list always agree.
 
