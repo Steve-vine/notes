@@ -1,7 +1,7 @@
 ---
 id: 01MACJGR3PKDEM69PZ040CCNBX
 created: 2026-12-21T15:11:29.910097Z
-updated: 2026-12-21T20:27:41.445602Z
+updated: 2026-12-22T10:56:19.293469Z
 type: task
 title: '[2.6] Transient machines (Karpenter nodes, spot and build instances) fold into their cluster by tag rule and go as soon as they''re gone'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,26 @@ comments:
     - Propose rules (and Polaris) suggests tags from servers that come and go.
 
     Production, read only: Moneypenny has 66 Karpenter nodes filed under AST-179/180/181, 14 live and 52 long gone. The first rule should show 14 kept and 52 removed. Steve adds it after the release. Not on staging yet; that waits for the testing session's deploy.
+- id: 01MAEPA7AXXQ8KRJWSJJQTA94G
+  author: Steve Vine
+  at: 2026-12-22T10:56:19.293276Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed for the screens. Couldn't check a rule folding real machines in.
+
+    Steps and what I saw:
+    - Inventory ▸ Discovered ▸ Rules ▸ Transient rules has its explanation ("Machines that come and go … never become assets of their own … Tried before the rules above"), "Propose rules" and "Add a transient rule".
+    - Propose rules says "No tag is shared by servers launched in the last week or already gone". That's right: E2E has no autoscaled machines.
+    - The Add a transient rule window has:
+      - Tag (placeholder karpenter.sh/nodepool) and Value
+      - Or a fact a source reports / Fact's value
+      - They stand under: Their cluster or A technology asset
+      - Tag naming their cluster (eks:eks-cluster-name)
+    - With karpenter.sh/nodepool and eks:eks-cluster-name, it previewed "No machine fits it now; those that fit will stand under their asset as they arrive". I cancelled without saving.
+    - I didn't see the "Machines that come and go" card on an asset: no rule has placed any.
+
+    For Steve: the first rule on production, previewing the karpenter nodes before saving (the 14 kept / 52 removed you expected), then a cluster asset's "Machines that come and go" card.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2683/
 assignee: steve
 label:
 - feature
