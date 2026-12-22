@@ -1,7 +1,7 @@
 ---
 id: 01MAFPCNN7RKDN2Q1Q6GMPYWV0
 created: 2026-12-22T20:16:53.927729Z
-updated: 2026-12-22T20:17:00.957457Z
+updated: 2026-12-22T20:53:01.536438Z
 type: task
 title: 'Inventory ▸ Code and images: a view of the code repositories and container images that are now assets (ADR 0202 §1.5)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: todo
+task_status: active
 ---
 **Missed from the route.** ADR 0202 §1.5 decided on a new **Code and images** view beside Devices and Technology, but no task carried it, so it wasn't built. Steve noticed on 22 Dec that the sprint looks much the same on screen. Needs COM-2664 (images, repositories and cloud accounts become assets by rule), which is merged.
 
