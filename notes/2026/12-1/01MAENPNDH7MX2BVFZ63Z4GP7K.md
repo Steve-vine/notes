@@ -1,17 +1,27 @@
 ---
 id: 01MAENPNDH7MX2BVFZ63Z4GP7K
 created: 2026-12-22T10:45:38.353129Z
-updated: 2026-12-22T11:25:33.674544Z
+updated: 2026-12-22T11:47:30.408177Z
 type: task
 title: 'Vulnerabilities coverage: the Servers links ("servers with no detecting source", "stale") open an empty Technology assets list'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2686
 sprint: shmmcvn
+comments:
+- id: 01MAES7YF8RJX8MN32KBECK3QT
+  author: Steve Vine
+  at: 2026-12-22T11:47:30.408026Z
+  text: |-
+    Merged: PR #2676 (f6ec00ef0). No migration.
+
+    What changed: the Coverage card's Servers links ("no detecting source" and "stale") now open Technology assets with the environment filter on All environments, rather than asking for an environment the list doesn't recognise. They show the servers the card counted. The Workstations links are unchanged.
+
+    Not on staging yet; the coordinating session redeploys.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company, while checking COM-2670.
 
