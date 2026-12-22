@@ -1,7 +1,7 @@
 ---
 id: 01MAENQ3KQMT0YYY7FDFKNJA8X
 created: 2026-12-22T10:45:52.887087Z
-updated: 2026-12-22T10:45:56.370698Z
+updated: 2026-12-22T11:26:43.766591Z
 type: task
 title: 'Vulnerabilities coverage: "no detecting source" counts don''t match the lists they open (Workstations 10 vs 9; Servers 36 vs 26)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found in the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company, while checking COM-2670. COM-2670's "Done when" says the count and the list always agree.
 
