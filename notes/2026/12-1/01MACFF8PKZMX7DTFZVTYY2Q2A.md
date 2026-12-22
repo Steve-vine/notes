@@ -1,7 +1,7 @@
 ---
 id: 01MACFF8PKZMX7DTFZVTYY2Q2A
 created: 2026-12-21T14:18:15.635419Z
-updated: 2026-12-22T00:04:49.641928Z
+updated: 2026-12-22T01:10:34.71319Z
 type: task
 title: '[5.3] A benchmark of real cases guards matching, and an agreement figure shows how often two sources say the same thing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,6 +14,22 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:46.546222Z
   text: 'End of route (stages 5–7): one session, started once both tracks are finished. Not yet assigned.'
+- id: 01MADMSPES8K1K6S5YZKZXVJTM
+  author: Steve Vine
+  at: 2026-12-22T01:10:34.713031Z
+  text: |-
+    Built: PR #2670, stacked on #2669. Migration 1072_benchmark_cases. It will be retargeted to main and merged once #2669 lands. Like the rest of the stack, that waits on the dependency-scan fix (COM-2685).
+
+    What it does:
+    - Vulnerabilities ▸ Coverage shows an agreement figure: how often Compass's own judgement agrees with the tools that check each product, product by product, with "N to look at" opening the disagreements.
+    - On an inferred vulnerability marked False positive, "Keep as a benchmark case" files it as BMK-n. Where the person can decide the software map, it also records "not affected" for that advisory and product, so it never comes back anywhere.
+    - The benchmark now includes the company's own cases. A change to the software map that would break a kept case is refused, and the refusal names the case.
+
+    Settings: none.
+
+    Calls I made:
+    - Agreement compares Compass's Confirmed findings with every tool that covers the product on the machine. Possible findings count on neither side.
+    - Withdrawing a "not affected" decision that a kept case relies on is refused.
 assignee: steve
 label:
 - feature
