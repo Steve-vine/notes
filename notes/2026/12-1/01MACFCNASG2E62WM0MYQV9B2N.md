@@ -1,7 +1,7 @@
 ---
 id: 01MACFCNASG2E62WM0MYQV9B2N
 created: 2026-12-21T14:16:50.265515Z
-updated: 2026-12-21T22:24:07.033227Z
+updated: 2026-12-22T10:54:42.910461Z
 type: task
 title: '[3.3] When a source stops covering an asset its findings become "No longer assessed", never Fixed, and coverage expires after N days unseen'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,22 @@ comments:
     - A feed switched off takes effect at the next hourly pass.
     - "Inference picks those products up" waits on COM-2676, which isn't built yet. Until then, No longer assessed ones stay that way until a source sees them or a person acts.
     - No staging or production change is needed.
+- id: 01MAEP796Y1HV7GN6SMC3PDDHV
+  author: Steve Vine
+  at: 2026-12-22T10:54:42.910252Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw:
+    - Register State filter: "No longer assessed" first read 0. At 10:37 Compass moved 19 vulnerabilities there, and Open dropped from 916 to 899.
+    - They were Nessus findings on assets Nessus stopped seeing more than 14 days ago. For example, VUL-116 (MS17-010) on COM-2384 pre-UAT app server:
+      - The state reads No longer assessed.
+      - Its timeline reads "Compass · 22 Dec 2026, 10:37 · No longer assessed: Nessus hasn't seen preuat-tidy-01.e2e.example for 14 days (last on 3 Dec 2026). Seen again, it reopens."
+      - Sources reads "No longer seen since 22 Dec 2026, 10:37".
+    - The endpoint baseline (COM-2681): taking a check out of the baseline turned its findings No longer assessed, reason "the check was taken out of the endpoint baseline. Seen again, it reopens."
+    - The Inventory ▸ Settings ▸ Old information text was seen (14 days).
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2669/ (and COM-2681/03)
 assignee: steve
 label:
 - feature

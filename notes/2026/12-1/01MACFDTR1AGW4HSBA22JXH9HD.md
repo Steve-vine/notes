@@ -1,7 +1,7 @@
 ---
 id: 01MACFDTR1AGW4HSBA22JXH9HD
 created: 2026-12-21T14:17:28.577317Z
-updated: 2026-12-21T17:47:05.061885Z
+updated: 2026-12-22T10:55:09.792669Z
 type: task
 title: '[4.2] A shared version lookup table reads each source''s version as Compass''s standard version and release line, or says it can''t'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,22 @@ comments:
     Calls made:
     - Matching in Vulnerabilities doesn't use the table yet. Inference does that in COM-2676, so no findings moved with this.
     - The queue items for advisories whose versions don't map to a line, and for source-versus-inference disagreements, wait for COM-2676 and COM-2671.
+- id: 01MAEP83F07SXV0CZETTF6T29M
+  author: Steve Vine
+  at: 2026-12-22T10:55:09.792462Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed for what E2E shows.
+
+    Steps and what I saw:
+    - Discovered ▸ Products has a "Versions to read" list (0 in E2E, so nothing to propose a version rule from).
+    - The product window for Oracle · Java SE:
+      - "In Compass's map · the Security Feed files it as oracle:jre, oracle:jdk".
+      - On each of its 4 machines it shows the reported and the read version: "Java 8 Update 381 · 8.0.3810.9 · Reads 8.0.3810.9 · line 8.0 · Fake Intune (staging test, COM-2502) · Devices".
+    - The Polaris tools for version rules and the benchmark are now in Polaris's list. I didn't run them.
+
+    COM-2688 (from the COM-2675 dry run): Windows 11 versions 23H2 / 24H2 / 26H2 aren't read as release lines ("24H2 isn't shaped as shared's rule reads"). That may belong with the version lookup here.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2673/
 assignee: steve
 label:
 - feature

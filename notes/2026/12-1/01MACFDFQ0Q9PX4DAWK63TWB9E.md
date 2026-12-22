@@ -1,7 +1,7 @@
 ---
 id: 01MACFDFQ0Q9PX4DAWK63TWB9E
 created: 2026-12-21T14:17:17.280571Z
-updated: 2026-12-21T17:26:37.281546Z
+updated: 2026-12-22T10:55:03.912144Z
 type: task
 title: '[4.1] Every installed title maps to a product, confirmed once per title, instead of being triaged one by one in Discovered ▸ Software'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,24 @@ comments:
     - Findings don't follow the map yet. That waits for inference, COM-2676.
     - The queue's "disagreement" and "false positive" items wait for coverage, COM-2671 and COM-2668.
     - Fixed forward in the same PR: a test that keeps Collection feed tools from approving now leaves the Security Feed's own tools to their area.
+- id: 01MAEP7XQ89WN6X79PNX2BRQKC
+  author: Steve Vine
+  at: 2026-12-22T10:55:03.911886Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw:
+    - Inventory ▸ Discovered ▸ Products has four views: To map 42 · Versions to read 0 · Products 15 · Waiting for approval 0.
+    - To map reads "42 titles with no product, 15 of 57 titles mapped". Rows show Title, On, Versions, Found by and Proposals, each with "Propose a product". For example: osquery, 2 servers, 5.24.1 / 5.24.1-1.linux, Server agent.
+    - "Propose a product for "osquery"" says "Nothing changes until someone with the Inventory or Vulnerabilities admin right approves it". It offers:
+      - When the title Is
+      - A product in the map, or A new product (Vendor, Product, Edition)
+      - Evidence
+    - I proposed a new product osquery · osquery. It showed under Waiting for approval as SMR-1, by E2E Admin A on screen.
+    - Decide previewed "Approving it changes · 2 titles newly mapped, on 3 machines: osquery (2 machines): no product → osquery · osquery …".
+    - I rejected it with the reason "Pre-UAT 22 Dec test proposal only; not a real decision" ("It isn't offered again for this title"), so nothing was mapped.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2672/
 assignee: steve
 label:
 - feature

@@ -1,7 +1,7 @@
 ---
 id: 01MACFD7N6SHRXD7ZV2YZFB6YB
 created: 2026-12-21T14:17:09.03086Z
-updated: 2026-12-21T22:04:43.639993Z
+updated: 2026-12-22T10:54:57.201547Z
 type: task
 title: '[3.1] A feed says what kind of evidence it gives and what it covered on each machine, as settings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,21 @@ comments:
     Staging/production change for Steve (I haven't changed any settings myself)
     - Automox ▸ the Devices feed: set Evidence to both "checks machines" and "lists software". Then map the new "What it checked" slot from the device's packages list (every package, installed or not), with the fields name and version. Preview it before saving.
     - Nothing else needs changing. Until a feed is marked "lists software" without "checks machines", nothing reads differently.
+- id: 01MAEP7Q5HZ0QT9HWWKGBSWVH8
+  author: Steve Vine
+  at: 2026-12-22T10:54:57.201346Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Couldn't check the per-app "What it checked" on a device. The settings work.
+
+    Steps and what I saw:
+    - In the temporary (never approved, deleted) Fake Automox Vulnerabilities feed window:
+      - The Evidence setting defaults to "Checks machines", with its explanation.
+      - The feed's Devices area has the "What it checked" (covered) slot.
+    - Fake Automox's real Devices feed has no covered slot mapped, so no device's Software tab can show what a tool checked. I left that feed unchanged.
+
+    For Steve: after the release, set Evidence and map "What it checked" on production's Automox Devices feed. Then open a device's Software tab and see which apps Automox checks.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2671/
 assignee: steve
 label:
 - feature
