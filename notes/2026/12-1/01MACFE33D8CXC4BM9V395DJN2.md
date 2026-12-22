@@ -1,7 +1,7 @@
 ---
 id: 01MACFE33D8CXC4BM9V395DJN2
 created: 2026-12-21T14:17:37.13333Z
-updated: 2026-12-21T18:08:29.090543Z
+updated: 2026-12-22T10:55:17.57374Z
 type: task
 title: '[4.3] Decisions about software are made once per product (approved, not approved, not tracked) and apply by rule to whatever is installed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,28 @@ comments:
     Calls made:
     - The catalogue entry is the existing Software entry, not a new register, so SFT- references and history stay put. Moving today's entries over is COM-2675.
     - "Out of support, no fix" (COM-2677) will read these release lines.
+- id: 01MAEP8B25T37XM1686AN76TFJ
+  author: Steve Vine
+  at: 2026-12-22T10:55:17.573462Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed for the screens. Couldn't check the red notice.
+
+    Steps and what I saw:
+    - Discovered ▸ Products ▸ Products has a Decision column. Every E2E product reads "Not set", from "Compass's map".
+    - Oracle · Java SE's window shows Decision "Not set", a Catalogue entry box (Software entry, Link) and "Propose a decision rule".
+    - The decision rule window:
+      - Products, Vendor, Name matching and Publisher matching
+      - Decision: No, Yes, Exception or Not tracked
+      - Reason and Evidence
+      - A preview: "1 product newly decided, on 4 machines. Oracle · Java SE (4 machines): no decision → Not approved".
+      - I cancelled without proposing.
+    - No product in E2E has a Not approved decision, so I couldn't see the red notice on a machine's software.
+    - The one Not approved Software entry (SFT-20 FortiManager, entered by hand, no product) shows a "Not approved" pill on its row of E2E pre-UAT 102 web-1's Software tab, but no notice at the top of the tab. I think that's right: the notice is for products.
+    - I didn't check support per release line in the window: there's no catalogue entry linked in E2E.
+
+    For Steve: on production, the games rule ("consumer games → Not approved"). Then a device with a game installed should open its software with the red notice.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2674/
 assignee: steve
 label:
 - feature

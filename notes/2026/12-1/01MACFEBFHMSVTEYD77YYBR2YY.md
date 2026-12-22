@@ -1,7 +1,7 @@
 ---
 id: 01MACFEBFHMSVTEYD77YYBR2YY
 created: 2026-12-21T14:17:45.713439Z
-updated: 2026-12-21T19:09:22.210689Z
+updated: 2026-12-22T10:55:26.106429Z
 type: task
 title: '[4.4] Move today''s Software entries, rules, matches and product links into products and the catalogue, keeping every SFT- reference and its history'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,29 @@ comments:
     - Polaris: security_feed_move_software (dry run by default; asks before applying; Inventory admin only). A Software entry's details now say which product it is the catalogue entry for.
 
     Still to do: once this is deployed, someone with Inventory admin runs the dry run on production through Polaris, and Steve reviews the problems before anyone applies it.
+- id: 01MAEP8KCT679EYY0H4D3ZH8P9
+  author: Steve Vine
+  at: 2026-12-22T10:55:26.106191Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Failed. Defect logged: COM-2688.
+
+    Steps and what I saw:
+    - I ran the Polaris move as a dry run only (security_feed_move_software, dry_run true). Nothing moved.
+    - Moves that look right:
+      - SFT-17 Windows Server 2019 becomes the catalogue entry for Microsoft · Windows Server, by its title.
+      - SFT-18 SQL Server 2016 becomes the catalogue entry for SQL Server, by its Security Feed link.
+      - SFT-31 .NET 10 becomes the catalogue entry for .NET (Runtime), with SFT-32 .NET 8 as release line 8.
+      - SFT-27 Windows 11 Pro, SFT-54 7-Zip and SFT-57 Edge become catalogue entries.
+      - Links carried over.
+    - 18 problems in all. Most are expected: hand-entered entries with no product in the map (PHP, FortiOS, Payroll Portal, Rocky, Ubuntu…), and "Splashtop updater" (map its titles first).
+    - COM-2688 covers two that look wrong:
+      - The rule "Every version of Microsoft Edge" fails with "A title rule's op is one of is, starts, contains, pattern".
+      - Windows 11 Pro 24H2 / 26H2 and Enterprise 23H2 can't become release lines of Windows 11: "its version (24H2) names no release line: 24H2 isn't shaped as shared's rule reads".
+    - I couldn't see the Software entry naming the product it is the catalogue entry for: nothing is moved in E2E, so no entry is linked yet.
+
+    For Steve: the production dry run, once COM-2688 is fixed, before anyone applies the move.
+
+    No screenshots (a Polaris answer).
 assignee: steve
 label:
 - chore

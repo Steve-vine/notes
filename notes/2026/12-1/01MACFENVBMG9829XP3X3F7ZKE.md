@@ -1,7 +1,7 @@
 ---
 id: 01MACFENVBMG9829XP3X3F7ZKE
 created: 2026-12-21T14:17:56.331228Z
-updated: 2026-12-22T01:06:17.419607Z
+updated: 2026-12-22T10:55:33.872983Z
 type: task
 title: '[5.1] Inference fills only what no tool covers, decided once per advisory and product, with Possible and its reason where it can''t be sure'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,20 @@ comments:
     Settings: none to apply on deploy. Raising inferred findings has its own switch in Vulnerabilities ▸ Settings, off by default. Switching it on shows a preview first (how many machines, Confirmed, Possible, Known exploited, and how many it leaves to the tools), and nothing is raised until someone saves. Turn it on for production only after you've looked at that preview.
 
     Calls I made: Windows and SQL Server on servers stay with Version match (Microsoft's own fixed builds), so inference doesn't judge them there. Settling an advisory needs the right to decide the software map.
+- id: 01MAEP8TZGP3H3F1RE33JRGPNV
+  author: Steve Vine
+  at: 2026-12-22T10:55:33.872597Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed for the preview. I didn't save the switch on.
+
+    Steps and what I saw:
+    - Vulnerabilities ▸ Settings has the switch "Raise vulnerabilities inferred from installed software", with its explanation (Confirmed raised as Inferred from software or Known exploited, only where a fix exists; Possible raised for someone to confirm and counted nowhere; a tool's answer stands).
+    - Turning it on, without saving, showed "Saved now, it would raise: 136170 Confirmed vulnerabilities, 459 Known exploited and 21705 Possible ones to confirm, across 33 machines (one per CVE per machine), and 0 Out of support, no fix. 0 are left to the tools that check the software, and 0 Confirmed ones have no fix yet, so isn't raised."
+    - I switched it back off and left the page without saving.
+
+    For Steve: 136,170 Confirmed across 33 E2E machines is a lot, roughly 4,000 per machine. That's worth a look before turning it on anywhere. Run the same preview on production first.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2676/
 assignee: steve
 label:
 - feature
