@@ -1,12 +1,27 @@
 ---
 id: 01MADMP8M1HVZ5KK1YGE2ESBXG
 created: 2026-12-22T01:08:42.24154Z
-updated: 2026-12-22T01:08:46.602763Z
+updated: 2026-12-22T01:10:52.08544Z
 type: task
 title: The backend dependency scan can allow a no-fix advisory by ID, with a reason and a date to look again (Pillow ImageMath, GHSA-rr9w-vmjp-9cg9)
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2685
 sprint: shmmcvn
+comments:
+- id: 01MADMT7DN4J0HET5P49WM3KTF
+  author: Steve Vine
+  at: 2026-12-22T01:10:52.085291Z
+  text: |-
+    PR #2673 is open against main. It needs your decision: auto mode wouldn't let me set auto-merge on a change that loosens a security check, and that's the right call.
+
+    What it does: the backend dependency scan now works like the frontend's.
+    - An advisory with no fixed release can be allowed by its ID in app/backend/audit-allowlist.json, with a reason and a date to look again.
+    - Past that date, or once a fix exists, the scan fails again. Every other advisory still fails.
+    - One entry: the Pillow ImageMath advisory (GHSA-rr9w-vmjp-9cg9), allowed until 5 Jan 2027. Compass never uses ImageMath, and Pillow has no fix yet.
+
+    Until this merges, or Pillow ships a fix, the dependency scan fails on every PR. That includes the end-of-route stack (#2669 to #2672).
+
+    To go ahead: run `gh pr merge 2673 --auto --squash`, or tell me to.
 assignee: steve
 label:
 - chore

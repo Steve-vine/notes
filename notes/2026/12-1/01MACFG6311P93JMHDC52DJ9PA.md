@@ -1,7 +1,7 @@
 ---
 id: 01MACFG6311P93JMHDC52DJ9PA
 created: 2026-12-21T14:18:45.729405Z
-updated: 2026-12-22T01:00:00.915912Z
+updated: 2026-12-22T01:10:46.866046Z
 type: task
 title: '[6.3] Configuration baselines per kind of asset: a machine that falls short (not encrypted, no EDR, unsupported OS) is a finding in the register'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,6 +15,25 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:52.454614Z
   text: 'End of route (stages 5–7): one session, started once both tracks are finished. Not yet assigned.'
+- id: 01MADMT2AJHQQ859HAJ78WVRMS
+  author: Steve Vine
+  at: 2026-12-22T01:10:46.865876Z
+  text: |-
+    Built: PR #2672, stacked on #2671. Migration 1073_endpoint_baseline. It merges after the rest of the stack, once the dependency-scan fix (COM-2685) lets PRs through.
+
+    What it does:
+    - Vulnerabilities ▸ Settings ▸ Endpoint baseline: pick which workstation checks a company-owned device must pass. The choices are managed, meets device policy, encrypted, EDR, patched, supported operating system and reports in. None are picked to start.
+    - A device that fails a picked check gets one Misconfiguration from "Endpoint baseline", for example "The device's disk isn't encrypted", with the reason, an owner and a fix-by date.
+    - When the device passes, it closes as Fixed. When the check couldn't tell, it is left as it is.
+    - It becomes No longer assessed when no source has seen the device lately, the device turned personal or went, or the check leaves the baseline.
+    - The fleet checks' screens are unchanged.
+
+    Settings: none for the release. You pick the checks when you want them.
+
+    Calls I made:
+    - The servers' baseline is the checks that already raise on them: Compass checks on technology assets, and the server agent's configuration checks (COM-2280). I added no new server settings.
+    - Automatic updates is left out because no Devices feed answers it yet.
+    - Starting severities: high for encrypted, EDR and supported OS; medium for managed, compliant and patched; low for reports in.
 assignee: steve
 label:
 - feature
