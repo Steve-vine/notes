@@ -1,7 +1,7 @@
 ---
 id: 01MACFEBFHMSVTEYD77YYBR2YY
 created: 2026-12-21T14:17:45.713439Z
-updated: 2026-12-22T10:55:26.106429Z
+updated: 2026-12-22T13:33:36.075945Z
 type: task
 title: '[4.4] Move today''s Software entries, rules, matches and product links into products and the catalogue, keeping every SFT- reference and its history'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -53,6 +53,21 @@ comments:
     For Steve: the production dry run, once COM-2688 is fixed, before anyone applies the move.
 
     No screenshots (a Polaris answer).
+- id: 01MAEZA6YB9WY5S7ZRQ0YBHS02
+  author: Steve Vine
+  at: 2026-12-22T13:33:36.075737Z
+  text: |-
+    Pre-UAT recheck, 22 Dec (staging 83a6c5677), E2E Test Company as E2E Admin A: Passed with COM-2688, as far as E2E can show.
+
+    I ran the Polaris move again as a dry run only. Nothing moved.
+    - "Every version of Microsoft Edge" now becomes a title rule ("title is “Microsoft Edge” → Microsoft · Edge").
+    - Windows 11 Pro 24H2 / 26H2 and Windows 11 Enterprise 23H2 now become release lines 24H2, 26H2 and 23H2 of SFT-27 Windows 11.
+    - The moves that were right before still are: SFT-17 Windows Server, SFT-18 SQL Server, SFT-31 .NET with SFT-32 as line 8, SFT-54 7-Zip, SFT-57 Edge.
+    - Every line says why in plain words, links included. Problems are down from 18 to 14, all hand-entered entries with no product in the map plus the "Splashtop updater" rule ("map them first").
+
+    Couldn't check: a Software entry naming the product it is the catalogue entry for. Nothing is moved in E2E, so no entry is linked yet.
+
+    For Steve: the production dry run, before anyone applies the move.
 assignee: steve
 label:
 - chore
