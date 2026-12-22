@@ -1,17 +1,31 @@
 ---
 id: 01MAFPD5QE3PK8DZZZQ623EJGV
 created: 2026-12-22T20:17:10.382673Z
-updated: 2026-12-22T20:19:16.773247Z
+updated: 2026-12-22T22:39:13.846428Z
 type: task
 title: 'A technology asset''s sources show where people look: "Sources and coverage" on its Overview, and a Sources column on the Technology assets list'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2695
 sprint: shmmcvn
+comments:
+- id: 01MAFYH8WERDVGCZ5XT9R8PRCN
+  author: Steve Vine
+  at: 2026-12-22T22:39:13.294782Z
+  text: |-
+    Merged in PR #2682 (668139596) on 22 Dec. Not on staging yet.
+
+    What changed:
+    - Technology asset page: the "Sources and coverage" card is now at the top of Overview, just under the facts row with Last seen. History still shows the Seen by detail, without the pills.
+    - Inventory ▸ Technology assets: there's a new Sources column after Status. It shows a small pill for each source that sees the asset, with the date and what that source provides on hover. A stale source is marked. When nothing checks the asset, the cell shows a dimmed dash ("Nothing checks it"). Sorting the column puts assets with the most detecting sources last when ascending, first when descending. The column is in the column chooser. The pills arrive with the list, so there's no extra wait per row.
+    - Devices window: the source pills now sit at the top, above the device details (before, they were further down, under the directory section).
+    - The "Discovered by" column is unchanged.
+
+    Merging was held up by two new security advisories in libraries, which made the required dependency check fail on every PR. COM-2698 fixed both, and it's merged.
 assignee: steve
 label:
 - improvement
 priority: high
-task_status: active
+task_status: review
 ---
 Steve, 22 Dec, testing sprint 144 on staging: "nothing really looks any different". COM-2666 put the source pills only at the top of an asset's **History** tab (Seen by has lived there since COM-2378), and the Technology assets list has no column for them. So the sprint's most visible signal, which sources see this machine and whether anything checks it, is hidden.
 
