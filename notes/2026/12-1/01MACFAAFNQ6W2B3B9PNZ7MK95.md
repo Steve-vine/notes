@@ -1,7 +1,7 @@
 ---
 id: 01MACFAAFNQ6W2B3B9PNZ7MK95
 created: 2026-12-21T14:15:33.621671Z
-updated: 2026-12-21T15:15:09.541319Z
+updated: 2026-12-22T10:52:29.034446Z
 type: task
 title: '[0.1] ADR: one asset register — every machine is an asset built from its sources, and any asset can hold findings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,7 +20,7 @@ assignee: steve
 label:
 - brief
 priority: high
-task_status: todo
+task_status: done
 ---
 **Route stage 0: decide.** First of two ADRs for the Inventory and Vulnerabilities redesign agreed in conversation on 21 Dec 2026.
 
