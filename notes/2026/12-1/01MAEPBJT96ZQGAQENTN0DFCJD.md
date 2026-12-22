@@ -1,7 +1,7 @@
 ---
 id: 01MAEPBJT96ZQGAQENTN0DFCJD
 created: 2026-12-22T10:57:03.817943Z
-updated: 2026-12-22T10:57:07.986664Z
+updated: 2026-12-22T10:57:53.244516Z
 type: task
 title: 'Raise inferred findings: the preview would raise 136,170 Confirmed on 33 E2E machines (about 4,000 each), far more than Confirmed should allow'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 Found in the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company, while checking COM-2676.
 
