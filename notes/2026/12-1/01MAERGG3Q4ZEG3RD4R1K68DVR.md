@@ -1,7 +1,7 @@
 ---
 id: 01MAERGG3Q4ZEG3RD4R1K68DVR
 created: 2026-12-22T11:34:42.039861Z
-updated: 2026-12-22T11:34:47.547807Z
+updated: 2026-12-22T11:35:40.315549Z
 type: task
 title: 'Vulnerabilities Register: the On filter''s Servers, Cloud accounts, Images and Repositories always read (0)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found by the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company; judged by the fix-forward builder.
 
