@@ -1,7 +1,7 @@
 ---
 id: 01MADMP8M1HVZ5KK1YGE2ESBXG
 created: 2026-12-22T01:08:42.24154Z
-updated: 2026-12-22T09:59:31.837973Z
+updated: 2026-12-22T10:27:35.446979Z
 type: task
 title: The backend dependency scan can allow a no-fix advisory by ID, with a reason and a date to look again (Pillow ImageMath, GHSA-rr9w-vmjp-9cg9)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,10 @@ comments:
   author: Steve Vine
   at: 2026-12-22T09:59:31.837782Z
   text: 'Steve approved merging this on 22 Dec. #2673 is merged. The Pillow advisory GHSA-rr9w-vmjp-9cg9 is allowed until 5 Jan 2027; after that date, or once Pillow ships a fix, the dependency check fails again and asks for the upgrade.'
+- id: 01MAEMNKWPEDW02HDFF5C2909X
+  author: Steve Vine
+  at: 2026-12-22T10:27:35.446725Z
+  text: 'Pre-UAT pass, 22 Dec (staging d8ad002dc): Couldn''t check: nothing on screen. This is a CI-only change. The evidence is that the dependency check has passed on PRs since #2673 merged (the end-of-route stack #2669–#2672 merged after it). Nothing for Steve to look at.'
 assignee: steve
 label:
 - chore
