@@ -1,7 +1,7 @@
 ---
 id: 01MACFENVBMG9829XP3X3F7ZKE
 created: 2026-12-21T14:17:56.331228Z
-updated: 2026-12-21T22:55:13.123893Z
+updated: 2026-12-22T01:06:17.419607Z
 type: task
 title: '[5.1] Inference fills only what no tool covers, decided once per advisory and product, with Possible and its reason where it can''t be sure'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,11 +17,26 @@ comments:
   author: Steve Vine
   at: 2026-12-21T15:18:38.484108Z
   text: 'End of route (stages 5–7): one session, started once both tracks are finished. Not yet assigned.'
+- id: 01MADMHV6BRZFWXVABXC7A6722
+  author: Steve Vine
+  at: 2026-12-22T01:06:17.419377Z
+  text: |-
+    Merged: PR #2668, db5759bd5 on main. Not on staging and not released. Migration 1070_inference.
+
+    What it does: Compass now raises advisories against installed software only where no tool checks that product on that machine. Each finding says how it's known:
+    - Confirmed: the installed version is definitely affected.
+    - Possible: Compass can't be sure, and it says why. Possible findings are listed but count nowhere.
+
+    Where a tool starts covering a product, Compass's own inferred finding steps back and becomes No longer assessed, never Fixed. A person can settle an advisory once for a product (affected, or not affected) in the software map, and that decision holds everywhere the product is installed.
+
+    Settings: none to apply on deploy. Raising inferred findings has its own switch in Vulnerabilities ▸ Settings, off by default. Switching it on shows a preview first (how many machines, Confirmed, Possible, Known exploited, and how many it leaves to the tools), and nothing is raised until someone saves. Turn it on for production only after you've looked at that preview.
+
+    Calls I made: Windows and SQL Server on servers stay with Version match (Microsoft's own fixed builds), so inference doesn't judge them there. Settling an advisory needs the right to decide the software map.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 **Route stage 5: inference rebuilt.** Needs [3.1], [3.2], [4.1] and [4.2]. On the chain.
 
