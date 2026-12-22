@@ -1,7 +1,7 @@
 ---
 id: 01MAEPBJT96ZQGAQENTN0DFCJD
 created: 2026-12-22T10:57:03.817943Z
-updated: 2026-12-22T12:04:17.36704Z
+updated: 2026-12-22T13:32:19.217936Z
 type: task
 title: 'Raise inferred findings: the preview would raise 136,170 Confirmed on 33 E2E machines (about 4,000 each), far more than Confirmed should allow'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,6 +37,30 @@ comments:
     A large number can now be understood before saving. No matching change and no benchmark case, since nothing was wrong.
 
     Not done: refreshing E2E's fake laptops to a current Chrome. That's staging data, so it's left to the coordinating session. Not on staging yet.
+- id: 01MAEZ7VWHSXAX0BY6W99Q7AZC
+  author: Steve Vine
+  at: 2026-12-22T13:32:19.217276Z
+  text: |-
+    Pre-UAT recheck, 22 Dec (staging 83a6c5677), E2E Test Company as E2E Admin A: Passed.
+
+    Steps: Vulnerabilities ▸ Settings. Switched on "Raise vulnerabilities inferred from installed software" to see the preview, then switched it off again without pressing Save. After reloading the page the switch reads off, so nothing was saved.
+
+    What the preview ("Saved now, it would raise") showed:
+    - Total: "136,170 Confirmed vulnerabilities, 459 Known exploited and 21,705 Possible ones to confirm, across 33 machines (one per CVE per machine), and 0 Out of support, no fix". Still high, as expected while the E2E laptops run Chrome 131.
+    - "Where it comes from":
+      - Google · Chrome: 129,600 to count on 27 machines (at 131.0.6778.140)
+      - Apple · macOS: 4,155 to count, 2,039 Possible on 5 machines (at 15.2, 14.7.1)
+      - Microsoft · Microsoft 365 Apps: 2,323 to count, 19,504 Possible on 23 machines (at 16.0.18227.20162)
+      - Microsoft · Edge: 544 to count, 103 Possible on 1 machine
+      - Microsoft · .NET (Runtime): 7 to count, 10 Possible on 1 machine
+    - "Advisories on the most machines": CVE-2025-14174 and CVE-2025-6558 (Chrome, macOS), "Confirmed, known exploited on 32 machines", then CVE-2026-14037 / 14043 / 14044 (Chrome, Edge), Confirmed on 28 machines.
+    The big number can now be understood before saving: it is almost all Chrome 131.
+
+    Two small things for Steve, not defects:
+    - Microsoft 365 Apps reads "2,323 to count". The fix comment said 99 Confirmed. "To count" may include Known exploited or count differently; worth a look when reviewing.
+    - The second line reads "0 Confirmed ones have no fix yet, so isn't raised": the grammar is off ("so aren't raised").
+
+    Screenshot: ~/compass-uat/sprint-144/COM-2689/01-inferred-preview-breakdown.png
 assignee: steve
 label:
 - bug

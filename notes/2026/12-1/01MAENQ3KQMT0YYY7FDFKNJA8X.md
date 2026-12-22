@@ -1,7 +1,7 @@
 ---
 id: 01MAENQ3KQMT0YYY7FDFKNJA8X
 created: 2026-12-22T10:45:52.887087Z
-updated: 2026-12-22T12:10:23.743403Z
+updated: 2026-12-22T13:32:03.838249Z
 type: task
 title: 'Vulnerabilities coverage: "no detecting source" counts don''t match the lists they open (Workstations 10 vs 9; Servers 36 vs 26)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,20 @@ comments:
     - On E2E, each count should now equal the rows its link opens. A test checks the card against the list.
 
     Not on staging yet.
+- id: 01MAEZ7CVY872YAB14E27J5XWZ
+  author: Steve Vine
+  at: 2026-12-22T13:32:03.838072Z
+  text: |-
+    Pre-UAT recheck, 22 Dec (staging 83a6c5677), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw, card count against the rows its link opens:
+    - Workstations, "9 devices with no detecting source" → Devices, "9 of 36 devices match", 1–9 of 9 (E2E-LT-08, LT-09, LT-27, LT-29, MAC-01 to MAC-05). The gone second E2E-LT-09 is no longer counted (it was 10 before).
+    - Workstations, "4 stale" → "4 of 36 devices match".
+    - Servers, "28 servers with no detecting source" → Technology assets, "28 technology assets match", 1–28 of 28 (it was 36 before).
+    - Servers, "6 stale" → "6 technology assets match".
+    Every count equals its list.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2687/ and the server lists in ~/compass-uat/sprint-144/COM-2686/
 assignee: steve
 label:
 - bug

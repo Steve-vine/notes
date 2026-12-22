@@ -1,7 +1,7 @@
 ---
 id: 01MAERGG3Q4ZEG3RD4R1K68DVR
 created: 2026-12-22T11:34:42.039861Z
-updated: 2026-12-22T12:17:03.663189Z
+updated: 2026-12-22T13:32:24.979315Z
 type: task
 title: 'Vulnerabilities Register: the On filter''s Servers, Cloud accounts, Images and Repositories always read (0)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,19 @@ comments:
     Servers is still counted inside "Systems and company-wide" as well, by design. That choice means everything not on an endpoint, and Servers is one kind within it.
 
     Not on staging yet.
+- id: 01MAEZ81GKB7K9QCZ0W1CJJEHZ
+  author: Steve Vine
+  at: 2026-12-22T13:32:24.979115Z
+  text: |-
+    Pre-UAT recheck, 22 Dec (staging 83a6c5677), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw on Vulnerabilities ▸ Register:
+    - No other filters: the On filter reads Endpoints (0), Systems and company-wide (897), Servers (892), Cloud accounts (0), Images (0), Repositories (0). Servers no longer reads (0).
+    - Choosing Servers: "892 of 897 open vulnerabilities match, in 872 issues", the same as its count.
+    - With Severity Critical: the list reads "79 of 897 open vulnerabilities match", and the On filter follows it: Systems and company-wide (79), Servers (79), the others (0).
+    - Cloud accounts, Images and Repositories read (0), as E2E has none (the coverage card says "none recorded" for each).
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2690/
 assignee: steve
 label:
 - bug

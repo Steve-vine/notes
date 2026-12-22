@@ -1,7 +1,7 @@
 ---
 id: 01MAEP5S5Z7D08CP4G4YD0HMWE
 created: 2026-12-22T10:53:53.727704Z
-updated: 2026-12-22T13:03:20.393458Z
+updated: 2026-12-22T13:32:10.706575Z
 type: task
 title: 'Software move dry run: an "every version" rule can''t move (internal message), and Windows 11 versions like 24H2 aren''t read as release lines'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,26 @@ comments:
     - **Every line in the dry run says why, in plain words.** A link to a Security Feed name either says "SFT-n gains the Security Feed name X", or "nothing to carry: it already has that name, so its advisories are already read for it". This covers the "not carried" lines with no reason. An entry whose version names no release line gets a sentence saying so and what to do: give it a version that names its release line, or ask Polaris to propose a version rule. The internal "shared's rule" wording has gone.
 
     Not on staging yet.
+- id: 01MAEZ7KJJ3XNF5ZQVVB459KZT
+  author: Steve Vine
+  at: 2026-12-22T13:32:10.706378Z
+  text: |-
+    Pre-UAT recheck, 22 Dec (staging 83a6c5677), E2E Test Company as E2E Admin A: Passed.
+
+    Steps: ran the Polaris software move as a dry run only (security_feed_move_software, dry run). Nothing moved.
+
+    What I saw:
+    - The rule "Every version of Microsoft Edge" now moves: it becomes a title rule, "title is “Microsoft Edge” → Microsoft · Edge", with no problem.
+    - Windows 11 Pro 24H2 (SFT-28) and 26H2 (SFT-29), and Windows 11 Enterprise 23H2 (SFT-55), each become a release line of SFT-27 Windows 11 Pro (Microsoft · Windows 11), lines 24H2, 26H2 and 23H2.
+    - Every line says why:
+      - each entry that moves names how its product was found (its title, a Security Feed link, discovered titles) and what it becomes;
+      - each link says "… gains the Security Feed name …" or "nothing to carry: … already has the Security Feed name …, so its advisories are already read for it";
+      - each problem is in plain words: "no product in the map matches its title or what discovery found" (PHP, FortiOS, Payroll Portal, Rocky, Ubuntu and the other hand-entered entries), and for the "Splashtop updater" rule "none of the titles it matches today has a product in the map: map them first".
+    - No rule internals and no "shared's rule" wording. Problems are down from 18 to 14.
+
+    Not exercised: an entry whose version names no release line. E2E has none now, so I couldn't see that sentence.
+
+    No screenshots (a Polaris answer).
 assignee: steve
 label:
 - bug
