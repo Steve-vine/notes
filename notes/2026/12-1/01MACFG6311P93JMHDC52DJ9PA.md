@@ -1,7 +1,7 @@
 ---
 id: 01MACFG6311P93JMHDC52DJ9PA
 created: 2026-12-21T14:18:45.729405Z
-updated: 2026-12-22T09:59:19.465965Z
+updated: 2026-12-22T10:56:12.067817Z
 type: task
 title: '[6.3] Configuration baselines per kind of asset: a machine that falls short (not encrypted, no EDR, unsupported OS) is a finding in the register'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,29 @@ comments:
     - The servers' baseline is the checks that already raise on them: Compass checks on technology assets, and the server agent's configuration checks (COM-2280). I added no new server settings.
     - Automatic updates is left out because no Devices feed answers it yet.
     - Starting severities: high for encrypted, EDR and supported OS; medium for managed, compliant and patched; low for reports in.
+- id: 01MAEPA093E2NVXY977NZ9DWZ9
+  author: Steve Vine
+  at: 2026-12-22T10:56:12.067589Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw:
+    - Vulnerabilities ▸ Settings ▸ Endpoint baseline has its explanation ("… None to start") and seven checks, none ticked. Each says how it's raised:
+      - Workstations are managed: "No MDM manages the device", medium
+      - Workstations meet device policy
+      - Workstation disks are encrypted: "The device's disk isn't encrypted", high
+      - Workstations run EDR
+      - Workstations are patched
+      - Workstations run a supported operating system
+      - Workstations report in
+    - I ticked "Workstation disks are encrypted" and saved. It raised two Misconfigurations, source Endpoint baseline, Detected, owner E2E Admin A, fix-by 5 Jan 2027:
+      - VUL-938 on DEV-994 · E2E-LT-05
+      - VUL-939 on DEV-2137 · E2E-MAC-04
+    - VUL-938 reads "E2E-LT-05 falls short of the company's endpoint baseline: Workstation disks are encrypted. Not encrypted: Fake Intune (staging test, COM-2502) · Devices." It has a recommendation.
+    - Devices whose encryption answer is stale or unknown weren't raised, which is right.
+    - I unticked it and saved. Within about a minute VUL-938 read "No longer assessed: the check was taken out of the endpoint baseline. Seen again, it reopens." The baseline is back to none ticked.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2681/
 assignee: steve
 label:
 - feature

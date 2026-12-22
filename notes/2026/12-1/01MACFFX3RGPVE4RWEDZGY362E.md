@@ -1,7 +1,7 @@
 ---
 id: 01MACFFX3RGPVE4RWEDZGY362E
 created: 2026-12-21T14:18:36.536092Z
-updated: 2026-12-22T00:50:46.127684Z
+updated: 2026-12-22T10:56:04.254257Z
 type: task
 title: '[6.2] The register reads by fix ("Update Edge on 40 machines") and groups endpoint findings, stored per machine but shown as one line'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -46,6 +46,24 @@ comments:
     - The By fix view says "systems" and "devices", the Register's own words.
 
     CI note: the first two runs hit unrelated failures: tests that broke when the run crossed midnight UTC, and a flaky SSH test container. Re-running backend-test turned it green.
+- id: 01MAEP9RMYJYZGNPGEJ5AM18E0
+  author: Steve Vine
+  at: 2026-12-22T10:56:04.25393Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed.
+
+    Steps and what I saw:
+    - The Register has "Read the Register: Each one · By issue · By fix", with By issue chosen at first. By issue rows read like "SSH Terrapin Prefix Truncation Weakness · 2 systems + company-wide · Critical · 3 of 3".
+    - By fix has columns Fix, Worst severity, Needed on, CVEs, Open, Overdue, Owners and Fix by. For example:
+      - "Install KB5134640 · Critical · 1 system · CVE-2026-105576 … and 648 more · 653 open · 59 overdue"
+      - "Update curl-minimal, libcurl-minimal to 0:7.76.1-44.el9_9.1 or later."
+      - "Update FortiOS to 7.0.18 or later."
+    - Clicking a fix shows "653 of 916 open vulnerabilities match · Showing what one fix closes: Install KB5134640", with "Show every fix", which returns to all.
+    - Each one shows the per-vulnerability rows.
+
+    I didn't see endpoint findings grouped into one line on many machines: E2E has only 2 endpoint findings, on different devices.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2680/
 assignee: steve
 label:
 - feature

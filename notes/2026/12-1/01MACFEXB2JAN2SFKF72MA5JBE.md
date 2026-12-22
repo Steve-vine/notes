@@ -1,7 +1,7 @@
 ---
 id: 01MACFEXB2JAN2SFKF72MA5JBE
 created: 2026-12-21T14:18:04.002321Z
-updated: 2026-12-22T09:17:46.53147Z
+updated: 2026-12-22T10:55:45.770435Z
 type: task
 title: '[5.2] Software on a release line with no fix coming reads "Out of support, no fix", not Not patched forever'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,21 @@ comments:
     - Whether a line is out of support comes from the catalogue's dates for that line, otherwise the entry's own (extended support if it has it, else mainstream). A product with no end date is never out of support.
     - A finding that is Confirmed, or Possible only because the advisory doesn't state the line, qualifies.
     - .NET on laptops now maps to the .NET runtime product. Discovery calls it just ".NET".
+- id: 01MAEP96KA759J6E21KDKWTW6R
+  author: Steve Vine
+  at: 2026-12-22T10:55:45.77019Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Passed for what's on screen. Couldn't check one being raised.
+
+    Steps and what I saw:
+    - Vulnerabilities ▸ Settings: "Fix Out of support, no fix within [90] days" is on, with its explanation (one per machine and product, listing the CVEs, its own fix-by date from when first seen; off, it has none).
+    - The Overview card "Out of support, no fix" reads 0, "Upgrade to a supported release".
+    - The Register Kind filter has "Out of support, no fix (0)".
+    - The inference preview (COM-2676) says it would raise 0 Out of support, no fix. Nothing in E2E is on an out-of-support line with unfixed advisories while inference is off, so none exist to open.
+
+    For Steve: on production, after turning on inference, check the card and one finding's CVE list.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2677/
 assignee: steve
 label:
 - feature

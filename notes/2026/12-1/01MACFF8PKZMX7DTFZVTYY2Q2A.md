@@ -1,7 +1,7 @@
 ---
 id: 01MACFF8PKZMX7DTFZVTYY2Q2A
 created: 2026-12-21T14:18:15.635419Z
-updated: 2026-12-22T09:17:47.892844Z
+updated: 2026-12-22T10:55:51.455605Z
 type: task
 title: '[5.3] A benchmark of real cases guards matching, and an agreement figure shows how often two sources say the same thing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,20 @@ comments:
     Calls I made:
     - Agreement compares Compass's Confirmed findings with every tool that covers the product on the machine. Possible findings count on neither side.
     - Withdrawing a "not affected" decision that a kept case relies on is refused.
+- id: 01MAEP9C4Z566K9GMQCZWW9XQC
+  author: Steve Vine
+  at: 2026-12-22T10:55:51.455413Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Couldn't check "Keep as a benchmark case". The Agreement section is seen.
+
+    Steps and what I saw:
+    - Vulnerabilities ▸ Overview, under Coverage, has an "Agreement" section reading "Agreement shows here once a tool checks software Compass also judges". That's right for E2E today.
+    - There are no inferred findings in E2E (raising them is off, and I didn't save it on), so there's no inferred false positive to "Keep as a benchmark case" from.
+    - The benchmark tool is now in Polaris's list. I didn't run it.
+
+    For Steve: after inference is on in production, mark an inferred false positive and keep it as a benchmark case. Agreement should fill once Automox's "What it checked" is mapped (COM-2671).
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2678/ (the coverage card screenshot shows Agreement)
 assignee: steve
 label:
 - feature

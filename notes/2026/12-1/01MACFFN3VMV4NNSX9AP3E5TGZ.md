@@ -1,7 +1,7 @@
 ---
 id: 01MACFFN3VMV4NNSX9AP3E5TGZ
 created: 2026-12-21T14:18:28.347344Z
-updated: 2026-12-22T09:17:48.269466Z
+updated: 2026-12-22T10:55:57.421979Z
 type: task
 title: '[6.1] Workstation vulnerabilities go live: Automox''s missing updates on every device come into the register as Detected'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,6 +44,20 @@ comments:
     Calls I made:
     - Only a certain match places a finding on a device: exactly one live device with that ID, in the same integration and account. A name alone never does.
     - The device feed takes every severity but only updates that name a CVE. The server feed keeps its critical-and-high choice.
+- id: 01MAEP9HZD29QHT8PVQPMD4Z60
+  author: Steve Vine
+  at: 2026-12-22T10:55:57.421771Z
+  text: |-
+    Pre-UAT pass, 22 Dec (staging d8ad002dc), E2E Test Company as E2E Admin A: Couldn't check the live feed. The device slot and preview work.
+
+    Steps and what I saw:
+    - I added a temporary Vulnerabilities feed on Fake Automox (never approved, deleted afterwards). It read /servergroups, then /servers?groupId={id}, then each server's packages, keeping those not installed with a severity, with the Device slot from device.id.
+    - The feed window shows the Device slot with its help text.
+    - The preview read "Through E2E fake Automox: 9 items read, 9 mapped. It would make 9 new, 7 targets on a device the service names, 9 findings on those devices." It read a sample: 1 of 2 groups.
+
+    For Steve: after the release, add the workstation missing-updates feed on production's Automox. Preview it: the findings should land on devices, not on Unmatched. Then approve it.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2679/
 assignee: steve
 label:
 - feature
