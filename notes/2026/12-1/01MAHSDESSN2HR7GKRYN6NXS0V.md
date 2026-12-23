@@ -1,17 +1,39 @@
 ---
 id: 01MAHSDESSN2HR7GKRYN6NXS0V
 created: 2026-12-23T15:48:14.265553Z
-updated: 2026-12-23T16:29:14.134552Z
+updated: 2026-12-23T17:45:10.408156Z
 type: task
 title: 'Release-line rule (COM-2703) fires where it shouldn''t: .NET Framework advisories make every modern .NET machine Possible, old macOS fixes make newer macOS Possible; and nobody can see a version''s reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2705
 sprint: shmmcvn
+comments:
+- id: 01MAJ03JG8WMYX4H0FPNVK4VK8
+  author: Steve Vine
+  at: 2026-12-23T17:45:10.40788Z
+  text: |-
+    Built and merged: PR #2692, main 192c28cae. Not deployed. Nothing stored changes, so no tidy is needed.
+
+    What changed
+    - An old fix published late no longer makes newer release lines Possible. Compass now knows the newest fix each line had before an advisory. If the advisory names a fix behind that, it isn't treated as new. This is general, with no product named. For Edge, whose lines are its build numbers, only a whole release behind counts, because Microsoft revises the build it names later. Edge is unchanged.
+    - .NET Framework is now a family of its own, set in the shared version table's configuration. The table gains a general "family", and no code names a product. An advisory naming only Framework builds says nothing about a .NET 5–10 runtime.
+    - Software entry ▸ Security tab: this case now reads "No fix stated for its release line: possible" and counts among those to check.
+    - Vulnerabilities ▸ Settings ▸ inferred-findings preview: each product under "Where it comes from" has a Why link. It opens the product's versions, the five with most findings first and then "Other versions". Each shows how many findings are Confirmed, Known exploited or Possible, and why. The figures add up to the product's line.
+
+    Measured on Test Company's data (staging export, preview rebuilt offline, main → this change)
+    - Total: Confirmed 766,794 → 766,794; Known exploited 1,146 → 1,146; Possible 1,149,950 → 1,143,905 (−6,045).
+    - Edge: identical (273,929 / 374 / 126,951). The 21,370 not affected → Possible on Edge 157–159 is unchanged machine by machine. Chrome is unchanged.
+    - .NET: Possible 36,520 → 30,837 (−5,683). Confirmed 8,752 and Known exploited 160 are unchanged. The six Framework-only advisories and CVE-2026-96222 are not affected on 5.0–10.0 again. CVE-2026-62902 stays Possible on 10.0, as intended. CVE-2026-50646/50649/50650 (July 2026, fixes for 8.0 and 9.0 only) now read the same way on 10.0, +3,060; before, their Framework builds hid them. That's why the drop is about −5,700, not the −7,500 expected.
+    - macOS: Possible 13,346 → 12,984 (−362). Confirmed and Known exploited are unchanged. The four macOS 27.3.1 machines stay Possible. That comes from current December advisories naming fixes only for macOS 15 and 26 (for example CVE-2026-145419), not from old fixes.
+
+    To look at on staging once it's deployed:
+    - The preview's Why on .NET and on macOS.
+    - A .NET or Edge Software entry's Security tab, for the new wording.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found in the pre-UAT check of COM-2703 on 23 Dec (staging 67478bbe9). The cause was worked out by COM-2703's builder, read only, rebuilding Test Company's preview offline to its exact figures.
 
