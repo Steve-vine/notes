@@ -1,7 +1,7 @@
 ---
 id: 01MAJ8N536AW1N3AQDTPEKN02B
 created: 2026-12-23T20:14:35.110098Z
-updated: 2026-12-23T20:55:13.074663Z
+updated: 2026-12-23T21:26:07.111417Z
 type: task
 title: A Software entry's Advisories tab says "Its release line is affected" where the preview says "release line not stated", and a server's Software tab counts only some advisories to check (.NET 10 reads "1 advisory" but opens 8)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,46 @@ comments:
     - Known-exploited counts on the badges are unchanged: none of .NET's advisories are known exploited.
 
     To check on staging: E2E ▸ Inventory ▸ Technology assets ▸ mpwxautomate.moneypenny.local ▸ Software. Compare each .NET badge with the Not patched count it opens, then read the To check reasons against Vulnerabilities ▸ Settings ▸ the preview's Why for 10.0.15 and 8.0.33.
+- id: 01MAJCR4G76DNV58294E51TK13
+  author: Steve Vine
+  at: 2026-12-23T21:26:07.111237Z
+  text: |-
+    Pre-UAT check: Passed. Staging db7667ceb, E2E Test Company, as E2E Admin A. Nothing saved.
+
+    1. .NET 10 (SFT-31) ▸ Advisories ▸ Not patched: Not patched 8 (Affected 0, To check 8).
+       - CVE-2026-70194 reads "Release line not stated: possible".
+       - CVE-2026-50646, -50649, -50650 and -62902 read "No fix stated for its release line: possible".
+       - CVE-2026-70161, -70165 and -58649 read "Versions can't be compared".
+       - "Its release line is affected" appears nowhere on the tab.
+
+    2. .NET 8 (SFT-32) ▸ Advisories: Not patched 13 (Affected 8, To check 5).
+       - The 8 affected read "Not patched on 1 of 1 server".
+       - CVE-2026-26131, -26127, -69806 and -70194 read "Release line not stated: possible".
+       - CVE-2026-58649 reads "Versions can't be compared".
+       - "Its release line is affected" appears nowhere on the tab.
+
+    3. Inventory ▸ Technology assets ▸ mpwxautomate.moneypenny.local ▸ Software (45 pieces of software, one page):
+       - .NET 10 reads "8 advisories". Clicking it opens .NET 10's Advisories tab on Not patched 8.
+       - .NET 8 reads "13 advisories". Clicking it opens on Not patched 13.
+       - No other software on this server has a badge. Three other register entries are installed here: Microsoft Edge (SFT-57), Windows Server Datacenter 2019 (SFT-33) and Azure Data Studio 1 (SFT-56). Each one's Advisories tab says "Not linked to a Security Feed product yet", so having no badge is right.
+       - Second server, E2E pre-UAT 102 dc-1 ▸ Software:
+         · Microsoft SQL Server 2016 Standard reads "15 advisories, 2 known exploited". Its tab shows Not patched 15 (Affected 1, To check 14). They match.
+         · Windows Server 2019 Standard reads "3874 advisories, 84 known exploited". Clicking it opens on Not patched 3,874 (Affected 3,804, To check 70). They match.
+
+    4. To-check wording on other entries. Every line has words, with no blanks and no raw codes:
+       - SQL Server 2016: all 14 read "Release line not stated: possible".
+       - Windows Server 2019: "Versions can't be compared".
+       - FortiOS: 4 read "Versions can't be compared".
+       - PHP: 3 read "Versions not stated". Their Affected versions and Fixed in say "Not stated".
+       - Ubuntu 24.04 and Windows 11 Enterprise 23H2 aren't linked to a Security Feed product, so their tabs have nothing to check.
+
+    5. Software assets ▸ Advisories ▸ "Has known-exploited advisories": "4 software assets match": FortiOS, Microsoft SQL Server 2016 Standard, PHP, Windows Server 2019.
+
+    Small things I noticed, not defects of this task:
+    - The server's badge shows "3874 advisories" with no comma. The tab it opens shows "3,874".
+    - FortiOS's Affected versions column shows "FortiOS/8.0.0" for two advisories (CVE-2026-106174 and FG-IR-26-181). That's the advisory's own text, and it was there before this change.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2707/preuat-01 to preuat-08.
 assignee: steve
 label:
 - bug
