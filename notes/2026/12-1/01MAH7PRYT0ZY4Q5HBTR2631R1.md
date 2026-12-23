@@ -1,15 +1,17 @@
 ---
 id: 01MAH7PRYT0ZY4Q5HBTR2631R1
 created: 2026-12-23T10:38:45.210816Z
-updated: 2026-12-23T10:38:45.210816Z
+updated: 2026-12-23T10:38:48.377872Z
 type: task
 title: 'Raise inferred findings: Edge counts Chrome''s advisories as Confirmed on every Edge machine, even fixes Edge has long had (1.14 million of Test Company''s 1.58 million)'
-task_status: todo
-label: bug
-assignee: steve
-priority: high
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2700
+sprint: shmmcvn
+assignee: steve
+label:
+- bug
+priority: high
+task_status: todo
 ---
 Found in the pre-UAT check on 23 Dec (staging 3b575cf50), checking COM-2696's preview in Test Company (looked at only, nothing saved).
 
