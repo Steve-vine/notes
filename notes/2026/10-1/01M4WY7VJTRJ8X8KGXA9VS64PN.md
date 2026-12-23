@@ -1,7 +1,7 @@
 ---
 id: 01M4WY7VJTRJ8X8KGXA9VS64PN
 created: 2026-10-14T10:10:01.434555Z
-updated: 2026-12-23T19:26:32.910792Z
+updated: 2026-12-23T19:27:46.858062Z
 type: memo
 title: 2027 Objectives
 category:
@@ -31,6 +31,7 @@ Joe
 - Admin network/jumpbox - Isolated area for performing admin functions
 - Conditional access policies (especially BYOD and users joining devices to EntraID)
 - [Canaries](https://tracebit.com/use-cases/ai-agent-oversight?_gl=1*ojhc7a*_up*MQ..*_gs*MQ..&gclid=CjwKCAiA_63ZBhBpEiwASTBhpMEmEAik2XLlFxJnmTPIXR-kIsC-m9moF8oDX7YBNJlHfIZ7SfIt2xoCVtoQAvD_BwE&gbraid=0AAAAAqJLYAJFz8zb-eM0a-vm4UWvd5pee)
+- 
 
 John
 - Find an out-of-band system for on-call phones
