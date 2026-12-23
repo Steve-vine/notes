@@ -1,15 +1,17 @@
 ---
 id: 01MAJ8N536AW1N3AQDTPEKN02B
 created: 2026-12-23T20:14:35.110098Z
-updated: 2026-12-23T20:14:35.110098Z
+updated: 2026-12-23T20:14:39.583863Z
 type: task
 title: A Software entry's Advisories tab says "Its release line is affected" where the preview says "release line not stated", and a server's Software tab counts only some advisories to check (.NET 10 reads "1 advisory" but opens 8)
-priority: medium
-assignee: steve
-label: bug
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2707
+sprint: shmmcvn
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: todo
 ---
 Found in the pre-UAT check on 23 Dec (staging a0232cd4c), while checking COM-2706. E2E Test Company, as E2E Admin A. Nothing saved.
 

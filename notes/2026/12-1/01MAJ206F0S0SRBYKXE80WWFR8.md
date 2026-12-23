@@ -1,7 +1,7 @@
 ---
 id: 01MAJ206F0S0SRBYKXE80WWFR8
 created: 2026-12-23T18:18:16.928199Z
-updated: 2026-12-23T19:42:43.940066Z
+updated: 2026-12-23T20:14:54.06281Z
 type: task
 title: 'A Software entry''s Advisories tab says Not patched where the inferred-findings preview says not affected or Possible: .NET 10 at 10.0.15 is compared with the SDK''s fixed versions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,48 @@ comments:
     Test Company has no .NET register entry, so its tabs don't change. Its inferred-findings preview should show fewer .NET "can't compare" Possibles once it's worked out again after deploy.
 
     To check on staging: E2E ▸ Inventory ▸ Software ▸ .NET 10 ▸ Advisories. Compare the counts and lines with Vulnerabilities ▸ Settings ▸ the preview's Why for 10.0.15.
+- id: 01MAJ8NQKEP1GBW3MAAB9FDGXH
+  author: Steve Vine
+  at: 2026-12-23T20:14:54.062611Z
+  text: |-
+    Pre-UAT check: PASSED, with one new defect logged as COM-2707 (wording and a count; the judgements are right). Staging a0232cd4c, E2E Admin A, 23 Dec 20:07–20:15. Nothing saved. The account is back on E2E Test Company.
+
+    1. E2E ▸ Inventory ▸ Software ▸ .NET 10 (SFT-31) ▸ Advisories
+    - Before: Not patched 8, Affected 8, To check 0.
+    - After: Not patched 8, Affected 0, To check 8, Patched 116, All 124. The note above the list says "8 advisories say no versions Compass can compare: decide on Security Feed ▸ Matches."
+    - Patched ("Patched everywhere: 1 server"): CVE-2026-96237, -96238, -96957 and -70190. CVE-2026-96237 no longer reads Not patched for 10.0.15.
+    - To check, each "1 to check" on mpwxautomate.moneypenny.local at 10.0.15:
+      · "Versions can't be compared": CVE-2026-70161, -70165 and -58649.
+      · "No fix stated for its release line: possible": CVE-2026-50646, -50649, -50650 and -62902. These are the four the preview calls Possible.
+      · "Its release line is affected": CVE-2026-70194. The builder expected "No fix stated for its release line: possible" or "release line not stated". See COM-2707.
+
+    2. .NET 8 (SFT-32, 8.0.33)
+    - Not patched 13 (Affected 8, To check 5), Patched 111, All 124.
+    - CVE-2026-96237 reads "8.0.0 to before 8.0.34", fixed in 8.0.34, "Not patched on 1 of 1 server". That's right.
+
+    3. Agreement with the preview (E2E; "Raise inferred findings" switched on without saving; Work it out again)
+    - Totals: 141,608 Confirmed, 459 Known exploited, 21,842 Possible. Before: 141,607, 459 and 21,845.
+    - ".NET (Runtime) on 1 machine (at 10.0.15, 8.0.33): 8 Confirmed and 11 Possible".
+    - Why, 10.0.15: "4 Possible: no fix stated for this release line", "2 Possible: can't compare". These match the tab's four "No fix stated…" and two of its three "can't compare". The tab's other two, CVE-2026-58649 and -70194, also name 8.0.33. The preview counts one finding per CVE per machine and files those two under 8.0.33.
+    - Why, 8.0.33: "8 Confirmed", "4 Possible: release line not stated", "1 Possible: can't compare". That's exactly .NET 8's tab: Affected 8, four "Its release line is affected", and CVE-2026-58649 "Versions can't be compared".
+    - So both screens give the same status for every advisory. They differ in one label: the preview's "release line not stated" reads "Its release line is affected" on the tab (COM-2707).
+    - Switched it back off and left without saving. After a reload it reads off.
+
+    4. Test Company, read only (switched on without saving; worked out 20:13)
+    - Before: 766,944 Confirmed, 1,146 Known exploited, 1,153,264 Possible.
+    - After: 766,670 Confirmed, 1,146 Known exploited, 1,149,077 Possible, across 1,209 machines.
+    - .NET (Runtime) on 1,154 machines: 8,028 Confirmed, 160 Known exploited, 27,115 Possible. Before: 8,752 Confirmed, 30,837 Possible. That's 724 Confirmed and 3,722 Possible fewer.
+    - Other lines now: Chrome 450,316 Confirmed / 492 Known exploited. Edge 273,929 / 374 / 126,951 Possible. macOS 23,466 / 119 / 12,369. Microsoft 365 Apps 10,675 / 969,264 Possible. Other products 256 / 1 / 13,378.
+    - I had no earlier per-product figures to compare. The totals mean the other products together gained about 450 Confirmed and lost about 465 Possible.
+    - Switched it back off and left without saving. After a reload it reads off.
+
+    5. Elsewhere
+    - mpwxautomate.moneypenny.local ▸ Software: .NET 10 reads "1 advisory" and .NET 8 "12 advisories". Clicking "1 advisory" opens a list of 8 Not patched. The badge counts only Affected and "Its release line is affected" (COM-2707).
+    - Software register ▸ Advisories ▸ "Has known-exploited advisories": 4 software assets (FortiOS, Microsoft SQL Server 2016 Standard, PHP, Windows Server 2019). .NET isn't listed, which is right: none of its advisories are known exploited. Polaris returns the same 4.
+
+    New defect: COM-2707, the "Its release line is affected" wording, and the server badge counting fewer advisories than the list it opens.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2706/preuat-01 to preuat-10.
 assignee: steve
 label:
 - bug
