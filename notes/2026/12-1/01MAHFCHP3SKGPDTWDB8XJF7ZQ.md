@@ -1,7 +1,7 @@
 ---
 id: 01MAHFCHP3SKGPDTWDB8XJF7ZQ
 created: 2026-12-23T12:52:58.691179Z
-updated: 2026-12-23T13:30:25.077136Z
+updated: 2026-12-23T14:08:19.517846Z
 type: task
 title: 'Dashboard''s Inventory card: "N out of support" counts technology assets whose support isn''t recorded (Test Company: 15, of which 1 is out of support; E2E: 43, of which 4 are)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,34 @@ comments:
   author: Steve Vine
   at: 2026-12-23T13:29:43.246927Z
   text: '**Steve''s decision, 23 Dec: give it its own figure.** A technology asset whose support is Not recorded no longer counts as "out of support". It gets its own "support unknown" count and filter, as software does since COM-2622 and COM-2701. "Out of support" means support has ended. This replaces the code''s deliberate "Out of support takes Not recorded with it".'
+- id: 01MAHKPGHXDR43WVMRPJJNCA4T
+  author: Steve Vine
+  at: 2026-12-23T14:08:19.51765Z
+  text: |-
+    Built and merged to main (PR #2690, 631bfa6d3). Not deployed yet.
+
+    What you'll see:
+    - The Dashboard's Inventory card: "N out of support" now counts only technology assets whose support has ended. Beside it, a new orange badge, "N technology support unknown", counts the ones with nothing recorded. Each opens Technology assets (In use, every environment) on its own Support filter, and shows exactly as many rows as the badge says.
+    - Technology assets ▸ Support filter: a new "Support unknown" choice. "Out of support" now lists only what has ended, as on the Software tab. The pill on an asset still reads "Not recorded".
+    - Polaris's Inventory summary gives both figures. Asked to list technology assets out of support, it lists only those that have ended. Asked for support unknown, it lists the rest.
+    - Code repositories, images and cloud accounts still read "Doesn't apply" and are never counted in either figure.
+
+    Expected numbers once deployed (from the staging check on 23 Dec):
+    - Test Company: 15 out of support becomes 1 out of support and 14 technology support unknown.
+    - E2E Test Company: 43 out of support becomes 4 out of support and 39 technology support unknown.
+
+    Left as they were, on purpose:
+    - The "Software is in support" check still fails on an asset with no support recorded, because not knowing isn't evidence of support. It now says the two apart, e.g. "1 technology asset is out of support; 2 technology assets have no support recorded".
+    - A workflow's "supported" test still treats only In support and Extended support as supported, unless someone ticks Not recorded.
+    - An asset whose own support is marked "Unknown" still reads Out of support.
+    - Inventory ▸ Overview is unchanged: it counts software, and never counted Not recorded.
+
+    ADR 0150 has an amendment recording the decision.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 Found in the pre-UAT check on 23 Dec (staging 9fa84e54e), while checking COM-2701 (looked at only, nothing saved).
 
