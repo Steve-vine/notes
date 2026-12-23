@@ -1,7 +1,7 @@
 ---
 id: 01M4WY7VJTRJ8X8KGXA9VS64PN
 created: 2026-10-14T10:10:01.434555Z
-updated: 2026-12-14T10:41:53.059348Z
+updated: 2026-12-23T19:22:41.248558Z
 type: memo
 title: 2027 Objectives
 category:
@@ -30,6 +30,7 @@ Joe
 - Post Quantum Cryptograph - Plan
 - Admin network/jumpbox - Isolated area for performing admin functions
 - Conditional access policies (especially BYOD and users joining devices to EntraID)
+- Canaries
 
 John
 - Find an out-of-band system for on-call phones
