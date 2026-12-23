@@ -1,15 +1,17 @@
 ---
 id: 01MAHSDESSN2HR7GKRYN6NXS0V
 created: 2026-12-23T15:48:14.265553Z
-updated: 2026-12-23T15:48:14.265553Z
+updated: 2026-12-23T15:48:18.352587Z
 type: task
 title: 'Release-line rule (COM-2703) fires where it shouldn''t: .NET Framework advisories make every modern .NET machine Possible, old macOS fixes make newer macOS Possible; and nobody can see a version''s reason'
-priority: high
-assignee: steve
-label: bug
-task_status: todo
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2705
+sprint: shmmcvn
+assignee: steve
+label:
+- bug
+priority: high
+task_status: todo
 ---
 Found in the pre-UAT check of COM-2703 on 23 Dec (staging 67478bbe9). The cause was worked out by COM-2703's builder, read only, rebuilding Test Company's preview offline to its exact figures.
 
