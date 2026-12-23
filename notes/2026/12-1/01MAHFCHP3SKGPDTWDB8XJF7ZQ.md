@@ -1,7 +1,7 @@
 ---
 id: 01MAHFCHP3SKGPDTWDB8XJF7ZQ
 created: 2026-12-23T12:52:58.691179Z
-updated: 2026-12-23T14:08:19.517846Z
+updated: 2026-12-23T15:33:29.232796Z
 type: task
 title: 'Dashboard''s Inventory card: "N out of support" counts technology assets whose support isn''t recorded (Test Company: 15, of which 1 is out of support; E2E: 43, of which 4 are)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,27 @@ comments:
     - Inventory ▸ Overview is unchanged: it counts software, and never counted Not recorded.
 
     ADR 0150 has an amendment recording the decision.
+- id: 01MAHRJEGGTNKQAY4K5T7CV8N4
+  author: Steve Vine
+  at: 2026-12-23T15:33:29.232597Z
+  text: |-
+    Pre-UAT check, 23 Dec, staging 67478bbe9, signed in as E2E Admin A. Only looked, nothing saved: **Passed**.
+
+    E2E Test Company
+    - The Dashboard's Inventory card reads "44 technology assets". The badges read "4 out of support" and, beside it, "39 technology support unknown". The software badges are still there ("5 software out of support", "7 software support unknown").
+    - "4 out of support" opens Technology assets with Status: In use and Support: Out of support. It shows "4 technology assets match": AST-37, AST-36, AST-95 and AST-71, each reading OUT OF SUPPORT.
+    - "39 technology support unknown" opens the same list with Support: Support unknown. It shows "39 technology assets match", 1–39 of 39, and every row reads "Not recorded". AST-76, for example, is in it.
+    - The Support filter offers All, In support, Extended support, Out of support and Support unknown.
+    - With every status shown, the 44 are 4 out of support, 39 Not recorded and 1 Extended support, so nothing is counted twice. E2E has no code repositories or images (Code and images 0).
+
+    Test Company (looked at only)
+    - The card reads "176 technology assets": 7 systems, 8 applications, 2 datastores, 12 container images, 122 code repositories and 25 cloud accounts. The badges read "1 out of support" and "14 technology support unknown".
+    - "1 out of support" opens a list of 1 match: AST-11 MPUSASQLDS, OUT OF SUPPORT.
+    - "14 technology support unknown" opens a list of 14 matches, all Not recorded. They are systems, applications and datastores only.
+    - The 25 cloud accounts all read "Doesn't apply". The 134 code repositories and images are on the Code and images tab, which has no Support column. Neither appears in either figure.
+    - Polaris's Inventory summary gives the same figures: technology out of support 1, technology support unknown 14.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2704/01–07.
 assignee: steve
 label:
 - bug
