@@ -1,17 +1,31 @@
 ---
 id: 01MAFQW4YCVCRCE5NR605N1RZX
 created: 2026-12-22T20:42:49.676024Z
-updated: 2026-12-23T08:43:12.874151Z
+updated: 2026-12-23T10:03:39.658346Z
 type: task
 title: The "Raise inferred findings" preview times out on a real-sized company (about 7 minutes, then "Couldn't work out what it would raise") and leaves the API answering errors to other pages
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2696
 sprint: shmmcvn
+comments:
+- id: 01MAH5PGRA81RPHASWX7ZPA4MF
+  author: Steve Vine
+  at: 2026-12-23T10:03:39.658172Z
+  text: |-
+    Merged in PR #2686 (3b575cf50). Not deployed yet.
+
+    What changes: switch on "Raise inferred findings" and the preview is now worked out in the background. While it works it says how far it has got ("500 of 11,024 advisories judged…"). The answer says when it was worked out and has a "Work it out again" button, and if you come back within ten minutes you see the same answer. If it can't finish, it says why, offers Try again, and nothing else on Compass is affected. The website never works it out itself any more, so other pages can't be slowed by it.
+
+    Timing, on a copy built to Test Company's size (1,263 laptops, about 1,500 titles, about 22,000 advisories): before, 65 seconds, peaking at 1.9 GB of memory (on staging it took about 7 minutes because the page asked up to four times). After, 11 seconds at 0.7 GB. Run against the same data, the old and new figures came out identical, products and advisories included.
+
+    Why it was slow: it judged every advisory separately on every laptop, about 750,000 times, when nearly all laptops share a handful of versions. Now it judges each advisory once per version.
+
+    Worth knowing before switching it on: at Test Company's size it would raise about 1.56 million findings. About 1.1 million of those are Possible, because no Microsoft 365 Apps version can be compared. Raising already happens in the background and is faster now, but that number is the thing to look at on staging first.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found switching sprint 144 on in staging's **Test Company** (production's feeds; 1,263 devices) on 22 Dec, staging ee8cc745f.
 
