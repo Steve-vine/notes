@@ -1,7 +1,7 @@
 ---
 id: 01MAFQWP8651GR9FVBCS7046GJ
 created: 2026-12-22T20:43:07.398001Z
-updated: 2026-12-22T20:43:15.177967Z
+updated: 2026-12-23T08:53:09.104748Z
 type: task
 title: 'Repositories, images and cloud accounts made by rule: Inventory counts them "out of support", and their page says "Entered by hand", offers "Link device" and shows no sources'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 Found switching sprint 144 on in staging's **Test Company** on 22 Dec (staging ee8cc745f). Four asset rules (COM-2664) made 122 code repositories, 12 container images and 31 cloud accounts from Aikido's targets.
 
