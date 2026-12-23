@@ -1,12 +1,17 @@
 ---
 id: 01MAHFCHP3SKGPDTWDB8XJF7ZQ
 created: 2026-12-23T12:52:58.691179Z
-updated: 2026-12-23T12:53:07.671103Z
+updated: 2026-12-23T13:29:43.247129Z
 type: task
 title: 'Dashboard''s Inventory card: "N out of support" counts technology assets whose support isn''t recorded (Test Company: 15, of which 1 is out of support; E2E: 43, of which 4 are)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2704
 sprint: shmmcvn
+comments:
+- id: 01MAHHFTJF5723G6HRQ8SRDD5B
+  author: Steve Vine
+  at: 2026-12-23T13:29:43.246927Z
+  text: '**Steve''s decision, 23 Dec: give it its own figure.** A technology asset whose support is Not recorded no longer counts as "out of support". It gets its own "support unknown" count and filter, as software does since COM-2622 and COM-2701. "Out of support" means support has ended. This replaces the code''s deliberate "Out of support takes Not recorded with it".'
 assignee: steve
 label:
 - bug
