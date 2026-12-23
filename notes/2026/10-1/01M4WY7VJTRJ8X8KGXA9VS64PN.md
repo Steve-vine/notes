@@ -1,7 +1,7 @@
 ---
 id: 01M4WY7VJTRJ8X8KGXA9VS64PN
 created: 2026-10-14T10:10:01.434555Z
-updated: 2026-12-23T19:25:55.235946Z
+updated: 2026-12-23T19:26:01.370832Z
 type: memo
 title: 2027 Objectives
 category:
@@ -40,7 +40,7 @@ Paul
  - Disaster recovery plan
  - Network segmentation (IOT, users2. Keep it.)
  - Netbird
- - Logging (better visibility into logs)
+ - Logging (better visibility into logs from all systems)
 
 Steve
 - Confirm all controls are in place
