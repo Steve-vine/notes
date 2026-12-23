@@ -1,7 +1,7 @@
 ---
 id: 01MAHSDESSN2HR7GKRYN6NXS0V
 created: 2026-12-23T15:48:14.265553Z
-updated: 2026-12-23T17:45:10.408156Z
+updated: 2026-12-23T18:18:43.69508Z
 type: task
 title: 'Release-line rule (COM-2703) fires where it shouldn''t: .NET Framework advisories make every modern .NET machine Possible, old macOS fixes make newer macOS Possible; and nobody can see a version''s reason'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,50 @@ comments:
     To look at on staging once it's deployed:
     - The preview's Why on .NET and on macOS.
     - A .NET or Edge Software entry's Security tab, for the new wording.
+- id: 01MAJ210KFX1NJXXSNQ1YHX497
+  author: Steve Vine
+  at: 2026-12-23T18:18:43.694853Z
+  text: |-
+    Pre-UAT check, 23 Dec 18:11–18:18, staging 192c28cae, as E2E Admin A. Nothing was saved in Compass.
+
+    RESULT: Passed (preview figures, Why, setting left off, E2E totals). The Security tab wording: Couldn't check. New defect COM-2706.
+
+    1. Test Company preview: Passed
+    Steps: switched to Test Company ▸ Vulnerabilities ▸ Settings. Turned "Raise vulnerabilities inferred from installed software" on, without saving. It worked the preview out at 18:13. I pressed "Work it out again" and it gave the same figures at 18:15.
+    - Totals: "766,944 Confirmed vulnerabilities, 1,146 Known exploited and 1,153,264 Possible ones to confirm, across 1,209 machines". At 15:28 it was 766,824 / 1,146 / 1,159,429. Possible is down 6,165, against the builder's −6,045.
+    - Edge: on 1,179 machines, 273,929 Confirmed, 374 Known exploited, 126,951 Possible. Identical to before.
+    - .NET (Runtime): on 1,154 machines, 8,752 Confirmed, 160 Known exploited, 30,837 Possible. Possible is down 5,683, exactly as the builder said.
+    - macOS: on 43 machines, 23,016 Confirmed, 119 Known exploited, 12,834 Possible. Possible is down 482 from 13,316. The builder expected about −360, from his own baseline of 13,346.
+    - Chrome: on 459 machines, 450,316 Confirmed, 492 Known exploited.
+    - Microsoft 365 Apps: 10,675 Confirmed, 969,264 Possible.
+    - Other products: 256 Confirmed, 1 Known exploited, 13,378 Possible.
+    - One thing to note: Confirmed is up 120 (766,824 → 766,944), where the builder expected no change. Edge and .NET Confirmed are unchanged, so the 120 is elsewhere, probably in macOS or Other products. The Security Feed updated several advisories after 15:28 today (for example, Microsoft items at 15:29, 15:51 and 15:52), so this is most likely new data, not the change. The same drift probably explains the bigger macOS drop.
+
+    2. The Why link: Passed
+    - Each "Where it comes from" product has a Why. It opens in place and becomes "Hide why".
+    - It lists the five versions with most findings first, then "Other versions: N findings". Each line counts Known exploited, Confirmed or Possible, with a reason.
+    - Edge: 159.0.4402.55 (68,110), 159.0.4402.72 (50,103), 152.0.4191.53 (31,719), 158.0.4370.61 (27,673), 157.0.4341.60 (11,685), then Other versions (211,964).
+    - macOS: 15.6.1 (5,100), 15.5 (3,855), 26.3 (3,714), 26.5.1 (3,255), 26.2 (2,602), then Other versions (17,443).
+    - .NET: 8.0.34.36622 (10,648), 6.0.36.34217 (8,937), 5.0.17.31219 (3,901), 10.0.16.50000 (2,188), 8.0.28.36119 (1,848), then Other versions (12,227). On 10.0.16.50000, 2,116 are "Possible: no fix stated for this release line".
+    - I added every figure up. For all three products, each version's lines match its total, and the versions add up exactly to the product's line (Confirmed, Known exploited and Possible).
+    - The reasons are in plain words: "the advisory's affected versions include it", "no fix stated for this release line", "release line not stated", "versions not stated", "all versions", "can't compare the advisory's versions".
+    - Cosmetic only: the apostrophe in "advisory's" is curly in one reason and straight in another.
+    - In E2E it was the same. For .NET, 8.0.33 had 17 findings and 10.0.15 had 4, and 7 Confirmed + 14 Possible matches the line. For macOS, 15.2 had 5,208 findings and 14.7.1 had 998, which adds up to 4,101 / 54 / 2,051.
+
+    3. Setting switched back off: Passed
+    - I turned it off in both companies. Save went back to greyed out, and I left without saving.
+    - After a reload, the switch reads off in Test Company and in E2E Test Company.
+
+    4. Security tab wording: Couldn't check
+    - On screen the tab is now "Advisories". Test Company has no .NET or macOS Software entry; its register is SQL Server 2012, Ubuntu 24.04 and two Windows Servers. E2E has no macOS entry.
+    - E2E's .NET 10 (SFT-31) is on one server at 10.0.15. The preview's Why says that version has "4 Possible: no fix stated for this release line". But its Advisories tab shows Not patched 8, Affected 8, To check 0, so the new wording never shows.
+    - The tab also says CVE-2026-96237 is Not patched, although its Fixed in includes 10.0.15. It appears to compare the runtime with the SDK builds the advisory names (10.0.113, 10.0.402). I logged this as COM-2706 in this sprint.
+    - I didn't see "Its release line is affected" anywhere either.
+
+    5. E2E Test Company preview: Passed
+    - "141,607 Confirmed vulnerabilities, 459 Known exploited and 21,845 Possible ones to confirm, across 33 machines". Before, it was 141,607 Confirmed and 21,861 Possible, so Confirmed is unchanged and Possible is down 16.
+
+    Screenshots are in ~/compass-uat/sprint-144/COM-2705/precheck-01…07. The account was left on E2E Test Company, confirmed after a reload, and the browser was closed.
 assignee: steve
 label:
 - bug
