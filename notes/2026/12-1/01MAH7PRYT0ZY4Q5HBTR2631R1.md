@@ -1,7 +1,7 @@
 ---
 id: 01MAH7PRYT0ZY4Q5HBTR2631R1
 created: 2026-12-23T10:38:45.210816Z
-updated: 2026-12-23T12:07:29.540364Z
+updated: 2026-12-23T12:53:26.51841Z
 type: task
 title: 'Raise inferred findings: Edge counts Chrome''s advisories as Confirmed on every Edge machine, even fixes Edge has long had (1.14 million of Test Company''s 1.58 million)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,6 +36,35 @@ comments:
 
     Found while checking (not fixed, separate from this task)
     For 201 Chrome advisories from 9–18 Dec, the Security Feed reads "prior to 159.0.8154.112" as "159.0.8154.112 to before 159.0.8154.112", a range nothing falls in. So Chrome 159.0.8154.108 isn't counted for them: these are missed findings, not false ones. A few Tanium products have the same shape. Worth its own task if you want it.
+- id: 01MAHFDCVPVN7D0KVWR35G2YM3
+  author: Steve Vine
+  at: 2026-12-23T12:53:26.518176Z
+  text: |-
+    Pre-UAT check, 23 Dec, staging 9fa84e54e, as E2E Admin A. Nothing saved: the switch was turned on for the preview only, then off again.
+
+    Result: Passed
+
+    Test Company: Vulnerabilities ▸ Settings ▸ turned "Raise vulnerabilities inferred from installed software" on without saving. The preview worked itself out on opening (12:47). I then pressed "Work it out again" and got the same figures (12:50):
+    - "Saved now, it would raise 758,723 Confirmed vulnerabilities, 1,161 Known exploited and 1,124,436 Possible ones to confirm, across 1,209 machines (one per CVE per machine), and 0 Out of support, no fix." 470 Confirmed findings have no fix yet, so they aren't raised. Before: 1,575,963 Confirmed.
+    - Where it comes from:
+      - Google · Chrome on 459 machines (at 159.0.8154.108, 159.0.8154.59, 158.0.8127.108): 392,273 Confirmed and 492 Known exploited
+      - Microsoft · Edge on 1,179 machines (at 159.0.4402.72, 159.0.4402.55, 159.0.4402.70): 323,901 Confirmed, 389 Known exploited and 101,460 Possible, not counted. Before: 1,138,106 Confirmed.
+      - Apple · macOS on 39 machines: 22,866 Confirmed, 119 Known exploited, 12,522 Possible
+      - Microsoft 365 Apps on 1,143 machines: 10,675 Confirmed, 969,264 Possible
+      - .NET (Runtime) on 1,154 machines: 8,752 Confirmed, 160 Known exploited, 27,814 Possible
+      - Other products: 256 Confirmed, 1 Known exploited, 13,376 Possible
+    - Advisories on the most machines: "CVE-2026-58649 (Microsoft · .NET (Runtime)): Confirmed on 1,148 machines and Possible on 6 more", then CVE-2026-153100, -153102, -153105 and -153115 (Chrome, Edge), each "Confirmed on 605 machines". The Confirmed and Possible split reads as asked. 605 fits: the Chrome machines below 159.0.8154.107, plus the Edge machines on .55.
+    - Edge 323,901 is in line with the estimate of about 327,000, and Chrome 392,273 with about 392,750. The Edge line still names all 1,179 Edge machines (the line counts machines with Edge, not affected ones), so I couldn't read the "about 580 affected" figure from the screen.
+
+    Plausibility check (Security Feed, read only): genuine. CVE-2026-153100, CVE-2026-153115 and CVE-2026-153331 each read: Microsoft · Edge Chromium "before 159.0.4402.70", fixed in 159.0.4402.70 (Microsoft, 18 Dec), against Chrome "before 159.0.8154.107" (16 Dec). Edge 159.0.4402.55 really is behind each. I listed 60 Edge advisories from the last 30 days, and the 16 Dec batch is all Chromium 159 fixes like these, not old advisories with older Edge fixes. CVE-2026-141685, which E2E leads with, gives both Edge lines ("before 158.0.4370.61", "before 156.0.4314.140"), and Compass keeps both.
+
+    Found while checking, logged as COM-2703 (missed findings, not false ones): for the 17 Dec Chromium fixes (CVE-2026-155242, CVE-2026-155252, Chrome "prior to 159.0.8154.112"), the only Edge fix shown is 156.0.4314.155, the Extended Stable line. So Edge 159 machines look already fixed.
+
+    Switched it off, left without saving, reloaded: it reads off in Test Company.
+
+    E2E Test Company, same steps (12:51): "136,180 Confirmed vulnerabilities, 459 Known exploited and 21,705 Possible ones to confirm, across 33 machines". Chrome on 27 machines (131.0.6778.140): 129,195 Confirmed and 405 Known exploited. macOS on 5: 4,101 Confirmed. Microsoft 365 Apps on 23: 2,323 Confirmed. Edge on 1 machine (158.0.4370.45): 554 Confirmed and 103 Possible. .NET on 1: 7 Confirmed. Top advisory: "CVE-2025-6558 (Google · Chrome, Apple · macOS): Confirmed, known exploited, on 31 machines and Possible on 1 more". Then CVE-2026-141685 / -141692 / -141700 / -141701 "Confirmed on 28 machines" (27 Chrome plus the one Edge machine, which is before 158.0.4370.61). Edge's 554 is unchanged, as expected: that machine lists only one Edge version. Switched off, reloaded: reads off.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2700/11-test-company-preview-1247.png, 12-test-company-preview-worked-out-again-1250.png, 13-e2e-preview-1251.png
 assignee: steve
 label:
 - bug

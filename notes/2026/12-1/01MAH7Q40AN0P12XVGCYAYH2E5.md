@@ -1,7 +1,7 @@
 ---
 id: 01MAH7Q40AN0P12XVGCYAYH2E5
 created: 2026-12-23T10:38:56.522766Z
-updated: 2026-12-23T12:05:28.366908Z
+updated: 2026-12-23T12:53:36.164707Z
 type: task
 title: 'Dashboard''s Inventory card: "122 code repositorys", and its links (e.g. "15 out of support") open Inventory ▸ Overview instead of the filtered list'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,31 @@ comments:
     The server counts each figure with the same filters as the list its link opens, so the card and the list can't disagree. Decommissioned assets count as neither out of support nor unowned, as before.
 
     To check: on the Dashboard in Test Company, the Inventory card says "code repositories", and pressing "15 out of support" (or whatever it now shows) opens Technology assets listing that many.
+- id: 01MAHFDP94HA7XKCHKZC487KFW
+  author: Steve Vine
+  at: 2026-12-23T12:53:36.164498Z
+  text: |-
+    Pre-UAT check, 23 Dec, staging 9fa84e54e, as E2E Admin A. Looked at only, nothing saved.
+
+    Result: Passed. One label problem found on the way is logged as COM-2704 (below).
+
+    Test Company. The card reads "176 technology assets · 0 data assets · 4 software assets", with "7 systems", "8 applications", "2 datastores", "12 container images", "122 code repositories", "25 cloud accounts", "32 with no owner", "15 out of support" and "2 software out of support". The plurals are right, and the kinds add up to 176. I pressed each one, and every list showed the card's number:
+    - 7 systems, 8 applications, 2 datastores and 25 cloud accounts: Technology assets, Kind set, All environments, "N technology assets match", the same number of rows.
+    - 122 code repositories: Code and images ▸ Code repositories, "122 code repositories", 1–50 of 122.
+    - 12 container images: Code and images ▸ Container images, "12 container images", 12 rows, all Container image.
+    - 32 with no owner: Owner: No owner, Status: In use (not decommissioned), "32 technology assets match", all Unassigned.
+    - 15 out of support: Support: Out of support, Status: In use, "15 technology assets match", 1–15 of 15.
+    - 2 software out of support: Software assets ▸ Out of support, Deployment: Deployed, 2 rows (SQL Server, Windows Server).
+
+    E2E Test Company. "44 technology assets · 4 data assets · 23 software assets". Systems 42 = 42 rows. Applications 2 = 2. No owner 2 = 2. Out of support 43 = 43. Software out of support 5 = 5, all Out of support. Software support unknown 7 = 7, all Support unknown. Over-allocated licence 1 = 1 ("Over-allocated 2 of 1"). "Holding card or health data, no recertification" 2 = 2, and "Holding restricted data, no recertification" 2 = 2, each with its Recertification filter. I also glanced at Demo: same behaviour.
+
+    Couldn't check: the two "overdue for review" badges (technology and data). No company on staging has an overdue review (Test Company, E2E and Demo all show none), so the badges don't appear.
+
+    Found, logged as COM-2704 (low): "N out of support" includes technology assets whose support is Not recorded. The Out of support filter does the same. In Test Company, only 1 of the 15 reads Out of support (AST-11); the other 14 read "Not recorded". In E2E, 4 of the 43 do. The link and the count agree; the label overstates. Software already has this split since this task.
+
+    Note, no task: "32 with no owner" counts Technology assets only. The unowned code repositories on Code and images aren't included, though they're part of the 176.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2701/11-e2e-inventory-card.png, 12-test-company-inventory-card.png, 13-test-company-15-out-of-support-list.png
 assignee: steve
 label:
 - bug
