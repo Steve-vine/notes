@@ -1,17 +1,38 @@
 ---
 id: 01MAH7Q40AN0P12XVGCYAYH2E5
 created: 2026-12-23T10:38:56.522766Z
-updated: 2026-12-23T11:14:19.020642Z
+updated: 2026-12-23T12:05:28.366908Z
 type: task
 title: 'Dashboard''s Inventory card: "122 code repositorys", and its links (e.g. "15 out of support") open Inventory ▸ Overview instead of the filtered list'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2701
 sprint: shmmcvn
+comments:
+- id: 01MAHCNJ5EPY60QQQVFSX96YHB
+  author: Steve Vine
+  at: 2026-12-23T12:05:28.366682Z
+  text: |-
+    Built and merged: PR #2687, merge commit a77ddeb78. It isn't on staging yet; that comes with the next deploy.
+
+    What changes on the Dashboard's Inventory card:
+    - Each kind reads with its own plural: "122 code repositories", "1 container image", "2 cloud accounts". A new kind can't be added without its plural.
+    - Every count opens the list it counts, and the list shows the same number:
+      - A kind opens Technology assets for that kind with All environments. Code repositories and container images open Code and images.
+      - "N out of support" opens Technology assets with Support: Out of support, Status: In use, All environments.
+      - "N with no owner" opens Technology assets with Owner: No owner, Status: In use.
+      - The two "no recertification" badges open Technology assets with the new Recertification filter.
+      - Overdue reviews are now two badges, "N technology assets overdue for review" and "N data assets overdue for review", each opening its own register's Review overdue filter. One link can't open two lists.
+      - The software badges open Software assets on Deployed. "Software out of support" now means support that has ended, as the Software tab's filter does. Software whose support isn't known has its own badge, "N software support unknown". This number used to be folded into "out of support", so expect that badge to drop.
+    - Technology assets has three new filters: Status "In use (not decommissioned)", Owner "No owner", and Recertification (card or health data, or restricted data, with no recertification).
+
+    The server counts each figure with the same filters as the list its link opens, so the card and the list can't disagree. Decommissioned assets count as neither out of support nor unowned, as before.
+
+    To check: on the Dashboard in Test Company, the Inventory card says "code repositories", and pressing "15 out of support" (or whatever it now shows) opens Technology assets listing that many.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 Found in the pre-UAT check on 23 Dec (staging 3b575cf50), while checking COM-2697.
 
