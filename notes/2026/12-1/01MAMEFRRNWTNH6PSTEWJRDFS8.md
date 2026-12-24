@@ -1,7 +1,7 @@
 ---
 id: 01MAMEFRRNWTNH6PSTEWJRDFS8
 created: 2026-12-24T16:34:58.965147Z
-updated: 2026-12-24T17:24:19.723878Z
+updated: 2026-12-24T17:55:45.698651Z
 type: task
 title: 'Polaris can add and remove value rules and save transient rules: Inventory splits into two Copilot areas to make room'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,22 @@ comments:
     - **New Polaris tools:** list, preview, add and remove value rules, and save and remove transient rules. Each asks the person first and needs the same rights as the screen.
     - **Fixed:** proposing transient rules no longer times out. Each proposal now carries a quick summary of what saving it would do, and the time no longer grows with the number of proposals. What it can't say is which asset a record cites (an incident, for example) and so would be kept; previewing the rule shows that, in about 40 s.
     - **When released:** Copilot users who used discovery through the Inventory agent need to add a Discovery agent.
+- id: 01MAMK3NX2KFCD4P8NQKXZAV43
+  author: Steve Vine
+  at: 2026-12-24T17:55:45.698428Z
+  text: |-
+    Pre-UAT: staging c2fdd94c3, E2E Test Company, as E2E Admin A, 24 Dec 17:58.
+
+    **Passed:**
+    - Connect Polaris ▸ Microsoft 365 Copilot shows "Inventory has two agents: Inventory for … and Discovery for the Discovered tab …".
+    - The area list has Discovery at …/api/mcp/discovery. The address answers and asks for sign-in.
+    - The value-rule screens and API work with the new tools in place (see COM-2714's pass).
+
+    **Couldn't check:**
+    - *Calling the new Polaris tools* (value rules, save and remove transient rule). My staging Polaris connection still has the tool list from before; Steve, reconnecting Compass-staging in claude.ai would refresh it.
+    - *Quick transient proposals.* Staging has no machines that come and go, so there are no proposals: both companies answer an empty list in about 20 ms. I'll confirm on production after the release, where proposing used to time out with 81 Karpenter nodes.
+
+    Screenshot: ~/compass-uat/sprint-144/COM-2715/
 assignee: steve
 priority: high
 task_status: active

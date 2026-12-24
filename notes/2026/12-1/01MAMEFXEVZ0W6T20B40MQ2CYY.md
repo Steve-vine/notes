@@ -1,7 +1,7 @@
 ---
 id: 01MAMEFXEVZ0W6T20B40MQ2CYY
 created: 2026-12-24T16:35:03.771545Z
-updated: 2026-12-24T17:17:09.533227Z
+updated: 2026-12-24T17:55:48.757646Z
 type: task
 title: Polaris can choose the endpoint baseline and run the inferred-findings preview
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,20 @@ comments:
     Small API additions: the preview now counts findings by kind of machine, and each baseline choice says what its check tests. Both are additive, and the Settings screen is unchanged.
 
     Tests: a new integration file against real Postgres, plus the inference tests updated.
+- id: 01MAMK3RWN03D7B3BHKNQ72B7V
+  author: Steve Vine
+  at: 2026-12-24T17:55:48.757464Z
+  text: |-
+    Pre-UAT: staging c2fdd94c3, E2E Test Company, as E2E Admin A, 24 Dec 17:59.
+
+    **Passed:**
+    - The endpoint baseline choices now carry what each check tests. For example, Workstations are managed reads "Every workstation is managed by an MDM: …".
+    - The inferred-findings preview, run fresh, finished and now splits by kind of machine:
+      - workstations: 32 machines, 140,965 Confirmed, 459 Known exploited, 21,598 Possible
+      - servers: 1 machine, 561 Confirmed, 239 Possible
+    - Raising inferred findings stayed off.
+
+    **Couldn't check:** calling the four new Polaris tools. My staging Polaris connection still has the tool list from before; reconnecting Compass-staging in claude.ai would refresh it. After the release I'll use them on production to set Moneypenny's baseline (step 5), unless Steve has saved it on screen by then.
 assignee: steve
 priority: medium
 task_status: active

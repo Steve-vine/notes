@@ -1,7 +1,7 @@
 ---
 id: 01MAMDNEZQSP90RZE44MMTAE6P
 created: 2026-12-24T16:20:36.983558Z
-updated: 2026-12-24T17:08:35.589156Z
+updated: 2026-12-24T17:55:41.167724Z
 type: task
 title: A value rule overwrites an owner, criticality or environment typed by hand before value rules existed
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,20 @@ comments:
     - A typed value equal to what the rule would set reads "Set by hand" but isn't counted as held back.
 
     Tests: two new integration tests against real Postgres; one existing test adjusted.
+- id: 01MAMK3HFFFVRCWP46NWEJ3ZEK
+  author: Steve Vine
+  at: 2026-12-24T17:55:41.167571Z
+  text: |-
+    Pre-UAT: **Passed**. Staging c2fdd94c3, E2E Test Company, as E2E Admin A, 24 Dec 17:55.
+
+    Steps:
+    1. Added AST-255 "E2E pre-UAT COM-2714 hand-set server", criticality Critical and environment Non-production typed when it was added.
+    2. Previewed a value rule (name "E2E pre-UAT COM-2714*" → Low, Production). Both values were listed as held, 2 held of 2.
+    3. Saved the rule as Rule 1. AST-255 kept Critical and Non-production.
+    4. On History ▸ Values and who set them, each reads "Set by hand, over the rules: Rule 1 would set Low" (and "…Production"), with Hand back to the rules.
+    5. Clicked Hand back on Criticality. It changed straight away to Low, "Set by value rule 1". Environment stays held.
+
+    Screenshots: ~/compass-uat/sprint-144/COM-2714/
 assignee: steve
 priority: high
 task_status: active
