@@ -1,7 +1,7 @@
 ---
 id: 01MAMEFRRNWTNH6PSTEWJRDFS8
 created: 2026-12-24T16:34:58.965147Z
-updated: 2026-12-24T17:56:00.783857Z
+updated: 2026-12-24T20:47:32.023276Z
 type: task
 title: 'Polaris can add and remove value rules and save transient rules: Inventory splits into two Copilot areas to make room'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,6 +38,13 @@ comments:
     - *Quick transient proposals.* Staging has no machines that come and go, so there are no proposals: both companies answer an empty list in about 20 ms. I'll confirm on production after the release, where proposing used to time out with 81 Karpenter nodes.
 
     Screenshot: ~/compass-uat/sprint-144/COM-2715/
+- id: 01MAMWY6NQ2A15F2GV1RANWJH4
+  author: Steve Vine
+  at: 2026-12-24T20:47:32.023096Z
+  text: |-
+    Confirmed on production v0.58.0, Moneypenny, 24 Dec ~20:50:
+    - Polaris saved the Karpenter transient rule: tag karpenter.sh/nodepool, standing under the cluster named by aws:eks:cluster-name. It holds 16 machines (10 env-production-uk-pri, 5 env-production-us-pri, 1 mgnt-production-uk-pri). 65 gone nodes were removed; nothing was folded in.
+    - Proposing with no tag now answers in seconds, with Rule 1 listed and nine further proposals. This used to time out.
 assignee: steve
 priority: high
 task_status: review
