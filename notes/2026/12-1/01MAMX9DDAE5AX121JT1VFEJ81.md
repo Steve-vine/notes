@@ -1,15 +1,27 @@
 ---
 id: 01MAMX9DDAE5AX121JT1VFEJ81
 created: 2026-12-24T20:53:39.370085Z
-updated: 2026-12-24T20:53:45.356008Z
+updated: 2026-12-24T22:39:50.125002Z
 type: task
 title: The shared software map knows Windows Server editions, the common Linux distributions and the everyday runtimes
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2718
 sprint: shmmcvn
+comments:
+- id: 01MAN3BRTSJC8KM9E8Q3DXXKM3
+  author: Steve Vine
+  at: 2026-12-24T22:39:48.057063Z
+  text: |-
+    Pre-UAT, staging 811ee105f (24 Dec, ~22:40). **Passed.**
+    - Test Company's software map now covers 84 of its 1,537 titles, up from 67. Every title with "Windows Server" in it maps except the two ".NET … Windows Server Hosting" titles, which are .NET hosting bundles, not the operating system. Every Ubuntu title maps.
+    - E2E Test Company's software move dry run (nothing changed):
+      - "Windows Server Datacenter 2019" (SFT-33) now finds Microsoft · Windows Server.
+      - "UBUNTU 24.04" (SFT-35) becomes the catalogue entry for Canonical · Ubuntu.
+      - ".NET 8" (SFT-32) becomes a release line of .NET.
+    - Next blocker, logged as **COM-2720** and being built: SFT-33 still can't become a release line, because Compass can't read a release from the version "2019". The maintenance queue also lists Windows Server versions "10.0 (17763)" (Directory) and "Microsoft Windows NT 6.3.9600.0" (Azure) as Can't compare.
 assignee: steve
 priority: high
-task_status: active
+task_status: review
 ---
 Found 24 Dec in production setup step 7, the software move dry run for Moneypenny. Only 29 of 351 Software entries could move; 272 failed with "no product in the map matches its title". The map that ships with Compass (34 products, 37 title rules) misses titles every company has:
 
