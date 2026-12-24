@@ -1,12 +1,17 @@
 ---
 id: 01MAM1CZ9Z2S9QX0NW43RX6VQ7
 created: 2026-12-24T12:46:15.871891Z
-updated: 2026-12-24T12:46:18.895702Z
+updated: 2026-12-24T12:55:27.397853Z
 type: task
 title: Saving an asset rule on a large company times out and holds up other work
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2711
 sprint: shmmcvn
+comments:
+- id: 01MAM1XSX5EHPY3JVQMP6KHAVW
+  author: Steve Vine
+  at: 2026-12-24T12:55:27.397637Z
+  text: 'Seen on production: the second (retried) save of the images rule committed ~15 minutes later, after the first had finished, leaving a duplicate rule "container images matching * from Aikido · Issues in containers" with 0 targets and 0 assets. Harmless (the first takes everything) but it must be deleted on screen, and saving the same rule twice must be refused. Each save also held the company''s Security Feed jobs back for several minutes.'
 assignee: steve
 priority: high
 task_status: todo
