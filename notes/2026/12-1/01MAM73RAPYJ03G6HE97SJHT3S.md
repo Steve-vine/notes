@@ -1,7 +1,7 @@
 ---
 id: 01MAM73RAPYJ03G6HE97SJHT3S
 created: 2026-12-24T14:26:05.270655Z
-updated: 2026-12-24T15:04:51.005852Z
+updated: 2026-12-24T15:04:52.668458Z
 type: task
 title: A refused action's message shows twice on rule and asset windows
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,7 +20,7 @@ comments:
     - Screenshot: ~/compass-uat/sprint-144/COM-2712/
 assignee: steve
 priority: medium
-task_status: active
+task_status: review
 ---
 Found in pre-UAT of COM-2711 on staging (24 Dec): saving an asset rule the company already has showed "This company already has that rule…" twice for one Save (one request, one refusal).
 
