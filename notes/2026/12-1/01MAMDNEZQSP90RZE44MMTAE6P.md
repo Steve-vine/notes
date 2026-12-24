@@ -1,7 +1,7 @@
 ---
 id: 01MAMDNEZQSP90RZE44MMTAE6P
 created: 2026-12-24T16:20:36.983558Z
-updated: 2026-12-24T16:20:41.696469Z
+updated: 2026-12-24T16:35:11.294289Z
 type: task
 title: A value rule overwrites an owner, criticality or environment typed by hand before value rules existed
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,7 +9,7 @@ number: 2714
 sprint: shmmcvn
 assignee: steve
 priority: high
-task_status: todo
+task_status: active
 ---
 Found 24 Dec while preparing production's value rules (setup step 3).
 
