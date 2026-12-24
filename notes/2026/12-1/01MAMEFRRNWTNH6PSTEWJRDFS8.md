@@ -1,12 +1,17 @@
 ---
 id: 01MAMEFRRNWTNH6PSTEWJRDFS8
 created: 2026-12-24T16:34:58.965147Z
-updated: 2026-12-24T16:35:08.017657Z
+updated: 2026-12-24T16:49:10.884898Z
 type: task
 title: 'Polaris can add and remove value rules and save transient rules: Inventory splits into two Copilot areas to make room'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2715
 sprint: shmmcvn
+comments:
+- id: 01MAMF9RQ4PZYKH7T86717J8T7
+  author: Steve Vine
+  at: 2026-12-24T16:49:10.884779Z
+  text: 'Added 24 Dec 17:00: on production, Polaris''s "propose transient rules" (no tag) times out. Compass proposes at once, then previews each proposed rule one after another, about 40 s each, which runs past Polaris''s one-minute limit. A single preview finishes in time. Done when also: proposing answers well within the limit, and each proposal still says what saving it would do.'
 assignee: steve
 priority: high
 task_status: active
