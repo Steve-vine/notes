@@ -1,17 +1,35 @@
 ---
 id: 01MAKMC56KV36JWC6WN253PRPH
 created: 2026-12-24T08:58:37.651225Z
-updated: 2026-12-24T08:59:08.650263Z
+updated: 2026-12-24T09:48:07.070825Z
 type: task
 title: 'A Vulnerabilities feed''s findings left on Unmatched are hard to see: its last run doesn''t say how many, and Latest reads filtered by source drops its reads when other sources are busy'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2710
 sprint: shmmcvn
+comments:
+- id: 01MAKQ6S0YBV4PGQC7R63N0R2W
+  author: Steve Vine
+  at: 2026-12-24T09:48:07.070659Z
+  text: |-
+    Merged to main in PR #2697 (437c622c6). Not deployed yet.
+
+    What changes:
+    - A Vulnerabilities feed's last run on Admin ▸ Integrations ▸ Collection ▸ Feeds now labels each figure, and says what it left on Unmatched. For example: "4 findings closed, 1,150 findings on 39 targets wait on Unmatched". New, updated, fixed and reopened count vulnerabilities; closed and already open count findings. The feed's run history, a held run and its preview use the same words.
+    - When Polaris lists the feeds, a Vulnerabilities feed's last run carries the same sentence.
+    - Runs from before this change don't have the findings count. They read "39 targets on Unmatched". Other areas' feeds read as they did.
+    - Latest reads for one source now lists that source's newest reads, however busy other sources have been. Polaris's "what did <source> last bring in" asks this way.
+
+    The wording says "targets", not "servers", because a feed's targets can be servers, repositories or images.
+
+    The Automox servers feed on Test Company will show the new sentence from its first run after deployment. Its 23 Dec run keeps its old figures as "4 findings closed, 39 targets on Unmatched".
+
+    Tests: a read from a quiet source still comes back after 60 newer reads from another source. A run that leaves findings on Unmatched reports them. Both wordings (on screen and from Polaris) are tested.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found on 24 Dec on staging (462983458), checking the Automox feeds Steve approved.
 
