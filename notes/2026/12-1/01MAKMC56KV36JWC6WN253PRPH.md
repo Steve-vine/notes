@@ -1,7 +1,7 @@
 ---
 id: 01MAKMC56KV36JWC6WN253PRPH
 created: 2026-12-24T08:58:37.651225Z
-updated: 2026-12-24T08:58:43.665446Z
+updated: 2026-12-24T08:59:08.650263Z
 type: task
 title: 'A Vulnerabilities feed''s findings left on Unmatched are hard to see: its last run doesn''t say how many, and Latest reads filtered by source drops its reads when other sources are busy'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found on 24 Dec on staging (462983458), checking the Automox feeds Steve approved.
 
