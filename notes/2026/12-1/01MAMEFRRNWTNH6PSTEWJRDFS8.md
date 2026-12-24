@@ -1,7 +1,7 @@
 ---
 id: 01MAMEFRRNWTNH6PSTEWJRDFS8
 created: 2026-12-24T16:34:58.965147Z
-updated: 2026-12-24T16:49:10.884898Z
+updated: 2026-12-24T17:24:19.723878Z
 type: task
 title: 'Polaris can add and remove value rules and save transient rules: Inventory splits into two Copilot areas to make room'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,16 @@ comments:
   author: Steve Vine
   at: 2026-12-24T16:49:10.884779Z
   text: 'Added 24 Dec 17:00: on production, Polaris''s "propose transient rules" (no tag) times out. Compass proposes at once, then previews each proposed rule one after another, about 40 s each, which runs past Polaris''s one-minute limit. A single preview finishes in time. Done when also: proposing answers well within the limit, and each proposal still says what saving it would do.'
+- id: 01MAMHA44BD7JTJ6W75QHVWH0T
+  author: Steve Vine
+  at: 2026-12-24T17:24:19.723721Z
+  text: |-
+    Merged 24 Dec (#2703, c2fdd94c3). On staging next.
+
+    - **New Discovery area:** Copilot address /api/mcp/discovery, 36 tools. It covers Discovered, discovery rules, transient rules and connections; 27 tools moved there and kept their names. Inventory went from 128 tools to 101. The all-areas address is unchanged. A moved tool called at the Inventory address is refused, naming the Discovery address. The Connect page's Copilot card and the admin guide say Inventory now has two agents. ADR 0144 has an amendment note.
+    - **New Polaris tools:** list, preview, add and remove value rules, and save and remove transient rules. Each asks the person first and needs the same rights as the screen.
+    - **Fixed:** proposing transient rules no longer times out. Each proposal now carries a quick summary of what saving it would do, and the time no longer grows with the number of proposals. What it can't say is which asset a record cites (an incident, for example) and so would be kept; previewing the rule shows that, in about 40 s.
+    - **When released:** Copilot users who used discovery through the Inventory agent need to add a Discovery agent.
 assignee: steve
 priority: high
 task_status: active
