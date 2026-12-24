@@ -1,7 +1,7 @@
 ---
 id: 01MAM1CZ9Z2S9QX0NW43RX6VQ7
 created: 2026-12-24T12:46:15.871891Z
-updated: 2026-12-24T13:05:38.875963Z
+updated: 2026-12-24T13:05:46.967688Z
 type: task
 title: Saving an asset rule on a large company times out and holds up other work
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,3 +20,13 @@ assignee: steve
 priority: high
 task_status: active
 ---
+Found on production 24 Dec, setting up 0.56.0 for Moneypenny. On the chain (migration + API).
+
+**What happened:** saving the asset rule "Aikido · Issues in containers → container images" (61 targets, 19,597 findings) ran entirely inside one request (save the rule, make the assets, place every Unmatched target, bring their findings into the register), about 8 minutes on Moneypenny, so Polaris timed out at 60 seconds. A retry ran alongside it and committed 15 minutes later, leaving a duplicate rule and a second set of the 61 container images (e.g. chinwag/builder is both AST-266, holding nothing, and AST-327, holding the targets).
+
+**Done when:**
+- Saving an asset rule saves it at once; making its assets and bringing their findings in happens in the background, with the rule showing Making assets…, Made N assets for N targets, or what went wrong with Try again. The screen and Polaris both show it.
+- Two placing runs on one company (a rule, a feed read) can never make the same asset twice.
+- The same rule can't be saved twice (refused in words, and guarded in the database).
+- A one-off tidy removes duplicate rules and the duplicate assets that hold nothing while their same-named twin holds the targets (on production: the 61 empty images and the 0-target images rule). Nothing with anything attached is touched.
+- Change-log line; tests including a migration test on seeded duplicates.
