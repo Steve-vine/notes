@@ -1,7 +1,7 @@
 ---
 id: 01MAKMC56KV36JWC6WN253PRPH
 created: 2026-12-24T08:58:37.651225Z
-updated: 2026-12-24T09:48:07.070825Z
+updated: 2026-12-24T10:15:46.943904Z
 type: task
 title: 'A Vulnerabilities feed''s findings left on Unmatched are hard to see: its last run doesn''t say how many, and Latest reads filtered by source drops its reads when other sources are busy'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,22 @@ comments:
     The Automox servers feed on Test Company will show the new sentence from its first run after deployment. Its 23 Dec run keeps its old figures as "4 findings closed, 39 targets on Unmatched".
 
     Tests: a read from a quiet source still comes back after 60 newer reads from another source. A run that leaves findings on Unmatched reports them. Both wordings (on screen and from Polaris) are tested.
+- id: 01MAKRSDZZ7NSW1PDACWB1RJ9Z
+  author: Steve Vine
+  at: 2026-12-24T10:15:46.943684Z
+  text: |-
+    **Pre-UAT: Passed.** Checked through Polaris on staging 437c622c6 on 24 Dec at 10:20; smoke and Browser smoke are green.
+
+    - **Latest reads by source:** asking for "Automox · Missing critical, high and medium patches (servers)" now lists its reads:
+      - 23 Dec 20:27: 1,150 findings, 4 closed, 1,150 left on Unmatched;
+      - 22 Dec 20:26: 910 findings, all on Unmatched;
+      - 22 Dec 17:39.
+
+      Before this change, the same question returned nothing.
+    - **Run summary in words:**
+      - The servers feed's last run now reads "4 findings closed, 39 targets on Unmatched". That's the older wording, as expected, because the run predates the new count.
+      - The devices feed reads "839 new vulnerabilities, 7 targets on Unmatched".
+      - The full sentence ("… 1,150 findings on 39 targets wait on Unmatched") arrives with each feed's next nightly run, due tonight at about 20:24.
 assignee: steve
 label:
 - bug
