@@ -1,7 +1,7 @@
 ---
 id: 01MAHCTEKWPVA9S1GMTTG8D9VD
 created: 2026-12-23T12:08:08.572031Z
-updated: 2026-12-23T14:05:27.578074Z
+updated: 2026-12-24T11:14:35.426935Z
 type: task
 title: Security Feed reads "prior to 159.0.8154.112" as "159.0.8154.112 to before 159.0.8154.112", so no version falls in it and real findings are missed (201 Chrome advisories, 9–18 Dec; some Tanium)
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -66,7 +66,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found by COM-2700's builder on 23 Dec, reading staging's Security Feed (read only).
 

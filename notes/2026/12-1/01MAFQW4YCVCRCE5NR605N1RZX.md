@@ -1,7 +1,7 @@
 ---
 id: 01MAFQW4YCVCRCE5NR605N1RZX
 created: 2026-12-22T20:42:49.676024Z
-updated: 2026-12-23T10:38:00.519299Z
+updated: 2026-12-24T11:14:35.346086Z
 type: task
 title: The "Raise inferred findings" preview times out on a real-sized company (about 7 minutes, then "Couldn't work out what it would raise") and leaves the API answering errors to other pages
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -56,7 +56,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found switching sprint 144 on in staging's **Test Company** (production's feeds; 1,263 devices) on 22 Dec, staging ee8cc745f.
 

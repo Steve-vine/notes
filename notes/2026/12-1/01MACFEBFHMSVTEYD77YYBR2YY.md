@@ -1,7 +1,7 @@
 ---
 id: 01MACFEBFHMSVTEYD77YYBR2YY
 created: 2026-12-21T14:17:45.713439Z
-updated: 2026-12-22T13:33:36.075945Z
+updated: 2026-12-24T11:14:34.952545Z
 type: task
 title: '[4.4] Move today''s Software entries, rules, matches and product links into products and the catalogue, keeping every SFT- reference and its history'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -72,7 +72,7 @@ assignee: steve
 label:
 - chore
 priority: medium
-task_status: review
+task_status: done
 ---
 **Route stage 4: software as layers.** Needs [4.1], [4.2] and [4.3]. On the chain.
 

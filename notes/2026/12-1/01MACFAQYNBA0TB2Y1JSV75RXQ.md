@@ -1,7 +1,7 @@
 ---
 id: 01MACFAQYNBA0TB2Y1JSV75RXQ
 created: 2026-12-21T14:15:47.413893Z
-updated: 2026-12-22T10:53:09.11061Z
+updated: 2026-12-24T11:14:34.710969Z
 type: task
 title: '[1.1] A source that hasn''t seen a device for weeks makes its answers stale, never "up to date"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Route stage 1: quick win on today's model.** Independent of the chain, and needs no ADR.
 

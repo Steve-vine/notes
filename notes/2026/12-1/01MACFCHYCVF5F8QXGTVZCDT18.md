@@ -1,7 +1,7 @@
 ---
 id: 01MACFCHYCVF5F8QXGTVZCDT18
 created: 2026-12-21T14:16:46.796148Z
-updated: 2026-12-22T10:54:36.510346Z
+updated: 2026-12-24T11:14:34.847715Z
 type: task
 title: '[3.2] Every vulnerability says how it''s known: Detected, Exact, Confirmed or Possible, and only the first three count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -50,7 +50,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **Route stage 3: evidence and coverage.** Needs ADR [0.2]. On the chain.
 

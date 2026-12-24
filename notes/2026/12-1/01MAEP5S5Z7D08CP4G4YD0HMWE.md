@@ -1,7 +1,7 @@
 ---
 id: 01MAEP5S5Z7D08CP4G4YD0HMWE
 created: 2026-12-22T10:53:53.727704Z
-updated: 2026-12-22T13:32:10.706575Z
+updated: 2026-12-24T11:14:35.137413Z
 type: task
 title: 'Software move dry run: an "every version" rule can''t move (internal message), and Windows 11 versions like 24H2 aren''t read as release lines'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company, while checking COM-2675 (the dry run only, through Polaris; nothing was moved).
 

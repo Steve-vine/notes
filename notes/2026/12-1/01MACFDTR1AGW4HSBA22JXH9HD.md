@@ -1,7 +1,7 @@
 ---
 id: 01MACFDTR1AGW4HSBA22JXH9HD
 created: 2026-12-21T14:17:28.577317Z
-updated: 2026-12-22T10:55:09.792669Z
+updated: 2026-12-24T11:14:34.922182Z
 type: task
 title: '[4.2] A shared version lookup table reads each source''s version as Compass''s standard version and release line, or says it can''t'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -51,7 +51,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **Route stage 4: software as layers.** Needs [4.1]. On the chain.
 

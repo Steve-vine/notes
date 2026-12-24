@@ -1,7 +1,7 @@
 ---
 id: 01MAENPNDH7MX2BVFZ63Z4GP7K
 created: 2026-12-22T10:45:38.353129Z
-updated: 2026-12-22T13:31:58.519958Z
+updated: 2026-12-24T11:14:35.102383Z
 type: task
 title: 'Vulnerabilities coverage: the Servers links ("servers with no detecting source", "stale") open an empty Technology assets list'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,7 +34,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company, while checking COM-2670.
 

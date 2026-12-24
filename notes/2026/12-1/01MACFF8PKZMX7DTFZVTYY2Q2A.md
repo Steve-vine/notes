@@ -1,7 +1,7 @@
 ---
 id: 01MACFF8PKZMX7DTFZVTYY2Q2A
 created: 2026-12-21T14:18:15.635419Z
-updated: 2026-12-22T10:55:51.455605Z
+updated: 2026-12-24T11:14:34.999135Z
 type: task
 title: '[5.3] A benchmark of real cases guards matching, and an agreement figure shows how often two sources say the same thing'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -48,7 +48,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 **Route stage 5: inference rebuilt.** Needs [3.2]. Start the case list early: it's the proof the rest works.
 

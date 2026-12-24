@@ -1,7 +1,7 @@
 ---
 id: 01MAJ206F0S0SRBYKXE80WWFR8
 created: 2026-12-23T18:18:16.928199Z
-updated: 2026-12-23T20:14:54.06281Z
+updated: 2026-12-24T11:14:35.515035Z
 type: task
 title: 'A Software entry''s Advisories tab says Not patched where the inferred-findings preview says not affected or Possible: .NET 10 at 10.0.15 is compared with the SDK''s fixed versions'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -78,7 +78,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in the pre-UAT check on 23 Dec (staging 192c28cae), while checking COM-2705.
 

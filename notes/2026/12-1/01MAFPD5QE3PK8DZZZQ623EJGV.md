@@ -1,7 +1,7 @@
 ---
 id: 01MAFPD5QE3PK8DZZZQ623EJGV
 created: 2026-12-22T20:17:10.382673Z
-updated: 2026-12-23T09:35:40.796604Z
+updated: 2026-12-24T11:14:35.292714Z
 type: task
 title: 'A technology asset''s sources show where people look: "Sources and coverage" on its Overview, and a Sources column on the Technology assets list'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,7 +45,7 @@ assignee: steve
 label:
 - improvement
 priority: high
-task_status: review
+task_status: done
 ---
 Steve, 22 Dec, testing sprint 144 on staging: "nothing really looks any different". COM-2666 put the source pills only at the top of an asset's **History** tab (Seen by has lived there since COM-2378), and the Technology assets list has no column for them. So the sprint's most visible signal, which sources see this machine and whether anything checks it, is hidden.
 

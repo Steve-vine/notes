@@ -1,7 +1,7 @@
 ---
 id: 01MAHFC2Y6Q0EP2NFPVCFGQQ6X
 created: 2026-12-23T12:52:43.590795Z
-updated: 2026-12-23T15:33:44.262627Z
+updated: 2026-12-24T11:14:35.436324Z
 type: task
 title: 'Security Feed: for the 17 Dec Chromium fixes, Edge''s only fix is 156.0.4314.155 (the Extended Stable line), so Edge 159 machines look already fixed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -69,7 +69,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in the pre-UAT check on 23 Dec (staging 9fa84e54e), while checking COM-2700's advisories (read only, nothing saved).
 

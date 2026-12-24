@@ -1,7 +1,7 @@
 ---
 id: 01MAKM32GHGNN0C66SYCB5TS2F
 created: 2026-12-24T08:53:39.985826Z
-updated: 2026-12-24T10:19:54.627684Z
+updated: 2026-12-24T11:14:35.545769Z
 type: task
 title: A server's Software tab badge reads "3874 advisories" with no thousands separator, while the list it opens says 3,874
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -56,7 +56,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 Found in the pre-UAT check of COM-2707 on 23 Dec (staging db7667ceb).
 

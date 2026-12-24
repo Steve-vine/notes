@@ -1,7 +1,7 @@
 ---
 id: 01MAERHY28FQBYKCZ93FGFS99K
 created: 2026-12-22T11:35:29.096756Z
-updated: 2026-12-22T13:32:41.330733Z
+updated: 2026-12-24T11:14:35.216309Z
 type: task
 title: 'A technology asset that is a device: its sources, "Seen by" and coverage leave out the device''s sources, and count Compass''s own findings as a detecting tool'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,7 +40,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found by the pre-UAT pass on 22 Dec (staging d8ad002dc), E2E Test Company; judged by the fix-forward builder.
 

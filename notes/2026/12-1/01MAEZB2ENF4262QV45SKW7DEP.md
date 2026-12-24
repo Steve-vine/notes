@@ -1,7 +1,7 @@
 ---
 id: 01MAEZB2ENF4262QV45SKW7DEP
 created: 2026-12-22T13:34:04.245937Z
-updated: 2026-12-22T14:50:50.997775Z
+updated: 2026-12-24T11:14:35.256786Z
 type: task
 title: 'Inferred-findings preview: Microsoft 365 Apps reads "2,323 to count" where 99 Confirmed was expected, and one line reads "0 Confirmed ones have no fix yet, so isn''t raised"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -70,7 +70,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in the pre-UAT recheck on 22 Dec (staging 83a6c5677), E2E Test Company, on COM-2689's preview (Vulnerabilities ▸ Settings ▸ Raise inferred findings).
 

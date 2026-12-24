@@ -1,7 +1,7 @@
 ---
 id: 01MACX8WRSRNGZ4AQ6VKB4EWDV
 created: 2026-12-21T18:19:26.873229Z
-updated: 2026-12-22T10:27:34.143612Z
+updated: 2026-12-24T11:14:35.075357Z
 type: task
 title: 'Main has two migration heads after COM-2658 and COM-2673 landed together: join them'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,7 +20,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Fix-forward (Track 1).** COM-2658 (#2651) and COM-2673 (#2653) each added a migration after 1058_software_map and both merged green, so main has two Alembic heads and the backstop is red (no deploy until it's fixed).
 

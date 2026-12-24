@@ -1,7 +1,7 @@
 ---
 id: 01MACFAW21DHQH01P4EHTMHE82
 created: 2026-12-21T14:15:51.6174Z
-updated: 2026-12-22T20:41:42.493676Z
+updated: 2026-12-24T11:14:34.726306Z
 type: task
 title: '[1.2] Automox findings say the update isn''t installed, not the software ("Microsoft Edge is not installed")'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -63,7 +63,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 **Route stage 1: quick win.** Production settings only, no code.
 

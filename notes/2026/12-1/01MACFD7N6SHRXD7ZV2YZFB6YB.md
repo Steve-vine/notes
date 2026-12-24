@@ -1,7 +1,7 @@
 ---
 id: 01MACFD7N6SHRXD7ZV2YZFB6YB
 created: 2026-12-21T14:17:09.03086Z
-updated: 2026-12-22T20:41:53.792192Z
+updated: 2026-12-24T11:14:34.892194Z
 type: task
 title: '[3.1] A feed says what kind of evidence it gives and what it covered on each machine, as settings'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -55,7 +55,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 **Route stage 3: evidence and coverage.** Needs ADR [0.2]. On the chain.
 

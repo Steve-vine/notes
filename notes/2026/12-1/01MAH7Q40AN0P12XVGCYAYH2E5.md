@@ -1,7 +1,7 @@
 ---
 id: 01MAH7Q40AN0P12XVGCYAYH2E5
 created: 2026-12-23T10:38:56.522766Z
-updated: 2026-12-23T12:53:36.164707Z
+updated: 2026-12-24T11:14:35.417321Z
 type: task
 title: 'Dashboard''s Inventory card: "122 code repositorys", and its links (e.g. "15 out of support") open Inventory ▸ Overview instead of the filtered list'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -57,7 +57,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 Found in the pre-UAT check on 23 Dec (staging 3b575cf50), while checking COM-2697.
 

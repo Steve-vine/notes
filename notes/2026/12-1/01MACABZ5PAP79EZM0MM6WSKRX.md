@@ -1,7 +1,7 @@
 ---
 id: 01MACABZ5PAP79EZM0MM6WSKRX
 created: 2026-12-21T12:49:04.694433Z
-updated: 2026-12-22T10:53:05.002492Z
+updated: 2026-12-24T11:14:34.68659Z
 type: task
 title: 'Intune''s Devices feed has been broken since 20 Dec: Windows, iOS and Android devices are going stale'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,7 +42,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **What's wrong**
 On production, Intune's **Devices** feed (Admin ▸ Integrations ▸ Intune ▸ Feeds) shows **Broken**. Its last run, on 20 Dec 2026 at 13:24 UTC, failed with an error from Microsoft's side ("internal server error 500"). Nothing has been read since. The Intune account's sign-in test is still OK; its last read was 19 Dec 13:09.

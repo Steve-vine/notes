@@ -1,7 +1,7 @@
 ---
 id: 01MAHFCHP3SKGPDTWDB8XJF7ZQ
 created: 2026-12-23T12:52:58.691179Z
-updated: 2026-12-23T15:33:29.232796Z
+updated: 2026-12-24T11:14:35.489218Z
 type: task
 title: 'Dashboard''s Inventory card: "N out of support" counts technology assets whose support isn''t recorded (Test Company: 15, of which 1 is out of support; E2E: 43, of which 4 are)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -60,7 +60,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: review
+task_status: done
 ---
 Found in the pre-UAT check on 23 Dec (staging 9fa84e54e), while checking COM-2701 (looked at only, nothing saved).
 

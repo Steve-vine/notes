@@ -1,7 +1,7 @@
 ---
 id: 01MAKGX3FHAQ5W42JC9EC64NGK
 created: 2026-12-24T07:57:58.641108Z
-updated: 2026-12-24T08:53:27.033492Z
+updated: 2026-12-24T11:14:35.538309Z
 type: task
 title: 'Moving software into the catalogue fails when two Software entries map to the same product (Test Company: Windows Server 2019 and 2012 R2)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,7 +41,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found on 24 Dec on staging (db7667ceb), running COM-2675's software move for real on Test Company at Steve's request.
 
