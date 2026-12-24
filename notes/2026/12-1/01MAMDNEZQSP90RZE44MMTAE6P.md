@@ -1,7 +1,7 @@
 ---
 id: 01MAMDNEZQSP90RZE44MMTAE6P
 created: 2026-12-24T16:20:36.983558Z
-updated: 2026-12-24T17:55:41.167724Z
+updated: 2026-12-24T17:55:59.111731Z
 type: task
 title: A value rule overwrites an owner, criticality or environment typed by hand before value rules existed
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,7 +45,7 @@ comments:
     Screenshots: ~/compass-uat/sprint-144/COM-2714/
 assignee: steve
 priority: high
-task_status: active
+task_status: review
 ---
 Found 24 Dec while preparing production's value rules (setup step 3).
 
