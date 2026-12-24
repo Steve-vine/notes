@@ -1,17 +1,33 @@
 ---
 id: 01MAKGX3FHAQ5W42JC9EC64NGK
 created: 2026-12-24T07:57:58.641108Z
-updated: 2026-12-24T08:10:57.426187Z
+updated: 2026-12-24T08:28:57.692101Z
 type: task
 title: 'Moving software into the catalogue fails when two Software entries map to the same product (Test Company: Windows Server 2019 and 2012 R2)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2708
 sprint: shmmcvn
+comments:
+- id: 01MAKJNTYWHT3PXFBKE14N6P6Z
+  author: Steve Vine
+  at: 2026-12-24T08:28:57.691939Z
+  text: |-
+    Fixed in PR #2695, merged to main as 46298345 on 24 Dec. Not deployed yet.
+
+    What changes:
+    - The move now sets up each product once, however many Software entries and Security Feed links name it, and gives it every feed name they carry, with no duplicates and in any order. On Test Company, Windows Server gets both windows_server_2019 and windows_server_2012_r2.
+    - If the company already has its own copy of the product, the move reuses it and adds the new names.
+    - Two entries on the same release line give that line only once.
+    - If a move still can't finish, it says why in plain words, for example "The move couldn't finish: … Nothing was moved. Run the dry run again …". Polaris passes the same words on. It never gives a bare error.
+
+    Tests: three Windows Server entries, each with its own confirmed link. 2012 R2 can't become a release line, 2019 is the catalogue entry and 2022 becomes a release line. The move succeeds and matches the dry run, there is one product with all three feed names, and a second run moves nothing twice. A second test covers a product the company already has. Against the old code, the first test fails with the same duplicate error staging gave.
+
+    Still to do after deploy: run Test Company's move on staging and check it matches the dry run.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found on 24 Dec on staging (db7667ceb), running COM-2675's software move for real on Test Company at Steve's request.
 
