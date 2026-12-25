@@ -1,7 +1,7 @@
 ---
 id: 01MAMBXNHMJ6DX17FKFEQPS7HS
 created: 2026-12-24T15:50:08.692767Z
-updated: 2026-12-24T16:16:28.07571Z
+updated: 2026-12-25T13:19:36.642739Z
 type: task
 title: Vulnerabilities stranded on the duplicate image assets are counted twice
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,7 +30,7 @@ comments:
     - Nothing remains on the removed copies.
 assignee: steve
 priority: high
-task_status: review
+task_status: done
 ---
 Found checking production after v0.57.0 (24 Dec): COM-2711's tidy left all 61 duplicate container images in place (chinwag/builder is still AST-266 and AST-327), because each empty copy still holds vulnerabilities.
 

@@ -1,7 +1,7 @@
 ---
 id: 01MAMX4F6H6M7NQH6VJD99J1SP
 created: 2026-12-24T20:50:57.36167Z
-updated: 2026-12-24T22:39:44.058871Z
+updated: 2026-12-25T13:19:36.694061Z
 type: task
 title: 'Polaris can set who owns new vulnerabilities: a company''s default owner and the endpoint owner'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,7 +22,7 @@ comments:
     - **Steve:** on production, ask Polaris to make you the default owner for Moneypenny. It should ask first, then say how many open vulnerabilities have no owner.
 assignee: steve
 priority: medium
-task_status: review
+task_status: done
 ---
 Found 24 Dec while setting up production. The endpoint baseline raised 261 findings on Moneypenny's workstations, and 260 had no owner, because neither Vulnerabilities ▸ Settings ▸ Default owner nor Inventory ▸ Settings' endpoint owner is set. Steve asked Polaris to make him the default owner, but no tool can set either one, only the screens. As a stop-gap I bulk-assigned the 260 to Steve through Polaris.
 

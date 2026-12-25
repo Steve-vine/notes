@@ -1,7 +1,7 @@
 ---
 id: 01MAN57QEDKSMM87NEVK8ZWR0D
 created: 2026-12-24T23:12:32.717254Z
-updated: 2026-12-25T00:54:09.563023Z
+updated: 2026-12-25T13:19:36.747757Z
 type: task
 title: A Windows Server build from the directory or Azure names its release but is never guessed as its first update
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,7 +18,7 @@ comments:
     - Locally before merge: the version, benchmark, move and inference tests (257) passed, plus the whole unit suite (6,526).
 assignee: steve
 priority: high
-task_status: review
+task_status: done
 ---
 Found 24 Dec reviewing COM-2720 before it went to staging. COM-2720 reads the directory's "10.0 (17763)" and Azure's "Microsoft Windows NT 6.3.9600.0" as each release's *first* build (10.0.17763.0). Neither source gives the update revision. So a server known only from the directory or Azure would read as missing every fix since release, and inference would raise Exact or Confirmed findings for all of them. That's a guess, which ADR 0203 forbids ("Can't compare" is never a guess).
 

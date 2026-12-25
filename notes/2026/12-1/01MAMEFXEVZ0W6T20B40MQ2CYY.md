@@ -1,7 +1,7 @@
 ---
 id: 01MAMEFXEVZ0W6T20B40MQ2CYY
 created: 2026-12-24T16:35:03.771545Z
-updated: 2026-12-24T17:56:01.044649Z
+updated: 2026-12-25T13:19:36.682677Z
 type: task
 title: Polaris can choose the endpoint baseline and run the inferred-findings preview
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ comments:
     **Couldn't check:** calling the four new Polaris tools. My staging Polaris connection still has the tool list from before; reconnecting Compass-staging in claude.ai would refresh it. After the release I'll use them on production to set Moneypenny's baseline (step 5), unless Steve has saved it on screen by then.
 assignee: steve
 priority: medium
-task_status: review
+task_status: done
 ---
 Found 24 Dec while planning production setup steps 5 and 8. Both live only on Vulnerabilities ▸ Settings: choosing the endpoint baseline (which source's answers set the baseline for endpoints) and running the inferred-findings preview (what inference would add before it is switched on). Polaris can't read or do either, so a person setting up through Polaris has to switch to the screen.
 

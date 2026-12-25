@@ -1,7 +1,7 @@
 ---
 id: 01MAMEFRRNWTNH6PSTEWJRDFS8
 created: 2026-12-24T16:34:58.965147Z
-updated: 2026-12-24T20:47:32.023276Z
+updated: 2026-12-25T13:19:36.668571Z
 type: task
 title: 'Polaris can add and remove value rules and save transient rules: Inventory splits into two Copilot areas to make room'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -47,7 +47,7 @@ comments:
     - Proposing with no tag now answers in seconds, with Rule 1 listed and nine further proposals. This used to time out.
 assignee: steve
 priority: high
-task_status: review
+task_status: done
 ---
 Found 24 Dec while setting up production (steps 3 and 6). ADR 0202 §7 promised Polaris "ownership rules, with a preview". COM-2665 left them out because the Inventory area was at Copilot Studio's 128-tool limit (ADR 0144), and nothing followed. Transient rules (COM-2683) were cut down to a single propose/preview tool for the same reason, so saving them is screen-only.
 

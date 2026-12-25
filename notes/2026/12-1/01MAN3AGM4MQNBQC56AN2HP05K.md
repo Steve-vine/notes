@@ -1,7 +1,7 @@
 ---
 id: 01MAN3AGM4MQNBQC56AN2HP05K
 created: 2026-12-24T22:39:06.884001Z
-updated: 2026-12-25T00:54:05.153348Z
+updated: 2026-12-25T13:19:36.734731Z
 type: task
 title: Compass reads a Windows Server or SQL Server release from its year and from the forms the directory and Azure report
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,7 +18,7 @@ comments:
     - They still appear under Can't compare, deliberately (COM-2721): neither source gives the update, so neither is compared with a fix. The reason now reads "The source gives the build but not its update" instead of "isn't in the form Compass's version table reads".
 assignee: steve
 priority: high
-task_status: review
+task_status: done
 ---
 Found 24 Dec in COM-2718's pre-UAT on staging. Now that Windows Server editions map, the software move's dry run stops at the next step:
 - "a second entry for Microsoft · Windows Server, but Compass can't tell which release line its version (2019) is on, so it can't become a release line".

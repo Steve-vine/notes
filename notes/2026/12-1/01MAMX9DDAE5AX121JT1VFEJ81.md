@@ -1,7 +1,7 @@
 ---
 id: 01MAMX9DDAE5AX121JT1VFEJ81
 created: 2026-12-24T20:53:39.370085Z
-updated: 2026-12-24T22:39:50.125002Z
+updated: 2026-12-25T13:19:36.706209Z
 type: task
 title: The shared software map knows Windows Server editions, the common Linux distributions and the everyday runtimes
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ comments:
     - Next blocker, logged as **COM-2720** and being built: SFT-33 still can't become a release line, because Compass can't read a release from the version "2019". The maintenance queue also lists Windows Server versions "10.0 (17763)" (Directory) and "Microsoft Windows NT 6.3.9600.0" (Azure) as Can't compare.
 assignee: steve
 priority: high
-task_status: review
+task_status: done
 ---
 Found 24 Dec in production setup step 7, the software move dry run for Moneypenny. Only 29 of 351 Software entries could move; 272 failed with "no product in the map matches its title". The map that ships with Compass (34 products, 37 title rules) misses titles every company has:
 
