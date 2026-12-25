@@ -1,14 +1,15 @@
 ---
 id: 01MAPCJBXRBD4824QKQZGZVD6P
 created: 2026-12-25T10:39:55.832996Z
-updated: 2026-12-25T10:39:55.832996Z
+updated: 2026-12-25T10:41:00.182813Z
 type: task
 title: A Visual C++ Redistributable version given as its major number names its release
-priority: medium
-task_status: backlog
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2723
+sprint: shmmcvn
+assignee: steve
+priority: medium
+task_status: active
 ---
 Found 25 Dec in the production software move dry run for Moneypenny on v0.59.0. "Microsoft Visual C++ 2013 Redistributable" (version 12), 2012 (11), 2010 (10), 2008 (9) and 2005 (8) can't become release lines of the Visual C++ catalogue entry: "can't tell which release line its version (12) is on". COM-2718's release rows are keyed "12.0", "11.0" and so on, so a bare major number doesn't match.
 
