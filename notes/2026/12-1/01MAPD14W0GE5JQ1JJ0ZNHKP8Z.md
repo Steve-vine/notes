@@ -1,12 +1,17 @@
 ---
 id: 01MAPD14W0GE5JQ1JJ0ZNHKP8Z
 created: 2026-12-25T10:48:00.128692Z
-updated: 2026-12-25T10:48:03.973183Z
+updated: 2026-12-25T11:22:04.142898Z
 type: task
 title: Polaris can change or clear the Security Feed product a Software entry is linked to
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2724
 sprint: shmmcvn
+comments:
+- id: 01MAPEZGZE074K1CGEMWBVSHD8
+  author: Steve Vine
+  at: 2026-12-25T11:22:04.142778Z
+  text: 'Built and merged: #2713, commit b752705f. Polaris has two new tools in the Security Feed area. One lists each entry''s link (Confirmed, Suggested, Not tracked or No match) and can find a product to link to. The other works on one or several entries: link to a product, mark Not tracked, or undo. It shows the change first and saves only once confirmed, and the activity log records it as the person via Polaris. No API change. Tests: new integration tests, plus the existing Security Feed assistant tests (79 passed) and the full unit suite. Deploying to staging with COM-2723 and COM-2725.'
 assignee: steve
 priority: high
 task_status: active
