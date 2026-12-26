@@ -1,7 +1,7 @@
 ---
 id: 01MAS6A26D76WG9CKE49H6FHDJ
 created: 2026-12-26T12:48:15.565978Z
-updated: 2026-12-26T15:42:59.783957Z
+updated: 2026-12-26T16:22:29.197454Z
 type: task
 title: A software map rule can leave out a Linux distribution's own packages
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,20 @@ comments:
     - 17 related test files pass, as do the unit suite (6532 tests) and the software map screen tests.
 
     On Moneypenny after release: propose Python again as "title is Python, on Windows" (python/python). The Amazon Linux and Ubuntu servers' Python stays out.
+- id: 01MASJJAJDAQJSSXBW35A1VCP4
+  author: Steve Vine
+  at: 2026-12-26T16:22:29.197292Z
+  text: |-
+    Pre-UAT 26 Dec 16:25 on staging 79b3f4ea9 (deploy run 51971159576 green), E2E Test Company — Passed, with one part Couldn't check.
+
+    Steps: Polaris preview (saves nothing) of a rule mapping the title "osquery" to a new product, once with no platform and once each kept to Linux, Windows and macOS.
+    - No platform: 2 titles, 3 machines mapped (the two Linux servers' "osquery" and the Windows server's "osquery", publisher osquery).
+    - Kept to Linux: only the Linux servers' title (2 machines); the Windows install left alone.
+    - Kept to Windows: only the Windows server's (1 machine).
+    - Kept to macOS: nothing (E2E has no Macs).
+    Each change in the preview now carries its platform, so the new code is the one answering.
+
+    Couldn't check: a title split across platforms (the part left on the queue marked "on Linux"). No title in E2E Test Company is installed on two platforms. Steve: once released, a preview of a Windows-only "Python" rule on Moneypenny shows it (Python is on Windows laptops and Linux servers there). I'll run that preview after the release. Also, my staging Polaris tool list still shows its inputs from before the deploy; the server accepted the platform anyway.
 assignee: steve
 priority: medium
 task_status: review
