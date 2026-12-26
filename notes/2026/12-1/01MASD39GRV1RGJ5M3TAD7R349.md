@@ -1,12 +1,23 @@
 ---
 id: 01MASD39GRV1RGJ5M3TAD7R349
 created: 2026-12-26T14:46:53.720959Z
-updated: 2026-12-26T15:13:20.922202Z
+updated: 2026-12-26T15:49:53.652087Z
 type: task
 title: The software move's dry run never finishes on a large company
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2731
 sprint: shmmcvn
+comments:
+- id: 01MASGPMVMXX8DY8BYTYA11FSQ
+  author: Steve Vine
+  at: 2026-12-26T15:49:53.651948Z
+  text: |-
+    Pre-UAT: Passed (staging 1a859eaef, 26 Dec ~15:52).
+
+    Steps: as Steve via Polaris (Compass-staging), ran "move software into products" as a dry run on E2E Test Company.
+    Seen: the dry run answered in seconds with every Software entry (23), rule (2) and link (4) and its 12 problems explained, e.g. "Splashtop updater: none of the titles it matches today has a product in the map: map them first". Nothing moved.
+
+    Couldn't check on staging: a company the size of Moneypenny (hundreds of rules), where 0.61.0 timed out. The new test proves the plan is one pass over the rules (3,000 titles × 300 rules), and failed against the old code. Steve: after the release, run the Moneypenny dry run on production; I'll do that straight after the upgrade.
 assignee: steve
 priority: medium
 task_status: review
