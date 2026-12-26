@@ -1,12 +1,21 @@
 ---
 id: 01MARQR0QCG8E3QNCWKHB8BTM0
 created: 2026-12-26T08:33:44.17271Z
-updated: 2026-12-26T08:35:33.676945Z
+updated: 2026-12-26T09:31:23.197689Z
 type: task
 title: The software move names the discovered titles behind an entry's product when it can't move it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2727
 sprint: shmmcvn
+comments:
+- id: 01MARV1JNX83A9PNP78QSQV9R3
+  author: Steve Vine
+  at: 2026-12-26T09:31:23.19754Z
+  text: |-
+    Pre-UAT on staging 50b576e90 (26 Dec, E2E Test Company): **Couldn't check**.
+    Steps: ran the software move's dry run for E2E Test Company.
+    Seen: the dry run works (23 entries, 12 problems). But every entry that can't move there says "no product in the map matches its title or what discovery found", so none has a product that came from discovered titles. Nothing exercises the new wording. The integration test covers it.
+    For Steve: after the next release, run the move's dry run on Moneypenny. SFT-186 (Microsoft SQL Server Extension) and SFT-219 (Kerberos Configuration Manager for SQL Server) should end with "Discovery found it as “…” (publisher)".
 assignee: steve
 priority: medium
 task_status: active
