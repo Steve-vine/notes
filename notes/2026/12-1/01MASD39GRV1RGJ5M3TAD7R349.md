@@ -1,7 +1,7 @@
 ---
 id: 01MASD39GRV1RGJ5M3TAD7R349
 created: 2026-12-26T14:46:53.720959Z
-updated: 2026-12-26T15:49:53.652087Z
+updated: 2026-12-26T17:33:52.921947Z
 type: task
 title: The software move's dry run never finishes on a large company
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,7 +20,7 @@ comments:
     Couldn't check on staging: a company the size of Moneypenny (hundreds of rules), where 0.61.0 timed out. The new test proves the plan is one pass over the rules (3,000 titles × 300 rules), and failed against the old code. Steve: after the release, run the Moneypenny dry run on production; I'll do that straight after the upgrade.
 assignee: steve
 priority: medium
-task_status: review
+task_status: done
 ---
 Found 26 Dec on Moneypenny production, straight after v0.61.0: "Move software into products" (dry run) times out every time; it answered in well under a minute on v0.60.0. Cause: since COM-2728 the move works out, for each of the company's software rules, which titles no earlier rule takes by checking every title against every earlier rule again. With Moneypenny's ~260 rules and ~1,900 titles that is over a hundred million checks.
 
