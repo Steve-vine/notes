@@ -1,7 +1,7 @@
 ---
 id: 01MARQR0QCG8E3QNCWKHB8BTM0
 created: 2026-12-26T08:33:44.17271Z
-updated: 2026-12-26T09:31:23.197689Z
+updated: 2026-12-26T09:31:27.596455Z
 type: task
 title: The software move names the discovered titles behind an entry's product when it can't move it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,7 +18,7 @@ comments:
     For Steve: after the next release, run the move's dry run on Moneypenny. SFT-186 (Microsoft SQL Server Extension) and SFT-219 (Kerberos Configuration Manager for SQL Server) should end with "Discovery found it as “…” (publisher)".
 assignee: steve
 priority: medium
-task_status: active
+task_status: review
 ---
 Found 26 Dec on Moneypenny production. SFT-186 "Microsoft SQL Server Extension" and SFT-219 "Kerberos Configuration Manager for SQL Server" are read as SQL Server "from discovered titles". They can't move: "a second entry for SQL Server, but it has no version". Rules on each entry's own name (exact, and starts with) change nothing, because the deciding titles are something else, and nothing on screen or in Polaris says what they are.
 
