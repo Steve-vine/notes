@@ -1,12 +1,24 @@
 ---
 id: 01MAVEE665QYVSAWRFNTS5HK18
 created: 2026-12-27T09:48:48.197859Z
-updated: 2026-12-27T10:54:26.907698Z
+updated: 2026-12-27T11:09:37.710119Z
 type: task
 title: An advisory's range is never Confirmed on a borrowed fix, a dropped "all versions" range or another product's numbers
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2736
 sprint: shmmcvn
+comments:
+- id: 01MAVK261E7WX79A3TVW4W0RWA
+  author: Steve Vine
+  at: 2026-12-27T11:09:37.709981Z
+  text: |-
+    PR #2727 (https://github.com/RootCause-IT/compass/pull/2727), auto-merge on. Independent: no migration, no HTTP API change.
+
+    - D1: an inferred finding takes its fix only from a range that includes the installed version. "100.0.4896.60 and later" at 149 is Confirmed with no fix yet, so it isn't raised or counted. It no longer borrows "before 72.0.3626.121".
+    - D2: "all versions" beside other ranges is no longer dropped. A version past the other ranges is Possible, "all versions".
+    - D3, in the version table only: an advisory's Chrome or Edge version reads only in the browser's own numbering (a major of up to three digits, then up to three numbers: "140", "140.0", "149.0.7827.201"). A ChromeOS build such as 16093.57.0 is Possible, "can't compare", never Confirmed. A machine's own version reads as before.
+    - Polaris's preview now lists each product's findings by version, with "other versions" for the rest, beside the versions on most machines.
+    - Pure tests cover the four Done-when cases, and the benchmark has new cases and passes. Locally the unit suite and the related integration files are green.
 assignee: steve
 label:
 - bug
