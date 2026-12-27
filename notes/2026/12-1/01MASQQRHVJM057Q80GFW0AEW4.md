@@ -1,12 +1,20 @@
 ---
 id: 01MASQQRHVJM057Q80GFW0AEW4
 created: 2026-12-26T17:52:50.235837Z
-updated: 2026-12-26T17:52:54.13517Z
+updated: 2026-12-27T09:29:45.800987Z
 type: task
 title: Pre-release versions (3.16.0a1, rc1, beta) sort before their release
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2732
 sprint: shmmcvn
+comments:
+- id: 01MAVDBAJ896T752M7CKBEQN3C
+  author: Steve Vine
+  at: 2026-12-27T09:29:45.800845Z
+  text: |-
+    PR https://github.com/RootCause-IT/compass/pull/2721 merged to main (2f0bd9876), not yet on staging.
+    Test releases (dev < alpha/a1 < beta/b2 < pre/preview/rc) now sort before their release, so "3.16.0a1 to before 3.16.0" can be read and a machine on 3.14.3 is Not affected. A lone letter (3.0.7a) and hotfixes (11.1.4-h7) still sort after, and words that aren't an order still read can't compare. Two Python benchmark cases added.
+    Open: CVE-2026-18503 was stored as can't compare without its versions, so on production it will only be read again when its source next sends the advisory.
 assignee: steve
 priority: medium
 task_status: backlog
