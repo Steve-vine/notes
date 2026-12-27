@@ -1,0 +1,28 @@
+---
+id: 01MAVY9JYFNFKC4TEDNB756K6J
+created: 2026-12-27T14:25:54.639796Z
+updated: 2026-12-27T14:26:04.501272Z
+type: task
+title: The software move files an entry under the product the live map gives its titles, platform rules included
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2740
+sprint: shmmcvn
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: active
+---
+**Found 27 Dec 2026** in Moneypenny's Software move dry run on production v0.63.0.
+
+**What's wrong.**
+- SFT-226 "Microsoft Defender for Endpoint network scanner" (on MPWXUniPrint, a Windows server) is filed by the move under **Microsoft · Defender for Endpoint (Agent)** ("found by: discovered titles"), so the move calls it a second entry of SFT-146 and reports a problem.
+- The live software map files that title under **Microsoft · Defender for Endpoint network scanner (Component)**: approved rule SMR-844 (title is "Microsoft Defender for Endpoint network scanner", on Windows). Previewing the withdrawal of SMR-844 shows the title "before: … network scanner (Component), after: Defender for Endpoint (Agent)", so SMR-844 is what wins today.
+- So the move and the live map disagree about the same title. Likely cause (to confirm in code): the move resolves an entry's titles without the machines' platform, so a rule kept to one platform ("on Windows") never applies and a broader rule (SMR-321) wins. SMR-842 (Kerberos Configuration Manager, SFT-219) and SMR-843 (SQL Server Extension, SFT-186) are also Windows-only but resolve correctly in the same dry run — find out why they differ (perhaps their competing rules were withdrawn).
+
+**Fix.** The move files each entry under the product the live map gives its titles on the machines it is installed on, the same answer the preview and Discovered ▸ Software give: platform, devices/computers and every other rule condition included. No migration or API change expected.
+
+**Done when**
+- A test: a title mapped by a platform-scoped rule to product A and by a broader rule to product B, installed on a machine of that platform, is filed by the move under A.
+- Moneypenny's dry run after release files SFT-226 under the network scanner component, so it becomes a catalogue entry rather than a "second entry of SFT-146" problem.
+- Note in the PR whether it's independent.
