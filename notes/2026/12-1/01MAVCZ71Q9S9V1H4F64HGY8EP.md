@@ -1,12 +1,26 @@
 ---
 id: 01MAVCZ71Q9S9V1H4F64HGY8EP
 created: 2026-12-27T09:23:08.983064Z
-updated: 2026-12-27T10:14:12.555078Z
+updated: 2026-12-27T10:34:21.650204Z
 type: task
 title: A vendor's readable range wins over another source's unreadable one for the same advisory
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2735
 sprint: shmmcvn
+comments:
+- id: 01MAVH1KJJD4DCFF60NRK0ZXZK
+  author: Steve Vine
+  at: 2026-12-27T10:34:21.65004Z
+  text: |-
+    PR #2724 https://github.com/RootCause-IT/compass/pull/2724 (independent: no migration, no API change; auto-merge on).
+
+    What changes:
+    1. When one source's range for an advisory and product can be read and another source's can't (runs backwards, or no rule reads its versions), the advisory is judged by the readable one, the vendor's own ranges first. The unreadable range is set aside and shown beside the finding ("set aside: 5.0.0.0 to before 3.0.1 (can't compare: ...)"). With no other source to read, an unreadable range still leaves the machine Possible (never a guess).
+    2. Why "before 3.0.1" read "release line not stated": Confirmed needed the range's fix to be on the machine's own release line. Every product without its own version-table rule gets its lines from the shared rule (first two numbers), so 2.5 vs 3.0 counted as different lines. That rule was meant for products that backport (OpenSSL 1.1.1 vs "before 3.0.14", macOS), but it caught every product. Now a range with only an upper bound covers every earlier version unless something says the product is fixed line by line: the advisory names fixes on more than one line, the product's earlier advisories gave fixes on several lines at once, or the version table keeps lines for that product (macOS, .NET, Python, SQL Server, Windows...). WSL has none of these.
+
+    Tests: the Done-when case passes (vendor "before 3.0.1" + NVD's backwards range: 2.5.10 Confirmed naming "before 3.0.1", 3.0.5 not affected). Inference gives Confirmed rather than Exact, because Exact is Version match's tier. The WSL cases are added to the benchmark. Unit suite and the relevant integration files are green locally.
+
+    Moneypenny's WSL laptops should read this way after the next inference run once it's released. That's not checked on production yet.
 assignee: steve
 label: null
 priority: medium
