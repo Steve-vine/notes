@@ -1,7 +1,7 @@
 ---
 id: 01MAVYVP3XECWDAVD2RQ7632S1
 created: 2026-12-27T14:35:47.70958Z
-updated: 2026-12-27T15:05:42.861578Z
+updated: 2026-12-27T15:26:57.822591Z
 type: task
 title: The software move carries a Software entry's Security Feed link once, never again after a person takes the name off
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,10 @@ comments:
     Test: the move runs, a person takes a carried name off, then the dry run shows it not carried and the second real move leaves it off.
 
     After release, Moneypenny's dry run should carry none of those three links.
+- id: 01MAW1SC8YAPESSR3QVG7DD3ZR
+  author: Steve Vine
+  at: 2026-12-27T15:26:57.822436Z
+  text: 'PR #2732 merged to main as d1531d66c; every check passed. Not released yet.'
 assignee: steve
 label:
 - bug
