@@ -1,7 +1,7 @@
 ---
 id: 01MAVFTM5HRKMCKM0NQRFXJVP0
 created: 2026-12-27T10:13:04.305325Z
-updated: 2026-12-27T10:45:55.981401Z
+updated: 2026-12-27T13:20:31.240406Z
 type: task
 title: A disabled, long-unseen directory account doesn't overrule what the server agent reads on the server
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,13 @@ comments:
     - Support reason: it isn't stored. It is worked out on each read. The ".NET 10 (SFT-29), ended 2019-12-23" line came from the .NET catalogue entry reading the 2.2 release line that the Software move had copied onto it from .NET Core 2.2 (SFT-232). The same install was counted twice. Now an install that has its own Software entry is named only by that entry.
     - Integration tests cover a disabled account, an enabled account not seen for a long time, an account that last signed in before the install, an enabled current account that disagrees, and removal of an earlier installation found by discovery. Unit suite and the related integration files pass locally.
     - Staging: E2E Test Company has no directory or agent servers seeded. Seeding one disabled directory server (says 2012 R2, last signed in years ago) with agent facts for 2019 would show the behaviour.
+- id: 01MAVTHVG8CD0Q9Q764E6E9Q1C
+  author: Steve Vine
+  at: 2026-12-27T13:20:31.240177Z
+  text: |-
+    Pre-UAT on staging 25d06520a (deploy, smoke check and Browser smoke green, which covers every screen and tab), E2E Test Company — **Couldn't check (needs production data)**.
+    - E2E has no directory servers with a disabled or long-unseen account behind an agent server, so the precedence can't be shown here. Its three agent servers (Windows Server 2019 Datacenter, Rocky Linux 9.9, Ubuntu 24.04.5) still read their operating systems as before.
+    Steve / after release: open MPLonServWebVM (AST-29) after its next directory or agent read — Windows Server 2012 R2 (SFT-2) should be gone from installed software, the directory's value shown under "other sources say" marked stale (account disabled), no waiting update labelled "Server agent", and its support reason no longer naming .NET 10 (SFT-29).
 assignee: steve
 label:
 - bug

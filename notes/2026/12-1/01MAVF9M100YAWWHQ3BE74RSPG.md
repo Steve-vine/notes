@@ -1,7 +1,7 @@
 ---
 id: 01MAVF9M100YAWWHQ3BE74RSPG
 created: 2026-12-27T10:03:47.104099Z
-updated: 2026-12-27T11:46:28.190245Z
+updated: 2026-12-27T13:20:27.989188Z
 type: task
 title: A Windows Server advisory row for one release applies only to servers on that release
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,15 @@ comments:
     - Version match isn't recorded as coverage. Inference leaves the OS to Version match through the map's exact_on = ["server"] setting instead.
     - A company's own copy of a product loses exact_on (and one_copy). COM-2729's feed-name change makes such a copy, and so does the software move when it adds a feed name. Moneypenny's Windows Server is one, which is why the preview counts Windows Server on servers at all. With exact_on in force, the 198,114 would all be left to Version match.
     - Recommended follow-up task: a company copy keeps the shared product's exact_on and one_copy. Small change, no migration. The same bug hits company copies of Chrome and Edge (one_copy, COM-2700).
+- id: 01MAVTHRANVGVZJWWQ6R6NTX29
+  author: Steve Vine
+  at: 2026-12-27T13:20:27.98894Z
+  text: |-
+    Pre-UAT on staging 25d06520a (deploy, smoke check and Browser smoke green), E2E Test Company — **Passed as far as staging allows**.
+    - Benchmark: 217 cases, no breaks, including the two new cases (a 2019 "all versions" row is Possible on a 2019 server and not affected on a 2022 server).
+    - Couldn't check on staging: E2E has no reporting Windows Server (its only one, mpwxautomate, hasn't reported since 30 Nov), so the preview has no Windows Server row.
+    - Point 2 (investigated, not built) found the real cause of the 198,114: a company's own copy of Windows Server lost the "leave servers to Version match" setting → logged and fixed as COM-2739 (also on this staging build).
+    After release: rerun Moneypenny's preview — Windows Server on servers should be gone (COM-2739), and Zerologon on no 2022/2025 server.
 assignee: steve
 label:
 - bug

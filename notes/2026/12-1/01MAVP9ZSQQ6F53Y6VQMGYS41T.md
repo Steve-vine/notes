@@ -1,7 +1,7 @@
 ---
 id: 01MAVP9ZSQQ6F53Y6VQMGYS41T
 created: 2026-12-27T12:06:19.191777Z
-updated: 2026-12-27T12:17:30.308147Z
+updated: 2026-12-27T13:20:34.508023Z
 type: task
 title: A company's own copy of a product keeps the shared product's server and one-copy settings
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,14 @@ comments:
     Fix: when the map is read, the company's copy is laid over the shared product. The copy's own vendor, name, edition and feed names win; every other setting comes from the shared product. Copies already in the database are fixed by this alone, so nothing needs doing on production after release.
 
     Tests: a new integration file covers the Done-when cases. A copy made by setting feed names adds no finding on a server and still does on a laptop. A copy made by the Software move of a one-copy product keeps only the newest listing. An existing copy needs nothing re-saved. All four fail on main and pass on the branch. Unit suite: 6593 passed. Inference, preview, feed names, move, catalogue and benchmark integration files: 55 passed.
+- id: 01MAVTHYPC59616F307D2E47FM
+  author: Steve Vine
+  at: 2026-12-27T13:20:34.507746Z
+  text: |-
+    Pre-UAT on staging 25d06520a (deploy, smoke check and Browser smoke green), E2E Test Company — **Passed as far as staging allows**.
+    - PR #2729 merged (25d06520a, independent). Only two settings were lost by a company copy: "leave servers to Version match" (exact_on) and "one copy per machine" (one_copy); the copy now takes every setting it doesn't set itself from the shared product, read at the time — copies already stored are fixed with nothing re-saved.
+    - Benchmark 217 cases, no breaks. Preview: Chrome counted once per machine (27 machines, one version listed each, about one finding per Chrome advisory per machine); no Windows Server/SQL Server/Linux findings on E2E's two servers.
+    - Couldn't check on staging: E2E has no company copy of Windows Server. After release: Moneypenny's preview should show no Windows Server findings on servers and Chrome/Edge once per machine.
 assignee: steve
 label:
 - bug

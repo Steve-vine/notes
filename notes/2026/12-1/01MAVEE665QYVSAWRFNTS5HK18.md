@@ -1,7 +1,7 @@
 ---
 id: 01MAVEE665QYVSAWRFNTS5HK18
 created: 2026-12-27T09:48:48.197859Z
-updated: 2026-12-27T11:09:37.710119Z
+updated: 2026-12-27T13:20:24.451511Z
 type: task
 title: An advisory's range is never Confirmed on a borrowed fix, a dropped "all versions" range or another product's numbers
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,15 @@ comments:
     - D3, in the version table only: an advisory's Chrome or Edge version reads only in the browser's own numbering (a major of up to three digits, then up to three numbers: "140", "140.0", "149.0.7827.201"). A ChromeOS build such as 16093.57.0 is Possible, "can't compare", never Confirmed. A machine's own version reads as before.
     - Polaris's preview now lists each product's findings by version, with "other versions" for the rest, beside the versions on most machines.
     - Pure tests cover the four Done-when cases, and the benchmark has new cases and passes. Locally the unit suite and the related integration files are green.
+- id: 01MAVTHMW3S83M8PRGG8ZH10PX
+  author: Steve Vine
+  at: 2026-12-27T13:20:24.451312Z
+  text: |-
+    Pre-UAT on staging 25d06520a (deploy, smoke check and Browser smoke green), E2E Test Company — **Passed**.
+    - Benchmark: 217 cases, no breaks (includes this task's 5 version + 4 judgement cases).
+    - Inferred-findings preview (Polaris): each product row now has its findings by version with the reason in screen words (e.g. Chrome 131.0.6778.140: "134,541 Confirmed: the advisory's affected versions include it"; Microsoft 365 Apps: "299 Possible: all versions" — D2 now shows instead of dropping). "Confirmed with no fix yet, so not raised": 28 (D1: no borrowed fix).
+    - D3 spot check: Edge 158.0.4370.45 Confirmed for CVE-2026-141685 comes from Microsoft's own Edge range "before 158.0.4370.61" (fix 158.0.4370.61), not Chrome's numbering — correct. E2E has no ChromeOS-numbered rows, so the "can't compare" path is covered by the tests and benchmark only.
+    After release: Moneypenny's preview shows the by-version breakdown for Chrome.
 assignee: steve
 label:
 - bug
