@@ -1,7 +1,7 @@
 ---
 id: 01MARVBF71K9KEDJHJWXCJYT98
 created: 2026-12-26T09:36:47.329507Z
-updated: 2026-12-26T17:33:52.880584Z
+updated: 2026-12-27T09:48:49.067649Z
 type: task
 title: The software move carries a discard rule only to the titles it actually files
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,6 +16,7 @@ comments:
     Pre-UAT (E2E Test Company): **Couldn't check** the new behaviour itself. E2E has no discard rule worded wider than what it files: its only discard rule, "Splashtop updater", matches no mapped title. The move's dry run there is unchanged from before (23 entries, 12 problems, same wording), so nothing regressed. The exact case (an earlier rule taking the main title, and a rule whose every title is taken) is covered by test_a_discard_rule_carries_over_only_to_the_titles_it_files, against real Postgres.
     On production the move has already run, with the two affected rules switched off by hand, so nothing there waits on this release.
 assignee: steve
+label: null
 priority: medium
 task_status: done
 ---

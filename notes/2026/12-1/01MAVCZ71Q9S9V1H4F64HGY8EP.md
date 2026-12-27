@@ -1,13 +1,14 @@
 ---
 id: 01MAVCZ71Q9S9V1H4F64HGY8EP
 created: 2026-12-27T09:23:08.983064Z
-updated: 2026-12-27T09:23:14.072965Z
+updated: 2026-12-27T09:48:59.911766Z
 type: task
 title: A vendor's readable range wins over another source's unreadable one for the same advisory
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2735
 sprint: shmmcvn
 assignee: steve
+label: null
 priority: medium
 task_status: todo
 ---

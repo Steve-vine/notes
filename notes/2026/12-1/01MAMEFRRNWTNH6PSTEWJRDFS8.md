@@ -1,7 +1,7 @@
 ---
 id: 01MAMEFRRNWTNH6PSTEWJRDFS8
 created: 2026-12-24T16:34:58.965147Z
-updated: 2026-12-25T13:19:36.668571Z
+updated: 2026-12-27T09:48:59.946169Z
 type: task
 title: 'Polaris can add and remove value rules and save transient rules: Inventory splits into two Copilot areas to make room'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -46,6 +46,7 @@ comments:
     - Polaris saved the Karpenter transient rule: tag karpenter.sh/nodepool, standing under the cluster named by aws:eks:cluster-name. It holds 16 machines (10 env-production-uk-pri, 5 env-production-us-pri, 1 mgnt-production-uk-pri). 65 gone nodes were removed; nothing was folded in.
     - Proposing with no tag now answers in seconds, with Rule 1 listed and nine further proposals. This used to time out.
 assignee: steve
+label: null
 priority: high
 task_status: done
 ---

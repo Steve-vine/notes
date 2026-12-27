@@ -1,7 +1,7 @@
 ---
 id: 01MAM73RAPYJ03G6HE97SJHT3S
 created: 2026-12-24T14:26:05.270655Z
-updated: 2026-12-25T13:19:36.627716Z
+updated: 2026-12-27T09:48:58.163114Z
 type: task
 title: A refused action's message shows twice on rule and asset windows
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,7 @@ comments:
     - The same one-line change was made on the ignore-rule, Add as assets, Stop ignoring, value-rule, transient-rule, asset-values and Access report Duplicate/Delete screens. A screen-conventions test now stops a screen adding its own red message on top of the shared one, and it finds all fifteen on the old code.
     - Screenshot: ~/compass-uat/sprint-144/COM-2712/
 assignee: steve
+label: null
 priority: medium
 task_status: done
 ---

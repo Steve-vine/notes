@@ -1,7 +1,7 @@
 ---
 id: 01MAMZC195FNZ2T1NY6V7F0X1C
 created: 2026-12-24T21:30:02.405123Z
-updated: 2026-12-25T13:19:36.720591Z
+updated: 2026-12-27T09:48:49.092379Z
 type: task
 title: A Polaris value-rule test fails on main since COM-2714 and COM-2715 landed together
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,6 +13,7 @@ comments:
   at: 2026-12-24T22:12:13.117871Z
   text: 'Merged as #2706 (2ca442aef). The test now hands both assets'' owners back to the rules first, which is what COM-2714 intends for an owner set when an asset is added. Both value-rule test files passed locally against real Postgres (6 tests). COM-2717''s pull request then passed the full suite on the fixed main. Test-only: nothing on screen changes, so there''s nothing to check on staging.'
 assignee: steve
+label: null
 priority: high
 task_status: done
 ---

@@ -1,7 +1,7 @@
 ---
 id: 01MAMX9DDAE5AX121JT1VFEJ81
 created: 2026-12-24T20:53:39.370085Z
-updated: 2026-12-25T13:19:36.706209Z
+updated: 2026-12-27T09:48:52.077995Z
 type: task
 title: The shared software map knows Windows Server editions, the common Linux distributions and the everyday runtimes
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,7 @@ comments:
       - ".NET 8" (SFT-32) becomes a release line of .NET.
     - Next blocker, logged as **COM-2720** and being built: SFT-33 still can't become a release line, because Compass can't read a release from the version "2019". The maintenance queue also lists Windows Server versions "10.0 (17763)" (Directory) and "Microsoft Windows NT 6.3.9600.0" (Azure) as Can't compare.
 assignee: steve
+label: null
 priority: high
 task_status: done
 ---

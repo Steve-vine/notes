@@ -1,7 +1,7 @@
 ---
 id: 01MAM1CZ9Z2S9QX0NW43RX6VQ7
 created: 2026-12-24T12:46:15.871891Z
-updated: 2026-12-25T13:19:36.608563Z
+updated: 2026-12-27T09:48:50.639748Z
 type: task
 title: Saving an asset rule on a large company times out and holds up other work
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,7 @@ comments:
     - **The tidy on production's 61 duplicate images and the duplicate rule:** this runs only with the next release. It was proved by the migration test on seeded duplicates.
     - **Speed at Moneypenny's size:** proved by tests, including two runs at once making each asset once.
 assignee: steve
+label: null
 priority: high
 task_status: done
 ---

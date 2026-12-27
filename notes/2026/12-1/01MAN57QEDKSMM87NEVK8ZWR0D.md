@@ -1,7 +1,7 @@
 ---
 id: 01MAN57QEDKSMM87NEVK8ZWR0D
 created: 2026-12-24T23:12:32.717254Z
-updated: 2026-12-25T13:19:36.747757Z
+updated: 2026-12-27T09:48:56.350002Z
 type: task
 title: A Windows Server build from the directory or Azure names its release but is never guessed as its first update
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,7 @@ comments:
     - The benchmark pins each build's release line (17763 → 2019, 9600 → 2012 R2, and the rest). It also pins that an Azure version with a real update number ("Microsoft Windows NT 10.0.17763.6532") still reads as that build.
     - Locally before merge: the version, benchmark, move and inference tests (257) passed, plus the whole unit suite (6,526).
 assignee: steve
+label: null
 priority: high
 task_status: done
 ---

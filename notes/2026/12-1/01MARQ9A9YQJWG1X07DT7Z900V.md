@@ -1,7 +1,7 @@
 ---
 id: 01MARQ9A9YQJWG1X07DT7Z900V
 created: 2026-12-26T08:25:42.46219Z
-updated: 2026-12-26T17:33:52.843175Z
+updated: 2026-12-27T09:48:58.2373Z
 type: task
 title: The software map's queue says how many titles are mapped correctly while it is searched
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,6 +16,7 @@ comments:
     Steps: Security Feed ▸ maintenance queue, unsearched, then searched for "SQL Server".
     Seen: unsearched 57 titles, 19 mapped, 38 to map. Searched "SQL Server": still 57 titles and 19 mapped, with 1 to map (SQL Server 2019 LocalDB). Before the fix, the search would have counted the other 56 titles as mapped.
 assignee: steve
+label: null
 priority: medium
 task_status: done
 ---

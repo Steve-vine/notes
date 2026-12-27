@@ -1,7 +1,7 @@
 ---
 id: 01MAMX4F6H6M7NQH6VJD99J1SP
 created: 2026-12-24T20:50:57.36167Z
-updated: 2026-12-25T13:19:36.694061Z
+updated: 2026-12-27T09:49:00.009892Z
 type: task
 title: 'Polaris can set who owns new vulnerabilities: a company''s default owner and the endpoint owner'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,7 @@ comments:
     - CI covered them against real Postgres: who can be chosen, the other settings left as they were, the counts of unowned findings, nothing assigned by the tools, the bulk preview of endpoint findings only, and clearing with "nobody".
     - **Steve:** on production, ask Polaris to make you the default owner for Moneypenny. It should ask first, then say how many open vulnerabilities have no owner.
 assignee: steve
+label: null
 priority: medium
 task_status: done
 ---

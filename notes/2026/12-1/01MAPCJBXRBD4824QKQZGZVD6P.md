@@ -1,7 +1,7 @@
 ---
 id: 01MAPCJBXRBD4824QKQZGZVD6P
 created: 2026-12-25T10:39:55.832996Z
-updated: 2026-12-25T13:19:36.766759Z
+updated: 2026-12-27T09:48:58.882359Z
 type: task
 title: A Visual C++ Redistributable version given as its major number names its release
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,6 +13,7 @@ comments:
   at: 2026-12-25T12:27:39.924168Z
   text: 'Pre-UAT: **Passed** on staging b752705f7, E2E Test Company. I ran the benchmark through Polaris (security_feed_run_benchmark): 202 cases, none broken. That includes the six new cases "Visual C++ given as its major number N is release L", covering 8→2005, 9→2008, 10→2010, 11→2012, 12→2013 and 14→v14. E2E has no Visual C++ entries, so the move itself will be seen on Moneypenny after the release: SFT-63/64/65/239/240 should become release lines of the Visual C++ catalogue entry.'
 assignee: steve
+label: null
 priority: medium
 task_status: done
 ---

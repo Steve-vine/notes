@@ -1,7 +1,7 @@
 ---
 id: 01MAMBXNHMJ6DX17FKFEQPS7HS
 created: 2026-12-24T15:50:08.692767Z
-updated: 2026-12-25T13:19:36.642739Z
+updated: 2026-12-27T09:48:58.134063Z
 type: task
 title: Vulnerabilities stranded on the duplicate image assets are counted twice
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,7 @@ comments:
     - There are 61 live images, one of each. chinwag/builder is AST-327 only, still holding its 231 open findings.
     - Nothing remains on the removed copies.
 assignee: steve
+label: null
 priority: high
 task_status: done
 ---
