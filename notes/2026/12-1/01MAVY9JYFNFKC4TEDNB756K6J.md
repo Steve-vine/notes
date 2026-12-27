@@ -1,12 +1,26 @@
 ---
 id: 01MAVY9JYFNFKC4TEDNB756K6J
 created: 2026-12-27T14:25:54.639796Z
-updated: 2026-12-27T14:26:04.501272Z
+updated: 2026-12-27T14:41:44.186057Z
 type: task
 title: The software move files an entry under the product the live map gives its titles, platform rules included
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2740
 sprint: shmmcvn
+comments:
+- id: 01MAVZ6J7TN0AK5DK1SMGCR172
+  author: Steve Vine
+  at: 2026-12-27T14:41:44.185931Z
+  text: |-
+    PR #2730 (https://github.com/RootCause-IT/compass/pull/2730), set to auto-merge into main. It is independent: no migration and no API change.
+
+    Cause, confirmed in code: the move read the titles discovery found for an entry without each machine's platform. A rule kept to Windows (SMR-844) never held, so the broader Defender for Endpoint rule (SMR-321) took the title. SFT-219 and SFT-186 came out right only because another rule, not kept to a platform, maps their titles to the same product: withdrawing SMR-842 or SMR-843 in the preview changes nothing.
+
+    Fix: the move now reads each discovered title on the platform of the server it was found on, the same answer as the preview and Discovered ▸ Software. An entry's own title is read on its machines' platforms too. A title that maps differently per platform keeps the "maps to several products" problem.
+
+    Tests: a Windows-only rule beats a broader rule on a Windows server, so the entry becomes the platform product's catalogue entry. The same title on Windows and Linux gives "several products". Both tests fail on main.
+
+    After release, Moneypenny's dry run should file SFT-226 under the Defender for Endpoint network scanner component.
 assignee: steve
 label:
 - bug
