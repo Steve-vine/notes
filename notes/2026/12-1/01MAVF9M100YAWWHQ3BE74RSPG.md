@@ -1,7 +1,7 @@
 ---
 id: 01MAVF9M100YAWWHQ3BE74RSPG
 created: 2026-12-27T10:03:47.104099Z
-updated: 2026-12-27T10:03:50.977554Z
+updated: 2026-12-27T11:26:44.216141Z
 type: task
 title: A Windows Server advisory row for one release applies only to servers on that release
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Found on production, 27 Dec 2026 (Moneypenny inferred-findings preview).** Windows Server would raise **198,114 Possible** findings on 48 servers, about 4,100 per server.
 - Taking off two wrong Security Feed names (Windows 10 1507, Windows Server 2003; Steve agreed, done the same day) only removed about 2,000.
