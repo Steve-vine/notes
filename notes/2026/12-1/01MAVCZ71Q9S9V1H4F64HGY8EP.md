@@ -1,7 +1,7 @@
 ---
 id: 01MAVCZ71Q9S9V1H4F64HGY8EP
 created: 2026-12-27T09:23:08.983064Z
-updated: 2026-12-27T10:34:21.650204Z
+updated: 2026-12-27T11:22:29.672801Z
 type: task
 title: A vendor's readable range wins over another source's unreadable one for the same advisory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,10 +21,18 @@ comments:
     Tests: the Done-when case passes (vendor "before 3.0.1" + NVD's backwards range: 2.5.10 Confirmed naming "before 3.0.1", 3.0.5 not affected). Inference gives Confirmed rather than Exact, because Exact is Version match's tier. The WSL cases are added to the benchmark. Unit suite and the relevant integration files are green locally.
 
     Moneypenny's WSL laptops should read this way after the next inference run once it's released. That's not checked on production yet.
+- id: 01MAVKSPZ4GC17FY3WJN8171KV
+  author: Steve Vine
+  at: 2026-12-27T11:22:28.708321Z
+  text: |-
+    Pre-UAT on staging e4add2029 (deploy, smoke check and Browser smoke green), E2E Test Company — **Passed (as far as staging allows)**.
+    The software benchmark on staging runs 206 cases with no breaks, including the two new WSL judgement cases taken from production (Microsoft's "before 3.0.1" plus NVD's backwards range: 2.5.10 Confirmed naming Microsoft's range, 3.0.5 not affected).
+    Couldn't check on staging: E2E has no Windows Subsystem for Linux installs. Still to do (Done when, point 2): after the release carrying COM-2735, confirm Moneypenny's WSL laptops read this way after the next run, with no hand decision.
+    Worth knowing for the release: "before X" now covers earlier lines for products not known to keep release lines, so more findings move from Possible to Confirmed (and count) once inferred findings are on.
 assignee: steve
 label: null
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found on production, 27 Dec 2026 (Moneypenny, WSL on 32 laptops).** CVE-2026-102204 and CVE-2026-105730 each carry two ranges for Windows Subsystem for Linux:
 - **Microsoft's:** "before 3.0.1" (fixed in 3.0.1) and "before 3.0.5" (fixed in 3.0.5). Both are readable.
