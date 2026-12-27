@@ -1,7 +1,7 @@
 ---
 id: 01MAVYVP3XECWDAVD2RQ7632S1
 created: 2026-12-27T14:35:47.70958Z
-updated: 2026-12-27T16:23:35.336961Z
+updated: 2026-12-27T16:56:54.596868Z
 type: task
 title: The software move carries a Software entry's Security Feed link once, never again after a person takes the name off
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,22 @@ comments:
     - Seen: both old links (SFT-31, SFT-32) said "not carried again: the Security Feed name microsoft:.net was taken off Microsoft · .NET (Runtime) on 27 Dec 2026, and a name taken off a product stays off. Add it on the product if it's wanted". Nothing would be carried.
     - Put the name back afterwards (now microsoft:.net, microsoft:.net_core).
     - After v0.64.0 on production: the Moneypenny dry run should carry none of the SFT-16, SFT-20 or SFT-199 links. The seven wrong names Steve approved for removal will also stay off.
+- id: 01MAW6Y2J4NE59BBQQ6JZN3VRY
+  author: Steve Vine
+  at: 2026-12-27T16:56:54.596486Z
+  text: |-
+    Production, v0.64.0 (27 Dec): Passed. Moneypenny dry run shows SFT-16 (windows_10_1507), SFT-20 (windows_server_2003) and SFT-199 (oracle:mysql) as "not carried again … taken off … on 27 Dec 2026".
+
+    I then took the seven wrong names Steve approved off their products:
+    - nmap_project:nmap off Npcap
+    - microsoft:remote_desktop off RDCM
+    - microsoft:outlook off Office Web Components, now office_web_components
+    - microsoft:sharepoint_online off SPO Management Shell
+    - microsoft:office_365 off Hybrid Configuration Wizard
+    - microsoft:active_directory off Intune Connector
+    - microsoft:fabric off Self-hosted IR, now azure_data_factory
+
+    A fresh dry run lists all seven (SFT-36, 45, 72, 120, 151, 154, 220) as "not carried again", none carried.
 assignee: steve
 label:
 - bug

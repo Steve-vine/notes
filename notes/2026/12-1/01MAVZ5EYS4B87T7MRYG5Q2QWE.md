@@ -1,7 +1,7 @@
 ---
 id: 01MAVZ5EYS4B87T7MRYG5Q2QWE
 created: 2026-12-27T14:41:08.057145Z
-updated: 2026-12-27T16:23:38.619382Z
+updated: 2026-12-27T16:56:56.54867Z
 type: task
 title: A range stored as "can't compare" before a comparison fix is read again once Compass can compare it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,14 @@ comments:
     - Benchmark: 217 cases, 0 breaks.
     - The PR's unit and integration tests cover the revived range, the genuinely backwards range and running it twice.
     - To check on production after v0.64.0: CVE-2026-18503 reads "3.16.0a1 to before 3.16.0" with no can't-compare note and leaves Maintenance. VMware Workstation's "25H2 to before 25H1U1" stays listed. I'll do this check myself after the release.
+- id: 01MAW6Y4F4M2NR83MH2FDVPQFY
+  author: Steve Vine
+  at: 2026-12-27T16:56:56.548439Z
+  text: |-
+    Production, v0.64.0 (27 Dec, after the post-deploy re-read at ~16:51): Passed.
+    - CVE-2026-18503 (Python) now reads "3.16.0a1 to before 3.16.0" with 3.16.0 among the fixes. There is no "can't compare" note.
+    - Maintenance ▸ versions no rule reads no longer lists it.
+    - The genuinely backwards ranges stay listed, as they should: VMware Workstation "25H2 to before 25H1U1", and the two WSL "5.0.0.0 to before 3.0.x" ranges.
 assignee: steve
 label:
 - bug

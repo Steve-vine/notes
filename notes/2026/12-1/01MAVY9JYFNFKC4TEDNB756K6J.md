@@ -1,7 +1,7 @@
 ---
 id: 01MAVY9JYFNFKC4TEDNB756K6J
 created: 2026-12-27T14:25:54.639796Z
-updated: 2026-12-27T16:23:33.054636Z
+updated: 2026-12-27T16:56:51.900467Z
 type: task
 title: The software move files an entry under the product the live map gives its titles, platform rules included
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -34,6 +34,13 @@ comments:
     - Benchmark: 217 cases, 0 breaks.
     - E2E has no title with a rule kept to one platform, so the SFT-226 and SFT-244 cases can't be shown here. The PR's two integration tests cover them (Windows-only rule wins on a Windows server; one title on two platforms is left for a person).
     - After v0.64.0 on production: the Moneypenny dry run should file SFT-226 under the network scanner component and SFT-244 under ASP.NET MVC.
+- id: 01MAW6XZXWFH38MPAX96M039Y5
+  author: Steve Vine
+  at: 2026-12-27T16:56:51.90016Z
+  text: |-
+    Production, v0.64.0 (27 Dec 16:46): Passed. Moneypenny Software move dry run: SFT-226 now files as the catalogue entry of "Microsoft · Defender for Endpoint network scanner (Component)" (found by discovered titles), and SFT-244 files under "Microsoft · ASP.NET MVC (Framework)" as already moved, beside SFT-76. Benchmark 217 cases, 0 breaks.
+
+    Side effect found: SFT-10/24/87 (Ubuntu release lines) now report "titles map to several products". The Python package counted as part of each entry is filed by its Linux-only rule, which now holds. Logged as COM-2743 and being fixed: the move judges an entry by its own titles first.
 assignee: steve
 label:
 - bug
