@@ -1,7 +1,7 @@
 ---
 id: 01MAVYVP3XECWDAVD2RQ7632S1
 created: 2026-12-27T14:35:47.70958Z
-updated: 2026-12-27T15:26:57.822591Z
+updated: 2026-12-27T16:08:33.906188Z
 type: task
 title: The software move carries a Software entry's Security Feed link once, never again after a person takes the name off
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,15 @@ comments:
   author: Steve Vine
   at: 2026-12-27T15:26:57.822436Z
   text: 'PR #2732 merged to main as d1531d66c; every check passed. Not released yet.'
+- id: 01MAW45HVJZ8361D67W0TVE9H4
+  author: Steve Vine
+  at: 2026-12-27T16:08:33.905896Z
+  text: |-
+    Pre-UAT on staging d1531d66c, E2E Test Company, 27 Dec ~16:15: **Passed**.
+    - Steps: took microsoft:.net off Microsoft · .NET (Runtime), with a reason, then ran the Software move dry run.
+    - Seen: both old links (SFT-31, SFT-32) said "not carried again: the Security Feed name microsoft:.net was taken off Microsoft · .NET (Runtime) on 27 Dec 2026, and a name taken off a product stays off. Add it on the product if it's wanted". Nothing would be carried.
+    - Put the name back afterwards (now microsoft:.net, microsoft:.net_core).
+    - After v0.64.0 on production: the Moneypenny dry run should carry none of the SFT-16, SFT-20 or SFT-199 links. The seven wrong names Steve approved for removal will also stay off.
 assignee: steve
 label:
 - bug

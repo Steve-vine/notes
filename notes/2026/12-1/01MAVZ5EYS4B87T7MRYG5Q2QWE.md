@@ -1,7 +1,7 @@
 ---
 id: 01MAVZ5EYS4B87T7MRYG5Q2QWE
 created: 2026-12-27T14:41:08.057145Z
-updated: 2026-12-27T14:54:20.117855Z
+updated: 2026-12-27T16:08:37.257466Z
 type: task
 title: A range stored as "can't compare" before a comparison fix is read again once Compass can compare it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,15 @@ comments:
     Ranges already stored without bounds (CVE-2026-18503) get their bounds back from the reason text. Compass always writes that reason itself, in one fixed form ("the range starts at X, after its end (before Y)"). The raw words are never parsed, because they may be the source's own. Anything that doesn't match that form is left as it is.
 
     After the release, check on production: CVE-2026-18503 reads "3.16.0a1 to before 3.16.0" and is gone from Maintenance. VMware Workstation's "25H2 to before 25H1U1" and WSL's NVD range stay listed.
+- id: 01MAW45N49587Q39EN9G78VYX7
+  author: Steve Vine
+  at: 2026-12-27T16:08:37.257247Z
+  text: |-
+    Pre-UAT on staging cca92d10e and d1531d66c, E2E Test Company, 27 Dec ~16:15: **Couldn't check** the main case on staging; E2E has no advisory with a range stored as "can't compare".
+    - What could be seen: both deploys' after-deploy job (which re-reads stored ranges) completed, and Security Feed ▸ Maintenance loads normally.
+    - Benchmark: 217 cases, 0 breaks.
+    - The PR's unit and integration tests cover the revived range, the genuinely backwards range and running it twice.
+    - To check on production after v0.64.0: CVE-2026-18503 reads "3.16.0a1 to before 3.16.0" with no can't-compare note and leaves Maintenance. VMware Workstation's "25H2 to before 25H1U1" stays listed. I'll do this check myself after the release.
 assignee: steve
 label:
 - bug

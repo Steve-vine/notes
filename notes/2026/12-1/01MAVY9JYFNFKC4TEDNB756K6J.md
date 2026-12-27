@@ -1,7 +1,7 @@
 ---
 id: 01MAVY9JYFNFKC4TEDNB756K6J
 created: 2026-12-27T14:25:54.639796Z
-updated: 2026-12-27T15:02:30.084412Z
+updated: 2026-12-27T16:08:30.701272Z
 type: task
 title: The software move files an entry under the product the live map gives its titles, platform rules included
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,15 @@ comments:
   author: Steve Vine
   at: 2026-12-27T15:02:30.084131Z
   text: 'PR #2730 merged to main as 792f82ad9; every check passed. The same fix covers SFT-244 ("its titles map to several products"): its "Microsoft ASP.NET Web Pages" on the Windows server MPWXWebApp01 is now read on Windows, so SMR-845 wins over SMR-681–684. That is noted in the PR body. Not released yet.'
+- id: 01MAW45EQD3XSH7P97BFCXZDK5
+  author: Steve Vine
+  at: 2026-12-27T16:08:30.701025Z
+  text: |-
+    Pre-UAT on staging d1531d66c (with COM-2741/2742), E2E Test Company, 27 Dec ~16:15: **Passed** (what E2E can show).
+    - Software move dry run runs cleanly. Entries file as before: Windows 11 releases under SFT-27, .NET 8 under SFT-31 via its discovered titles, Windows Server Datacenter 2019 under SFT-17. Remaining problems are only E2E test titles with no product in the map.
+    - Benchmark: 217 cases, 0 breaks.
+    - E2E has no title with a rule kept to one platform, so the SFT-226 and SFT-244 cases can't be shown here. The PR's two integration tests cover them (Windows-only rule wins on a Windows server; one title on two platforms is left for a person).
+    - After v0.64.0 on production: the Moneypenny dry run should file SFT-226 under the network scanner component and SFT-244 under ASP.NET MVC.
 assignee: steve
 label:
 - bug
