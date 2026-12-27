@@ -1,12 +1,25 @@
 ---
 id: 01MAVFTM5HRKMCKM0NQRFXJVP0
 created: 2026-12-27T10:13:04.305325Z
-updated: 2026-12-27T10:30:46.061603Z
+updated: 2026-12-27T10:45:55.981401Z
 type: task
 title: A disabled, long-unseen directory account doesn't overrule what the server agent reads on the server
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2738
 sprint: shmmcvn
+comments:
+- id: 01MAVHPSMD16575ABHB8HM6M70
+  author: Steve Vine
+  at: 2026-12-27T10:45:55.981264Z
+  text: |-
+    PR #2725: https://github.com/RootCause-IT/compass/pull/2725 (auto-merge on). Independent: no migration, no API change.
+
+    - When the server agent reads a server's operating system off the machine, an Active Directory account no longer adds a second operating system if the account is disabled, hasn't signed in for 90 days, or last signed in before the system the agent reads was installed. Its value still shows under "other sources say" in the Specification, marked stale with the reason ("Active Directory (stale: account disabled)").
+    - The next directory read or agent read removes an installation that came from the directory alone. So once this is on production, MPLonServWebVM should lose SFT-2 and its waiting update.
+    - An enabled, current account that disagrees still raises a waiting update. It now names the right source ("Active Directory reports …").
+    - Support reason: it isn't stored. It is worked out on each read. The ".NET 10 (SFT-29), ended 2019-12-23" line came from the .NET catalogue entry reading the 2.2 release line that the Software move had copied onto it from .NET Core 2.2 (SFT-232). The same install was counted twice. Now an install that has its own Software entry is named only by that entry.
+    - Integration tests cover a disabled account, an enabled account not seen for a long time, an account that last signed in before the install, an enabled current account that disagrees, and removal of an earlier installation found by discovery. Unit suite and the related integration files pass locally.
+    - Staging: E2E Test Company has no directory or agent servers seeded. Seeding one disabled directory server (says 2012 R2, last signed in years ago) with agent facts for 2019 would show the behaviour.
 assignee: steve
 label:
 - bug
