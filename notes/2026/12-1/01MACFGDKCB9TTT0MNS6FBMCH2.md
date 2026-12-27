@@ -1,7 +1,7 @@
 ---
 id: 01MACFGDKCB9TTT0MNS6FBMCH2
 created: 2026-12-21T14:18:53.420613Z
-updated: 2026-12-22T01:00:03.798315Z
+updated: 2026-12-27T20:19:34.579172Z
 type: task
 title: '[7.1] Retire what the new model replaces: the Discovered ▸ Software queue, software rules, Unmatched as a work queue and manual device links'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,11 +22,18 @@ comments:
   author: Steve Vine
   at: 2026-12-22T01:00:03.798107Z
   text: 'Held, not started (end-of-route session, 22 Dec). This task''s own condition is that 2.2, 2.3, 4.4, 5.1 and 6.1 are live on production and checked by you. None of the end-of-route work is released yet: 5.1 (COM-2676) and 6.1 (COM-2679) are still going through review. Removing the Discovered ▸ Software queue, software rules, manual device links and the old Advisories judgement before then would take away the screens people use today, with nothing proven to replace them. Start it after the release that carries COM-2676 to COM-2681, once production has run Automox''s device feed and you''ve checked the new model.'
+- id: 01MAWJH5HKD7WK160SG2XZA529
+  author: Steve Vine
+  at: 2026-12-27T20:19:34.578948Z
+  text: |-
+    Started 27 Dec ~20:40 on Steve's go. Its hold condition is met: 2.2, 2.3, 4.4, 5.1 and 6.1 are live on production (v0.65.0), and the real Software move ran on Moneypenny at 20:15. It left 28 old rules that need nothing (titles the map never sees, or held by map rules, checked 27 Dec) and SFT-208, which Steve keeps on its Python link.
+
+    On the chain: it removes API routes and Polaris tools. Data is kept: no table or row is dropped, every SFT- reference and its history stay, and old links redirect.
 assignee: steve
 label:
 - chore
 priority: low
-task_status: todo
+task_status: active
 ---
 **Route stage 7: retire.** Needs [2.2], [2.3], [4.4], [5.1] and [6.1], all live on production and checked by Steve.
 
