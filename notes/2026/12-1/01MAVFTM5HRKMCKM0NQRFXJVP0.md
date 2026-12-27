@@ -1,7 +1,7 @@
 ---
 id: 01MAVFTM5HRKMCKM0NQRFXJVP0
 created: 2026-12-27T10:13:04.305325Z
-updated: 2026-12-27T14:39:52.03239Z
+updated: 2026-12-27T17:07:18.188958Z
 type: task
 title: A disabled, long-unseen directory account doesn't overrule what the server agent reads on the server
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,16 @@ comments:
     Pre-UAT on staging 25d06520a (deploy, smoke check and Browser smoke green, which covers every screen and tab), E2E Test Company — **Couldn't check (needs production data)**.
     - E2E has no directory servers with a disabled or long-unseen account behind an agent server, so the precedence can't be shown here. Its three agent servers (Windows Server 2019 Datacenter, Rocky Linux 9.9, Ubuntu 24.04.5) still read their operating systems as before.
     Steve / after release: open MPLonServWebVM (AST-29) after its next directory or agent read — Windows Server 2012 R2 (SFT-2) should be gone from installed software, the directory's value shown under "other sources say" marked stale (account disabled), no waiting update labelled "Server agent", and its support reason no longer naming .NET 10 (SFT-29).
+- id: 01MAW7H3HCA8EXB40H19W04JS8
+  author: Steve Vine
+  at: 2026-12-27T17:07:18.188747Z
+  text: |-
+    Production, v0.64.0, after a directory read at 16:58 on 27 Dec: Passed. MPLonServWebVM (AST-29):
+    - Windows Server 2012 R2 (SFT-2) is no longer listed as installed. Only Windows Server 2019 (SFT-5) shows.
+    - The waiting update has gone.
+    - The directory's 2012 R2 / 6.3 (9600) shows only under "other sources say", marked "Active Directory (stale: account disabled)".
+    - The support reason now names .NET Core 2.2 (SFT-232), not .NET 10.
+    - Open vulnerabilities dropped from 111 to 110 (High from 7 to 6).
 assignee: steve
 label:
 - bug
