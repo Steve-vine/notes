@@ -1,7 +1,7 @@
 ---
 id: 01MAWSE0232K6S4EJPD2ZAF832
 created: 2026-12-27T22:20:10.691721Z
-updated: 2026-12-27T22:37:17.41624Z
+updated: 2026-12-27T23:03:02.158974Z
 type: task
 title: 'Browser smoke walks Discovered as the new model shows it: Resources and Products views, the tab''s own count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,11 +23,15 @@ comments:
     Verified: e2e typecheck, lint and prettier pass. I ran the new crawl against staging (on 3c7fd217c) as E2E Admin A, and all 10 screens and redirects passed. CI was green.
 
     Not deployed. The next staging deploy's Browser smoke will confirm it.
+- id: 01MAWVWEZQE8TK7W0WVJHZEMG1
+  author: Steve Vine
+  at: 2026-12-27T23:03:01.878906Z
+  text: '**Passed.** Staging 3a9bc6d2a (27 Dec, 23:02): Browser smoke 44 of 44, staging run 52182495005. The crawl walks Discovered ▸ Resources and every Products view, and each old Discovered ▸ Software address lands on its replacement. Goes out in v0.66.0 with COM-2682.'
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Fix-forward for COM-2682** (#2735, 3c7fd217c). Found when it was deployed to staging on 27 Dec at 22:17: Browser smoke failed 1 of 44 (run 52177214040).
 
