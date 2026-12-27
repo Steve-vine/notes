@@ -1,7 +1,7 @@
 ---
 id: 01MAVBQNK40P0Q9G83JZCQC7FP
 created: 2026-12-27T09:01:33.156479Z
-updated: 2026-12-27T10:41:12.07159Z
+updated: 2026-12-27T14:39:47.5753Z
 type: task
 title: The software move never overrules a product's decision with an old discard rule
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,7 +24,7 @@ comments:
 assignee: steve
 label: null
 priority: high
-task_status: review
+task_status: done
 ---
 **Found on production, 27 Dec 2026 (Moneypenny move dry run, after batches 1–13 mapped every title).** The dry run would carry 64 old discard rules over as *Not tracked* catalogue rules on the **whole** product each one's titles now map to, even when:
 - the product already has a decision. "Every version of GatewayComponents" would make **Unidentified software** Not tracked (it is Not approved, SMR-841); "Discard: MySQL Connector" would make **MySQL connectors** Not tracked (Approved, SMR-823); others would change the Datadog agent, Azure Monitor Agent, the OMS agent (Not approved, retired) and Visual Studio itself;
