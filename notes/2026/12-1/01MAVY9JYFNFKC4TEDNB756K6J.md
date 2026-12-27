@@ -1,7 +1,7 @@
 ---
 id: 01MAVY9JYFNFKC4TEDNB756K6J
 created: 2026-12-27T14:25:54.639796Z
-updated: 2026-12-27T16:08:30.701272Z
+updated: 2026-12-27T16:23:33.054636Z
 type: task
 title: The software move files an entry under the product the live map gives its titles, platform rules included
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,7 +38,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found 27 Dec 2026** in Moneypenny's Software move dry run on production v0.63.0.
 

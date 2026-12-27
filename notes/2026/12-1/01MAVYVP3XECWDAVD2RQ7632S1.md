@@ -1,7 +1,7 @@
 ---
 id: 01MAVYVP3XECWDAVD2RQ7632S1
 created: 2026-12-27T14:35:47.70958Z
-updated: 2026-12-27T16:08:33.906188Z
+updated: 2026-12-27T16:23:35.336961Z
 type: task
 title: The software move carries a Software entry's Security Feed link once, never again after a person takes the name off
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,7 +36,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found 27 Dec 2026** on production (Moneypenny, v0.63.0).
 

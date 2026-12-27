@@ -1,7 +1,7 @@
 ---
 id: 01MAVZ5EYS4B87T7MRYG5Q2QWE
 created: 2026-12-27T14:41:08.057145Z
-updated: 2026-12-27T16:08:37.257466Z
+updated: 2026-12-27T16:23:38.619382Z
 type: task
 title: A range stored as "can't compare" before a comparison fix is read again once Compass can compare it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,7 +32,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found 27 Dec 2026** on production v0.63.0, checking that COM-2732 took effect.
 
