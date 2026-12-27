@@ -1,7 +1,7 @@
 ---
 id: 01MASQQRHVJM057Q80GFW0AEW4
 created: 2026-12-26T17:52:50.235837Z
-updated: 2026-12-27T09:29:45.800987Z
+updated: 2026-12-27T09:39:59.596972Z
 type: task
 title: Pre-release versions (3.16.0a1, rc1, beta) sort before their release
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,7 +17,7 @@ comments:
     Open: CVE-2026-18503 was stored as can't compare without its versions, so on production it will only be read again when its source next sends the advisory.
 assignee: steve
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Found on production, 26 Dec 2026 (Moneypenny, batch 10).** Python advisory CVE-2026-18503 affects "3.16.0a1 to before 3.16.0". Compass reads that range as backwards ("the range starts at 3.16.0a1, after its end") and can't use it, so the advisory reads *can't compare* on all 26 machines with Python, though none runs a 3.16 test release.
 

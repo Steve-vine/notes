@@ -1,7 +1,7 @@
 ---
 id: 01MAVC23TTZWV1B6N938TKYDJN
 created: 2026-12-27T09:07:15.418043Z
-updated: 2026-12-27T09:07:17.967432Z
+updated: 2026-12-27T09:40:01.171089Z
 type: task
 title: A software map rule says when an existing rule wins over it for a title
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,7 +9,7 @@ number: 2734
 sprint: shmmcvn
 assignee: steve
 priority: high
-task_status: todo
+task_status: active
 ---
 **Found on production, 27 Dec 2026 (Moneypenny, SFT-186/219/226).** SMR-53/54/55/56 and SMR-321 were approved on 26 Dec to file three server titles under their own products. They matched nothing, and neither the preview nor the approval said why. The 26 Dec move had already turned the old "Every version of …" rules for the same titles into exact-title rules pointing at SQL Server and Defender for Endpoint. Two exact rules for the same title rank equally, so the older one wins. Nothing told the person, so the titles kept reading as SQL Server and the Defender agent (SQL Server Extension read as "SQL Server 1.0" on 10 servers). The workaround was SMR-842–844, kept to Windows so they rank first.
 
