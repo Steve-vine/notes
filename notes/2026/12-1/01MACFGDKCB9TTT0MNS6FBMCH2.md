@@ -1,7 +1,7 @@
 ---
 id: 01MACFGDKCB9TTT0MNS6FBMCH2
 created: 2026-12-21T14:18:53.420613Z
-updated: 2026-12-27T21:32:27.385037Z
+updated: 2026-12-27T22:23:52.357869Z
 type: task
 title: '[7.1] Retire what the new model replaces: the Discovered ▸ Software queue, software rules, Unmatched as a work queue and manual device links'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,11 +44,25 @@ comments:
     - The matching Polaris tools are removed. The briefs (information architecture, data model), the Polaris instructions and the change log are updated.
 
     No data dropped: every SFT- reference, rule, discard, keep-apart and device link stays readable, with its history.
+- id: 01MAWSMQGQ2HSSQWBSMYS6VQHA
+  author: Steve Vine
+  at: 2026-12-27T22:23:51.319456Z
+  text: |-
+    **Pre-UAT: Passed.** Staging 3c7fd217c, 27 Dec ~22:35, E2E Test Company, as E2E admin A. Screenshots are in ~/compass-uat/shmmcvn/COM-2682/.
+
+    - **Old links redirect.** Discovered ▸ Software opens Discovered ▸ Products. Its Rules view opens Products ▸ Earlier rules, and In Inventory opens Products. No error shows on any of them.
+    - **The Discovered tab counts resources only** ("Discovered 2: 2 resources awaiting a decision"). The Products views are To map, Versions to read, Products, Waiting for approval and Earlier rules.
+    - **Earlier rules are read-only:** both E2E rules are listed with what they decided and how many titles they filed, each with Switch off, under a note that rules can no longer be added or changed.
+    - **Assets AST-85, AST-77 and AST-37:** Link device and Change device are gone, and Unlink stays where a device is linked (AST-85). The Software tab has no Match, Other… or Add to register.
+    - **Vulnerabilities tabs:** Overview, Register, Imports, Matches, Unmatched, Settings. Unmatched now comes after Matches.
+    - **Benchmark:** 217 cases, 0 breaks. The software move's dry run is unchanged.
+
+    Browser smoke on this deploy failed 1 of 44. That test still walked the retired Discovered ▸ Software views, so it is a test defect, not a product one. It is fixed forward in COM-2744.
 assignee: steve
 label:
 - chore
 priority: low
-task_status: active
+task_status: review
 ---
 **Route stage 7: retire.** Needs [2.2], [2.3], [4.4], [5.1] and [6.1], all live on production and checked by Steve.
 
