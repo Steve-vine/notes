@@ -1,7 +1,7 @@
 ---
 id: 01MACFGDKCB9TTT0MNS6FBMCH2
 created: 2026-12-21T14:18:53.420613Z
-updated: 2026-12-27T20:19:34.579172Z
+updated: 2026-12-27T21:32:27.385037Z
 type: task
 title: '[7.1] Retire what the new model replaces: the Discovered ▸ Software queue, software rules, Unmatched as a work queue and manual device links'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -29,6 +29,21 @@ comments:
     Started 27 Dec ~20:40 on Steve's go. Its hold condition is met: 2.2, 2.3, 4.4, 5.1 and 6.1 are live on production (v0.65.0), and the real Software move ran on Moneypenny at 20:15. It left 28 old rules that need nothing (titles the map never sees, or held by map rules, checked 27 Dec) and SFT-208, which Steve keeps on its Python link.
 
     On the chain: it removes API routes and Polaris tools. Data is kept: no table or row is dropped, every SFT- reference and its history stay, and old links redirect.
+- id: 01MAWPPKVSG9DRD559SCR1QQMV
+  author: Steve Vine
+  at: 2026-12-27T21:32:27.384856Z
+  text: |-
+    PR #2735: https://github.com/RootCause-IT/compass/pull/2735 (on the chain, no migration, auto-merge on).
+
+    What changed:
+    - Discovered ▸ Software is gone as a queue. Installed software is kept automatically; old links to it open Discovered ▸ Products (the software map). The "software awaiting a decision" action no longer raises.
+    - Software rules can't be added or changed. The earlier ones are on Discovered ▸ Products ▸ Earlier rules, read-only, each with Switch off/on and its held additions. Rules still switched on keep deciding newly found software, because a "new version" rule adds an entry with its own support dates, which the catalogue doesn't yet do by itself. Switch off the 28 that need nothing; SFT-208 stays on.
+    - Link device / Change device are gone. A machine links by itself when Compass is certain. Otherwise you accept a likely device or say Not this one. Unlink stays. A device you unlinked or said Not this one to is listed under "Kept apart from AST-n" with the reason and Link again. Without that, any Unlink would have been permanent.
+    - Vulnerabilities ▸ Unmatched now sits after Matches and is worded as "targets Compass couldn't identify". The page and its actions are unchanged.
+    - The Software entry's Advisories tab is KEPT. Inferred findings are still off on production, so it's the only place advisories against installed software show.
+    - The matching Polaris tools are removed. The briefs (information architecture, data model), the Polaris instructions and the change log are updated.
+
+    No data dropped: every SFT- reference, rule, discard, keep-apart and device link stays readable, with its history.
 assignee: steve
 label:
 - chore
