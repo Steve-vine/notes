@@ -1,7 +1,7 @@
 ---
 id: 01MAVP9ZSQQ6F53Y6VQMGYS41T
 created: 2026-12-27T12:06:19.191777Z
-updated: 2026-12-27T13:20:42.014863Z
+updated: 2026-12-27T14:39:52.043071Z
 type: task
 title: A company's own copy of a product keeps the shared product's server and one-copy settings
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,7 +33,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Found 27 Dec 2026** while investigating COM-2737 (point 2): why Moneypenny's inferred-findings preview counts Windows Server on servers at all (198,114 Possible on 48 servers).
 

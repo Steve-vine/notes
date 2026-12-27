@@ -1,7 +1,7 @@
 ---
 id: 01MAVFTM5HRKMCKM0NQRFXJVP0
 created: 2026-12-27T10:13:04.305325Z
-updated: 2026-12-27T13:20:40.140999Z
+updated: 2026-12-27T14:39:52.03239Z
 type: task
 title: A disabled, long-unseen directory account doesn't overrule what the server agent reads on the server
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 ## What's wrong (seen on production, Moneypenny, 27 Dec)
 
