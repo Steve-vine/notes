@@ -1,7 +1,7 @@
 ---
 id: 01MAVEE665QYVSAWRFNTS5HK18
 created: 2026-12-27T09:48:48.197859Z
-updated: 2026-12-27T09:49:07.631232Z
+updated: 2026-12-27T10:54:26.907698Z
 type: task
 title: An advisory's range is never Confirmed on a borrowed fix, a dropped "all versions" range or another product's numbers
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Found 27 Dec 2026** while checking Moneypenny's inferred-findings preview, which would raise 234,878 Chrome findings on 60 machines.
 - That figure turned out to be **genuine**. The Security Feed holds 5,101 Chrome advisories from the last 12 months, and those 60 laptops run Chrome 125–158.
