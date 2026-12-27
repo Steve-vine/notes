@@ -1,12 +1,24 @@
 ---
 id: 01MAVYVP3XECWDAVD2RQ7632S1
 created: 2026-12-27T14:35:47.70958Z
-updated: 2026-12-27T14:35:58.353974Z
+updated: 2026-12-27T15:05:42.861578Z
 type: task
 title: The software move carries a Software entry's Security Feed link once, never again after a person takes the name off
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2741
 sprint: shmmcvn
+comments:
+- id: 01MAW0JF6DXVT6QVWQBPJ4HNPR
+  author: Steve Vine
+  at: 2026-12-27T15:05:42.861444Z
+  text: |-
+    PR #2732 (https://github.com/RootCause-IT/compass/pull/2732), set to auto-merge into main. It is independent: no migration and no API change.
+
+    Fix: when someone takes a Security Feed name off a product, the move never puts it back. It reads the activity log, which already keeps every change to a product's names with the list before and after. So the names Steve took off on 27 Dec (SFT-16 microsoft:windows_10_1507, SFT-20 microsoft:windows_server_2003, SFT-199 oracle:mysql) count with no backfill. The old entry keeps its link; nothing is deleted. The dry run lists such a link as not carried: "not carried again: the Security Feed name … was taken off <product> on <date>, and a name taken off a product stays off. Add it on the product if it's wanted."
+
+    Test: the move runs, a person takes a carried name off, then the dry run shows it not carried and the second real move leaves it off.
+
+    After release, Moneypenny's dry run should carry none of those three links.
 assignee: steve
 label:
 - bug
