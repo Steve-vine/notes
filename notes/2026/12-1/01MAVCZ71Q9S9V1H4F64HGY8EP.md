@@ -1,7 +1,7 @@
 ---
 id: 01MAVCZ71Q9S9V1H4F64HGY8EP
 created: 2026-12-27T09:23:08.983064Z
-updated: 2026-12-27T09:48:59.911766Z
+updated: 2026-12-27T10:14:12.555078Z
 type: task
 title: A vendor's readable range wins over another source's unreadable one for the same advisory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -10,7 +10,7 @@ sprint: shmmcvn
 assignee: steve
 label: null
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Found on production, 27 Dec 2026 (Moneypenny, WSL on 32 laptops).** CVE-2026-102204 and CVE-2026-105730 each carry two ranges for Windows Subsystem for Linux:
 - **Microsoft's:** "before 3.0.1" (fixed in 3.0.1) and "before 3.0.5" (fixed in 3.0.5). Both are readable.
