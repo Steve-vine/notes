@@ -1,7 +1,7 @@
 ---
 id: 01MAVBQNK40P0Q9G83JZCQC7FP
 created: 2026-12-27T09:01:33.156479Z
-updated: 2026-12-27T09:49:03.123864Z
+updated: 2026-12-27T10:41:12.07159Z
 type: task
 title: The software move never overrules a product's decision with an old discard rule
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,10 +14,17 @@ comments:
   text: |-
     PR: https://github.com/RootCause-IT/compass/pull/2722 (auto-merge on).
     The move now leaves out a product that already has a decision ("nothing to carry: <product> is already <decision> (<ref>)"; "nothing needed" if that's every product). A product the old rule covers only part of is a problem naming the product and how many other titles it would decide. Only a product the rule covers whole and nobody has decided is carried as Not tracked, and the real move writes only what the dry run says. Production dry-run check ("Done when" point 2) is still to do after release.
+- id: 01MAVHDZT5FPR84GW64934BTEZ
+  author: Steve Vine
+  at: 2026-12-27T10:41:07.397613Z
+  text: |-
+    Pre-UAT on staging 70b96c2cc (deploy + Browser smoke green), E2E Test Company — **Passed (as far as staging allows)**.
+    The move dry run runs on the new code: 23 entries, 2 rules, 4 links, 12 problems; it proposes no catalogue rule for any product that already has a decision. E2E has only one discard rule (Splashtop updater), whose titles have no product, so it reads "map them first" — the new "already decided" and "only part of a product" outcomes aren't exercised by E2E's data; they're covered by the three cases in tests/test_software_move.py.
+    Still to do (Done when, point 2): Moneypenny's dry run on production after the release carrying COM-2733 — I'll run it and show Steve before any real move.
 assignee: steve
 label: null
 priority: high
-task_status: active
+task_status: review
 ---
 **Found on production, 27 Dec 2026 (Moneypenny move dry run, after batches 1–13 mapped every title).** The dry run would carry 64 old discard rules over as *Not tracked* catalogue rules on the **whole** product each one's titles now map to, even when:
 - the product already has a decision. "Every version of GatewayComponents" would make **Unidentified software** Not tracked (it is Not approved, SMR-841); "Discard: MySQL Connector" would make **MySQL connectors** Not tracked (Approved, SMR-823); others would change the Datadog agent, Azure Monitor Agent, the OMS agent (Not approved, retired) and Visual Studio itself;
