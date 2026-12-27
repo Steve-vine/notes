@@ -1,0 +1,37 @@
+---
+id: 01MAVF9M100YAWWHQ3BE74RSPG
+created: 2026-12-27T10:03:47.104099Z
+updated: 2026-12-27T10:03:50.977554Z
+type: task
+title: A Windows Server advisory row for one release applies only to servers on that release
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2737
+sprint: shmmcvn
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: todo
+---
+**Found on production, 27 Dec 2026 (Moneypenny inferred-findings preview).** Windows Server would raise **198,114 Possible** findings on 48 servers, about 4,100 per server.
+- Taking off two wrong Security Feed names (Windows 10 1507, Windows Server 2003; Steve agreed, done the same day) only removed about 2,000.
+- **Example:** CVE-2020-1472 (Zerologon, 2020) reads *Possible: all versions* on **every** server, including Windows Server 2022 (20348) and 2025 (26100), which it never affected.
+
+**Cause (to confirm in code).**
+- One product, `microsoft/windows-server`, is filed under every release's Security Feed name: `windows_server_2012_r2`, `_2016`, `_2019`, `_2022`, `_2025`.
+- Older NVD records name a release with no version (`cpe:…:windows_server_2019:-`), stored as "all versions".
+- The release named by the Security Feed name is lost when the row is matched to the product. So a row for 2016 or 2019 is judged against servers on every release and reads Possible "all versions" on each.
+- Compounded by every Windows CVE NVD has back to 2018 (backfilled on 19–20 Dec).
+
+**What changes**
+1. **A row keeps the release its Security Feed name names.** When a product's version table gives release lines (Windows Server's give 2012 R2 / 2016 / 2019 / 2022 / 2025), a row filed under `windows_server_2019` applies only to machines on line 2019. The other machines are Not affected by that row: it says nothing about them.
+   - This must be configuration, not code that knows Windows (ADR 0147 §9 spirit, ADR 0203 §… "rules, never code"). For example, a product's feed name can carry the release line it means: `{name = "microsoft:windows_server_2019", line = "2019"}`. Check how COM-2729's per-company feed names are stored, and whether a migration is needed.
+2. **Investigate, and report before building:**
+   - Windows Server's own builds are already judged exactly against Microsoft's fixed builds (ADR 0188 Version match, `security_feed_who_is_exposed`).
+   - Find out whether that check is recorded as *coverage* of the Windows OS on those servers (ADR 0203 §coverage). If it is, inference shouldn't add Possible for the OS there at all. If it isn't, say whether recording it is configuration, then do it or leave it for a person.
+
+**Done when**
+- A test: a row "all versions" under a Security Feed name for line 2019 gives Possible on a 2019 server and nothing on a 2022 server.
+- After release, Moneypenny's preview shows Windows Server Possible falling by most of the 198,114. Zerologon is not Possible on any 2022/2025 server.
+- The software benchmark still passes.
+- Note in the PR whether it's on the chain (a migration or a tool output change).
