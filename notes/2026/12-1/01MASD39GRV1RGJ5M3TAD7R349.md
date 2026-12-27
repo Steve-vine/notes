@@ -1,7 +1,7 @@
 ---
 id: 01MASD39GRV1RGJ5M3TAD7R349
 created: 2026-12-26T14:46:53.720959Z
-updated: 2026-12-26T17:33:52.921947Z
+updated: 2026-12-27T09:49:03.112382Z
 type: task
 title: The software move's dry run never finishes on a large company
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,7 @@ comments:
 
     Couldn't check on staging: a company the size of Moneypenny (hundreds of rules), where 0.61.0 timed out. The new test proves the plan is one pass over the rules (3,000 titles × 300 rules), and failed against the old code. Steve: after the release, run the Moneypenny dry run on production; I'll do that straight after the upgrade.
 assignee: steve
+label: null
 priority: medium
 task_status: done
 ---

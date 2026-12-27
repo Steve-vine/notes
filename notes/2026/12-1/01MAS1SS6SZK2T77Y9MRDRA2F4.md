@@ -1,7 +1,7 @@
 ---
 id: 01MAS1SS6SZK2T77Y9MRDRA2F4
 created: 2026-12-26T11:29:27.7694Z
-updated: 2026-12-26T17:33:52.896156Z
+updated: 2026-12-27T09:49:03.176185Z
 type: task
 title: A product's wrong Security Feed name can be taken off
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,7 @@ comments:
     Advisories following the names (an entry's Security tab 4 → 0 → 4) is covered by test_the_tab_follows_a_products_feed_names_com_2729 against real Postgres.
     After release: on Moneypenny, take microsoft:outlook off Microsoft · Visual Studio Tools for Office Runtime (SFT-66's 73 advisories go).
 assignee: steve
+label: null
 priority: medium
 task_status: done
 ---

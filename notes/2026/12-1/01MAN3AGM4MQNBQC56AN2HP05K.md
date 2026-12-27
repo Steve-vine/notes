@@ -1,7 +1,7 @@
 ---
 id: 01MAN3AGM4MQNBQC56AN2HP05K
 created: 2026-12-24T22:39:06.884001Z
-updated: 2026-12-25T13:19:36.734731Z
+updated: 2026-12-27T09:49:02.389036Z
 type: task
 title: Compass reads a Windows Server or SQL Server release from its year and from the forms the directory and Azure report
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,7 @@ comments:
     - Test Company's maintenance queue now reads the Directory's "10.0 (17763)" and Azure's "Microsoft Windows NT 6.3.9600.0" as their releases (2019 and 2012 R2).
     - They still appear under Can't compare, deliberately (COM-2721): neither source gives the update, so neither is compared with a fix. The reason now reads "The source gives the build but not its update" instead of "isn't in the form Compass's version table reads".
 assignee: steve
+label: null
 priority: high
 task_status: done
 ---

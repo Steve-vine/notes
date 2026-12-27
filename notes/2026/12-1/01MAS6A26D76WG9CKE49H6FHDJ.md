@@ -1,7 +1,7 @@
 ---
 id: 01MAS6A26D76WG9CKE49H6FHDJ
 created: 2026-12-26T12:48:15.565978Z
-updated: 2026-12-26T17:33:52.911125Z
+updated: 2026-12-27T09:49:02.362692Z
 type: task
 title: A software map rule can leave out a Linux distribution's own packages
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -42,6 +42,7 @@ comments:
 
     Couldn't check: a title split across platforms (the part left on the queue marked "on Linux"). No title in E2E Test Company is installed on two platforms. Steve: once released, a preview of a Windows-only "Python" rule on Moneypenny shows it (Python is on Windows laptops and Linux servers there). I'll run that preview after the release. Also, my staging Polaris tool list still shows its inputs from before the deploy; the server accepted the platform anyway.
 assignee: steve
+label: null
 priority: medium
 task_status: done
 ---

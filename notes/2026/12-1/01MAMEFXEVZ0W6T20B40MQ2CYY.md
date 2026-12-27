@@ -1,7 +1,7 @@
 ---
 id: 01MAMEFXEVZ0W6T20B40MQ2CYY
 created: 2026-12-24T16:35:03.771545Z
-updated: 2026-12-25T13:19:36.682677Z
+updated: 2026-12-27T09:49:02.431769Z
 type: task
 title: Polaris can choose the endpoint baseline and run the inferred-findings preview
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -38,6 +38,7 @@ comments:
 
     **Couldn't check:** calling the four new Polaris tools. My staging Polaris connection still has the tool list from before; reconnecting Compass-staging in claude.ai would refresh it. After the release I'll use them on production to set Moneypenny's baseline (step 5), unless Steve has saved it on screen by then.
 assignee: steve
+label: null
 priority: medium
 task_status: done
 ---

@@ -1,7 +1,7 @@
 ---
 id: 01MAVBQNK40P0Q9G83JZCQC7FP
 created: 2026-12-27T09:01:33.156479Z
-updated: 2026-12-27T09:40:00.492835Z
+updated: 2026-12-27T09:49:03.123864Z
 type: task
 title: The software move never overrules a product's decision with an old discard rule
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,6 +15,7 @@ comments:
     PR: https://github.com/RootCause-IT/compass/pull/2722 (auto-merge on).
     The move now leaves out a product that already has a decision ("nothing to carry: <product> is already <decision> (<ref>)"; "nothing needed" if that's every product). A product the old rule covers only part of is a problem naming the product and how many other titles it would decide. Only a product the rule covers whole and nobody has decided is carried as Not tracked, and the real move writes only what the dry run says. Production dry-run check ("Done when" point 2) is still to do after release.
 assignee: steve
+label: null
 priority: high
 task_status: active
 ---
