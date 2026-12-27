@@ -1,0 +1,32 @@
+---
+id: 01MAVZ5EYS4B87T7MRYG5Q2QWE
+created: 2026-12-27T14:41:08.057145Z
+updated: 2026-12-27T14:41:20.769715Z
+type: task
+title: A range stored as "can't compare" before a comparison fix is read again once Compass can compare it
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2742
+sprint: shmmcvn
+assignee: steve
+label:
+- bug
+priority: high
+task_status: active
+---
+**Found 27 Dec 2026** on production v0.63.0, checking that COM-2732 took effect.
+
+**What's wrong.**
+- CVE-2026-18503 (Python) still reads "3.16.0a1 to before 3.16.0 (can't compare: the range starts at 3.16.0a1, after its end (before 3.16.0))", and Security Feed ▸ Maintenance still lists it, although COM-2732 (in v0.63.0) makes 3.16.0a1 sort before 3.16.0.
+- Cause (confirmed in code): `versions.tidy_range` (COM-2702) turns a range that reads as starting after its end into `{"raw": words, "cant": why}` and **drops its bounds**; `tidy_range` returns a `cant` range untouched, and `retidy` (run by the post-upgrade Job on every deploy) only calls `tidy_range`. So a range stored as can't-compare under an older comparison is never read again: COM-2732 fixes ranges ingested from now on, not the ones already stored.
+- Staging couldn't show it (E2E has no such advisory); only tests covered COM-2732.
+
+**Fix.**
+- A can't-compare range keeps its bounds (e.g. kept beside `cant`), and `tidy_range`/`retidy` re-reads a `cant` range from its bounds on every deploy: if the bounds now compare in order, it becomes a normal range again; if not, it stays can't compare with the reason refreshed.
+- Ranges already stored without bounds: recover them — Compass wrote their `raw` words itself from the bounds (`_span`, e.g. "3.16.0a1 to before 3.16.0"), so parse those back, or re-read the source record; say which and why.
+- Matching and the Advisories/Security tabs follow; company matches are re-run by `retidy` as today.
+- General, no product names. Prefer no migration (the ranges are JSON); say so if one is needed.
+
+**Done when**
+- A test: a range stored as can't compare by the old comparison ("3.16.0a1 to before 3.16.0", bounds dropped) is a normal range after `retidy`; a genuinely backwards range ("5.0.0.0 to before 3.0.1") stays can't compare; running `retidy` twice changes nothing the second time.
+- After release, CVE-2026-18503 on production reads "3.16.0a1 to before 3.16.0" with no can't-compare note, and Maintenance no longer lists it. VMware Workstation's "25H2 to before 25H1U1" and WSL's NVD range stay listed (they really are backwards).
+- Note in the PR whether it's independent.
