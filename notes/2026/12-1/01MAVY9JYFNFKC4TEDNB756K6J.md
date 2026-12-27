@@ -1,7 +1,7 @@
 ---
 id: 01MAVY9JYFNFKC4TEDNB756K6J
 created: 2026-12-27T14:25:54.639796Z
-updated: 2026-12-27T14:41:44.186057Z
+updated: 2026-12-27T15:02:30.084412Z
 type: task
 title: The software move files an entry under the product the live map gives its titles, platform rules included
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,10 @@ comments:
     Tests: a Windows-only rule beats a broader rule on a Windows server, so the entry becomes the platform product's catalogue entry. The same title on Windows and Linux gives "several products". Both tests fail on main.
 
     After release, Moneypenny's dry run should file SFT-226 under the Defender for Endpoint network scanner component.
+- id: 01MAW0CJY45XBFKW204S8YPV9W
+  author: Steve Vine
+  at: 2026-12-27T15:02:30.084131Z
+  text: 'PR #2730 merged to main as 792f82ad9; every check passed. The same fix covers SFT-244 ("its titles map to several products"): its "Microsoft ASP.NET Web Pages" on the Windows server MPWXWebApp01 is now read on Windows, so SMR-845 wins over SMR-681–684. That is noted in the PR body. Not released yet.'
 assignee: steve
 label:
 - bug
