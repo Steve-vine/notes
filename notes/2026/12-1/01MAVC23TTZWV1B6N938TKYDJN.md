@@ -1,12 +1,19 @@
 ---
 id: 01MAVC23TTZWV1B6N938TKYDJN
 created: 2026-12-27T09:07:15.418043Z
-updated: 2026-12-27T09:48:57.940727Z
+updated: 2026-12-27T09:54:55.390133Z
 type: task
 title: A software map rule says when an existing rule wins over it for a title
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2734
 sprint: shmmcvn
+comments:
+- id: 01MAVESCRY0RJGB1S570WD4FPG
+  author: Steve Vine
+  at: 2026-12-27T09:54:55.389937Z
+  text: |-
+    PR: https://github.com/RootCause-IT/compass/pull/2723 (on the chain: the preview response gains held / held_titles; no migration, approval time was already stored). Auto-merge is set.
+    A rule's preview, and the result of approving it, now list the titles another rule keeps (its SMR, match and product). Between equal rules, the one approved later wins. An exact copy of an approved rule pointing at another product is refused, both when proposed and when approved, naming the rule to withdraw first.
 assignee: steve
 label: null
 priority: high
