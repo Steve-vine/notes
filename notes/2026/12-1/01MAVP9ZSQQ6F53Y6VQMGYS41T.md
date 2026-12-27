@@ -1,12 +1,26 @@
 ---
 id: 01MAVP9ZSQQ6F53Y6VQMGYS41T
 created: 2026-12-27T12:06:19.191777Z
-updated: 2026-12-27T12:06:28.55519Z
+updated: 2026-12-27T12:17:30.308147Z
 type: task
 title: A company's own copy of a product keeps the shared product's server and one-copy settings
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2739
 sprint: shmmcvn
+comments:
+- id: 01MAVPYF644A7KC0HQVP5KTWF9
+  author: Steve Vine
+  at: 2026-12-27T12:17:30.308009Z
+  text: |-
+    PR: https://github.com/RootCause-IT/compass/pull/2729 (auto-merge set). Independent: no migration and no API change.
+
+    What changes: a product whose Security Feed names a company changed is judged like the shared product again. Windows Server, SQL Server and Linux on servers are left to Version match, so inference adds nothing there; on a laptop it still infers. Chrome and Edge are counted once per machine, at the newest version.
+
+    Settings that were lost: exact_on and one_copy. Those are the only two. Everything else is looked up by product, so a company copy already read it correctly. That includes the version table, COM-2737's feed name → release line rules, decisions and catalogue entries.
+
+    Fix: when the map is read, the company's copy is laid over the shared product. The copy's own vendor, name, edition and feed names win; every other setting comes from the shared product. Copies already in the database are fixed by this alone, so nothing needs doing on production after release.
+
+    Tests: a new integration file covers the Done-when cases. A copy made by setting feed names adds no finding on a server and still does on a laptop. A copy made by the Software move of a one-copy product keeps only the newest listing. An existing copy needs nothing re-saved. All four fail on main and pass on the branch. Unit suite: 6593 passed. Inference, preview, feed names, move, catalogue and benchmark integration files: 55 passed.
 assignee: steve
 label:
 - bug
