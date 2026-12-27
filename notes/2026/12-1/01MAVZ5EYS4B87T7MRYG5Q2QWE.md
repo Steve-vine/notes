@@ -1,12 +1,24 @@
 ---
 id: 01MAVZ5EYS4B87T7MRYG5Q2QWE
 created: 2026-12-27T14:41:08.057145Z
-updated: 2026-12-27T14:41:20.769715Z
+updated: 2026-12-27T14:54:20.117855Z
 type: task
 title: A range stored as "can't compare" before a comparison fix is read again once Compass can compare it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2742
 sprint: shmmcvn
+comments:
+- id: 01MAVZXMENADTFHES8ZSD3W686
+  author: Steve Vine
+  at: 2026-12-27T14:54:20.11773Z
+  text: |-
+    PR: https://github.com/RootCause-IT/compass/pull/2731 (independent: no migration, no API change; auto-merge on).
+
+    What changed: a range marked "can't compare" now keeps its bounds next to the reason, and every deploy (retidy) reads it again. If the bounds now come in order, it becomes an ordinary range. If they still don't, it stays "can't compare" and the reason is rewritten. Inference also re-reads stored ranges when it judges, so a revived range is judged normally.
+
+    Ranges already stored without bounds (CVE-2026-18503) get their bounds back from the reason text. Compass always writes that reason itself, in one fixed form ("the range starts at X, after its end (before Y)"). The raw words are never parsed, because they may be the source's own. Anything that doesn't match that form is left as it is.
+
+    After the release, check on production: CVE-2026-18503 reads "3.16.0a1 to before 3.16.0" and is gone from Maintenance. VMware Workstation's "25H2 to before 25H1U1" and WSL's NVD range stay listed.
 assignee: steve
 label:
 - bug
