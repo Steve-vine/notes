@@ -1,12 +1,25 @@
 ---
 id: 01MAVF9M100YAWWHQ3BE74RSPG
 created: 2026-12-27T10:03:47.104099Z
-updated: 2026-12-27T11:26:44.216141Z
+updated: 2026-12-27T11:46:28.190245Z
 type: task
 title: A Windows Server advisory row for one release applies only to servers on that release
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2737
 sprint: shmmcvn
+comments:
+- id: 01MAVN5MPY47HVYRYAZQ3V3VAJ
+  author: Steve Vine
+  at: 2026-12-27T11:46:28.190076Z
+  text: |-
+    PR #2728 (auto-merge on): https://github.com/RootCause-IT/compass/pull/2728
+
+    Point 1, built: an advisory row filed under one Windows Server release's Security Feed name (windows_server_2016, _2019, and so on) now applies only to servers on that release. Servers on other releases aren't affected by it. A server whose release can't be read is still judged by every row, as before. This is configuration: the version table gets a rule for the source "feed name" saying which release line each name means. The shared table says it for Windows Server. A company can add its own rules for its own products. The rule works by product, so Moneypenny's own copy of Windows Server picks it up as it is: nothing to re-save after release. Independent: no migration, no API or Polaris tool change. Benchmark cases added; benchmark passes.
+
+    Point 2, investigated, not built:
+    - Version match isn't recorded as coverage. Inference leaves the OS to Version match through the map's exact_on = ["server"] setting instead.
+    - A company's own copy of a product loses exact_on (and one_copy). COM-2729's feed-name change makes such a copy, and so does the software move when it adds a feed name. Moneypenny's Windows Server is one, which is why the preview counts Windows Server on servers at all. With exact_on in force, the 198,114 would all be left to Version match.
+    - Recommended follow-up task: a company copy keeps the shared product's exact_on and one_copy. Small change, no migration. The same bug hits company copies of Chrome and Edge (one_copy, COM-2700).
 assignee: steve
 label:
 - bug
