@@ -1,7 +1,7 @@
 ---
 id: 01MAY65AYVKQZ1K8SRXAQ9W2HF
 created: 2026-12-28T11:21:52.859136Z
-updated: 2026-12-28T14:51:50.285137Z
+updated: 2026-12-28T19:58:57.293188Z
 type: task
 title: A finding accepted in its source keeps that source's reason and review date up to date, and says whether it was ignored or snoozed
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,20 @@ comments:
     For Steve, after release on production, once the Aikido feeds are mapped (ignored → Ignored, snoozed → Snoozed, with the reason and Accepted until):
     - after the next read, a snoozed finding reads "Snoozed in Aikido · …" with its review date;
     - a new snooze date in Aikido moves the finding's review date and its Actions item.
+- id: 01MAZ3R48DJ89Z5XH70P5VGCTK
+  author: Steve Vine
+  at: 2026-12-28T19:58:57.293014Z
+  text: |-
+    Production follow-up, 28 Dec ~20:00 (v0.68.0). Steve: "set the Aikido mapping".
+
+    All three Aikido feeds (containers, code repositories, clouds) now map:
+    - set_aside: Aikido status ignored → Ignored, snoozed → Snoozed;
+    - accepted_reason: Aikido's ignore_reason or ignored_reason if given, else ignored_by (user → "set aside by a person", auto → "set aside automatically by Aikido", rule → "set aside by an Aikido rule", api → "set aside through Aikido's API");
+    - accepted_until: from snooze_until, as before.
+
+    No extra reads. The mapping change sends each feed back to waiting for approval on screen.
+
+    Containers preview: 33,074 items, all mapped, 0 new, 0 closed, 1 reopened, ~24,490 updated, which is normal. The preview's sample records were all open issues, so an accepted one's new wording is still to be checked on real findings after the first approved run.
 assignee: steve
 label:
 - bug
