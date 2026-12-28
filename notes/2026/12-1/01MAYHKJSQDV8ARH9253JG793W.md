@@ -1,7 +1,7 @@
 ---
 id: 01MAYHKJSQDV8ARH9253JG793W
 created: 2026-12-28T14:41:53.975301Z
-updated: 2026-12-28T15:42:29.188418Z
+updated: 2026-12-28T16:42:45.673801Z
 type: task
 title: The worker stops running out of memory, and a run lost to a restart says so
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,11 +36,27 @@ comments:
     Not yet bounded: the matching job (raise_exact_matches / rematch_company) and a big feed run's apply still load a whole company at once. If kills continue after release, they're the next cause; raising the worker limit to 3Gi would be the stopgap.
 
     Done-when "48 hours with no OOM kills on production" can only be checked after release.
+- id: 01MAYRGTK9ZAZE5ZY1CSGY0Q2B
+  author: Steve Vine
+  at: 2026-12-28T16:42:43.689004Z
+  text: |-
+    Pre-UAT on staging (staging-20261228-1557, main 7b9e115cd), 28 Dec 16:20–16:45 UTC. Read-only checks; nothing changed.
+
+    Passed
+    - Deploy, smoke and Browser smoke: 44 of 44 passed.
+    - Both the general worker and the figures worker run with max-memory-per-child=307200 (300 MiB).
+    - The new build's batched settle_fix_by_dates ran at 16:41. It succeeded in 79.8 s with nothing to move, and the worker pod had 0 restarts over 45 minutes.
+
+    Couldn't check
+    - The "worker restarted while this was running" message on a feed run and on System status. Seeing it means deliberately killing the worker mid-run; covered by test_collection_feeds and test_system_status.
+    - The 48 hours with no memory kills on production. That needs the next release on production. Then check Datadog (kube_namespace:compass-prod "ran out of memory", kube_container_name:worker) for 48 hours, including two nightly runs and an Intune ▸ Devices run that finishes.
+
+    Still unbounded: the matching job and a big feed run's apply. If kills continue on production, those come next; a 3Gi worker limit is the stopgap.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: review
 ---
 **Steve, 28 Dec 2026:** "Yes, log the worker memory task and add it to the queue." Found while checking the rules switch-off: Intune ▸ Devices' run (started 12:23:49) was lost when the worker was killed for running out of memory.
 
