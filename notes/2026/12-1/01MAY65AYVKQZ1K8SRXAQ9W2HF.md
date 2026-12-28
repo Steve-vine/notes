@@ -1,0 +1,43 @@
+---
+id: 01MAY65AYVKQZ1K8SRXAQ9W2HF
+created: 2026-12-28T11:21:52.859136Z
+updated: 2026-12-28T11:22:07.373302Z
+type: task
+title: A finding accepted in its source keeps that source's reason and review date up to date, and says whether it was ignored or snoozed
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2761
+sprint: s027cqc
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: todo
+---
+**Found 28 Dec 2026** while tracing production's accepted figure: 684 on 21 Dec, 25,756 now. Steve: "Find where they came from", then "check what it would take to get the Aikido findings".
+
+## What's wrong
+25,744 of production's accepted findings were ignored or snoozed in Aikido. The three Aikido feeds read Aikido's open, ignored and snoozed lists and map ignored → accepted and snoozed → accepted. Compass accepted the findings on 24 Dec, 12:39–12:55, when the asset rules first placed them. Each one reads only "Ignored in Aikido · …", with no reason and no review date. Some are critical with a fix available (VUL-97807, VUL-77633).
+
+The feeds are set up to pass a reason (`accepted_reason`) and a review date (`accepted_until`, from Aikido's snooze end), but two things stop either reaching a finding:
+1. **They are copied only once, at the moment a finding is accepted** (`core/vulnerabilities/sources.py` `_accepted_in_source`, which returns early unless the finding is open). After that a finding never picks up a reason or date added later, or a snooze moved to a new date, even though its source record's reason and date are refreshed on every read. So fixing the feed settings now would leave the 25,744 as they are.
+2. **The wording is always "Ignored in <source>"** (`set_aside_words`). A feed can't say how its source set the issue aside, so a snoozed finding also reads "Ignored".
+
+Already correct, no change needed:
+- When a snooze ends, Aikido lists the issue as open again and Compass reopens the finding ("Reopened: no longer ignored in Aikido · …"). The containers feed's last run reopened one.
+- "Accepted by" stays blank for an acceptance made in the source: it names a person, and no Aikido endpoint says who ignored an issue. The source is named instead.
+
+## Fix
+- On every read, an accepted-in-source finding takes its reason and review date from its source records: the soonest review date, with the reason following. A new or moved snooze date moves the finding's review date, and the review item on its owner's Actions moves with it.
+- Feeds get a general setting for how the source set an issue aside (for example "Snoozed" or "Ignored", mapped from a source field like any other). The finding then reads "Snoozed in Aikido · Issues in containers: <reason>, until 14 Jan". Without the setting, it reads "Ignored" as today.
+- Nothing in code knows Aikido (ADR 0147 §9). Wording follows the screen.
+
+## Done when
+- On staging, a feed record accepted with no reason and no date, then read again with a reason and a date, updates the finding's reason and review date. A later read with a new date moves both.
+- A feed mapping the new set-aside setting to "Snoozed" shows "Snoozed in …". One with no mapping still reads "Ignored in …".
+- After release, on production, I set the Aikido feeds' set-aside and reason mapping (with Steve's approval). After the next read the 25,744 accepted Aikido findings carry how and why each was set aside, and snoozed ones carry their review date.
+
+Production feed-setting follow-ups, decided separately with Steve:
+- Map the reason from Aikido's `ignored_by` (user / auto / rule / api → "Ignored by a person in Aikido" etc.). This adds no extra reads.
+- Optionally fetch Aikido's own reason text per issue (`/issues/{id}`). That's about 25,700 extra calls per read, so only if Steve wants it.
+
+Independent if it needs no migration (the finding already has a reason and review date); otherwise on the chain.
