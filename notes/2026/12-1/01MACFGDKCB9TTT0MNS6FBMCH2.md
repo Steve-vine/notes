@@ -1,7 +1,7 @@
 ---
 id: 01MACFGDKCB9TTT0MNS6FBMCH2
 created: 2026-12-21T14:18:53.420613Z
-updated: 2026-12-27T22:23:52.357869Z
+updated: 2026-12-28T08:29:55.839835Z
 type: task
 title: '[7.1] Retire what the new model replaces: the Discovered ▸ Software queue, software rules, Unmatched as a work queue and manual device links'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -58,6 +58,23 @@ comments:
     - **Benchmark:** 217 cases, 0 breaks. The software move's dry run is unchanged.
 
     Browser smoke on this deploy failed 1 of 44. That test still walked the retired Discovered ▸ Software views, so it is a test defect, not a product one. It is fixed forward in COM-2744.
+- id: 01MAXWAFQZVZG2EARAKZKMAHT8
+  author: Steve Vine
+  at: 2026-12-28T08:29:55.839615Z
+  text: |-
+    **Production check: Passed.** v0.66.0 on compass.moneypenny.uk, 28 Dec 08:30, Moneypenny.
+
+    - **Retired Polaris tools are gone** from production's list: the software suggestion, filing and rule tools, and the Entra device list and accept tools.
+    - **Discovered counts resources only:** 64 awaiting a decision, 213 in Inventory, 40 discarded. Both the old and new Discovered addresses load.
+    - **Earlier rules read back read-only:** 257 rules, 250 on.
+    - **Benchmark:** 217 cases, 0 breaks.
+    - **Software move dry run, unchanged from before the release:**
+      - 346 entries already moved.
+      - Rules: 151 already moved, 78 needed nothing, 28 left.
+      - 0 links to carry.
+      - 29 problems: SFT-208, which Steve keeps on its Python link, and the 28 rules.
+
+    For Steve: switch off the 28 rules the move lists on Discovered ▸ Products ▸ Earlier rules. Polaris can no longer change rules.
 assignee: steve
 label:
 - chore
