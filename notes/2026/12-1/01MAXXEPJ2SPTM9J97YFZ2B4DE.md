@@ -1,7 +1,7 @@
 ---
 id: 01MAXXEPJ2SPTM9J97YFZ2B4DE
 created: 2026-12-28T08:49:42.466256Z
-updated: 2026-12-28T09:36:47.295111Z
+updated: 2026-12-28T10:06:08.131958Z
 type: task
 title: 'Cloud findings land where they belong: a resource under a machine, cluster or registry goes on that asset, Unmatched names each target with its parent, and asset rules accept the Azure and AWS sources'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,14 @@ comments:
     - Asset rules and ignore rules can now be limited to the Azure, AWS or Google Cloud source, both in preview and on save.
 
     To check after the next reads on staging or production: whether the databases, pods and image digests on Unmatched are written beneath their machine, cluster or registry the way I assumed. I worked from the names, without seeing Moneypenny's real addresses. Anything that stays on Unmatched will now show its full address, so it will be clear.
+- id: 01MAY1TMR3P5V0PKS5W9MP3FRF
+  author: Steve Vine
+  at: 2026-12-28T10:06:08.131706Z
+  text: |-
+    Pre-UAT on staging 8adadb5b8 (28 Dec, 10:05; deploy, smoke check and Browser smoke 44/44 green): PASSED.
+    - Unmatched shows each cloud item's type and full address. For example: "RDS database kora-us-staging-mariadb-db-instance" (arn:aws:rds:…), "VPC vpc-…", "target group 164011a1829a1d28", "CloudFormation stack …", "AWS account 463040245339", "IAM user svc-ise_rw".
+    - Asset rules accept the cloud sources. The preview "VPC *" from AWS, resources only, takes 14 targets and 86 findings and makes 14 new assets. The preview "*" from Azure, resources only, is accepted (Test Company has no Azure targets waiting).
+    - Couldn't check: child items going onto their parent's asset. Test Company has no Azure child resources waiting on Unmatched. Re-check on production after the next Azure and AWS reads.
 assignee: steve
 label:
 - bug

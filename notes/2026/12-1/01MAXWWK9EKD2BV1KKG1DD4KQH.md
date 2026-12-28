@@ -1,7 +1,7 @@
 ---
 id: 01MAXWWK9EKD2BV1KKG1DD4KQH
 created: 2026-12-28T08:39:49.294117Z
-updated: 2026-12-28T09:35:08.891086Z
+updated: 2026-12-28T10:06:04.476553Z
 type: task
 title: 'With the earlier software rules off, nothing is lost: a server''s support counts all its installed software, Known exploited needs no register entry, and Not tracked titles stay hidden'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,14 @@ comments:
     - Some servers will newly read Not recorded: those whose only gap is software with no published dates that isn't in the register. Recording that software's support, or marking the product Not tracked, settles it.
 
     ADR 0150 and 0199 now have amendments describing this. New tests cover each "Done when" point, with every earlier rule off. All checks are green.
+- id: 01MAY1TH5WZZK2S8Z7HA4BRPBA
+  author: Steve Vine
+  at: 2026-12-28T10:06:04.476289Z
+  text: |-
+    Pre-UAT on staging 8adadb5b8 (28 Dec, 10:05; deploy, smoke check and Browser smoke 44/44 green): PASSED, with one limit.
+    - Benchmark: all 217 cases pass, none broken.
+    - Test Company support matches the baseline. AST-11 MPUSASQLDS still reads Out of support (SQL Server 2012 and 1 more), and one asset carries out-of-support software, so nothing changed that shouldn't have.
+    - Couldn't check: staging has no agent servers reporting software that has no Software entry, so the new counting can't be seen here. After release, Steve should look at production's support counts against the 28 Dec baseline (In 28 · Extended 30 · Not recorded 41 · Out of support 87). Claude will compare them.
 assignee: steve
 label:
 - bug
