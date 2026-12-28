@@ -1,9 +1,9 @@
 ---
 id: 01MAY4SERWXJ7TCJZ7M10SPP2X
 created: 2026-12-28T10:57:54.972978Z
-updated: 2026-12-28T10:58:04.502877Z
+updated: 2026-12-28T11:17:16.142574Z
 type: task
-title: A VPC's support reads "Doesn't apply" and stays out of support counts
+title: 'Asset rules can make a "Cloud resource": something in a cloud that isn''t a machine, whose support doesn''t apply'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2760
 sprint: s027cqc
@@ -13,22 +13,26 @@ label:
 priority: medium
 task_status: todo
 ---
-**Steve, 28 Dec 2026:** "Support isn't applicable to VPC's."
+**Steve, 28 Dec 2026:** "Support isn't applicable to VPC's." Then: "Update COM-2760 as a Cloud resource."
 
 ## What's wrong
-This morning's asset rule "VPC *" (AWS, resources) made 14 VPC assets on production (AST-517 to AST-530). Each reads support **Not recorded: its own end of support isn't recorded**, which accounts for 14 of the 41 Not recorded systems.
+An asset rule can make four kinds of asset: container image, code repository, cloud account, or system. For the first three, support reads **Doesn't apply: support is about machines and software** (COM-2697), and they stay out of every support count.
 
-Nothing a person can set clears it. The closest setting, **N/A**, means "no support of its own, so its installed software decides", and N/A with nothing installed reads Not recorded on purpose (ADR 0150, for a VM that hasn't reported its software yet). I tried it on AST-517 and put it back. A VPC never has software, so it stays Not recorded for good.
+This morning's rule "VPC *" (AWS, resources) had to make its 14 VPCs (AST-517 to AST-530) **systems**, since a VPC is none of the other three. A system is expected to have support, so each reads **Not recorded**. Nothing a person can set clears it: N/A with nothing installed reads Not recorded on purpose (ADR 0150). They make up 14 of production's 41 Not recorded systems.
+
+The same would happen to any later rule for the AWS and Azure resources still waiting on Unmatched (845 targets): load balancers, security groups, storage buckets and so on.
 
 ## Fix
-- A technology asset's own support gets a fourth setting, **Doesn't apply**, alongside a date, Unknown and N/A. It means the asset has no support to track at all, whatever is installed on it.
-- An asset set to Doesn't apply reads **Support: Doesn't apply**. It isn't counted in any support state: not on Technology Assets' support filter or counts, not on Overview, the Security Dashboard or packs. Its software still shows on its Software tab.
-- It can be set on the asset's edit form, through Polaris (`inventory_update_technology_asset`), and by an asset rule, so the rule that makes VPCs can make them Doesn't apply. A person's edit still wins (ADR 0202). Nothing in code knows what a VPC is (ADR 0147 §9).
-- Amend ADR 0150 with this one setting. The N/A rule is unchanged.
+- A new kind of technology asset, **Cloud resource**: something in a cloud that isn't a machine (a VPC, load balancer, bucket, security group…). It joins image, repository and cloud account as a kind that scanning makes (ADR 0202's kinds), and its support reads **Doesn't apply**, the same way.
+- An asset rule can make cloud resources. Its preview and the rule list say so ("… become cloud resources").
+- Technology Assets lists them under their own kind, with a Kind filter value. Polaris's `kind` filter takes `cloud_resource`, and the asset-rule tools can make them.
+- A person can change an existing asset's kind to or from Cloud resource on its edit form and through Polaris (`inventory_update_technology_asset`), so the 14 VPCs can move without re-making them. They keep their findings, owner and history.
+- Nothing in code knows what a VPC is (ADR 0147 §9): the rule says which targets become cloud resources.
+- No change to ADR 0150. If ADR 0202 needs a line for the new kind, add it as an amendment.
 
 ## Done when
-- On staging, an asset set to Doesn't apply reads "Doesn't apply" and drops out of every support count. Setting it back to a date, Unknown or N/A restores the earlier behaviour.
-- An asset rule can set it for the assets it makes.
-- After release, I set the 14 production VPCs (and the "VPC *" rule) to Doesn't apply, and Not recorded goes from 41 to 27.
+- On staging, a rule previewed and saved to make cloud resources makes assets of kind Cloud resource. Their support reads "Doesn't apply: support is about machines and software", and they aren't counted in any support state.
+- An existing system changed to Cloud resource keeps its findings and reads Doesn't apply. Changing it back reads as a system again.
+- After release, on production, I change the "VPC *" rule to make cloud resources and move AST-517 to AST-530. Not recorded systems go from 41 to 27.
 
-On the chain: it adds a value to the asset's support and changes the API.
+On the chain: it adds a kind and changes the API.
