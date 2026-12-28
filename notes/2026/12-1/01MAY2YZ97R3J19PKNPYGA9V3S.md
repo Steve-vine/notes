@@ -1,7 +1,7 @@
 ---
 id: 01MAY2YZ97R3J19PKNPYGA9V3S
 created: 2026-12-28T10:25:58.567947Z
-updated: 2026-12-28T11:31:34.548166Z
+updated: 2026-12-28T14:51:48.487812Z
 type: task
 title: Polaris can record a product's release-line support and "Supported, no end date", as the product's screen does
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,11 +18,34 @@ comments:
     - The route's checks are shared with the tool (core/software_map/release_lines.py).
     - Tests: test_assistant_release_lines.py (4 integration tests covering each "Done when" point) and 2 new Vitest tests.
     Staging and pre-UAT wait until COM-2760 and COM-2761 are merged, so all three deploy together.
+- id: 01MAYJ57HWWA6P92YX00N6SFMS
+  author: Steve Vine
+  at: 2026-12-28T14:51:32.284253Z
+  text: |-
+    Pre-UAT: Passed — staging (staging-20261228-1417, main 02e9a4cc1), E2E Test Company, 28 Dec ~14:45 UTC. Screenshots: ~/compass-uat/s027cqc/COM-2758/.
+
+    Polaris
+    - Preview, nothing saved: 7-Zip (SFT-54), line 23.1 with no end date. It showed the line now (Not recorded), after (Supported, no end date: reason), and the two machines on it (E2E-LT-01, LT-10).
+    - Confirm saved it. Only those two machines then read Supported, no end date.
+    - A dated line, 19.0 ending 2025-01-31, read "Out of support since 2025-01-31" on LT-03 and LT-06 only.
+    - Remove (preview, then confirm) worked.
+    - A line with no dates and no reason was refused: "Give the line an end of support, or say why it has none".
+
+    On screen (Products ▸ 7-Zip ▸ Support by release line)
+    - The line Polaris saved showed on the line and on the machine rows.
+    - Ticking "No end date" swaps the date fields for a required "Why there is no end date". Save line stays disabled until a reason is typed.
+    - Saving and removing both worked.
+
+    Without the right
+    - The E2E Viewer gets "Insufficient permissions" (403) on the route and can't open Inventory.
+    - Polaris as a Viewer wasn't tried, because there's no Viewer token. The tool is hidden from people without the right.
+
+    Restored: 7-Zip has no release lines, as before.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found 28 Dec 2026, entering support dates for the 99 undated server products** (Steve: "enter the 67 dates"). Research is in `~/compass-uat/shmmcvn/software-dates/research-2026-12-28.md`.
 

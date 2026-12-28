@@ -1,17 +1,34 @@
 ---
 id: 01MAY65AYVKQZ1K8SRXAQ9W2HF
 created: 2026-12-28T11:21:52.859136Z
-updated: 2026-12-28T11:22:07.373302Z
+updated: 2026-12-28T14:51:50.285137Z
 type: task
 title: A finding accepted in its source keeps that source's reason and review date up to date, and says whether it was ignored or snoozed
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2761
 sprint: s027cqc
+comments:
+- id: 01MAYJ5F0ARY8AST1P7K9YEK6M
+  author: Steve Vine
+  at: 2026-12-28T14:51:39.913855Z
+  text: |-
+    Pre-UAT: Passed for the setting; couldn't check the live behaviour. Staging (staging-20261228-1417), 28 Dec ~14:45 UTC. Screenshots: ~/compass-uat/s027cqc/COM-2761/.
+
+    The setting
+    - Aikido's Add a feed window has a new mapping row, "Set aside as". It says: Ignored, Snoozed, Muted…; with nothing mapped, the finding reads Ignored.
+    - The Vulnerabilities feed settings list the same setting.
+    - Looked at only; nothing was saved.
+
+    Why the live part couldn't be checked: E2E Test Company has no vulnerabilities feed, and staging's Aikido feeds (in Test Company) don't map the setting yet.
+
+    For Steve, after release on production, once the Aikido feeds are mapped (ignored → Ignored, snoozed → Snoozed, with the reason and Accepted until):
+    - after the next read, a snoozed finding reads "Snoozed in Aikido · …" with its review date;
+    - a new snooze date in Aikido moves the finding's review date and its Actions item.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: review
 ---
 **Found 28 Dec 2026** while tracing production's accepted figure: 684 on 21 Dec, 25,756 now. Steve: "Find where they came from", then "check what it would take to get the Aikido findings".
 

@@ -1,17 +1,38 @@
 ---
 id: 01MAY4SERWXJ7TCJZ7M10SPP2X
 created: 2026-12-28T10:57:54.972978Z
-updated: 2026-12-28T11:17:16.142574Z
+updated: 2026-12-28T14:51:49.239231Z
 type: task
 title: 'Asset rules can make a "Cloud resource": something in a cloud that isn''t a machine, whose support doesn''t apply'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2760
 sprint: s027cqc
+comments:
+- id: 01MAYJ5BMGFED3W01ESZJ9E8B9
+  author: Steve Vine
+  at: 2026-12-28T14:51:36.46419Z
+  text: |-
+    Pre-UAT: Passed — staging (staging-20261228-1417), E2E Test Company, 28 Dec ~14:45 UTC. Screenshots: ~/compass-uat/s027cqc/COM-2760/.
+
+    - The Technology assets Kind filter offers Cloud resource. The edit form's Kind offers System, Application, Datastore and Cloud resource.
+    - AST-77 changed to Cloud resource on the edit form:
+      - support reads "Doesn't apply: support is about machines and software", and the list's Support column says Doesn't apply;
+      - it kept its 3 open findings and its owner;
+      - it left the Not recorded filter, and the support-unknown count went from 39 to 38.
+    - Changed back through Polaris (to System): every field returned exactly, and the count went back to 39.
+    - Asset rules (Vulnerabilities ▸ Settings ▸ Add an asset rule): "Each becomes" offers Cloud resource.
+      - A test rule, "uat-2760-vpc-*", saved and was listed as Cloud resource.
+      - Polaris describes it as "become cloud resources".
+      - Nothing in E2E fits it. Removed.
+
+    Minor, not blocking:
+    - While AST-77 was a Cloud resource, its own page showed no Support section, rather than the "Doesn't apply" wording. It may be the same as images and cloud accounts; worth a look.
+    - The asset rules panel's intro still names only images, repositories and cloud accounts.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: review
 ---
 **Steve, 28 Dec 2026:** "Support isn't applicable to VPC's." Then: "Update COM-2760 as a Cloud resource."
 

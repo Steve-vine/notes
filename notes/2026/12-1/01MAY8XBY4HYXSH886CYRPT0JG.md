@@ -1,17 +1,33 @@
 ---
 id: 01MAY8XBY4HYXSH886CYRPT0JG
 created: 2026-12-28T12:09:57.44459Z
-updated: 2026-12-28T12:10:12.415958Z
+updated: 2026-12-28T14:51:53.167676Z
 type: task
 title: Nightly figures are filed under the day they were due, don't wait behind long jobs, and 26 Dec is filled in
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2763
 sprint: s027cqc
+comments:
+- id: 01MAYJ5M2W5NTSK8A146TT3B9N
+  author: Steve Vine
+  at: 2026-12-28T14:51:45.116442Z
+  text: |-
+    Pre-UAT: Partly checked; the main part needs tonight's run. Staging (staging-20261228-1417), E2E Test Company, 28 Dec ~14:45 UTC. Screenshots: ~/compass-uat/s027cqc/COM-2763/.
+
+    What I checked
+    - Vulnerabilities ▸ Overview "Open over time" draws for 30 and 90 days with no gaps.
+    - There are daily figures from 30 Oct to 27 Dec: 59 days, none missing, all observed.
+    - Staging had no 26 Dec gap, so nothing was reconstructed (rebuilt_days 0).
+
+    To look at tomorrow
+    - On staging: the 28 Dec figure is filed under 28 Dec even if the run is late, and the run logs the day it filed.
+    - The nightly figures run in their own lane (the worker-figures container).
+    - On production, after release: 26 Dec appears marked reconstructed, and no kept day moved.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: review
 ---
 **Steve, 28 Dec 2026:** "Why are there no vulnerability values for 26th December? The open over time graph has a gap there." Then: "Yes, log it and add it to the queue."
 
