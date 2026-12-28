@@ -1,13 +1,30 @@
 ---
 id: 01MAXZGFJ9DZVK46WXNV064DKC
 created: 2026-12-28T09:25:37.993964Z
-updated: 2026-12-28T09:25:53.314696Z
+updated: 2026-12-28T09:26:28.124866Z
 type: task
 title: Switch off all 257 earlier software rules once v0.67.0 is on production
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2753
+sprint: s027cqc
+blocked_by:
+- 01MAXWWK9EKD2BV1KKG1DD4KQH
 assignee: steve
-label: null
-priority: medium
-task_status: backlog
+label:
+- chore
+priority: high
+task_status: todo
 ---
+**Why:** since v0.66.0 the earlier software rules can't be edited, but while switched on they still file software as discovery reads it. Production has 257 of them (250 on). Of those:
+- 151 have already moved into the new model;
+- 78 needed nothing;
+- 28 are left.
+
+**Wait for:** COM-2745 (in v0.67.0). Until then, switching a rule off would lose three things:
+- a server's support badge would miss software without a Software entry;
+- known-exploited vulnerabilities would be missed while inferred findings are off;
+- discarded titles would reappear under "Not in Software register".
+
+**What to do** (after v0.67.0 is on production and Claude has checked it): go to Inventory ▸ Discovered ▸ Products ▸ Earlier rules and switch each rule off. Polaris can no longer change them.
+
+**Done when:** all 257 read Off. Then tell Claude, who checks that nothing has changed: support badges, known exploited, the Not in Software register list, and the benchmark.
