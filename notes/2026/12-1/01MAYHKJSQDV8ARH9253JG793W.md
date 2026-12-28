@@ -1,7 +1,7 @@
 ---
 id: 01MAYHKJSQDV8ARH9253JG793W
 created: 2026-12-28T14:41:53.975301Z
-updated: 2026-12-28T16:42:45.673801Z
+updated: 2026-12-28T19:46:20.161041Z
 type: task
 title: The worker stops running out of memory, and a run lost to a restart says so
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -52,6 +52,10 @@ comments:
     - The 48 hours with no memory kills on production. That needs the next release on production. Then check Datadog (kube_namespace:compass-prod "ran out of memory", kube_container_name:worker) for 48 hours, including two nightly runs and an Intune ▸ Devices run that finishes.
 
     Still unbounded: the matching job and a big feed run's apply. If kills continue on production, those come next; a 3Gi worker limit is the stopgap.
+- id: 01MAZ310W1GW0Z9D0SPS4QCGE5
+  author: Steve Vine
+  at: 2026-12-28T19:46:20.160797Z
+  text: 'Baseline before release: production on v0.68.0 (without this fix) had worker OOM kills at 17:04 and 18:43 UTC on 28 Dec, the same pattern as before. The 48-hour check starts from when this fix reaches production.'
 assignee: steve
 label:
 - bug

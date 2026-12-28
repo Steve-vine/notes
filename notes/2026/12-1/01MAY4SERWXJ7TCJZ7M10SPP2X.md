@@ -1,7 +1,7 @@
 ---
 id: 01MAY4SERWXJ7TCJZ7M10SPP2X
 created: 2026-12-28T10:57:54.972978Z
-updated: 2026-12-28T14:51:49.239231Z
+updated: 2026-12-28T19:46:18.621048Z
 type: task
 title: 'Asset rules can make a "Cloud resource": something in a cloud that isn''t a machine, whose support doesn''t apply'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -28,6 +28,14 @@ comments:
     Minor, not blocking:
     - While AST-77 was a Cloud resource, its own page showed no Support section, rather than the "Doesn't apply" wording. It may be the same as images and cloud accounts; worth a look.
     - The asset rules panel's intro still names only images, repositories and cloud accounts.
+- id: 01MAZ30ZBXGKG9TWQ39V7GZAFW
+  author: Steve Vine
+  at: 2026-12-28T19:46:18.620881Z
+  text: |-
+    Production follow-up, 28 Dec ~19:45 (v0.68.0)
+    - AST-517 to AST-530 (the 14 VPCs) changed to Cloud resource through Polaris. Each reads "Doesn't apply: support is about machines and software" and kept its owner and its 4–7 open findings.
+    - Not recorded systems: 41 → 27. Inventory figures show cloud_resource 14.
+    - The asset rule "cloud resources matching VPC * become systems" still names System, and Polaris has no tool to edit or remove a saved asset rule. A new VPC arriving later would become a system. Steve can change it on screen (Vulnerabilities ▸ Settings ▸ Asset rules: remove it and add "VPC *", AWS, cloud resources, Each becomes Cloud resource), or I can once there's a way.
 assignee: steve
 label:
 - feature
