@@ -1,12 +1,23 @@
 ---
 id: 01MAY2YZ97R3J19PKNPYGA9V3S
 created: 2026-12-28T10:25:58.567947Z
-updated: 2026-12-28T10:33:00.67022Z
+updated: 2026-12-28T11:31:34.548166Z
 type: task
 title: Polaris can record a product's release-line support and "Supported, no end date", as the product's screen does
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2758
 sprint: s027cqc
+comments:
+- id: 01MAY6Q30MZCMKH7TYF86ZAER9
+  author: Steve Vine
+  at: 2026-12-28T11:31:34.547985Z
+  text: |-
+    Merged 28 Dec ~11:35: PR #2739 → main 808a6935d. Not on the chain: no migration, and the OpenAPI document is unchanged.
+    - Polaris tool `security_feed_set_line_support`, on the Security Feed address. It previews the line as it is and as it would be, with the machines on it, and saves only on confirm, through the screen's own route and right. `security_feed_find_products` lists release lines.
+    - The product screen's "Support by release line" form gains a "No end date" choice with a required reason.
+    - The route's checks are shared with the tool (core/software_map/release_lines.py).
+    - Tests: test_assistant_release_lines.py (4 integration tests covering each "Done when" point) and 2 new Vitest tests.
+    Staging and pre-UAT wait until COM-2760 and COM-2761 are merged, so all three deploy together.
 assignee: steve
 label:
 - feature
