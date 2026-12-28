@@ -1,12 +1,41 @@
 ---
 id: 01MAYHKJSQDV8ARH9253JG793W
 created: 2026-12-28T14:41:53.975301Z
-updated: 2026-12-28T14:42:12.169838Z
+updated: 2026-12-28T15:42:29.188418Z
 type: task
 title: The worker stops running out of memory, and a run lost to a restart says so
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2764
 sprint: s027cqc
+comments:
+- id: 01MAYN2GT4QTA7BDPXEFWF7DH1
+  author: Steve Vine
+  at: 2026-12-28T15:42:29.188287Z
+  text: |-
+    Merged 28 Dec ~15:35: PR #2745 → main 7b9e115cd. Independent: no migration and no API change. Deployed to staging at 15:42.
+
+    What drove memory (Datadog, 21–28 Dec)
+    - 28 worker OOM kills. Production's worker is pinned at 512Mi/2Gi, idles at about 530 MB, and jumps past 2 GiB within one 15-second sample. That's one big load, not a slow leak.
+    - Kills line up with:
+      - follow_vulnerability_sources (00:25 nightly);
+      - settle_fix_by_dates (hourly);
+      - raise_exact_matches / rematch_company;
+      - big feed runs.
+    - settle and follow_all each loaded all ~67k live vulnerabilities (41.6k open + 25.8k accepted) into one list.
+
+    Changed
+    - settle, follow_all and feed fill now work in batches. Measured locally with 20k vulnerabilities:
+      - settle 146 → 28 MiB;
+      - follow_all 77 → 9 MiB.
+      - Before grew with the estate; after stays flat. Same decisions as before.
+    - A feed run cut off by a worker restart now reads "The worker restarted while this was running (it ran out of memory). The next run tries again." within about a minute, and raises an Alert. A worker that's gone entirely (a rollout or node loss) reads "The worker stopped while this was running…".
+    - System status shows a scheduled job cut off by a restart as failed, with the same wording.
+    - A CI check fails if a worker renders without per-child memory recycling (300 MiB, checked after each task).
+    - The chart's production preset now matches production's own 512Mi/2Gi. Production's values need no change.
+
+    Not yet bounded: the matching job (raise_exact_matches / rematch_company) and a big feed run's apply still load a whole company at once. If kills continue after release, they're the next cause; raising the worker limit to 3Gi would be the stopgap.
+
+    Done-when "48 hours with no OOM kills on production" can only be checked after release.
 assignee: steve
 label:
 - bug
