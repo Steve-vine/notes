@@ -1,7 +1,7 @@
 ---
 id: 01MAWSE0232K6S4EJPD2ZAF832
 created: 2026-12-27T22:20:10.691721Z
-updated: 2026-12-27T23:03:02.158974Z
+updated: 2026-12-28T08:33:30.667806Z
 type: task
 title: 'Browser smoke walks Discovered as the new model shows it: Resources and Products views, the tab''s own count'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Fix-forward for COM-2682** (#2735, 3c7fd217c). Found when it was deployed to staging on 27 Dec at 22:17: Browser smoke failed 1 of 44 (run 52177214040).
 
