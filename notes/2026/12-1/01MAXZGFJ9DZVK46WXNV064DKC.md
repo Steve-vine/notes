@@ -1,12 +1,12 @@
 ---
 id: 01MAXZGFJ9DZVK46WXNV064DKC
 created: 2026-12-28T09:25:37.993964Z
-updated: 2026-12-28T09:26:28.124866Z
+updated: 2026-12-28T09:30:45.184384Z
 type: task
 title: Switch off all 257 earlier software rules once v0.67.0 is on production
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2753
-sprint: s027cqc
+sprint: shmmcvn
 blocked_by:
 - 01MAXWWK9EKD2BV1KKG1DD4KQH
 assignee: steve
