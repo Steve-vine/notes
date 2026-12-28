@@ -1,7 +1,7 @@
 ---
 id: 01MAXZGFJ9DZVK46WXNV064DKC
 created: 2026-12-28T09:25:37.993964Z
-updated: 2026-12-28T11:00:30.474689Z
+updated: 2026-12-28T11:47:41.951724Z
 type: task
 title: Switch off all 257 earlier software rules once v0.67.0 is on production
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,7 +23,7 @@ assignee: steve
 label:
 - chore
 priority: high
-task_status: todo
+task_status: done
 ---
 **Why:** since v0.66.0 the earlier software rules can't be edited, but while switched on they still file software as discovery reads it. Production has 257 of them (250 on). Of those:
 - 151 have already moved into the new model;
