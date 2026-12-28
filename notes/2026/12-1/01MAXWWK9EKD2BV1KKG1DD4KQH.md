@@ -1,12 +1,29 @@
 ---
 id: 01MAXWWK9EKD2BV1KKG1DD4KQH
 created: 2026-12-28T08:39:49.294117Z
-updated: 2026-12-28T08:40:06.627203Z
+updated: 2026-12-28T09:35:08.891086Z
 type: task
 title: 'With the earlier software rules off, nothing is lost: a server''s support counts all its installed software, Known exploited needs no register entry, and Not tracked titles stay hidden'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2745
 sprint: shmmcvn
+comments:
+- id: 01MAY01X2V2DHACH1FD43DPHPH
+  author: Steve Vine
+  at: 2026-12-28T09:35:08.890835Z
+  text: |-
+    Merged: PR #2737 (https://github.com/RootCause-IT/compass/pull/2737), main 77e4c488c. Independent: no migration, no API change. Not deployed and not released.
+
+    What changes once it's live:
+    1. A server's support counts all the software installed on it. That includes software no Software entry has, read the same way its row on the Software tab is read: the provider's dates, or else the lifecycle lookup. The reason names the software without an SFT reference, for example "Out of support: SQL Server 2012, ended 2022-07-12". Three things don't count: a product the catalogue marks Not tracked, a title that was discarded earlier, and a product its catalogue entry already counts. Where an entry has the software, its figure is unchanged.
+    2. Known exploited needs no register entry. If the software map gives a server's title a product carrying the advisory's Security Feed name, the version on that server is judged exactly as a linked entry's would be (known exploited, a fix stated, definitely affected). It raises one vulnerability per CVE per server and closes it when the server reports the fixed version. Software a linked entry already covers stays with that entry's link, so you never get a second one. The vulnerability names the entry the software is installed as, or else the product's catalogue entry.
+    3. Not tracked titles no longer appear under "Not in Software register", in the rows or the count.
+
+    What to expect on production:
+    - Some servers will newly read Out of support: those with software past its end of support that nobody entered. These are the assets whose Software tab "Out of support" view contains rows marked "Not in the Software register".
+    - Some servers will newly read Not recorded: those whose only gap is software with no published dates that isn't in the register. Recording that software's support, or marking the product Not tracked, settles it.
+
+    ADR 0150 and 0199 now have amendments describing this. New tests cover each "Done when" point, with every earlier rule off. All checks are green.
 assignee: steve
 label:
 - bug
