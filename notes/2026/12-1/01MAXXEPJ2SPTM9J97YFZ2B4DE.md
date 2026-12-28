@@ -1,12 +1,28 @@
 ---
 id: 01MAXXEPJ2SPTM9J97YFZ2B4DE
 created: 2026-12-28T08:49:42.466256Z
-updated: 2026-12-28T08:50:00.775497Z
+updated: 2026-12-28T09:36:47.295111Z
 type: task
 title: 'Cloud findings land where they belong: a resource under a machine, cluster or registry goes on that asset, Unmatched names each target with its parent, and asset rules accept the Azure and AWS sources'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2746
 sprint: shmmcvn
+comments:
+- id: 01MAY04X5ZCC7KH1G7MRCN5JRF
+  author: Steve Vine
+  at: 2026-12-28T09:36:47.294964Z
+  text: |-
+    Merged: https://github.com/RootCause-IT/compass/pull/2738 (8adadb5b8). It's on the chain because the Unmatched response gains a field (type). No migration. Not deployed.
+
+    What changes:
+    - If a cloud resource sits under a machine, cluster or registry that is attached to a technology asset, its findings now go on that asset. Placement goes by the resource's address only, never by name. A SQL database lands on its own server, so two databases called master on two servers end up on their own servers. A pod lands on its AKS cluster and an image digest on its registry. Each finding says where on the asset it is ("MPWXSQL01 · sqlservers:MSSQLSERVER:databases:master").
+      - A resource group or subscription that is on an asset takes nothing beneath it.
+      - An AWS ARN never counts as sitting under another ARN, because a repository called "a/b" is a separate repository from "a".
+      - If the child resource is itself waiting on Discovered, it stays on Unmatched (with the Discovered link) rather than going on its parent.
+    - Unmatched names each cloud target with what it sits under. AWS resources are named by their name rather than the ID at the end of the address ("CloudFormation stack moneypenny-web", "target group web-tg"). Each cloud row shows its type and full address on a second line, and Polaris's list of Unmatched targets gives the same. The old name stays among the target's other names, so existing rules and matches still fit. Names refresh on the next Azure and AWS reads.
+    - Asset rules and ignore rules can now be limited to the Azure, AWS or Google Cloud source, both in preview and on save.
+
+    To check after the next reads on staging or production: whether the databases, pods and image digests on Unmatched are written beneath their machine, cluster or registry the way I assumed. I worked from the names, without seeing Moneypenny's real addresses. Anything that stays on Unmatched will now show its full address, so it will be clear.
 assignee: steve
 label:
 - bug
