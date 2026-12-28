@@ -1,7 +1,7 @@
 ---
 id: 01MAY2YZ97R3J19PKNPYGA9V3S
 created: 2026-12-28T10:25:58.567947Z
-updated: 2026-12-28T10:26:09.655932Z
+updated: 2026-12-28T10:33:00.67022Z
 type: task
 title: Polaris can record a product's release-line support and "Supported, no end date", as the product's screen does
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Found 28 Dec 2026, entering support dates for the 99 undated server products** (Steve: "enter the 67 dates"). Research is in `~/compass-uat/shmmcvn/software-dates/research-2026-12-28.md`.
 
