@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-28T08:49:42.468583Z
+updated: 2026-12-28T09:24:11.757767Z
 type: project
 title: Compass
 identifier: COM
@@ -1145,6 +1145,9 @@ sprints:
 - id: shmmcvn
   title: Inventory and Vulnerabilities
   description: 'Fixes and improvements to how Inventory and Vulnerabilities fit together, found while testing on production from 21 Dec 2026: feeds into Devices and Discovered, and how vulnerabilities are matched to software and devices.'
+- id: s027cqc
+  title: Asset cleanup
+  description: 'Steve''s own jobs to tidy the estate after the Inventory and Vulnerabilities redesign (sprint 144): stale devices, server agents and patching, old directory accounts, support dates, switching off the earlier software rules, and the inferred-findings decision. Started 28 Dec 2026.'
 assignee: steve
 priority: medium
 project_status: active
