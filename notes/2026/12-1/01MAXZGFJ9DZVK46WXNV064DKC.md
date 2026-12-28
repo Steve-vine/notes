@@ -1,7 +1,7 @@
 ---
 id: 01MAXZGFJ9DZVK46WXNV064DKC
 created: 2026-12-28T09:25:37.993964Z
-updated: 2026-12-28T09:30:45.184384Z
+updated: 2026-12-28T11:00:30.474689Z
 type: task
 title: Switch off all 257 earlier software rules once v0.67.0 is on production
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,16 @@ number: 2753
 sprint: shmmcvn
 blocked_by:
 - 01MAXWWK9EKD2BV1KKG1DD4KQH
+comments:
+- id: 01MAY4Y6MAD0PW2XQZVET2XDFP
+  author: Steve Vine
+  at: 2026-12-28T11:00:30.474514Z
+  text: |-
+    Checked on production after Steve switched the rules off (28 Dec, about 11:05). I checked only; I changed nothing.
+    - Earlier software rules: 257 in all, 0 on, none holding anything for a person to confirm.
+    - Systems' support is unchanged from this morning: In support 28 · Extended 30 · Not recorded 41 · Out of support 87.
+    - Software register: 347 entries (339 deployed).
+    The rules only ever decided software as it was newly found, so the real test is the next agent and directory reads. I'll compare again after tonight's reads.
 assignee: steve
 label:
 - chore
