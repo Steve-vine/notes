@@ -1,7 +1,7 @@
 ---
 id: 01MAYHKJSQDV8ARH9253JG793W
 created: 2026-12-28T14:41:53.975301Z
-updated: 2026-12-28T19:46:20.161041Z
+updated: 2026-12-29T16:07:26.058188Z
 type: task
 title: The worker stops running out of memory, and a run lost to a restart says so
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -56,6 +56,26 @@ comments:
   author: Steve Vine
   at: 2026-12-28T19:46:20.160797Z
   text: 'Baseline before release: production on v0.68.0 (without this fix) had worker OOM kills at 17:04 and 18:43 UTC on 28 Dec, the same pattern as before. The 48-hour check starts from when this fix reaches production.'
+- id: 01MB18WXKAHJV97KMMTHCR4F92
+  author: Steve Vine
+  at: 2026-12-29T16:07:26.057808Z
+  text: |-
+    Production on v0.69.0 (worker rolled out 28 Dec ~20:24). First ~19 hours, checked 29 Dec 16:10.
+
+    Out-of-memory kills of the worker container: 3, at 00:25, 12:22 and 12:42. Before the release it was 4–5 a day (28 Dec: 5+).
+
+    What was running each time:
+    - 00:25: rematch_company + raise_exact_matches + judge_missing_fixes received at 00:24:04; follow_vulnerability_sources received at 00:25:00, seconds before the kill.
+    - 12:42: the same trio. Their task ids were re-received every 20 s from 12:38:49 (waiting on each other), then started again at 12:41:12 with raise_all_exact_matches and settle_fix_by_dates.
+    - 12:22: the trio had been re-queued 25 times between 11:30 and 12:09. Nothing at all was received between 12:16 and the kill, so the worker was saturated.
+
+    The batched jobs (settle_fix_by_dates, sources, figures) are no longer the trigger. The remaining trigger is software matching (rematch_company / raise_exact_matches), which this task left unbatched, as noted at build time.
+
+    Also checked:
+    - The Aikido set-aside wording is live: VUL-108393 reads "Ignored in Aikido · Issues in clouds: set aside automatically by Aikido".
+    - The 26 Dec point has been rebuilt (rebuilt_days 1).
+
+    The 48-hour watch continues. A follow-up to bound software matching's memory is suggested; it waits for Steve.
 assignee: steve
 label:
 - bug
