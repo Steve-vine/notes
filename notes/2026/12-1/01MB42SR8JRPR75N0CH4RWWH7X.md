@@ -1,7 +1,7 @@
 ---
 id: 01MB42SR8JRPR75N0CH4RWWH7X
 created: 2026-12-30T18:18:34.130989Z
-updated: 2026-12-30T18:18:46.508868Z
+updated: 2026-12-30T18:37:20.448248Z
 type: task
 title: Vulnerabilities, Inventory summary, Checks and Dashboard pages load in seconds
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 ## Why
 

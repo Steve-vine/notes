@@ -1,7 +1,7 @@
 ---
 id: 01MAY02XCZZXH9QRW1CYDZ9HXP
 created: 2026-12-28T09:35:41.983564Z
-updated: 2026-12-30T17:47:33.94037Z
+updated: 2026-12-30T18:37:19.142531Z
 type: task
 title: Join a server to its device by hand when Compass can't tell they're the same machine
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: low
-task_status: todo
+task_status: active
 ---
 **Why:** COM-2682 (v0.66.0) removed "Link device" and "Change device" from technology assets. Compass now joins a server to its device record (Intune, Entra, Automox and so on) only by itself when it's certain the identity matches, or offers "Same asset?" for a person to confirm when it's likely. A machine that fits neither case can't be joined at all. Examples: a renamed machine, or a device that reports a different name from the directory. Its device sources and findings then sit apart from the server. Nothing like this has been seen on production yet; this closes the gap before it matters.
 
