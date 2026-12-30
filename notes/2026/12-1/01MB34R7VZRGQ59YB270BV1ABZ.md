@@ -1,7 +1,7 @@
 ---
 id: 01MB34R7VZRGQ59YB270BV1ABZ
 created: 2026-12-30T09:33:27.295464Z
-updated: 2026-12-30T10:39:53.462789Z
+updated: 2026-12-30T11:07:40.74354Z
 type: task
 title: Server agent uploads are taken in a moment and processed in the background, so they never hold up Compass
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,9 +26,25 @@ comments:
     Suspected interaction: a long raise_exact_matches transaction contending with inventory.apply. COM-2765's builder was asked to commit matching in short batches and report the longest transaction.
 
     After this ships: put the agents' URL back and check that uploads stay under a few seconds.
+- id: 01MB3A4NGMTGWZN6CA5XTP2Q5B
+  author: Steve Vine
+  at: 2026-12-30T11:07:37.364271Z
+  text: |-
+    Pre-UAT on staging a22e017f5, 30 Dec 11:07 UK: **Passed**
+
+    - **Deploy:** staging deploy green, smoke green, Browser smoke 44/44.
+    - **New consumer:** the worker pod runs seven containers (worker, worker-execution, worker-status, worker-interactive, worker-figures, worker-agent, twingate). worker-agent has a 1Gi limit and is up.
+    - **Steps (E2E Test Company):** asked srv-rig-ubuntu for a read now at 11:03:29.
+      - At its next check-in, 11:06:36, the upload was answered 200 at once.
+      - The worker-agent consumer processed it in 0.29 s ("A server's answers were read into Inventory", trials 0, checks 0, inventory true).
+    - **What the server shows:** last read 11:06:36; its patch level (91 missing fixes, 7 critical) and all 22 configuration checks show as expected.
+    - **Check-ins:** srv-rig-rocky and srv-rig-ubuntu kept checking in (distributed/read 200) throughout.
+    - **Connection holds:** none on /api/agent/* in the API log.
+
+    **After release (production):** put the agents' URL back, then confirm in Datadog that /api/agent/* has no long connection holds and there are no 504s.
 assignee: steve
 priority: high
-task_status: active
+task_status: review
 ---
 ## Why
 
