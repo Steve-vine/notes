@@ -1,15 +1,40 @@
 ---
 id: 01MB31V8J0V5M9TJWKPF8Y1A1C
 created: 2026-12-30T08:42:40.576532Z
-updated: 2026-12-30T08:43:21.587322Z
+updated: 2026-12-30T13:06:07.665835Z
 type: task
 title: Software matching stops running the worker out of memory
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2765
 sprint: s027cqc
+comments:
+- id: 01MB3GXMB7XN28EQ2X2AYDAGV1
+  author: Steve Vine
+  at: 2026-12-30T13:06:06.823546Z
+  text: |-
+    Pre-UAT on staging be8bb12b8, 30 Dec 13:06 UK: **Passed**
+
+    **Deploy:** Helm upgrade, rollout and smoke check green.
+    - First Browser smoke: journeys 12/13. Journey 4's vendor invite email arrived 3 s after the test's 1-minute limit.
+    - Cause: three matching jobs queued on the general lane before the deploy ran there one last time. A raise_exact_matches held a general slot 12:31–12:36, and a 99 s Security Feed read held the other.
+    - Transitional only: from 12:48 no matching job reached the general worker.
+    - Standalone Browser smoke rerun: journeys 13/13, screens 44/44.
+
+    **Checks:**
+    - **Containers:** the worker pod runs eight (worker, worker-execution, worker-status, worker-interactive, worker-figures, worker-agent, worker-matching, twingate). All have 0 restarts and there are no errors.
+    - **worker-matching ran:**
+      - raise_exact_matches 17.8 s and 257 s;
+      - judge_missing_fixes 5–6 s, and 128 s (27);
+      - each runs one at a time, beside the general lane, which kept taking other jobs.
+    - **Results agree:** the last run on the old path (general, 12:31, 341 s) and the batched runs both raised 0 new vulnerabilities, as expected with no changes.
+    - **Memory:** worker-matching idles at 340 Mi and the general worker at 714 Mi.
+
+    **After release (production):**
+    - Expect the same one-off: jobs already queued on the general lane run there once.
+    - Watch for 48 h with no worker OOM kills, and for the general lane never showing Stuck while matching runs.
 assignee: steve
 priority: medium
-task_status: active
+task_status: review
 ---
 ## Why
 
