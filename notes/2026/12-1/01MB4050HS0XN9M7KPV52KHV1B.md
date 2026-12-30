@@ -1,12 +1,27 @@
 ---
 id: 01MB4050HS0XN9M7KPV52KHV1B
 created: 2026-12-30T17:32:17.337104Z
-updated: 2026-12-30T18:27:09.050407Z
+updated: 2026-12-30T18:28:39.975567Z
 type: task
 title: Inventory, Actions and Containers pages load in seconds again
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2767
 sprint: st5307n
+comments:
+- id: 01MB43C7X7KN8BH9M3V2XTR3AN
+  author: Steve Vine
+  at: 2026-12-30T18:28:39.975391Z
+  text: |-
+    Cause of the 26 Dec and 29 Dec slowdown found (30 Dec, read-only from Datadog). It is the production database's disk, not Compass's code.
+
+    - The primary's volume (vol-031eb7bd05820097a) is gp2. gp2 has a small guaranteed speed plus a burst allowance.
+    - Burst allowance (aws.ebs.burst_balance): 24–57% on 24–26 Dec, 0% from 26 Dec ~08:00 to 27 Dec ~04:00, 0% again on 27 Dec, 5–13% on 28 Dec, and 0% since 29 Dec ~12:00.
+    - Time per read (system.io.r_await on that disk): 0.4 ms with allowance left, 17–30 ms at 0%. The disk is busy 73–97% of the time.
+    - Reads barely changed (~150 a second, 4-hour averages). Postgres CPU is under 0.5 of a core. So the queries are waiting on disk, and every page slows together.
+
+    Two parts to the fix:
+    1. Disk: move the production database volumes to gp3 (3,000 reads a second guaranteed, no burst allowance). An infrastructure change: Steve's decision, not made.
+    2. Code (this task, COM-2771 and COM-2772): the pages took 6–24 s even with allowance left, and their reads help drain it. Cutting what each page reads is still needed.
 assignee: steve
 label:
 - bug
