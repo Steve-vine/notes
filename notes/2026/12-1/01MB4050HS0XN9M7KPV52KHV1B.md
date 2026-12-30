@@ -1,7 +1,7 @@
 ---
 id: 01MB4050HS0XN9M7KPV52KHV1B
 created: 2026-12-30T17:32:17.337104Z
-updated: 2026-12-30T18:28:39.975567Z
+updated: 2026-12-30T19:06:24.167567Z
 type: task
 title: Inventory, Actions and Containers pages load in seconds again
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,11 +22,43 @@ comments:
     Two parts to the fix:
     1. Disk: move the production database volumes to gp3 (3,000 reads a second guaranteed, no burst allowance). An infrastructure change: Steve's decision, not made.
     2. Code (this task, COM-2771 and COM-2772): the pages took 6–24 s even with allowance left, and their reads help drain it. Cutting what each page reads is still needed.
+- id: 01MB45H92S8H0CJ5R74X2SBGP2
+  author: Steve Vine
+  at: 2026-12-30T19:06:22.169466Z
+  text: |-
+    Built and merged (PR #2748). Not released.
+
+    **What was slow**
+    - Inventory figures: worked out the servers' missing fixes twice in each load, and looked up the same software details repeatedly.
+    - Actions: did full work on thousands of vulnerabilities and permissions that never reach the list, and built the list twice.
+    - Inventory ▸ Devices: re-read the same rules and operating systems for every device.
+    - All of them: Compass kept stopping to tidy its memory in the middle of building a large page. It now does that far less often.
+    - Containers register: its own work is cheap (0.4 s) and is unchanged. Its slow loads on production come from the database disk (below).
+
+    **Measured on a copy of staging's data, one load each**
+
+    | Page | Before | After | After, while matching runs |
+    | --- | --- | --- | --- |
+    | Inventory figures | 4.2 s | 2.1 s | 1.8 s |
+    | Actions | 7.3 s | 2.0 s | 1.8 s |
+    | Actions, mine | 5.1 s | 1.6 s | 1.6 s |
+    | Containers register | 0.4 s | 0.4 s | 0.4 s |
+    | Inventory ▸ Devices | 2.7 s | 1.8 s | 1.7 s |
+
+    Production holds more data than this and its database disk is far slower, so these are not production times. The last column also includes the COM-2771 and COM-2772 changes.
+
+    **Nothing shown changes.** Responses before and after were compared and match, apart from the clock-based ages on Devices. New tests cover it.
+
+    **Production's disk is the other half.** The database disk has had no spare speed allowance left since about midday on 29 December, so each read takes 17 to 30 ms instead of 0.4 ms. That fits the loads of a minute or more, and this code change does not fix it. Moving the disk to gp3 would; that is Steve's decision.
+
+    **Still to check after release:** no request holds a database connection for more than 10 s over 48 hours. I would not expect that to pass on the current disk.
+
+    The coverage suggestions timeout is fixed under COM-2771.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 ## Why
 
