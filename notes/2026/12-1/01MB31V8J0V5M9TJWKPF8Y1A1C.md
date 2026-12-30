@@ -1,7 +1,7 @@
 ---
 id: 01MB31V8J0V5M9TJWKPF8Y1A1C
 created: 2026-12-30T08:42:40.576532Z
-updated: 2026-12-30T13:06:07.665835Z
+updated: 2026-12-30T17:32:19.771026Z
 type: task
 title: Software matching stops running the worker out of memory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,7 @@ comments:
     - Expect the same one-off: jobs already queued on the general lane run there once.
     - Watch for 48 h with no worker OOM kills, and for the general lane never showing Stuck while matching runs.
 assignee: steve
+label: null
 priority: medium
 task_status: review
 ---

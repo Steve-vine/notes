@@ -1,11 +1,11 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-30T09:33:27.298104Z
+updated: 2026-12-30T17:32:17.339659Z
 type: project
 title: Compass
 identifier: COM
-next_task_number: 2767
+next_task_number: 2768
 roadmap:
 - id: rboze66
   title: Internal POC
@@ -1148,6 +1148,9 @@ sprints:
 - id: s027cqc
   title: Asset cleanup
   description: 'Steve''s own jobs to tidy the estate after the Inventory and Vulnerabilities redesign (sprint 144): stale devices, server agents and patching, old directory accounts, support dates, switching off the earlier software rules, and the inferred-findings decision. Started 28 Dec 2026.'
+- id: st5307n
+  title: Performance Improvements
+  description: 'Compass pages that have slowed down since the new asset model: find why and make them fast again.'
 assignee: steve
 priority: medium
 project_status: active

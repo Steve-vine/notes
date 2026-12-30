@@ -1,7 +1,7 @@
 ---
 id: 01MB34R7VZRGQ59YB270BV1ABZ
 created: 2026-12-30T09:33:27.295464Z
-updated: 2026-12-30T11:07:40.74354Z
+updated: 2026-12-30T17:32:21.427227Z
 type: task
 title: Server agent uploads are taken in a moment and processed in the background, so they never hold up Compass
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -43,6 +43,7 @@ comments:
 
     **After release (production):** put the agents' URL back, then confirm in Datadog that /api/agent/* has no long connection holds and there are no 504s.
 assignee: steve
+label: null
 priority: high
 task_status: review
 ---
