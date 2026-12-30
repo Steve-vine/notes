@@ -1,12 +1,31 @@
 ---
 id: 01MB34R7VZRGQ59YB270BV1ABZ
 created: 2026-12-30T09:33:27.295464Z
-updated: 2026-12-30T09:33:43.405489Z
+updated: 2026-12-30T10:39:53.462789Z
 type: task
 title: Server agent uploads are taken in a moment and processed in the background, so they never hold up Compass
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2766
 sprint: s027cqc
+comments:
+- id: 01MB38HWKP01TYVDB3882FHSGF
+  author: Steve Vine
+  at: 2026-12-30T10:39:53.46263Z
+  text: |-
+    Production incident, 30 Dec (UTC):
+    - 08:57: a raise_exact_matches run started on the general worker and never finished.
+    - From 09:07: agent uploads held API connections for 5–30 min each.
+    - ~09:16–10:26: people got 504s, 42+ in total, including /api/v1/auth/me.
+    - By 09:33 the worker stopped taking new jobs.
+
+    Steve:
+    - moved the agents' URL, so agents are currently NOT reporting;
+    - restarted the API (~10:28): 504s stopped;
+    - restarted the worker (~10:36): the queued routine jobs drained at once and the worker is back to normal.
+
+    Suspected interaction: a long raise_exact_matches transaction contending with inventory.apply. COM-2765's builder was asked to commit matching in short batches and report the longest transaction.
+
+    After this ships: put the agents' URL back and check that uploads stay under a few seconds.
 assignee: steve
 priority: high
 task_status: active
