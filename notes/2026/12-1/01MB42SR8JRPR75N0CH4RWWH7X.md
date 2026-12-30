@@ -1,7 +1,7 @@
 ---
 id: 01MB42SR8JRPR75N0CH4RWWH7X
 created: 2026-12-30T18:18:34.130989Z
-updated: 2026-12-30T19:20:52.882017Z
+updated: 2026-12-30T20:20:12.273758Z
 type: task
 title: Vulnerabilities, Inventory summary, Checks and Dashboard pages load in seconds
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,6 +37,17 @@ comments:
     **Server agent:** no long requests from it between the 0.70.0 release (30 Dec 15:12) and 19:03 the same day.
 
     Nothing shown changes: responses before and after match. No production release before the COM-2768 watch ends, about 15:30 on 1 January.
+- id: 01MB49RFBH19PC01W8H7MKT0JG
+  author: Steve Vine
+  at: 2026-12-30T20:20:12.273535Z
+  text: |-
+    Claude's pre-UAT on staging (ae9938eac, 30 Dec): **Passed**, except the coverage agreement: **Couldn't check**. Signed in as E2E Admin A, E2E Test Company.
+
+    - Vulnerabilities ▸ Overview opens and shows its figures and charts.
+    - Server answer times, one load each: software map queue 0.9 s, Checks 0.7 s, Security Feed products 0.5 s, Dashboard 0.2 s, Risk overview 0.2 s, Discovered software 0.2 s, Inventory summary 0.1 s, Vulnerability coverage 0.1 s, Vulnerability figures, software map products, Vulnerability targets and their summary each about 0.05 s or less.
+    - Coverage agreement: answered at once, but E2E Test Company has almost nothing for it to compare. Steve: open it in Test Company, where it took 29.5 s before on a copy of this data and 4.2 s after.
+
+    E2E Test Company is small, so check the times on production after release. Screenshot: ~/compass-uat/sprint-146/COM-2772/
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01MB4050HS0XN9M7KPV52KHV1B
 created: 2026-12-30T17:32:17.337104Z
-updated: 2026-12-30T19:06:24.167567Z
+updated: 2026-12-30T20:20:09.901449Z
 type: task
 title: Inventory, Actions and Containers pages load in seconds again
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -54,6 +54,15 @@ comments:
     **Still to check after release:** no request holds a database connection for more than 10 s over 48 hours. I would not expect that to pass on the current disk.
 
     The coverage suggestions timeout is fixed under COM-2771.
+- id: 01MB49RD1D1EN91B6JZTB0CDAF
+  author: Steve Vine
+  at: 2026-12-30T20:20:09.901138Z
+  text: |-
+    Claude's pre-UAT on staging (ae9938eac, 30 Dec): **Passed**. Signed in as E2E Admin A, E2E Test Company.
+
+    Actions and Inventory ▸ Overview open and show their figures and lists. Server answer times, one load each: Inventory figures 0.4 s, Actions 1.4 s, Actions (mine) 1.6 s, Containers register 0.4 s, Devices 0.2 s.
+
+    E2E Test Company is small, so these are not production times. The check that matters is on production after release. Screenshots: ~/compass-uat/sprint-146/COM-2767/
 assignee: steve
 label:
 - bug

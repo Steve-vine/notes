@@ -1,7 +1,7 @@
 ---
 id: 01MB41B3AGCA2N9FYR86K83XR0
 created: 2026-12-30T17:53:05.360474Z
-updated: 2026-12-30T19:24:37.944095Z
+updated: 2026-12-30T20:20:09.928632Z
 type: task
 title: 'Access pages load in seconds: Access requests, directory groups, business roles and coverage'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,17 @@ comments:
     **Nothing shown changes:** responses before and after are identical. A new test checks that each request in the list reads exactly as it does on its own page, and that a longer list asks no more questions.
 
     Check the times on production after release, which waits for the COM-2768 watch to end (about 15:30 on 1 January).
+- id: 01MB49RD28T27QJD5W7PH4JE35
+  author: Steve Vine
+  at: 2026-12-30T20:20:09.928376Z
+  text: |-
+    Claude's pre-UAT on staging (ae9938eac, 30 Dec): **Passed**. Signed in as E2E Admin A, E2E Test Company.
+
+    Access Control ▸ Requests lists its 324 requests. It refreshed by itself after 15 seconds, and each load took 0.12 s. Coverage suggestions answered in 0.6 s. Directory groups, business roles, a role's holders and shared mailboxes each answered in under 0.05 s.
+
+    Membership rules for a role, not timed before: 0.02 s, but the test role has no rules, so this says little.
+
+    Check the times on production after release. Screenshot: ~/compass-uat/sprint-146/COM-2771/
 assignee: steve
 label:
 - bug
