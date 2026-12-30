@@ -1,12 +1,47 @@
 ---
 id: 01MB34R7VZRGQ59YB270BV1ABZ
 created: 2026-12-30T09:33:27.295464Z
-updated: 2026-12-30T09:33:27.295464Z
+updated: 2026-12-30T09:33:43.405489Z
 type: task
 title: Server agent uploads are taken in a moment and processed in the background, so they never hold up Compass
-priority: medium
-task_status: backlog
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2766
+sprint: s027cqc
+assignee: steve
+priority: high
+task_status: active
 ---
+## Why
+
+On 30 Dec from about 09:07, production Compass stopped responding for people. Pages waited, then failed with gateway timeouts (42 by 09:26, including the sign-in check).
+
+Cause: each server agent upload (osquery's distributed write) is processed inside the request. It holds an API process and a database connection the whole time. The agent's "any queries?" request (distributed read) waits behind uploads from the same server. Production runs two API processes, so agent traffic starves everyone else.
+
+Uploads got slow on 26 Dec, when production moved to v0.60/v0.61 (the new software model, ADRs 0202/0203). Requests holding a connection for a long time:
+
+| Days | Per day | Average | Longest |
+|---|---|---|---|
+| 20–25 Dec | ~50–90 | ~12 s | 30 s, with odd spikes to 4 min |
+| 26–30 Dec | 370–740 | 200–300 s | 30–60 min |
+
+## What changes for people
+
+- Compass answers normally while servers report. An upload is taken in under a second and its answers reach Inventory shortly after, in the background.
+- A server's inventory, patch level and checks read the same as before, just processed off the request.
+- Trying a custom check on a server (ADR 0191) still shows its results. They may take a few seconds longer to arrive.
+
+## Done when
+
+- distributed/write accepts and returns in well under a second, whatever the payload. The work runs as a background job, one server at a time (a server's uploads processed in order; a newer one never overwritten by an older one).
+- distributed/read never waits behind a server's upload.
+- What made processing slow since 26 Dec is found and fixed or bounded, with before/after timings at production's size (~170 servers on the agent, each with its installed software).
+- Same results in Inventory as before (tests compare).
+- After release: no "held a database connection for a long time" warnings on /api/agent/* paths beyond a few seconds, and no gateway timeouts for people while agents report.
+
+## Scope (implementation)
+
+- `api/agent/router.py` distributed_write currently calls, in the request: custom_trials.apply, custom_runs.apply and inventory.apply. Move them to a Celery task. It takes IDs not objects; JSON only; idempotent. Store the payload (or pass it in the message if sizes allow; measure). Add a TASK_LABELS entry. Pick a queue that doesn't starve the feed lane or the interactive lane.
+- `_node` (nodes.seen + rate limit) stays in the request. Make sure distributed_read doesn't lock rows a running upload holds.
+- Profile inventory.apply (and what it calls since the 0202/0203 changes) at production scale. Find the per-upload cost that grew on 26 Dec: per-server software layer and catalogue rules, matching triggers, and so on.
+- Don't change software matching itself (security_feed version_match / advisory_match / inferred / baseline / company_matches): COM-2765 is batching those in parallel.
+- On the chain only if a migration (e.g. a table for queued payloads) or an API change turns out to be needed. Say so.
