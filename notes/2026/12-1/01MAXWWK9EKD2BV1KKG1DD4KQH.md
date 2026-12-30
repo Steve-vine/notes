@@ -1,7 +1,7 @@
 ---
 id: 01MAXWWK9EKD2BV1KKG1DD4KQH
 created: 2026-12-28T08:39:49.294117Z
-updated: 2026-12-28T10:06:11.891979Z
+updated: 2026-12-30T17:33:48.390179Z
 type: task
 title: 'With the earlier software rules off, nothing is lost: a server''s support counts all its installed software, Known exploited needs no register entry, and Not tracked titles stay hidden'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,7 +36,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Found 28 Dec 2026, checking what switching off the earlier software rules would lose** (after COM-2682, v0.66.0). Moneypenny has 257 earlier rules, 250 on. The software move shows the map and catalogue cover every one: 151 moved, 78 needed nothing, 28 checked. But three things still hang on rules creating Software register (SFT-) entries, so switching them off would quietly lose them.
 
