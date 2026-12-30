@@ -1,17 +1,47 @@
 ---
 id: 01MB42SR8JRPR75N0CH4RWWH7X
 created: 2026-12-30T18:18:34.130989Z
-updated: 2026-12-30T18:37:20.448248Z
+updated: 2026-12-30T19:20:52.882017Z
 type: task
 title: Vulnerabilities, Inventory summary, Checks and Dashboard pages load in seconds
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2772
 sprint: st5307n
+comments:
+- id: 01MB46BJSSF4ERDJFG0D628JSC
+  author: Steve Vine
+  at: 2026-12-30T19:20:44.089774Z
+  text: |-
+    Built and merged (PR #2749). Not released.
+
+    **Fixed here**
+    - Coverage agreement: judged the same advisory again and again. It now judges each distinct set of versions once (about 14,000 advisories come down to 900), and only what a tool checks.
+    - Vulnerability figures: loaded whole records to count them. It now reads only the fields it counts.
+    - Software map: repeated the same text comparison for every title. It now keeps the answer.
+
+    **Measured on a copy of staging's data, one load each.** The After column includes the COM-2767 and COM-2771 changes.
+
+    | Page | Before | After, while matching runs |
+    | --- | --- | --- |
+    | Coverage agreement | 29.5 s | 4.2 s |
+    | Vulnerability figures | 5.0 s | 1.0 s |
+    | Software map queue | 1.7 s | 0.9 s |
+    | Software map products | 1.0 s | 0.8 s |
+
+    Software map preview: 1.4 s (measured alone, without this change; no after figure).
+
+    **Already quick, no change made.** On the same data, while matching runs: Discovered software 1.7 s, Checks 0.8 s, Vulnerability coverage 0.6 s, Security Feed products 0.3 s, Dashboard 0.2 s, Risk overview 0.2 s, Inventory summary 0.1 s, Vulnerability targets 0.1 s and their summary under 0.1 s. Their slow loads on production fit the database disk having run out of its speed allowance (details on COM-2767). That is inferred from the disk's figures and these timings, not tested on production.
+
+    **Targets:** every page is under 5 s, and Dashboard, Risk overview and Inventory summary are under 2 s, on this data. Production has more data and a much slower disk, so check there after release.
+
+    **Server agent:** no long requests from it between the 0.70.0 release (30 Dec 15:12) and 19:03 the same day.
+
+    Nothing shown changes: responses before and after match. No production release before the COM-2768 watch ends, about 15:30 on 1 January.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 ## Why
 
