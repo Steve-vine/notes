@@ -1,17 +1,43 @@
 ---
 id: 01MB41B3AGCA2N9FYR86K83XR0
 created: 2026-12-30T17:53:05.360474Z
-updated: 2026-12-30T18:37:19.669348Z
+updated: 2026-12-30T19:24:37.944095Z
 type: task
 title: 'Access pages load in seconds: Access requests, directory groups, business roles and coverage'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2771
 sprint: st5307n
+comments:
+- id: 01MB46JPM5KJNZM82F645J8TE3
+  author: Steve Vine
+  at: 2026-12-30T19:24:37.381092Z
+  text: |-
+    Built and merged (PR #2751). Not released.
+
+    **How often it refreshes:** the Requests page refreshes every 15 seconds, and each refresh worked everything out again, asking the database about 13 questions for every request listed. The 15-second refresh stays; each one is now cheap.
+
+    **Fixed:** Access requests and the coverage suggestions now look up everything a list names once, for the whole list.
+
+    **Measured on a copy of staging's data, one load each**
+
+    | Page | Before | After |
+    | --- | --- | --- |
+    | Access requests, 323 requests | 2.1 to 2.5 s (4,193 queries) | 0.13 s (40 queries) |
+    | Access requests, 969 requests (production has 914) | not measured | 0.7 s; 0.3 s with the COM-2767 change |
+    | Coverage suggestions | 1.3 s (182 queries) | 0.7 s (18 queries); 0.4 s with the COM-2767 change |
+
+    **No change made:** Directory groups, business roles, a role's holders and shared mailboxes each took 0.03 s here and already look things up in one go. Staging's test companies have few roles and holders, so this says little about production's size. Their slow loads on production fit the database disk (see COM-2767), but that is not proven.
+
+    **Not measured:** membership rules for a role. I read the code but did not time it.
+
+    **Nothing shown changes:** responses before and after are identical. A new test checks that each request in the list reads exactly as it does on its own page, and that a longer list asks no more questions.
+
+    Check the times on production after release, which waits for the COM-2768 watch to end (about 15:30 on 1 January).
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 ## Why
 
