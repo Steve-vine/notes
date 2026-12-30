@@ -1,12 +1,12 @@
 ---
 id: 01MAY02XCZZXH9QRW1CYDZ9HXP
 created: 2026-12-28T09:35:41.983564Z
-updated: 2026-12-28T09:35:50.483627Z
+updated: 2026-12-30T17:47:33.94037Z
 type: task
 title: Join a server to its device by hand when Compass can't tell they're the same machine
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2756
-sprint: s027cqc
+sprint: st5307n
 assignee: steve
 label:
 - feature
