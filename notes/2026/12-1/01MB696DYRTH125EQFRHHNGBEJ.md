@@ -1,17 +1,29 @@
 ---
 id: 01MB696DYRTH125EQFRHHNGBEJ
 created: 2026-12-31T14:48:49.880761Z
-updated: 2026-12-31T15:15:11.932939Z
+updated: 2026-12-31T18:30:34.622849Z
 type: task
 title: 'Inventory lists: columns other than the name don''t wrap (Technology, Code and images, Discovered)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2791
 sprint: svc4rgm
+comments:
+- id: 01MB6NWETXMF5X8PPM3NNRJR4J
+  author: Steve Vine
+  at: 2026-12-31T18:30:34.589738Z
+  text: |-
+    Pre-UAT on staging 7a2c35a22, 31 Dec: PASSED.
+
+    As E2E Admin A in E2E Test Company, every cell on Technology assets (45 rows), Data assets, Software assets, Devices, Code and images and Discovered was measured for text over more than one line. Only the Name (or Title) wraps, as intended; Location, Info, Business service and the rest stay on one line. No page or server errors.
+
+    Not seen on real data: E2E Test Company has no Software entry that is In Inventory as several assets, nor any code or images. Automated tests cover those.
+
+    Screenshots: ~/compass-uat/sprint-147/COM-2791/
 assignee: steve
 label:
 - improvement
 priority: low
-task_status: active
+task_status: review
 ---
 **Steve, 31 Dec 2026 (testing production, Inventory):** "The Location column is currently wrapping, can you make that non-wrapping." Then: "Check for any other wrapping columns." Then: "Check the other Inventory tabs for wrapping columns".
 

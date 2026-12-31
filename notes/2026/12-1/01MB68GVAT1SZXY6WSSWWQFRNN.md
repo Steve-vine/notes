@@ -1,7 +1,7 @@
 ---
 id: 01MB68GVAT1SZXY6WSSWWQFRNN
 created: 2026-12-31T14:37:02.682462Z
-updated: 2026-12-31T17:16:03.930345Z
+updated: 2026-12-31T18:30:36.927705Z
 type: task
 title: 'Inventory ▸ Technology: split the Vulnerabilities column in two, Vulnerabilities and Missing patches'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,11 +15,29 @@ comments:
     Steve's decisions, 31 Dec:
     1. Missing patches that only Automox or Azure report (e.g. .NET updates on MPWXSQLVM1, everything on MPAZSQLVM4 and MPUSVeeamBR) count everywhere: the new column, the asset's Patching tab and the Overview, so all three agree. Past days stay as they are.
     2. Each register entry counts in exactly one column. A vulnerability known only from a missing patch isn't counted separately: the patch covers it. This replaces point 2 of the fix and its "Done when". The Vulnerabilities number equals the list it opens, which leaves out the missing patches.
+- id: 01MB6NWH2JGBZPR9KQZJAN5CGF
+  author: Steve Vine
+  at: 2026-12-31T18:30:36.882724Z
+  text: |-
+    Pre-UAT on staging 7a2c35a22, 31 Dec: PASSED, with one cosmetic defect logged as COM-2793 (the window of what a patch closes is too narrow) and being fixed forward before release.
+
+    As E2E Admin A in E2E Test Company:
+    - Recorded a test "Update … (KB5139772)" on srv-rig-ubuntu and on an asset with no machine. Vulnerabilities stayed at 94 and 8; Missing patches went 13 → 14 and 0 → 1; the Overview's server patches went 28 → 30.
+    - The column equals the Patching tab on all 43 systems, and together they equal the Overview (30).
+    - The Vulnerabilities number equals the list it opens on four assets (94, 72, 659, 8), with "Leave out missing patches" on; switching it off lists the patch.
+    - The pill opens Patching, and its hover lists every severity and the overdue ones. A patch's "26 vulnerabilities" opens them; the reported patch links to its own entry.
+    - Test entries were marked logged in error, and the figures went back to what they were.
+
+    Couldn't check on staging: real Automox and Azure patch entries. On production, look at MPAZSQLVM4 and MPUSVeeamBR, whose patches only a source reports. "Not checked" and "None missing" weren't on any staging asset; automated tests cover them. A closed reported patch is recorded by the nightly run, also covered by tests.
+
+    The Overview's missing and overdue totals rise from the release; past days don't change.
+
+    Screenshots: ~/compass-uat/sprint-147/COM-2790/
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 31 Dec 2026 (testing production, Technology assets):** "The Vulnerability column contains the count of actual vulnerabilities on that asset (not fixes or pathes), correct?" Told that some entries are missing patches: "Break this out into 2 columns - Vulnerabilities (Settings/unsupported software and software vulnerabilities) and Missing patches."
 
