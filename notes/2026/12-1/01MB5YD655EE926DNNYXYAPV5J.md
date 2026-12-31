@@ -1,12 +1,29 @@
 ---
 id: 01MB5YD655EE926DNNYXYAPV5J
 created: 2026-12-31T11:40:16.933988Z
-updated: 2026-12-31T12:24:57.910096Z
+updated: 2026-12-31T12:36:00.474985Z
 type: task
 title: 'Internet-facing is Yes, No or Unknown: Compass sets it when it can tell, and a public address typed in by a person counts'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2784
 sprint: svc4rgm
+comments:
+- id: 01MB61K7ATKMZBT1Q9TSNRP4S6
+  author: Steve Vine
+  at: 2026-12-31T12:36:00.474724Z
+  text: |-
+    Built: PR #2756. Tests cover each "Done when" line.
+
+    Production assets whose answer changes to Yes at the release (each has a typed-in address labelled Public, and nobody has set Internet-facing), read from production on 31 Dec:
+    - AST-22 C8Development (38.101.210.151)
+    - AST-23 C8Development-Clone (97.80.153.172)
+    - AST-45 VNAPPHOST (97.80.153.168)
+    - AST-49 CVX-DASH-NEXTPBX (38.101.210.154)
+    - AST-51 CVX-ICINGA (97.80.153.167)
+    - AST-57 MPUSASQLDS (13.82.58.57)
+    - AST-151 TestWebServicesVM (194.73.43.199)
+
+    A critical known exploit on any of these is then due in 2 days, not 7. AST-177 is already set to Yes by a person and stays so. If any of the seven isn't reachable from the internet, set it to No before or after the release: Compass keeps a person's answer.
 assignee: steve
 label:
 - bug

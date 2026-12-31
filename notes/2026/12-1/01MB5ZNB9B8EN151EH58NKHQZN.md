@@ -1,7 +1,7 @@
 ---
 id: 01MB5ZNB9B8EN151EH58NKHQZN
 created: 2026-12-31T12:02:12.907951Z
-updated: 2026-12-31T12:02:17.310707Z
+updated: 2026-12-31T12:35:49.289759Z
 type: task
 title: A server patch's deadline always runs from its release date, not from when Compass first saw it missing
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Steve, 31 Dec 2026 (testing production):** "Patches should count towards the monthly total at the point at which they close, so a critical patch closed on the 1st of the month that's been available for 90 days would count as failed."
 
