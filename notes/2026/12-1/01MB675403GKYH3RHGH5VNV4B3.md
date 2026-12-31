@@ -1,17 +1,32 @@
 ---
 id: 01MB675403GKYH3RHGH5VNV4B3
 created: 2026-12-31T14:13:09.763057Z
-updated: 2026-12-31T15:18:41.059282Z
+updated: 2026-12-31T17:47:21.291742Z
 type: task
 title: 'Inventory lists: the Sources column shows each source''s main name only (Automox, Aikido), with the full name in its tooltip'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2788
 sprint: svc4rgm
+comments:
+- id: 01MB6KD3MDYWQGTWW588RNM922
+  author: Steve Vine
+  at: 2026-12-31T17:47:14.445401Z
+  text: |-
+    Pre-UAT on staging (0cf94e7a8 is in the 19133ea74 deploy), 31 Dec: PASSED.
+
+    As E2E Admin A in E2E Test Company, Inventory ▸ Technology assets, all environments:
+    - Each source shows its main name only, one pill each: "Server agent", "Version match", "Fake Automox (staging test, COM-2502)", even where several of its feeds see the asset.
+    - Hovering a pill gives the full feed name ("… · Devices"), what it provides, when it last saw the asset, and that it's current.
+    - No page or server errors.
+
+    E2E Test Company has no code or images, so the same column on Code and images is covered by the automated tests only.
+
+    Screenshots: ~/compass-uat/sprint-147/COM-2788/
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 31 Dec 2026 (testing production, Technology assets):** "Some of the titles under sources are too long e.g. 'Automox · Missing critical and high patches (Windows Servers group)' which make the column very large. Create a task to just keep the main name (Automox, Aikido etc) - Show the full name in a tooltip."
 
