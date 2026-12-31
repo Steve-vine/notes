@@ -1,12 +1,17 @@
 ---
 id: 01MB5PDF0V10EAVZR14VYMN3YT
 created: 2026-12-31T09:20:37.403073Z
-updated: 2026-12-31T09:20:47.960352Z
+updated: 2026-12-31T10:07:15.371785Z
 type: task
 title: Find what ran the main worker out of memory at 00:37 on 31 December
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2775
 sprint: st5307n
+comments:
+- id: 01MB5S2VDB7YD593VPHQDW2RD4
+  author: Steve Vine
+  at: 2026-12-31T10:07:15.371619Z
+  text: 'A lead from staging, 31 Dec 10:06, with COM-2773 deployed: the main worker was at 1,040 MB while the Devices and Missing updates (devices) feeds ran together, against 526 MB earlier that morning. Those feeds read for about 20 minutes each. They are worth measuring here too, for what they hold while reading.'
 assignee: steve
 label:
 - bug
