@@ -1,7 +1,7 @@
 ---
 id: 01KXGC5PTGYHV30VM3E78G76S1
 created: 2026-07-14T13:13:30.704987Z
-updated: 2026-12-31T09:47:18.973658Z
+updated: 2026-12-31T09:48:20.515254Z
 type: project
 title: Compass
 identifier: COM
@@ -1151,6 +1151,9 @@ sprints:
 - id: st5307n
   title: Performance Improvements
   description: 'Compass pages that have slowed down since the new asset model: find why and make them fast again.'
+- id: svc4rgm
+  title: Inventory and Vulnerability Improvements
+  description: Fixes and improvements to Inventory and Vulnerabilities found while Steve tests, from 31 Dec 2026. Tasks are logged as they come up; no work starts until Steve says so.
 assignee: steve
 priority: medium
 project_status: active
