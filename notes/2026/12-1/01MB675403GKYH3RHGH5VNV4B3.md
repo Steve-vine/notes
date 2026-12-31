@@ -1,7 +1,7 @@
 ---
 id: 01MB675403GKYH3RHGH5VNV4B3
 created: 2026-12-31T14:13:09.763057Z
-updated: 2026-12-31T15:10:43.865256Z
+updated: 2026-12-31T15:18:41.059282Z
 type: task
 title: 'Inventory lists: the Sources column shows each source''s main name only (Automox, Aikido), with the full name in its tooltip'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Steve, 31 Dec 2026 (testing production, Technology assets):** "Some of the titles under sources are too long e.g. 'Automox · Missing critical and high patches (Windows Servers group)' which make the column very large. Create a task to just keep the main name (Automox, Aikido etc) - Show the full name in a tooltip."
 
