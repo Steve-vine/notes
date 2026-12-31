@@ -1,7 +1,7 @@
 ---
 id: 01MB4050HS0XN9M7KPV52KHV1B
 created: 2026-12-30T17:32:17.337104Z
-updated: 2026-12-30T20:20:09.901449Z
+updated: 2026-12-31T07:47:24.389253Z
 type: task
 title: Inventory, Actions and Containers pages load in seconds again
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -63,6 +63,18 @@ comments:
     Actions and Inventory ▸ Overview open and show their figures and lists. Server answer times, one load each: Inventory figures 0.4 s, Actions 1.4 s, Actions (mine) 1.6 s, Containers register 0.4 s, Devices 0.2 s.
 
     E2E Test Company is small, so these are not production times. The check that matters is on production after release. Screenshots: ~/compass-uat/sprint-146/COM-2767/
+- id: 01MB5H2S35B9NSQSTTZ3SF430X
+  author: Steve Vine
+  at: 2026-12-31T07:47:24.389059Z
+  text: |-
+    Production, 31 Dec (0.71.0). Steve reported Inventory Overview, Technology assets and Vulnerabilities not loading, and 96 jobs waiting in the general queue (Stuck).
+
+    - 07:14 to 07:35 GMT: Postgres ran at its 2-core limit (about 0.1 core overnight). What caused it is not known.
+    - From 07:30: gateway timeouts at 60 s. Connections were held for up to 281 s (inventory/figures), 266 s (containers/register), 234 s (vulnerability-targets/summary) and 168 s (vulnerabilities/overview, vulnerability-figures).
+    - The general lane's two slots were held by two Azure discovery reads, which took 1,199 s and 558 s. Both completed at 07:39 and the lane moved again, with no restart.
+    - 07:46 test with the database quiet (at most 0.15 core): inventory/figures 18.7 s and vulnerability-figures 21.8 s. Postgres was reading only about 0.4 to 2 MB/s. The gp2 volume has 0% burst balance and was doing about 134 reads/s.
+
+    The disk is the main suspect for the 07:46 times. Not confirmed from inside the database: no cluster route (Twingate not running on the dev box). The speed improvement is not shown on production.
 assignee: steve
 label:
 - bug
