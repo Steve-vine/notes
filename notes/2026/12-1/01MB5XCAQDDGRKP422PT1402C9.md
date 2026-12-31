@@ -1,9 +1,9 @@
 ---
 id: 01MB5XCAQDDGRKP422PT1402C9
 created: 2026-12-31T11:22:20.269735Z
-updated: 2026-12-31T12:02:20.237181Z
+updated: 2026-12-31T12:07:57.798057Z
 type: task
-title: 'Inventory ▸ Overview: "Patching against targets" shows this calendar month, counts patches not vulnerabilities, and each row opens only its own assets; Inventory says "patch", never "fix"'
+title: 'Inventory ▸ Overview: "Patching against targets" shows this calendar month, counts patches not vulnerabilities, with Available patches and Overdue patches columns that open their own lists; Inventory says "patch", never "fix"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2783
 sprint: svc4rgm
@@ -28,13 +28,15 @@ Then: "Amend 'Patching against targets' so it actually shows patches for servers
 
 Then, once AST-177 was set to internet-facing: "That category on overview now shows '1 server fix · oldest 21 days' - Clearly this should say patch but I think we've already logged that. If I click on it though I get the list of 11 assets."
 
-Then, on the period: "Changing the range in the Missing patches over time graph doesn't change Patching against targets and it shouldn't. The patching against targets should just show the current calendar month. Patches should count towards the monthly total at the point at which they close, so a critical patch closed on the 1st of the month that's been available for 90 days would count as failed."
+Then, on the period: "Changing the range in the Missing patches over time graph doesn't change Patching against targets and it shouldn't. The patching against targets should just show the current calendar month. Patches should count towards the monthly total at the point at which they close, so a critical patch closed on the 1st of the month that's been available for 90 days would count as failed." And on a server patch's clock: "Always start from the release date." (COM-2785)
+
+Then, on the columns: "Remove the 'Overdue now' column and replace it with 2 new columns. - Available patches (This should show the total number of available patches for each SLA, "Servers:xx Devices:xx") - Overdue Patches (This should show the subset of those patches that are now open past their SLA, same format)"
 
 ## The rule
 - **Patch**: an update someone installs (a Windows KB, a Linux package update, a patch a device's source lists). Inventory's patching counts and lists these only.
 - **"Fix"** isn't used for a patch or a vulnerability in Inventory. "Fix-by" stays, as the name of the deadline.
 - **Vulnerabilities** belong in their own section.
-- What one server patch is, its severity and when it's overdue is COM-2782's rule: never a second one. Where a screen's number counts vulnerabilities, changing the word alone would be wrong: it must count patches too.
+- What one server patch is and its severity is COM-2782's rule, and its deadline is COM-2785's: never a second one. Where a screen's number counts vulnerabilities, changing the word alone would be wrong: it must count patches too.
 
 ## Scope
 **Only the screens listed here, added as Steve goes through them.** The Overview's tiles and graph are COM-2778 and COM-2782.
@@ -45,36 +47,42 @@ Then, on the period: "Changing the range in the Missing patches over time graph 
 - Every row's Overdue now opens the same list. "Critical, known exploited, internet-facing" says 1, for AST-177, and opens all 11 assets with anything overdue: `Overdue` in `TargetsPanel.tsx` uses `serversLink('behind')` and `devicesLink('patches_overdue')` whatever the row.
 - Its period is the graph's range (`OverviewTab.tsx` passes one `rangeDays(range)` to both). It looks unconnected on production only because every record dates from 17 Dec, inside every range. From mid-January, 30 days would start to differ from 90.
 
-**Period:**
-1. **On time and average days cover the current calendar month**, from the 1st to now, in Compass's time zone. The graph's range never changes them. The panel says which month, e.g. "Patching against targets · December 2026".
+**The columns, in order:** Target · Patched on time · Average days to patch · Available patches · Overdue patches.
+
+**This month (Patched on time, Average days to patch):**
+1. They cover the current calendar month, from the 1st to now, in Compass's time zone. The graph's range never changes them. The panel says which month, e.g. "Patching against targets · December 2026".
 2. **A patch counts in the month it closes**, whenever it was released, and passes or fails then. A critical patch closed on the 1st after being out for 90 days counts in that month, as failed.
-3. A patch still missing isn't in the month's total until it closes. It shows under Overdue now, which stays as things stand today.
+3. A patch still missing isn't in the month's total until it closes.
 4. On the 1st the figures start again. A row with nothing closed says "Nothing patched this month".
 5. **The "On time by month" column goes**, as the panel is this month only (assumption, told to Steve). The records of earlier months are kept.
 
+**As things stand now (Available patches, Overdue patches), replacing Overdue now:**
+6. **Available patches**: every patch released but not yet installed, under its target's row, whether on time or late, whenever it was released. "Servers: 12 Devices: 340".
+7. **Overdue patches**: those of them past their deadline today, in the same format. Never more than Available patches.
+8. The internet-facing row says servers only, as a device is never internet-facing. None is 0. The Servers / Devices / All choice shows only the chosen side.
+9. **"oldest N days" goes** with the old column (told to Steve).
+10. **Each number opens exactly its own list**: the assets, or devices, with an available (or overdue) patch in that row. The Technology and Devices lists gain a filter for it, by the panel's own rule, shown on the list and clearable. An asset with patches in two rows is in both lists. The number counts patches and the list shows machines, so they can differ.
+11. The Overdue patches column adds up to the Overdue patches tile, servers and devices each. Available patches leaves out patches with no target, such as those with no severity, so it can be below all the missing patches.
+
 **Counting and wording (`TargetsPanel.tsx`, `core/fixed_patches.py`, `core/inventory_figures.py` `targets`):**
-6. A server patch counts once per server, under its worst severity's row, as COM-2782 rates it. One that closes a critical known exploit on an internet-facing server counts under that row only.
-7. It is **patched** when a later read no longer finds the server missing it, and **on time** if nothing it closed was past its deadline by then. Its days run from the earliest of what it closed. Installing a cumulative update that also covers an older missing one is one patch, with the older one's clock. As now, a server that has gone or isn't read again isn't patched.
-8. Devices are already counted by patch: only the period changes.
-9. Overdue now counts overdue patches. Its rows add up to the Overdue patches tile, servers and devices each.
-10. **Each row's Overdue now opens only the assets, or devices, with an overdue patch in that row.** The Technology and Devices lists gain a filter for it, by the panel's own rule, shown on the list and clearable. An asset with overdue patches in two rows is in both lists.
-11. Wording: "Patched on time", "Average days to patch", "1 server patch", "N device patches".
-12. The **subtitle goes, all of it** ("Of the missing fixes fixed in the last 90 days… On-time figures from 17 Dec 2026."). Nothing replaces it.
-13. The line under the table **stays, saying patch**: "Waiting for a patch: 17 open vulnerabilities with no patch out yet, so neither on time nor late." Same count and link as now: it counts vulnerabilities because there is no patch to count yet.
-14. The "Not checked yet" line stays, saying "missing patches".
-15. Polaris's answer gives the same month, numbers and words.
+12. A server patch counts once per server, under its worst severity's row, as COM-2782 rates it. One that closes a critical known exploit on an internet-facing server counts under that row only.
+13. It is **patched** when a later read no longer finds the server missing it, and **on time** if nothing it closed was past its deadline by then. Its days run from the earliest release date of what it closed. Installing a cumulative update that also covers an older missing one is one patch, with the older one's clock. As now, a server that has gone or isn't read again isn't patched.
+14. Devices are already counted by patch.
+15. The **subtitle goes, all of it** ("Of the missing fixes fixed in the last 90 days… On-time figures from 17 Dec 2026."). Nothing replaces it.
+16. The line under the table **stays, saying patch**: "Waiting for a patch: 17 open vulnerabilities with no patch out yet, so neither on time nor late." Same count and link as now: it counts vulnerabilities because there is no patch to count yet. They aren't in Available patches.
+17. The "Not checked yet" line stays, saying "missing patches".
+18. Polaris's answer gives the same month, numbers and words.
 
-**Open question for Steve: when a server patch's clock starts.** Today it starts on the later of its release and the day Compass first saw the server missing it (`fixed_patches.server_start`; COM-2403). So a critical patch released 90 days ago, but first seen missing 5 days ago, counts as on time. "Available for 90 days" would read as failed. Until he answers, keep today's rule. If it changes, it changes for every deadline that reads it, Overdue included, not this panel alone.
-
-**Past results (from 17 Dec):** each record in `inventory_fixed_patches` names its CVE, KB, advisory and package in `fix`, with the machine, time, severity and clock start. So past server records can probably be regrouped: same machine and read, same KB or package, and COM-2782's rule for cumulative updates. The panel itself needs only the month it goes live in; earlier ones are worth regrouping so the history is right. Check on real production data first, and keep the original records until Steve has checked the panel. If some can't be regrouped, say how many before deciding anything. **Changing production's records needs Steve's approval.**
+**Past results (from 17 Dec):** each record in `inventory_fixed_patches` names its CVE, KB, advisory and package in `fix`, with the machine, time, severity and clock start. So past server records can probably be regrouped: same machine and read, same KB or package, and COM-2782's rule for cumulative updates. The panel itself needs only the month it goes live in, which is also re-judged from release dates (COM-2785); earlier ones are worth regrouping so the history is right. Check on real production data first, and keep the original records until Steve has checked the panel. If some can't be regrouped, say how many before deciding anything. **Changing production's records needs Steve's approval.**
 
 ## Done when
-- The panel covers the current calendar month, names it, and doesn't change with the graph's range.
+- The columns are exactly the five above.
+- The on-time figures cover the current calendar month, the panel names it, and the graph's range changes nothing here.
 - It counts patches on servers and devices.
-- Its overdue figures add up to the Overdue patches tile.
-- Each row opens exactly the assets or devices behind its number. On production, the internet-facing row opens AST-177 alone, if that's still the only one.
+- Every row's Overdue patches is part of its Available patches, and the column adds up to the Overdue patches tile.
+- Each number opens exactly the assets or devices behind it. On production, the internet-facing row's overdue opens AST-177 alone, if that's still the only one.
 - The table follows straight after the panel's title: no subtitle.
 - The panel never says "fix" (except "fix-by"), and says "vulnerabilities" only in the Waiting for a patch line.
-- Tests: a critical patch overdue since an earlier month and closed on the 1st counts in the new month as failed; one closed on the last day of the month before doesn't count; one still missing isn't in the total; one Windows update closing many vulnerabilities on a server counts as one patched; it's late if any of them was; two cumulative updates caught up in one install count as one, on the older one's clock; a Linux package closing several counts as one; two rows with different overdue assets open different lists.
+- Tests: a critical patch overdue since an earlier month and closed on the 1st counts in the new month as failed; one closed on the last day of the month before doesn't count; one still missing isn't in the month's total but is in Available patches, and in Overdue patches once past its deadline; one Windows update closing many vulnerabilities on a server counts as one; it's late if any of them was; two cumulative updates caught up in one install count as one, on the older one's clock; a Linux package closing several counts as one; two rows with different assets open different lists.
 
-After COM-2782, which it builds on. On the chain: an API change, and may need a migration.
+After COM-2785 and COM-2782, which it builds on. On the chain: an API change, and may need a migration.
