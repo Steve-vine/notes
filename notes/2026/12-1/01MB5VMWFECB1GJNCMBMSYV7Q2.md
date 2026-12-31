@@ -1,12 +1,14 @@
 ---
 id: 01MB5VMWFECB1GJNCMBMSYV7Q2
 created: 2026-12-31T10:52:03.438375Z
-updated: 2026-12-31T11:25:41.235939Z
+updated: 2026-12-31T12:02:20.789543Z
 type: task
 title: 'Inventory ▸ Overview: "Assets with missing patches" and "Overdue patches" replace Missing fixes and Overdue, the Behind tiles go, and "Missing patches over time" counts patches, past days included'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2782
 sprint: svc4rgm
+blocked_by:
+- 01MB5ZNB9B8EN151EH58NKHQZN
 comments:
 - id: 01MB5XBTGEA49T353VGE7R6D42
   author: Steve Vine

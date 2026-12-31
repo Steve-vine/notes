@@ -1,7 +1,7 @@
 ---
 id: 01MB5XCAQDDGRKP422PT1402C9
 created: 2026-12-31T11:22:20.269735Z
-updated: 2026-12-31T11:58:56.227374Z
+updated: 2026-12-31T12:02:20.237181Z
 type: task
 title: 'Inventory ▸ Overview: "Patching against targets" shows this calendar month, counts patches not vulnerabilities, and each row opens only its own assets; Inventory says "patch", never "fix"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,11 @@ number: 2783
 sprint: svc4rgm
 blocked_by:
 - 01MB5VMWFECB1GJNCMBMSYV7Q2
+comments:
+- id: 01MB5ZNJEDWQD6440S1A75BMRQ
+  author: Steve Vine
+  at: 2026-12-31T12:02:20.236969Z
+  text: 'The open question is answered. Steve, 31 Dec: "Always start from the release date." The change is COM-2785, which comes first; ignore "Until he answers, keep today''s rule". On time, average days and Overdue now all run from the release date for server patches, and a cumulative update from the earliest release date of what it closes. Add its re-judging of the go-live month''s records to the regrouping here.'
 assignee: steve
 label:
 - improvement
