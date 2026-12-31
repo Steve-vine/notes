@@ -1,7 +1,7 @@
 ---
 id: 01MB5G4FRXC89J60VTS1WWGA1B
 created: 2026-12-31T07:30:51.805107Z
-updated: 2026-12-31T07:30:53.946639Z
+updated: 2026-12-31T08:50:41.841946Z
 type: task
 title: A large Azure subscription's vulnerability read finishes without the worker running out of memory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 ## Why
 
