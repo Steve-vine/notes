@@ -1,7 +1,7 @@
 ---
 id: 01MB5G4FRXC89J60VTS1WWGA1B
 created: 2026-12-31T07:30:51.805107Z
-updated: 2026-12-31T09:20:41.089988Z
+updated: 2026-12-31T10:40:04.486241Z
 type: task
 title: A large Azure subscription's vulnerability read finishes without the worker running out of memory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,11 +25,22 @@ comments:
     - The proof is production: the 59994d3c read finishing, and COM-2768's 48 hours starting again after this is released.
 
     PR #2753.
+- id: 01MB5TYQWN6Z7BBR90X28K68GX
+  author: Steve Vine
+  at: 2026-12-31T10:39:57.845527Z
+  text: |-
+    **Pre-UAT: Passed on staging** (staging-20261231-1019, 31 Dec). Whether it cures production can only be seen there.
+
+    - "Issues in clouds" ran on the new code at 10:24: 33,953 findings, applied in 109 seconds (108 to 158 seconds in the four runs before).
+    - The main worker peaked at 905 MB of its 1,536 MB limit from its start to 10:40, that feed included. No restarts.
+    - Browser check green: 13 journeys, 44 screens.
+
+    Not checked: the feed that ran out of memory on production, at production's size. After a release, watch the main worker's memory and restarts for 48 hours (COM-2768). COM-2775 covers the restart this task doesn't explain.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 ## Why
 

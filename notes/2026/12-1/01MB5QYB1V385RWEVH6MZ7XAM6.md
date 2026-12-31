@@ -1,17 +1,38 @@
 ---
 id: 01MB5QYB1V385RWEVH6MZ7XAM6
 created: 2026-12-31T09:47:18.971129Z
-updated: 2026-12-31T09:58:23.595829Z
+updated: 2026-12-31T10:40:05.937114Z
 type: task
 title: Linux fix look-ups use COM-2774's new index on real data
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2776
 sprint: st5307n
+comments:
+- id: 01MB5TYXQ4AMXE7RKDEBAHQ756
+  author: Steve Vine
+  at: 2026-12-31T10:40:03.812211Z
+  text: |-
+    PR #2755, merged as 9d3f3fad6. No migration, no API change.
+
+    **What changed from the plan:** the disk setting alone wasn't enough on production's larger table. Given a server's package names, the database expected 228,000 matching rows where about 13,000 match. The names are now passed in a way that avoids that wrong estimate, and the disk setting applies to these look-ups only.
+
+    **Pre-UAT: Passed on staging** (staging-20261231-1019, 31 Dec)
+
+    - Ran the deployed look-up, read-only, on 11 of staging's 12 Linux servers: no whole-table reads, and exactly the same fixes as the old look-up on every one. A time limit stopped the run before the twelfth.
+    - The whole-table count stayed at 416 from the deploy at 10:21 until that comparison, while index reads rose by over 13,000. It then rose to 426 during the comparison, which ran the old look-up on purpose, and stayed there to 10:40.
+    - Browser check green: 13 journeys, 44 screens.
+
+    **Not checked**
+
+    - "Read now" on the E2E test servers: both have been waiting to be accepted again since 30 Dec.
+    - Production, until a release. Its standby, which doesn't have the new index yet, does choose the existing package index with the new query.
+
+    **Seen along the way:** checking a server with about 660 packages still takes about 5 seconds, none of it whole-table reads.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 ## Why
 

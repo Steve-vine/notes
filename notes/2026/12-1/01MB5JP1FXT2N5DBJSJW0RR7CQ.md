@@ -1,7 +1,7 @@
 ---
 id: 01MB5JP1FXT2N5DBJSJW0RR7CQ
 created: 2026-12-31T08:15:24.157962Z
-updated: 2026-12-31T09:20:43.531423Z
+updated: 2026-12-31T10:40:05.763218Z
 type: task
 title: Checking Linux servers for missing fixes reads a whole 1 GB table each time
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,10 +21,17 @@ comments:
     To check on production after the release: the count of whole-table reads stops climbing.
 
     PR #2754.
+- id: 01MB5TYS9NVBG12V8KG2RG3NFQ
+  author: Steve Vine
+  at: 2026-12-31T10:39:59.285598Z
+  text: |-
+    **Pre-UAT: Passed on staging, with COM-2776** (staging-20261231-1019, 31 Dec).
+
+    On its own this task wasn't enough: the index was built, but on staging's real data the database still read the whole table. COM-2776 fixes that, and the results are on that task. The two must be released together.
 assignee: steve
 label: null
 priority: high
-task_status: active
+task_status: review
 ---
 Found 31 Dec on production (0.71.0), read-only, while looking into slow Inventory and Vulnerabilities pages and the Stuck general queue.
 
