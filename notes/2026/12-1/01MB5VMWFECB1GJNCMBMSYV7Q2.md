@@ -1,7 +1,7 @@
 ---
 id: 01MB5VMWFECB1GJNCMBMSYV7Q2
 created: 2026-12-31T10:52:03.438375Z
-updated: 2026-12-31T13:27:47.387599Z
+updated: 2026-12-31T14:04:48.145699Z
 type: task
 title: 'Inventory ▸ Overview: "Assets with missing patches" and "Overdue patches" replace Missing fixes and Overdue, the Behind tiles go, and "Missing patches over time" counts patches, past days included'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,7 +25,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 31 Dec 2026 (testing production):** "What does 'Missing fixes' actually show? Is it missing patches?" Then: "Change it to count missing patches, then broken down by 'x on servers, x on devices'"; "Change Overdue and the graph as well."
 
