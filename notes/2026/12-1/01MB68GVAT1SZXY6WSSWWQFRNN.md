@@ -1,12 +1,20 @@
 ---
 id: 01MB68GVAT1SZXY6WSSWWQFRNN
 created: 2026-12-31T14:37:02.682462Z
-updated: 2026-12-31T15:23:34.403695Z
+updated: 2026-12-31T17:16:03.930345Z
 type: task
 title: 'Inventory ▸ Technology: split the Vulnerabilities column in two, Vulnerabilities and Missing patches'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2790
 sprint: svc4rgm
+comments:
+- id: 01MB6HM0YT8K4VG2K12CNCRHSH
+  author: Steve Vine
+  at: 2026-12-31T17:16:03.930231Z
+  text: |-
+    Steve's decisions, 31 Dec:
+    1. Missing patches that only Automox or Azure report (e.g. .NET updates on MPWXSQLVM1, everything on MPAZSQLVM4 and MPUSVeeamBR) count everywhere: the new column, the asset's Patching tab and the Overview, so all three agree. Past days stay as they are.
+    2. Each register entry counts in exactly one column. A vulnerability known only from a missing patch isn't counted separately: the patch covers it. This replaces point 2 of the fix and its "Done when". The Vulnerabilities number equals the list it opens, which leaves out the missing patches.
 assignee: steve
 label:
 - improvement
