@@ -1,12 +1,17 @@
 ---
 id: 01MB5RHF6PEJGGZC7YKNSQXCER
 created: 2026-12-31T09:57:45.81488Z
-updated: 2026-12-31T09:57:55.392506Z
+updated: 2026-12-31T11:25:42.525018Z
 type: task
 title: 'Inventory ▸ Overview: fill the 26 December gap in "Missing patches over time" with that night''s real figures'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2777
 sprint: svc4rgm
+comments:
+- id: 01MB5XJG7XE2BAB18A87VDKARX
+  author: Steve Vine
+  at: 2026-12-31T11:25:42.524794Z
+  text: 'Do this with COM-2782, which restores the same backups to recount every past day''s server figures as patches. For 26 Dec, take the device figures from the row described here, and the server figures by COM-2782''s rule. COM-2782''s time limit is earlier: about 17 January 2027.'
 assignee: steve
 label:
 - bug

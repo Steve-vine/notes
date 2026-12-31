@@ -1,9 +1,9 @@
 ---
 id: 01MB5XCAQDDGRKP422PT1402C9
 created: 2026-12-31T11:22:20.269735Z
-updated: 2026-12-31T11:22:28.678132Z
+updated: 2026-12-31T11:25:46.454625Z
 type: task
-title: 'Inventory talks about assets and patches only: "fix" goes from its screens, and a server''s patching lists patches, not vulnerabilities'
+title: 'Inventory''s wording: "patch", never "fix", on the screens Steve goes through'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2783
 sprint: svc4rgm
@@ -17,35 +17,20 @@ task_status: todo
 ---
 **Steve, 31 Dec 2026 (testing production):** "I've noticed you're using the word 'fix' how are you differenciating a fix from a patch?" Then: "Yes, log the wording change in sprint 147. Inventory should only be about assets and patches, drop fixes as it's ambiguous. Vulnerabilities are covered in it's own section."
 
-## What's wrong
-Inventory says "fix" for one vulnerability on a server, and for a whole patch on a device. A reader can't tell which, and the two get added together.
+Then, on its scope: "I'll work through the other screens as we go, for now just focus on what I'm talking about."
 
-**A patch** is an update someone installs (a Windows KB, a Linux package update, a patch a device's source lists). That's the only thing Inventory's patching should count or list. The rule for what one server patch is, its severity and when it's overdue is COM-2782's: use it everywhere here, never a second one.
+## The rule
+- **Patch**: an update someone installs (a Windows KB, a Linux package update, a patch a device's source lists). Inventory's patching counts and lists these only.
+- **"Fix"** isn't used for a patch or a vulnerability in Inventory. "Fix-by" stays, as the name of the deadline.
+- **Vulnerabilities** belong in their own section.
+- What one server patch is, its severity and when it's overdue is COM-2782's rule: never a second one. Where a screen's number counts vulnerabilities, changing the word alone would be wrong: it must count patches too.
 
-## Where (from the code, 31 Dec; check for others)
-Changing the word alone would be wrong where the number behind it counts vulnerabilities, so these change what they count too:
+## Scope
+**Only the screens listed here, added as Steve goes through them.** Don't change others under this task.
 
-- **An asset's Patching tab** (`PatchingTab.tsx`): "Missing security fixes", columns Fix and What fixes it, "N missing fixes", "No security fixes missing". Becomes one row per patch: the patch, its worst severity, whether it covers a known exploit, released, due, machines missing it.
-- **An asset's patch level card** (`PatchLevelCard.tsx`): "Missing N security fixes", "Missing fixes", "No fix available yet", "past their fix-by targets".
-- **An asset's machines and signals** (`Instances.tsx`, `technologySignals.tsx`): "N security fixes", "Behind: missing N security fixes".
-- **Not checked reasons** (`notChecked.ts` and the reasons the server sends): "Its security fixes can't be told yet", "Compass doesn't read security fixes for this operating system".
-- **Overview ▸ Patching against targets** (`TargetsPanel.tsx`): "server fix", "Fixed on time", "Average to fix". Servers count patches, so its overdue count equals the Overdue patches tile's. Wording such as "Patched on time" and "Average days to patch".
-- **Polaris's Inventory answers**, and any help text or error message.
-
-**Patching against targets' history:** each record (`inventory_fixed_patches.fix`) names its CVE, KB, advisory and package, so past server records can probably be grouped into patches (same machine, same time, same KB or package). Check on real data. If they can't be, mark where the counting changed, as the graph does.
-
-**Nothing is lost:** which vulnerabilities a patch closes stays one click away from the patch.
-
-**Stays as it is:**
-- "Fix by" and "fix-by target": the name of the deadline, shared with Vulnerabilities.
-- An asset's Vulnerabilities tab, the software entries' Vulnerabilities and Advisories tabs, and the Vulnerabilities column and filter. They show the Vulnerabilities section's own records for that asset. (Assumption, told to Steve: he hasn't asked for them to go.)
-- "Fix" in other senses ("Fix the file and…", "Fixed for the life of the connection").
-- The Vulnerabilities section.
+- (none yet: the Overview's tiles and graph are COM-2778 and COM-2782)
 
 ## Done when
-- No Inventory screen uses "fix" for a patch or a vulnerability, except in "fix-by". A test guards it, as `screen-conventions.test.ts` does for other rules.
-- A server's Patching tab, its card, the lists and the Overview give the same number of missing patches for it.
-- Patching against targets' overdue count equals Overdue patches.
-- Polaris answers in the same words and numbers.
+- Each screen listed follows the rule, and its patch counts match the Overview's.
 
-After COM-2782, which it builds on. On the chain: API changes. A migration only if past patching records are regrouped.
+After COM-2782, which it builds on.
