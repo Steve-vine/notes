@@ -1,15 +1,17 @@
 ---
 id: 01MB68GVAT1SZXY6WSSWWQFRNN
 created: 2026-12-31T14:37:02.682462Z
-updated: 2026-12-31T14:37:02.682462Z
+updated: 2026-12-31T15:10:44.423115Z
 type: task
 title: 'Inventory ▸ Technology: split the Vulnerabilities column in two, Vulnerabilities and Missing patches'
-assignee: steve
-label: improvement
-priority: medium
-task_status: backlog
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2790
+sprint: svc4rgm
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: backlog
 ---
 **Steve, 31 Dec 2026 (testing production, Technology assets):** "The Vulnerability column contains the count of actual vulnerabilities on that asset (not fixes or pathes), correct?" Told that some entries are missing patches: "Break this out into 2 columns - Vulnerabilities (Settings/unsupported software and software vulnerabilities) and Missing patches."
 

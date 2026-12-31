@@ -1,11 +1,12 @@
 ---
 id: 01MB696DYRTH125EQFRHHNGBEJ
 created: 2026-12-31T14:48:49.880761Z
-updated: 2026-12-31T15:06:13.55307Z
+updated: 2026-12-31T15:10:44.992704Z
 type: task
 title: 'Inventory lists: columns other than the name don''t wrap (Technology, Code and images, Discovered)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2791
+sprint: svc4rgm
 assignee: steve
 label:
 - improvement
