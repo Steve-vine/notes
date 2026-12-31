@@ -1,7 +1,7 @@
 ---
 id: 01MB4050HS0XN9M7KPV52KHV1B
 created: 2026-12-30T17:32:17.337104Z
-updated: 2026-12-31T07:47:24.389253Z
+updated: 2026-12-31T08:45:39.59197Z
 type: task
 title: Inventory, Actions and Containers pages load in seconds again
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -75,6 +75,20 @@ comments:
     - 07:46 test with the database quiet (at most 0.15 core): inventory/figures 18.7 s and vulnerability-figures 21.8 s. Postgres was reading only about 0.4 to 2 MB/s. The gp2 volume has 0% burst balance and was doing about 134 reads/s.
 
     The disk is the main suspect for the 07:46 times. Not confirmed from inside the database: no cluster route (Twingate not running on the dev box). The speed improvement is not shown on production.
+- id: 01MB5MDEC7FHRQ1FEJ5NZR20JP
+  author: Steve Vine
+  at: 2026-12-31T08:45:39.591735Z
+  text: |-
+    31 Dec, about 08:44 GMT: with Steve's go-ahead, both production database disks were changed from gp2 to gp3 in AWS (vol-034df8a63be7e6179, standby, then vol-031eb7bd05820097a, live). Limit now 3,000 reads/s and 125 MB/s, was 150 reads/s. No restarts; replication kept up (about 1 ms lag). At 08:45 AWS showed both as "optimizing", 0%.
+
+    Before and after, one load each:
+    - vulnerability-figures: 21.8 s at 07:46, 42.7 s at 08:41, 74 s at 08:39; 5.4 s at 08:44 after the change.
+    - inventory/figures: 18.7 s at 07:46; after the change it loaded and did not appear in the slow-request log.
+    - General queue: jobs finishing every second or two at 08:44.
+
+    Not retested since the change: vulnerability-targets/summary (197 s) and vulnerabilities/coverage/agreement (193 s and 278 s). Those requests started before it.
+
+    Still to do in the infra repo (Steve): the storage class says gp2, so a replacement disk would be gp2.
 assignee: steve
 label:
 - bug
