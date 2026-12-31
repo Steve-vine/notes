@@ -1,7 +1,7 @@
 ---
 id: 01MB5G4FRXC89J60VTS1WWGA1B
 created: 2026-12-31T07:30:51.805107Z
-updated: 2026-12-31T10:40:04.486241Z
+updated: 2026-12-31T12:46:23.918597Z
 type: task
 title: A large Azure subscription's vulnerability read finishes without the worker running out of memory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -36,6 +36,17 @@ comments:
     - Browser check green: 13 journeys, 44 screens.
 
     Not checked: the feed that ran out of memory on production, at production's size. After a release, watch the main worker's memory and restarts for 48 hours (COM-2768). COM-2775 covers the restart this task doesn't explain.
+- id: 01MB62685ENF972XMK7WV4QB34
+  author: Steve Vine
+  at: 2026-12-31T12:46:23.918359Z
+  text: |-
+    **On production, 0.72.0 (31 Dec): first run clean, not yet proven.**
+
+    - The large Azure subscription (59994d3c) was read in 122 seconds: 8,650 findings, no errors.
+    - The AWS vulnerability read finished in 281 seconds.
+    - The worker was at about 680 to 735 MB in samples during the Azure read, and its peak since starting stayed at 1,287 MB of 2,048 MB. That peak came before 12:23; which job caused it isn't known. No restarts.
+
+    The same Azure read also finished at 07:44 on 0.71.0, so one success doesn't prove the fix. COM-2768's 48 hours do.
 assignee: steve
 label:
 - bug

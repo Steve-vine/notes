@@ -1,12 +1,26 @@
 ---
 id: 01MB5ZNB9B8EN151EH58NKHQZN
 created: 2026-12-31T12:02:12.907951Z
-updated: 2026-12-31T12:35:49.289759Z
+updated: 2026-12-31T12:46:15.289613Z
 type: task
 title: A server patch's deadline always runs from its release date, not from when Compass first saw it missing
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2785
 sprint: svc4rgm
+comments:
+- id: 01MB625ZQSEMMN2XVKNF1VQG73
+  author: Steve Vine
+  at: 2026-12-31T12:46:15.289413Z
+  text: |-
+    Built: PR #2757 (ADR 0204). One rule for every screen; a test holds the Patching tab's database version to it.
+
+    **What changes on production at the release** (read from production 31 Dec, counting patches as COM-2782 does, one per product or package per server):
+    - Overdue server patches: 14 now, 16 after. All are critical; high, medium and low stay at 0.
+    - Assets with one: 11 now, 13 after.
+    - The two that become overdue, so their server patching check will start to fail: **DATADOGMONITOR** (its kernel) and **bstr-production** (its linux tools or gnupg packages).
+    - Already overdue and staying so: MPWXDataWH, MPWXDWHTEST, mpwxexchange, MPWXFinApps, MPWXHVHOST3, 4, 6 and 8, MPWXSQLCLU01, MPWXSQLVM1 and 2.
+
+    Closed patches already recorded are re-judged with COM-2783's regrouping.
 assignee: steve
 label:
 - improvement
