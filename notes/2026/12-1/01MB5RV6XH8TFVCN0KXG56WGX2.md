@@ -1,12 +1,17 @@
 ---
 id: 01MB5RV6XH8TFVCN0KXG56WGX2
 created: 2026-12-31T10:03:05.009049Z
-updated: 2026-12-31T13:00:36.060547Z
+updated: 2026-12-31T13:27:49.341902Z
 type: task
 title: 'Inventory ▸ Overview: "Known exploited" becomes "Assets with known exploits", the number of assets, and opens exactly those assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2778
 sprint: svc4rgm
+comments:
+- id: 01MB64J3AXHKNQWYPDER8GSR0A
+  author: Steve Vine
+  at: 2026-12-31T13:27:49.341711Z
+  text: 'Built, PR #2760. The tile is now "Assets with known exploits". It counts assets, says how many servers that is, names any server not on an asset, and opens exactly those assets (Technology''s Patching filter has a new choice for it).'
 assignee: steve
 label:
 - bug

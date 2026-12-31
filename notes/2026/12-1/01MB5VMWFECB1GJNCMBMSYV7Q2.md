@@ -1,7 +1,7 @@
 ---
 id: 01MB5VMWFECB1GJNCMBMSYV7Q2
 created: 2026-12-31T10:52:03.438375Z
-updated: 2026-12-31T12:45:42.813685Z
+updated: 2026-12-31T13:27:47.387599Z
 type: task
 title: 'Inventory ▸ Overview: "Assets with missing patches" and "Overdue patches" replace Missing fixes and Overdue, the Behind tiles go, and "Missing patches over time" counts patches, past days included'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -14,6 +14,13 @@ comments:
   author: Steve Vine
   at: 2026-12-31T11:22:03.661862Z
   text: 'Clarifying points 6 and 8: on Overdue patches, "N servers" counts technology assets, the same way Assets with missing patches does, so it equals the list it opens. That is what Servers Behind''s own subtext said ("On N technology assets"), not its headline number, which counted servers and can be higher when one asset holds several. "N devices" is what Devices Behind said. Where "Done when" says the machine counts match the Behind tiles, read it this way.'
+- id: 01MB64J1DVXM5KJR8ESQ4R14CX
+  author: Steve Vine
+  at: 2026-12-31T13:27:47.387433Z
+  text: |-
+    Built, PR #2759. The Overview's tiles and graph count patches, and how many assets and devices are missing them, instead of one per vulnerability per server. Each number opens its own list; Devices has a new Missing patches filter.
+
+    Past days: a recount tool reads the nightly backups and rewrites each past day in patches, keeping the original figures beside them. A preview on production's backups (nothing changed there) gives, for servers: 17 Dec 8,154 → 33; 21 Dec 5,561 → 22; 24 Dec 37,850 → 37; 30 Dec 30,514 → 39. Overdue on 30 Dec 5,552 → 14. Every day from 17 to 30 December can be recounted. Production is changed only after the release and after Steve has seen the figures.
 assignee: steve
 label:
 - improvement

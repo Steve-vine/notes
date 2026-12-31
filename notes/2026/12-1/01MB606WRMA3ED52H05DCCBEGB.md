@@ -1,7 +1,7 @@
 ---
 id: 01MB606WRMA3ED52H05DCCBEGB
 created: 2026-12-31T12:11:47.860883Z
-updated: 2026-12-31T13:16:21.539388Z
+updated: 2026-12-31T13:27:50.152826Z
 type: task
 title: 'Inventory ▸ Overview: a "Patching SLA by month" bar graph under Patching against targets, one bar per SLA each month'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -9,6 +9,14 @@ number: 2786
 sprint: svc4rgm
 blocked_by:
 - 01MB5XCAQDDGRKP422PT1402C9
+comments:
+- id: 01MB64J4481YP2TQEE43T7XS7E
+  author: Steve Vine
+  at: 2026-12-31T13:27:50.152643Z
+  text: |-
+    Built, PR #2762. Patching SLA by month sits directly below Patching against targets: a group of bars per month, up to twelve, one bar per target. The current month uses the table's own figures, so the two can't differ. Nothing patched has no bar; a real 0% is a labelled sliver. Percentages are written over the bars for up to three months; past that, hover for them.
+
+    Looked at in a browser with one, three and twelve months, light and dark: ~/compass-uat/sprint-147/COM-2786/.
 assignee: steve
 label:
 - feature

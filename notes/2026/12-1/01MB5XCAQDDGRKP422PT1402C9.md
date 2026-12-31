@@ -1,7 +1,7 @@
 ---
 id: 01MB5XCAQDDGRKP422PT1402C9
 created: 2026-12-31T11:22:20.269735Z
-updated: 2026-12-31T13:06:32.702752Z
+updated: 2026-12-31T13:27:50.124502Z
 type: task
 title: 'Inventory ▸ Overview: "Patching against targets" shows this calendar month, counts patches not vulnerabilities, with Available patches and Overdue patches columns that open their own lists; Inventory says "patch", never "fix"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,6 +18,15 @@ comments:
   author: Steve Vine
   at: 2026-12-31T12:11:53.466248Z
   text: COM-2786 (the Patching SLA by month graph) shows every past month, so regroup and re-judge from release dates every record since 17 Dec 2026, not only the go-live month's. This covers COM-2785's records too. Still needs Steve's approval before production's records change.
+- id: 01MB64J43CEYCY4RCJ3VTSTGCA
+  author: Steve Vine
+  at: 2026-12-31T13:27:50.124295Z
+  text: |-
+    Built, PR #2761. Patching against targets names its month. On time and average days cover patches closed this calendar month; Available and Overdue are as things stand now, servers and devices apart, and each number opens its own list. The graph's range no longer changes it.
+
+    One install is one patch however many vulnerabilities it closed, on the earliest release's clock, late if any of it was. It only counts if something was installed: entries that disappear because an advisory changed don't count.
+
+    Past records: production's 6,440 one-per-vulnerability server records become 102 patches (critical 26, 24 on time; high 68 and medium 8, all on time). 699 of them went with nothing installed. None is impossible to place. 88 from 31 December need that evening's backup. Originals are kept. Not run on production.
 assignee: steve
 label:
 - improvement
