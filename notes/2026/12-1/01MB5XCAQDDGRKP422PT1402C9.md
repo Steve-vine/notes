@@ -1,7 +1,7 @@
 ---
 id: 01MB5XCAQDDGRKP422PT1402C9
 created: 2026-12-31T11:22:20.269735Z
-updated: 2026-12-31T11:30:24.84191Z
+updated: 2026-12-31T11:31:36.42512Z
 type: task
 title: 'Inventory ▸ Overview: "Patching against targets" counts patches on servers and devices, not vulnerabilities; Inventory says "patch", never "fix"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,7 +19,7 @@ task_status: todo
 
 On its scope: "I'll work through the other screens as we go, for now just focus on what I'm talking about."
 
-Then: "Amend 'Patching against targets' so it actually shows patches for servers and devices, not vulnerabilities." And: "Also remove the subtitle - 'Of the missing fixes fixed in the last 90 days...'"
+Then: "Amend 'Patching against targets' so it actually shows patches for servers and devices, not vulnerabilities." And: "Also remove the subtitle - 'Of the missing fixes fixed in the last 90 days...'" And: "Change the line 'Waiting for a fix: 17 open vulnerabilities with no fix out yet, so neither on time nor late.' so it says patch not fix."
 
 ## The rule
 - **Patch**: an update someone installs (a Windows KB, a Linux package update, a patch a device's source lists). Inventory's patching counts and lists these only.
@@ -40,7 +40,7 @@ Then: "Amend 'Patching against targets' so it actually shows patches for servers
 4. Overdue now counts overdue patches. Its rows add up to the Overdue patches tile, servers and devices each, and open the same lists.
 5. Wording: "Patched on time", "Average days to patch", "Nothing patched in this period", "N server patches".
 6. The **subtitle goes, all of it** ("Of the missing fixes fixed in the last 90 days… On-time figures from 17 Dec 2026."). Nothing replaces it.
-7. The **"Waiting for a fix: N open vulnerabilities"** line goes: it's about vulnerabilities, and the Vulnerabilities section has it.
+7. The line under the table **stays, saying patch**: "Waiting for a patch: 17 open vulnerabilities with no patch out yet, so neither on time nor late." Same count and link as now: it counts vulnerabilities because there is no patch to count yet.
 8. The "Not checked yet" line stays, saying "missing patches".
 9. Polaris's answer gives the same numbers and words.
 
@@ -50,7 +50,7 @@ Then: "Amend 'Patching against targets' so it actually shows patches for servers
 - Patching against targets counts patches on servers and devices, for every day it covers.
 - Its overdue figures add up to the Overdue patches tile.
 - The table follows straight after the panel's title: no subtitle.
-- The panel says neither "fix" (except "fix-by") nor "vulnerability".
+- The panel never says "fix" (except "fix-by"), and says "vulnerabilities" only in the Waiting for a patch line.
 - Tests: one Windows update closing many vulnerabilities on a server counts as one patched; it's late if any of them was; two cumulative updates caught up in one install count as one, on the older one's clock; a Linux package closing several counts as one.
 
 After COM-2782, which it builds on. On the chain: an API change, and may need a migration.
