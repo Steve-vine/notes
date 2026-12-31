@@ -1,13 +1,28 @@
 ---
 id: 01MB5JP1FXT2N5DBJSJW0RR7CQ
 created: 2026-12-31T08:15:24.157962Z
-updated: 2026-12-31T08:50:41.280923Z
+updated: 2026-12-31T09:20:43.531423Z
 type: task
 title: Checking Linux servers for missing fixes reads a whole 1 GB table each time
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2774
 sprint: st5307n
+comments:
+- id: 01MB5PDN0BH9KRMD4NZBG5XTMC
+  author: Steve Vine
+  at: 2026-12-31T09:20:43.531193Z
+  text: |-
+    Cause: each look-up asks for fixes by package name or by a binary the fix ships, and only the first had an index, so the whole table was read. The check for "do we hold any fixes for this release?" also counted hundreds of thousands of rows to answer yes or no.
+
+    Fix: an index on the binaries (migration 1076), and the check now stops at the first row.
+
+    Measured on a synthetic local table of production's size (770,000 rows): one server's look-up went from 6.0 s to 0.4 s, and the check is instant. The index is 68 MB and took 8 s to build. On production's standby, one real server's 1,080 package names match only 2 to 7% of each release's rows, so most of the reading should go. The database cache size is not part of this task.
+
+    To check on production after the release: the count of whole-table reads stops climbing.
+
+    PR #2754.
 assignee: steve
+label: null
 priority: high
 task_status: active
 ---

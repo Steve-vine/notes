@@ -1,12 +1,30 @@
 ---
 id: 01MB5G4FRXC89J60VTS1WWGA1B
 created: 2026-12-31T07:30:51.805107Z
-updated: 2026-12-31T08:50:41.841946Z
+updated: 2026-12-31T09:20:41.089988Z
 type: task
 title: A large Azure subscription's vulnerability read finishes without the worker running out of memory
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2773
 sprint: st5307n
+comments:
+- id: 01MB5PDJM12BQS8P91AP9XT5QC
+  author: Steve Vine
+  at: 2026-12-31T09:20:41.089773Z
+  text: |-
+    Measured, and the "Likely cause" above was wrong: the read already works page by page, and gathering and saving 4,000 findings peaks at about 30 MB.
+
+    The largest step found was after the save, when descriptions and scores are filled in from the Security Feed. It loaded each named CVE's whole record from every source. At the size of production's largest batch (1,304 CVEs, 18 MB of records) the process grew by 128 MB; it now grows by 13 MB, with identical results for all 500 vulnerabilities compared. The same step runs for AWS and every feed.
+
+    Also changed: a scheduled feed lets the service's raw answers go before it saves. How much that frees hasn't been measured.
+
+    Still open:
+    - These don't account for all the growth seen on production (about 400 to 700 MB). The hourly shared mailbox read's separate process (about 365 MB) is a likely contributor, but not proven.
+    - What a read gathers still grows with the size of the subscription, at under 10 MB per 1,000 findings, so it is small but not strictly bounded.
+    - The 00:37 restart isn't explained and is logged as its own task.
+    - The proof is production: the 59994d3c read finishing, and COM-2768's 48 hours starting again after this is released.
+
+    PR #2753.
 assignee: steve
 label:
 - bug
