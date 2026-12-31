@@ -1,7 +1,7 @@
 ---
 id: 01M8YGXVPBPRV3W5TD197TQHJG
 created: 2026-12-03T17:58:38.539273Z
-updated: 2026-12-03T17:59:41.877653Z
+updated: 2026-12-31T09:46:01.686323Z
 type: task
 title: 'In-person resets and the Identity checks record: a reset after seeing the badge in person, and one list of every check and reset (who, how, the result) for audit'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: cancelled
 ---
 **On the chain** (migration + API). Stacks on COM-2422. Sprint 138 "Password Reset". ADR 0194 §8.
 

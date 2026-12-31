@@ -1,7 +1,7 @@
 ---
 id: 01M8YGWRT0XCR6KPH7TEX6YZVC
 created: 2026-12-03T17:58:02.816771Z
-updated: 2026-12-03T17:59:38.195022Z
+updated: 2026-12-31T09:46:01.641319Z
 type: task
 title: 'A staff card stays true: it''s revoked when the person leaves, their badge photo changes or their phone is lost, and they''re asked to collect a new one before it expires after 12 months'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -13,7 +13,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: cancelled
 ---
 **On the chain** (migration + API). Stacks on COM-2419. Sprint 138 "Password Reset". ADR 0194 §2.
 

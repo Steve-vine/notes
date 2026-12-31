@@ -1,7 +1,7 @@
 ---
 id: 01M8YGW57MDQSF41NNPDQQ2K09
 created: 2026-12-03T17:57:42.772944Z
-updated: 2026-12-03T18:00:54.074346Z
+updated: 2026-12-31T09:46:01.576784Z
 type: task
 title: 'Password reset set-up in Admin: the staff card connection to Microsoft, the SharePoint badge photo folder matched by employee ID, and Compass''s identity address for phones (with ADR 0194)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: todo
+task_status: cancelled
 ---
 **On the chain** (migration + API). First in sprint 138 "Password Reset", planned with Steve on 3 Dec 2026. Decision record: ADR 0194 (Proposed). Steve accepts it before this is built.
 

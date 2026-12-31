@@ -1,7 +1,7 @@
 ---
 id: 01M8YGYMNHN42D74ESCD99P538
 created: 2026-12-03T17:59:04.113249Z
-updated: 2026-12-03T17:59:36.595622Z
+updated: 2026-12-31T09:46:01.729944Z
 type: task
 title: 'Set-up outside Compass for password reset: Verified ID and Face Check in Entra, the identity address on the Cloudflare Tunnel, and the AD and Entra rights to reset passwords'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - chore
 priority: medium
-task_status: todo
+task_status: cancelled
 ---
 **Independent** (no Compass code). Sprint 138 "Password Reset". ADR 0194 §9 and Consequences. Staging needs the staging-tenant half of this before COM-2419 onwards can be tested on a real phone. Production needs all of it before go-live.
 
