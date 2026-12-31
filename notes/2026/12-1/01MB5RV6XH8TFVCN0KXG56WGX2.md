@@ -1,7 +1,7 @@
 ---
 id: 01MB5RV6XH8TFVCN0KXG56WGX2
 created: 2026-12-31T10:03:05.009049Z
-updated: 2026-12-31T11:22:09.225603Z
+updated: 2026-12-31T13:00:36.060547Z
 type: task
 title: 'Inventory ▸ Overview: "Known exploited" becomes "Assets with known exploits", the number of assets, and opens exactly those assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Steve, 31 Dec 2026 (testing production):** "On the overview page, 'known exploited' reads 18 but if I click on the link I only see 14 assets, why is that?"
 
