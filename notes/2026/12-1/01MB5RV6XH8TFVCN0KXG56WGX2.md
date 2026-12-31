@@ -1,7 +1,7 @@
 ---
 id: 01MB5RV6XH8TFVCN0KXG56WGX2
 created: 2026-12-31T10:03:05.009049Z
-updated: 2026-12-31T14:04:48.65582Z
+updated: 2026-12-31T14:32:49.499128Z
 type: task
 title: 'Inventory ▸ Overview: "Known exploited" becomes "Assets with known exploits", the number of assets, and opens exactly those assets'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,12 @@ comments:
   author: Steve Vine
   at: 2026-12-31T13:27:49.341711Z
   text: 'Built, PR #2760. The tile is now "Assets with known exploits". It counts assets, says how many servers that is, names any server not on an asset, and opens exactly those assets (Technology''s Patching filter has a new choice for it).'
+- id: 01MB68942VBNMR36CCWZ392VYR
+  author: Steve Vine
+  at: 2026-12-31T14:32:49.498923Z
+  text: |-
+    Pre-UAT on staging 33cd8ebda, 31 Dec, E2E Test Company: Passed. Assets with known exploits says 1, "1 server", and opens one asset, mpwxautomate, with the Known exploited filter shown. Staging has no server off an asset, so that wording is covered by tests only.
+    Screenshot: ~/compass-uat/sprint-147/COM-2778/
 assignee: steve
 label:
 - bug

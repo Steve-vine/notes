@@ -1,7 +1,7 @@
 ---
 id: 01MB5YD655EE926DNNYXYAPV5J
 created: 2026-12-31T11:40:16.933988Z
-updated: 2026-12-31T13:35:13.479088Z
+updated: 2026-12-31T14:32:46.872019Z
 type: task
 title: 'Internet-facing is Yes, No or Unknown: Compass sets it when it can tell, and a public address typed in by a person counts'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,17 @@ comments:
     - AST-151 TestWebServicesVM (194.73.43.199)
 
     A critical known exploit on any of these is then due in 2 days, not 7. AST-177 is already set to Yes by a person and stays so. If any of the seven isn't reachable from the internet, set it to No before or after the release: Compass keeps a person's answer.
+- id: 01MB6891GRFA289DSNKX643HYS
+  author: Steve Vine
+  at: 2026-12-31T14:32:46.871863Z
+  text: |-
+    Pre-UAT on staging 33cd8ebda, 31 Dec, E2E Test Company, as the test admin: Passed.
+    - New asset with only an internal address: Unknown. Added a Public address by hand: Yes, "Set by Compass: public address 203.0.113.9".
+    - Edited its notes and saved: still Compass's Yes. Set No: "Set by a person. Compass found: Yes (…)". Chose Unknown: back to Compass's Yes. Removed the address: Unknown.
+    - The setting offers Yes, No and Unknown only.
+    - Gave mpwxautomate (missing an exploited Critical) a public address: its patch moved to the 2-day row on the Overview and that row's list held it alone. Address removed again, and it moved back.
+    Test asset deleted. Not checked: "stays No after the next read" from a live source (covered by automated tests).
+    Screenshots: ~/compass-uat/sprint-147/COM-2784/
 assignee: steve
 label:
 - bug

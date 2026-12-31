@@ -1,7 +1,7 @@
 ---
 id: 01MB5VMWFECB1GJNCMBMSYV7Q2
 created: 2026-12-31T10:52:03.438375Z
-updated: 2026-12-31T14:04:48.145699Z
+updated: 2026-12-31T14:32:46.943591Z
 type: task
 title: 'Inventory ▸ Overview: "Assets with missing patches" and "Overdue patches" replace Missing fixes and Overdue, the Behind tiles go, and "Missing patches over time" counts patches, past days included'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,15 @@ comments:
     Built, PR #2759. The Overview's tiles and graph count patches, and how many assets and devices are missing them, instead of one per vulnerability per server. Each number opens its own list; Devices has a new Missing patches filter.
 
     Past days: a recount tool reads the nightly backups and rewrites each past day in patches, keeping the original figures beside them. A preview on production's backups (nothing changed there) gives, for servers: 17 Dec 8,154 → 33; 21 Dec 5,561 → 22; 24 Dec 37,850 → 37; 30 Dec 30,514 → 39. Overdue on 30 Dec 5,552 → 14. Every day from 17 to 30 December can be recounted. Production is changed only after the release and after Steve has seen the figures.
+- id: 01MB6891JZCN4FNRHGC7BVEFRZ
+  author: Steve Vine
+  at: 2026-12-31T14:32:46.943376Z
+  text: |-
+    Pre-UAT on staging 33cd8ebda, 31 Dec, E2E Test Company: one defect, now COM-2789; the rest Passed.
+    - Exactly three tiles. Assets with missing patches 11 = 3 servers + 8 devices, and its lists hold 3 and 8. Overdue patches 19 = 16 + 3, equal to the table's Overdue column.
+    - Failed: "3 on 2 devices" should be 3 devices. Fixed forward in COM-2789.
+    - Staging has no database backups, so its days from 17 to 30 December can't be recounted: they keep their old one-per-vulnerability figures and the graph drops to patches on 31 December. Production's days can all be recounted.
+    Screenshots: ~/compass-uat/sprint-147/COM-2782/
 assignee: steve
 label:
 - improvement

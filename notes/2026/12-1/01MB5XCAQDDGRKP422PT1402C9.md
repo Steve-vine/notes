@@ -1,7 +1,7 @@
 ---
 id: 01MB5XCAQDDGRKP422PT1402C9
 created: 2026-12-31T11:22:20.269735Z
-updated: 2026-12-31T14:04:49.214605Z
+updated: 2026-12-31T14:32:50.446771Z
 type: task
 title: 'Inventory ▸ Overview: "Patching against targets" shows this calendar month, counts patches not vulnerabilities, with Available patches and Overdue patches columns that open their own lists; Inventory says "patch", never "fix"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,16 @@ comments:
     One install is one patch however many vulnerabilities it closed, on the earliest release's clock, late if any of it was. It only counts if something was installed: entries that disappear because an advisory changed don't count.
 
     Past records: production's 6,440 one-per-vulnerability server records become 102 patches (critical 26, 24 on time; high 68 and medium 8, all on time). 699 of them went with nothing installed. None is impossible to place. 88 from 31 December need that evening's backup. Originals are kept. Not run on production.
+- id: 01MB68950E42EGFG7VXSP8NBWY
+  author: Steve Vine
+  at: 2026-12-31T14:32:50.446541Z
+  text: |-
+    Pre-UAT on staging 33cd8ebda, 31 Dec, E2E Test Company: Passed.
+    - "Patching against targets · December 2026", the five columns, no subtitle. "fix" appears nowhere on the page.
+    - Changing the graph's range from 90 to 30 days changes nothing in the table. Servers, Devices and All each show only their side.
+    - Every number I opened listed its own machines: Overdue Critical 3 assets, Overdue High 2, and devices LT-06 (Critical) and LT-18, LT-20 (High).
+    - December's on-time figures here still include staging's old one-per-vulnerability records, which can't be regrouped without backups. Production's can.
+    Screenshots: ~/compass-uat/sprint-147/COM-2783/
 assignee: steve
 label:
 - improvement

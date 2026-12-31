@@ -1,7 +1,7 @@
 ---
 id: 01MB606WRMA3ED52H05DCCBEGB
 created: 2026-12-31T12:11:47.860883Z
-updated: 2026-12-31T14:04:49.777535Z
+updated: 2026-12-31T14:32:50.476458Z
 type: task
 title: 'Inventory ▸ Overview: a "Patching SLA by month" bar graph under Patching against targets, one bar per SLA each month'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,15 @@ comments:
     Built, PR #2762. Patching SLA by month sits directly below Patching against targets: a group of bars per month, up to twelve, one bar per target. The current month uses the table's own figures, so the two can't differ. Nothing patched has no bar; a real 0% is a labelled sliver. Percentages are written over the bars for up to three months; past that, hover for them.
 
     Looked at in a browser with one, three and twelve months, light and dark: ~/compass-uat/sprint-147/COM-2786/.
+- id: 01MB68951C62XWMXQXAGKWMJAZ
+  author: Steve Vine
+  at: 2026-12-31T14:32:50.476264Z
+  text: |-
+    Pre-UAT on staging 33cd8ebda, 31 Dec, E2E Test Company: Passed, with one look defect.
+    - One group, "Dec 2026, from 17 Dec, so far". Its percentages equal the table's for Servers, Devices and All. Hovering gives "Critical: 38% · 8 of 21", and "Nothing patched" for the internet-facing row, which has no bar.
+    - The panel touched the table above it: fixed with COM-2789.
+    - Staging has one month of history. Three and twelve months were looked at on a scratch page.
+    Screenshots: ~/compass-uat/sprint-147/COM-2786/
 assignee: steve
 label:
 - feature

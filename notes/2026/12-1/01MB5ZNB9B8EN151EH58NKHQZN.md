@@ -1,7 +1,7 @@
 ---
 id: 01MB5ZNB9B8EN151EH58NKHQZN
 created: 2026-12-31T12:02:12.907951Z
-updated: 2026-12-31T14:04:47.552729Z
+updated: 2026-12-31T14:32:46.908903Z
 type: task
 title: A server patch's deadline always runs from its release date, not from when Compass first saw it missing
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,14 @@ comments:
     - Already overdue and staying so: MPWXDataWH, MPWXDWHTEST, mpwxexchange, MPWXFinApps, MPWXHVHOST3, 4, 6 and 8, MPWXSQLCLU01, MPWXSQLVM1 and 2.
 
     Closed patches already recorded are re-judged with COM-2783's regrouping.
+- id: 01MB6891HWG444R4QAMXETA071
+  author: Steve Vine
+  at: 2026-12-31T14:32:46.908702Z
+  text: |-
+    Pre-UAT on staging 33cd8ebda, 31 Dec, E2E Test Company: Passed.
+    - mpwxautomate ▸ Patching: Critical patches released 8 Dec are due 15 Dec (7 days from release) and Overdue. The Overview's Overdue patches and Patching against targets count the same server.
+    - The "released 90 days ago, first seen today" and "no release date" cases are covered by automated tests; staging has no such data to look at.
+    Screenshot: ~/compass-uat/sprint-147/COM-2785/
 assignee: steve
 label:
 - improvement
