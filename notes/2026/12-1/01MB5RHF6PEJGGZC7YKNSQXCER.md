@@ -1,7 +1,7 @@
 ---
 id: 01MB5RHF6PEJGGZC7YKNSQXCER
 created: 2026-12-31T09:57:45.81488Z
-updated: 2026-12-31T11:25:42.525018Z
+updated: 2026-12-31T12:21:04.83744Z
 type: task
 title: 'Inventory ▸ Overview: fill the 26 December gap in "Missing patches over time" with that night''s real figures'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Steve, 31 Dec 2026 (testing production):** "In the inventory 'Missing patches over time graph' there is still a gap on 26th December where a job failed, can that data be filled in to remove the gap?"
 
