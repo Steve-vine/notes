@@ -1,0 +1,52 @@
+---
+id: 01MB68GVAT1SZXY6WSSWWQFRNN
+created: 2026-12-31T14:37:02.682462Z
+updated: 2026-12-31T14:37:02.682462Z
+type: task
+title: 'Inventory ▸ Technology: split the Vulnerabilities column in two, Vulnerabilities and Missing patches'
+assignee: steve
+label: improvement
+priority: medium
+task_status: backlog
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2790
+---
+**Steve, 31 Dec 2026 (testing production, Technology assets):** "The Vulnerability column contains the count of actual vulnerabilities on that asset (not fixes or pathes), correct?" Told that some entries are missing patches: "Break this out into 2 columns - Vulnerabilities (Settings/unsupported software and software vulnerabilities) and Missing patches."
+
+## What's wrong
+The column counts every open entry in the Vulnerabilities register for the asset (`inventory_reads.open_vulnerabilities`), at its worst severity. Azure and the Automox feed report by patch, so a missing patch is an entry of its own.
+
+On production, 31 Dec, MPWXSQLVM1 has 1,002 open, 70 of them critical:
+- 163 are settings or unsupported software.
+- At least 3 are missing patches, all critical: VUL-33716 (KB5139772), VUL-33811 (KB5136060, covering 109 CVEs) and VUL-47065 (KB5143582).
+- **Double counting:** CVE-2026-133381 is VUL-39202 on its own, and inside VUL-33811 too.
+- **The opposite also happens:** searching that server for CVE-2026-142748 finds only the patch entries VUL-33716 and VUL-47065, none of its own. Leaving patch entries out would lose it.
+
+## Fix
+### Vulnerabilities column
+1. Counts settings, unsupported software and software vulnerabilities. **A missing patch is never counted as one.**
+2. A vulnerability counts **once per asset**. One known only from the patch that closes it still counts, once, at its own severity. (Assumption, told to Steve.)
+3. Otherwise as now: the worst severity and how many of it, every severity on hover, open entries only, "Possible" ones left out.
+4. It opens the vulnerabilities behind the number.
+
+### Missing patches column
+5. Next to Vulnerabilities, in the same style: the worst severity and how many patches of it, every severity on hover. (Style is an assumption, told to Steve.)
+6. **COM-2782's rule for what one patch is and its severity**, so it agrees with the Overview. It opens the asset's Patching tab.
+7. An asset Compass can't check for patches says so on hover, and never shows 0. Checked with none missing is different from not checked.
+8. Sorts and can be hidden like the other columns. Who can see each column follows who can see what it opens.
+
+The columns' filter and sort use the same rules as their numbers. Polaris's asset list gives both.
+
+## Settle before building
+- **Assets whose patches only Azure or a feed reports**, not the server agent: COM-2782's count may not include them, so moving their patch entries out would hide them from both columns. List those on production. If there are any, ask Steve whether those patches should count in Missing patches, and so on the Overview.
+- **The number must match the list it opens.** The register still holds the patch entries. If matching needs the Vulnerabilities register or its totals to change, ask Steve first: he is going through Inventory now and hasn't got to that section.
+- Tell a patch entry from what the record holds or the feed's configuration, never by a service's name (ADR 0147 §9).
+
+## Done when
+- MPWXSQLVM1's three patch entries aren't counted in Vulnerabilities, CVE-2026-133381 counts once and CVE-2026-142748 still counts.
+- Its Missing patches equals its Patching tab and its share of the Overview.
+- Each number equals the list it opens.
+- No asset loses a patch or a vulnerability from both columns.
+- Tests: a vulnerability with its own entry and inside a patch counts once; one only inside a patch counts once; two patches closing the same one count it once; an unchecked asset doesn't read 0.
+
+After COM-2782. Not in a sprint yet (backlog, Steve). On the chain: an API change.
