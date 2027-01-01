@@ -1,17 +1,27 @@
 ---
 id: 01MB8F9ZKHE2GQZQ308WEZ43MA
 created: 2027-01-01T11:14:06.577891Z
-updated: 2027-01-01T14:49:11.661934Z
+updated: 2027-01-01T16:04:06.699323Z
 type: task
 title: 'Inventory ▸ Discovered: the tab and its Products button count what''s waiting in Products, not only resources'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2807
 sprint: svc4rgm
+comments:
+- id: 01MB8ZWY5ZNQB4SW85YE4P7HBV
+  author: Steve Vine
+  at: 2027-01-01T16:04:04.927029Z
+  text: |-
+    Built and merged (PR #2785), for staging with the rest of sprint 147.
+
+    The Discovered tab and its Products button now count what waits in Products: products to map, versions to read and rules to approve, with the detail on hover. The count is kept for 15 minutes and refreshed as soon as anything in Products changes (it takes about 3 seconds to work out on staging's 67,727 installs).
+
+    Checked: 78 screen tests, map and version-rule tests, full suite green.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Under discovered, there are 64 resources shown on the tab pill but no products, in the products tab there is 1 to map and 11 versions to read."
 
