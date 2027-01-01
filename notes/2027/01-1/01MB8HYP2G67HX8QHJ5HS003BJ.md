@@ -1,7 +1,7 @@
 ---
 id: 01MB8HYP2G67HX8QHJ5HS003BJ
 created: 2027-01-01T12:00:22.096782Z
-updated: 2027-01-01T12:50:06.732897Z
+updated: 2027-01-01T16:40:45.500643Z
 type: task
 title: 'Technology asset: show open vulnerabilities as Software flaws and Configuration separately'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Asked for by Steve, 1 Jan 2027, testing production (v0.73.0) on AST-2 MPATLHVHOST2.
 
