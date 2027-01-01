@@ -1,17 +1,27 @@
 ---
 id: 01MB8CYJ55HKF4S6MGEHNTXBQE
 created: 2027-01-01T10:32:55.205631Z
-updated: 2027-01-01T15:40:04.097949Z
+updated: 2027-01-01T16:53:47.241518Z
 type: task
 title: 'Inventory ▸ Code and images and Devices: the Sources column looks like Technology assets'''
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2801
 sprint: svc4rgm
+comments:
+- id: 01MB92QXZQB15MCB5HSS76YYN5
+  author: Steve Vine
+  at: 2027-01-01T16:53:46.614994Z
+  text: |-
+    Built and merged (PR #2790).
+
+    Devices and Code and images now show their Sources the way Technology assets do: a pill for each source, and one that no longer has the item dimmed with "No longer there".
+
+    Checked: 15 backend and 160 screen tests pass.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Change the Code and images and Devices soures columns to look like technology assets."
 
