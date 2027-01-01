@@ -1,15 +1,17 @@
 ---
 id: 01MB9D6WVB3AEPR4XRJCDBQRNY
 created: 2027-01-01T19:56:42.731476Z
-updated: 2027-01-01T19:56:42.731476Z
+updated: 2027-01-01T19:57:27.653338Z
 type: task
 title: 'Inventory ▸ Devices: a long "Same device as…?" pill no longer stretches the Name column'
-assignee: steve
-priority: low
-label: bug
-task_status: active
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2839
+sprint: svc4rgm
+assignee: steve
+label:
+- bug
+priority: low
+task_status: active
 ---
 Found in the pre-UAT pass of sprint 147, 1 Jan 2027, on staging. Already so in v0.73.0. Independent.
 
