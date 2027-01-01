@@ -1,7 +1,7 @@
 ---
 id: 01MB8EGDBZ6TDV2GYNYZ0RM2J5
 created: 2027-01-01T11:00:08.703114Z
-updated: 2027-01-01T12:50:06.663213Z
+updated: 2027-01-01T15:40:04.130124Z
 type: task
 title: 'Inventory ▸ Devices: a Status column (Live, Missing, Gone), and the "Device" column is called Name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Rename 'Device' column to Name on Devices" and "Add a Status column to devices". Then, on the suggested statuses: "For Device status change 'Not seen lately' to 'Missing'."
 

@@ -1,7 +1,7 @@
 ---
 id: 01MB8GWM2HZNBAFMP709HXFK7P
 created: 2027-01-01T11:41:45.937117Z
-updated: 2027-01-01T14:26:01.652969Z
+updated: 2027-01-01T15:40:04.061388Z
 type: task
 title: 'Products ▸ Versions to read and To map: open the number of machines to see which ones they are'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,11 +12,20 @@ comments:
   author: Steve Vine
   at: 2027-01-01T11:45:36.190217Z
   text: Essential Apps Host was mapped on production on 1 Jan 2027 (SMR-855), so it's no longer in To map. Check the To map part with any unmapped title in E2E Test Company instead.
+- id: 01MB8YGVKHPPGE8TXKMSH53YK8
+  author: Steve Vine
+  at: 2027-01-01T15:40:00.49698Z
+  text: |-
+    Built and merged (PR #2782), for staging with the rest of sprint 147.
+
+    In Discovered ▸ Products, each entry's number of servers and devices now opens the list of them: the machine, the version it gives, which source said so, when it was last seen and who uses it. Where advisories wait on a version, they are named too. Polaris gives the same lists.
+
+    Checked: version rules, map and assistant tests, 47 screen tests; full test suite green.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** on the Windows Server entry in Discovered ▸ Products ▸ Versions to read: "Another thing that's missing here is what is actually affected, it just says 9 machines with no indication of what to look at."
 
