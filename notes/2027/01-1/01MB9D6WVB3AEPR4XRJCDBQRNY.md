@@ -1,17 +1,22 @@
 ---
 id: 01MB9D6WVB3AEPR4XRJCDBQRNY
 created: 2027-01-01T19:56:42.731476Z
-updated: 2027-01-01T19:57:27.653338Z
+updated: 2027-01-01T20:09:35.431735Z
 type: task
 title: 'Inventory ▸ Devices: a long "Same device as…?" pill no longer stretches the Name column'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2839
 sprint: svc4rgm
+comments:
+- id: 01MB9DYF2X0B3EQEVSTJYGPGDT
+  author: Steve Vine
+  at: 2027-01-01T20:09:35.069375Z
+  text: Merged to main (#2811). The pill wraps, so the Name column is 220 px on staging's data instead of 1,126, and every other column shows. It also corrects COM-2821's change-log line. Going to staging now.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 Found in the pre-UAT pass of sprint 147, 1 Jan 2027, on staging. Already so in v0.73.0. Independent.
 
