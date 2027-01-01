@@ -1,17 +1,25 @@
 ---
 id: 01MB8WNSY0TXEBDX94KZXP5N30
 created: 2027-01-01T15:07:45.472288Z
-updated: 2027-01-01T16:53:44.45392Z
+updated: 2027-01-01T19:46:06.658152Z
 type: task
 title: 'Vulnerabilities ▸ Overview: remove the endpoints and unmatched notes above the figures'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2833
 sprint: svc4rgm
+comments:
+- id: 01MB9CK6NKYR34MN0DEPXGHG2H
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.427169Z
+  text: |-
+    Merged to main (#2801). Not on staging yet.
+
+    The endpoints note and the unmatched findings note are gone from Vulnerabilities ▸ Overview, in every state. No figure changes, and the Possible note stays.
 assignee: steve
 label:
 - improvement
 priority: low
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "On the vulnerabilities Overview page, remove this text":
 - "666 open on endpoints, 548 critical or high. Counted in these figures; choose Systems and company-wide only to leave them out."

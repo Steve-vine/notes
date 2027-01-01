@@ -1,17 +1,27 @@
 ---
 id: 01MB8VD3CW48PK4X2DACY8A4SQ
 created: 2027-01-01T14:45:31.676616Z
-updated: 2027-01-01T16:51:05.769939Z
+updated: 2027-01-01T19:46:06.614467Z
 type: task
 title: 'Vulnerabilities: the title, description and "how to fix it" come from a source that still sees it, not one that says it''s fixed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2828
 sprint: svc4rgm
+comments:
+- id: 01MB9CK6MP4GHH94Y0XV5WWQKD
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.39859Z
+  text: |-
+    Merged to main (#2800). Not on staging yet.
+
+    Where one source stops seeing a vulnerability and another still does, its title, description, how to fix it and CVSS come from the one that still does. Advice only the departed source gave is taken off. "Fix pending since" is the day those still seeing it first did. Anything a person edited is left alone. The hourly and nightly catch-ups correct existing entries.
+
+    After the release, check VUL-11166 and VUL-13683.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found in the Vulnerabilities review, 1 Jan 2027 (production, v0.73.0).** Independent (no migration or API change expected).
 

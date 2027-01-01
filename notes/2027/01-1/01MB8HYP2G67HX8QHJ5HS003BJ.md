@@ -1,17 +1,27 @@
 ---
 id: 01MB8HYP2G67HX8QHJ5HS003BJ
 created: 2027-01-01T12:00:22.096782Z
-updated: 2027-01-01T16:40:45.500643Z
+updated: 2027-01-01T19:46:03.643933Z
 type: task
 title: 'Technology asset: show open vulnerabilities as Software flaws and Configuration separately'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2814
 sprint: svc4rgm
+comments:
+- id: 01MB9CK6KDPKTHZACEQTF93HRJ
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.357696Z
+  text: |-
+    Merged to main (#2799). Not on staging yet.
+
+    A technology asset shows its open vulnerabilities as Software flaws and Configuration, each with its worst severity and count, in the facts row and in Security health. "Other" shows only where there is another kind, so the figures always add up to the total. Each opens the Vulnerabilities tab on exactly its own entries.
+
+    Two things to know: software Compass finds out of support counts under Configuration, and the figure says so on hover. The Vulnerabilities tab's own count stays the total.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Asked for by Steve, 1 Jan 2027, testing production (v0.73.0) on AST-2 MPATLHVHOST2.
 

@@ -1,17 +1,25 @@
 ---
 id: 01MB8XDSTNG0ZES950DR4D80NH
 created: 2027-01-01T15:20:51.797291Z
-updated: 2027-01-01T17:51:16.655524Z
+updated: 2027-01-01T19:46:08.694907Z
 type: task
 title: 'Vulnerabilities ▸ Overview: "Known vulnerabilities over time" full width, with "Found and fixed, by week" and "Open by age" side by side beneath it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2836
 sprint: svc4rgm
+comments:
+- id: 01MB9CK704B4DQDNWM1R4GFP8S
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.76388Z
+  text: |-
+    Merged to main (#2807). Not on staging yet.
+
+    Vulnerabilities ▸ Overview, under the cards: Known vulnerabilities over time (was Open over time) at full width; Found and fixed, by week beside Open by age; Vulnerability SLA by month; Systems with the most critical and high, Open by source and Overdue by owner, three across; then Coverage. In a narrow window they stack in that order. Only the graph's name changes, not what it counts.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027:** "Rename the 'Open over time' graph to 'Known vulnerabilities over time', then make it full width. Put 'Found and fixed, by week' on the next line down and move 'Open by age' up next to it."
 

@@ -1,17 +1,31 @@
 ---
 id: 01MB8VDJVNGJ9ST2JRQGJNTVZ4
 created: 2027-01-01T14:45:47.5092Z
-updated: 2027-01-01T16:58:01.277011Z
+updated: 2027-01-01T19:46:06.735021Z
 type: task
 title: 'Vulnerabilities ▸ Overview: every figure counts what it says and opens the same list (Open by source, Average days to fix, Coverage, Fix-by targets)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2830
 sprint: svc4rgm
+comments:
+- id: 01MB9CK6PJJH2X0Z8K19DX1F6W
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.458342Z
+  text: |-
+    Merged to main (#2802). Not on staging yet.
+
+    Each figure on Vulnerabilities ▸ Overview opens the list it counts:
+    - Open by source, and the Register's Source filter: an open one counts only under the sources still seeing it. A fixed one still lists every source that saw it. Past days' figures stay as they were kept.
+    - Average days to fix opens those fixed in the last 90 days.
+    - Coverage has a line for other assets and company-wide, so its lines add up to Open. The Register's On filter has the same choice.
+    - Fix-by targets: a Critical on the shorter target counts there only.
+
+    On a copy of production from this morning, AWS goes from 9,956 to 9,419 and Version match from 13,942 to 13,898, because of the first point.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found in the Vulnerabilities review, 1 Jan 2027 (production, v0.73.0).** Independent, unless the Coverage change alters the API (then it joins the chain).
 

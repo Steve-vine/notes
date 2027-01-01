@@ -1,17 +1,33 @@
 ---
 id: 01MB8VDBDMWDHZVPGJPH8KV8FG
 created: 2027-01-01T14:45:39.892666Z
-updated: 2027-01-01T17:07:03.753208Z
+updated: 2027-01-01T19:46:06.764882Z
 type: task
 title: 'Vulnerabilities ▸ Register by fix: name the newest update that closes everything, and show one upgrade as one row'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2829
 sprint: svc4rgm
+comments:
+- id: 01MB9CK6QWF3RN9W063T3NKK6C
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.500051Z
+  text: |-
+    Merged to main (#2803). Not on staging yet.
+
+    Register by fix shows one job as one row:
+    - Windows updates: everything a machine is missing in one Windows release is under the newest update it needs. Advice that names a build instead of a KB joins the same row.
+    - Upgrades: one row for each product and installed version, naming the lowest release that closes everything in it.
+    - "To X or later": on one machine the highest version named covers the lower ones.
+    - A Possible finding never replaces one the machine is known to need.
+
+    Links kept from the old wording still open the whole row. On staging's wordings, 828 separate lines become 458 upgrades.
+
+    After the release, check MPWXHVHOST4 and PHP 8.3.36.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found in the Vulnerabilities review, 1 Jan 2027 (production, v0.73.0).** Related to COM-2815, which fixes the same mistake on an asset's Patching tab. Reuse its rule for the newest build.
 

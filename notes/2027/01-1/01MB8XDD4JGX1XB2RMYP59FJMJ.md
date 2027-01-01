@@ -1,17 +1,29 @@
 ---
 id: 01MB8XDD4JGX1XB2RMYP59FJMJ
 created: 2027-01-01T15:20:38.802544Z
-updated: 2027-01-01T17:40:45.740605Z
+updated: 2027-01-01T19:46:08.163405Z
 type: task
 title: 'Vulnerabilities ▸ Overview: a "Vulnerability SLA by month" bar graph, one bar per SLA each month, like Inventory''s Patching SLA by month'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2835
 sprint: svc4rgm
+comments:
+- id: 01MB9CK6XBGVEVRFDSMFJEATKC
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.674922Z
+  text: |-
+    Merged to main (#2806). Not on staging yet.
+
+    Vulnerabilities ▸ Overview has Vulnerability SLA by month: for each of up to twelve months, the share of the vulnerabilities fixed that month that were fixed by their fix-by date. It follows the page's filters, and Polaris gives the same figures. Each fix is recorded as it happens, so reopening one or changing the SLAs doesn't touch a finished month. On time is judged by the day a person marked it fixed.
+
+    Left out: no fix-by date, Informational, Out of support, and those closed only because their server was excluded from a check. Missing updates count here as well as in Inventory's graph.
+
+    The past isn't filled in by the release. A job does that, and needs Steve's go. On a copy of production from this morning it would record 28,604 fixes. December would read: Critical, known exploited and internet-facing 50% (1 of 2), Critical 59% (935 of 1,590), High 70% (11,188 of 15,870), Medium 53% (2,898 of 5,430), Low 67% (3,775 of 5,648). Fixes reopened since are missing from it, and it uses today's severity.
 assignee: steve
 label:
 - feature
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027:** "Create a new 'Vulnerability SLA by month' based on the Inventorys 'Patching SLA by month' but for Vulnerabilities."
 

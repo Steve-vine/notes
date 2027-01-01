@@ -1,17 +1,27 @@
 ---
 id: 01MB8JH8HRF9SXYMAR3YMS7XMF
 created: 2027-01-01T12:10:30.840564Z
-updated: 2027-01-01T16:38:36.59703Z
+updated: 2027-01-01T19:46:03.074764Z
 type: task
 title: 'Clusters: the IP addresses of machines that no longer exist come off the asset'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2825
 sprint: svc4rgm
+comments:
+- id: 01MB9CK6J2MJWDDNX03Q7Q54M2
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.314752Z
+  text: |-
+    Merged to main (#2798). Not on staging yet.
+
+    When a cluster's short-lived machine goes, the IP addresses it gave the asset go with it, unless something still running on the same asset reports them too. An address a person entered stays. Addresses left behind before this come off on the next read.
+
+    After the release, look at AST-179, AST-180 and AST-181 once their accounts have been read.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 

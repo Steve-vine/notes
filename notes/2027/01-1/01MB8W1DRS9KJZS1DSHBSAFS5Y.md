@@ -1,17 +1,29 @@
 ---
 id: 01MB8W1DRS9KJZS1DSHBSAFS5Y
 created: 2027-01-01T14:56:37.657886Z
-updated: 2027-01-01T17:26:58.531411Z
+updated: 2027-01-01T19:46:08.095165Z
 type: task
 title: 'Vulnerabilities: one that comes back keeps its original clock, unless it comes back on a new machine in the asset'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2832
 sprint: svc4rgm
+comments:
+- id: 01MB9CK6V63YK74W4FQDPMTNRR
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.606286Z
+  text: |-
+    Merged to main (#2805). Not on staging yet.
+
+    A vulnerability that comes back keeps its original clock, unless it is back only on machines that joined its asset after it was fixed. Then the clock starts the day it was seen there. The timeline and the page say which. First seen and the history don't change.
+
+    Existing ones aren't changed by the release. A job lists them first: on a copy of production from this morning, 7 would move, all on the US production Deepgram node pool (VUL-4441, 4445, 4460, 4466, 4479, 4493, 4498). All 7 are overdue today and none would be. It needs Steve's go before it changes them.
+
+    Limit: a machine that joined just before the earlier one's fix was noticed counts as already there, so it keeps the original clock.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027:** "I don't think the clock should restart when a vulnerability comes back, with one exception, it's on a new device assigned to an asset, e.g. new karpenter nodes."
 

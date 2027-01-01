@@ -1,17 +1,25 @@
 ---
 id: 01MB8YF1G46TBV5DE0HQ6KEHPV
 created: 2027-01-01T15:39:00.996365Z
-updated: 2027-01-01T17:51:32.112029Z
+updated: 2027-01-01T19:46:09.349275Z
 type: task
 title: 'Vulnerabilities ▸ Register, Unmatched, Matches and imports: every column but the main one stays on one line'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2837
 sprint: svc4rgm
+comments:
+- id: 01MB9CK71DD9QCZ6PZCARA7ZHC
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.805764Z
+  text: |-
+    Merged to main (#2808). Not on staging yet.
+
+    In the Register (each one, by issue, by fix), Unmatched and its window, Matches, Imports, and the Vulnerabilities tabs of a technology asset and a Software entry, every column but the main one stays on one line. The main column never gets narrower than 300px, and a list too wide for the window scrolls sideways. Several sources show one to a line.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "On the Register screen can you stop the column contents from wrapping, Ref, First seen and fix by were all wrapped." Then yes to including the Unmatched, Matches and imports lists.
 

@@ -1,7 +1,7 @@
 ---
 id: 01MB8JG5P0C5JC0G2X72M9SERP
 created: 2027-01-01T12:09:55.136535Z
-updated: 2027-01-01T17:58:28.374319Z
+updated: 2027-01-01T19:46:09.975138Z
 type: task
 title: 'Software register: an entry lists only the machines that have that product, and its Advisories count machines, not copies'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,11 +25,27 @@ comments:
     Not matched to a title: the versions on AST-15, 53 and 66, some on the others, and the 3 devices.
 
     Steve unlinked it from ASP.NET MVC today, so it is the catalogue entry for no product. This task needs to cover that: an entry with no product must not keep the older filing's machines. Expected here: not deployed, 0 servers, 0 devices, and it can then be deleted (delete is refused while an entry counts as in use).
+- id: 01MB9CK72BMEGZM2SQRCMWP528
+  author: Steve Vine
+  at: 2027-01-01T19:45:57.835157Z
+  text: |-
+    Merged to main (#2809). Not on staging yet.
+
+    - A Software entry linked to a product lists exactly the machines Products shows, and so do its counts, licences and devices. The asset's Software tab agrees.
+    - An entry linked to no product keeps only the software it was matched to itself.
+    - A release with an entry of its own is named by that entry on an asset, not by its product's entry too.
+    - Advisories count each machine once, at its worst version.
+
+    Checked on a copy of production from this morning: 48 of 347 entries change. SFT-76 is on nothing once its product link is gone (Steve removed it on 1 January), so it can be deleted. Losses: SFT-46 8 to 1 server, SFT-73 13 to 9, SFT-36 1 to 0, SFT-245 (PHP 5) 2 to 0, as it only ever matched a Windows Cache add-on. Gains include SFT-38 (1 to 1,043 devices), SFT-260 Zoom (5 to 240), SFT-264 Dell SupportAssist (298 to 789), SFT-1 (8 to 48 servers) and SFT-85 (4 to 17 servers).
+
+    To know: several entries named after one version are linked to the whole product, so they now list every version of it. SFT-1 "Windows Server Datacenter 2019", SFT-85 "SQL Server 2017", SFT-91 "Python 3.6" and SFT-6 "Ubuntu 18.04 LTS" are examples. Rename them, or link an entry meant for the whole product.
+
+    Known gap: 114 installs of 40 minor titles (Visual Studio and SQL Server parts, updaters, ASP.NET Core shared framework) sat under the wrong entry and now show nowhere on an asset's Software tab. Products still lists them and advisories still cover them.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 
