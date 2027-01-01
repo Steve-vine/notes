@@ -1,17 +1,35 @@
 ---
 id: 01MB8JFR1HF3A9H6077YBJ3MJS
 created: 2027-01-01T12:09:41.169538Z
-updated: 2027-01-01T13:10:11.375627Z
+updated: 2027-01-01T14:02:43.518246Z
 type: task
 title: 'Exchange servers: a patched server isn''t judged on its old version, and Subscription Edition isn''t given Exchange 2019''s flaws'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2816
 sprint: svc4rgm
+comments:
+- id: 01MB8RYPVWMAM24AJSZVYQ4WHY
+  author: Steve Vine
+  at: 2027-01-01T14:02:42.940431Z
+  text: |-
+    Merged in #2774.
+
+    Windows lists one Exchange install twice: once at the version first put on, and once at the version it was updated to. Compass judged both, so patched servers read as open to CVE-2026-42897, and one was told to install Exchange 2016's update.
+
+    What changes:
+    - One Exchange per server: only the newest version listed is judged.
+    - The advice names only what fixes the version installed, never another release's update.
+    - 2019 and Subscription Edition share version 15.2 and are now told apart by build.
+    - An entry raised on the old title closes as Compass's own False positive, not as Fixed. A real update from now on closes as Fixed.
+
+    After the release, the three patched servers' entries should close within the hour. No migration.
+
+    Tests: full CI green (patched, behind, updated, wrongly raised and linked-entry cases).
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Related to COM-2813 (same matching code); do them together or one after the other.
 
