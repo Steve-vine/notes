@@ -1,7 +1,7 @@
 ---
 id: 01MB8GSKJZMVRMN8VJ3RSJATP8
 created: 2027-01-01T11:40:07.135853Z
-updated: 2027-01-01T12:50:06.702322Z
+updated: 2027-01-01T14:38:34.080146Z
 type: task
 title: 'Products ▸ Versions to read: "Accept as not known" with a reason, kept in an Accepted view and undone there'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** on the Windows Server entry (versions like "10.0 (17763)", "The source gives the build but not its update"): "So my fix is to install the agent on these but what if that wasn't possible, how would I deal with this entry?" Shown the suggestion below: "Yes, log that task and update COM-2807. Once they've been accepted as not known, where would these entries sit?"
 
