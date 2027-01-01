@@ -1,15 +1,17 @@
 ---
 id: 01MB8WNSY0TXEBDX94KZXP5N30
 created: 2027-01-01T15:07:45.472288Z
-updated: 2027-01-01T15:07:45.472288Z
+updated: 2027-01-01T15:07:48.539017Z
 type: task
 title: 'Vulnerabilities ▸ Overview: remove the endpoints and unmatched notes above the figures'
-priority: low
-task_status: backlog
-assignee: steve
-label: improvement
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2833
+sprint: svc4rgm
+assignee: steve
+label:
+- improvement
+priority: low
+task_status: backlog
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "On the vulnerabilities Overview page, remove this text":
 - "666 open on endpoints, 548 critical or high. Counted in these figures; choose Systems and company-wide only to leave them out."
