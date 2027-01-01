@@ -1,7 +1,7 @@
 ---
 id: 01MB8EG6MT2K812B5AXJSJDF2P
 created: 2027-01-01T11:00:01.818002Z
-updated: 2027-01-01T12:50:06.656075Z
+updated: 2027-01-01T15:52:58.935522Z
 type: task
 title: 'Inventory ▸ Technology assets and Data assets: a Business service column and filter, as on Code and images'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Add Business service to Technology assets and also Data assets".
 
