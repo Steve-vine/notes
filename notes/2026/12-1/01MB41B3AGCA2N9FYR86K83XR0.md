@@ -1,7 +1,7 @@
 ---
 id: 01MB41B3AGCA2N9FYR86K83XR0
 created: 2026-12-30T17:53:05.360474Z
-updated: 2026-12-30T20:20:09.928632Z
+updated: 2027-01-01T10:06:31.069956Z
 type: task
 title: 'Access pages load in seconds: Access requests, directory groups, business roles and coverage'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -48,7 +48,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 ## Why
 

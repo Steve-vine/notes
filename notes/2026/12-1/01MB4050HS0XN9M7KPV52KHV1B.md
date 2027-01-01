@@ -1,7 +1,7 @@
 ---
 id: 01MB4050HS0XN9M7KPV52KHV1B
 created: 2026-12-30T17:32:17.337104Z
-updated: 2026-12-31T08:45:39.59197Z
+updated: 2027-01-01T10:06:31.046452Z
 type: task
 title: Inventory, Actions and Containers pages load in seconds again
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -93,7 +93,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 ## Why
 

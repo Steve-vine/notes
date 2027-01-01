@@ -1,7 +1,7 @@
 ---
 id: 01MB5QYB1V385RWEVH6MZ7XAM6
 created: 2026-12-31T09:47:18.971129Z
-updated: 2026-12-31T12:46:21.870445Z
+updated: 2027-01-01T10:06:31.123923Z
 type: task
 title: Linux fix look-ups use COM-2774's new index on real data
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -44,7 +44,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 ## Why
 

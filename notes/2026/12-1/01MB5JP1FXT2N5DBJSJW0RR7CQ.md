@@ -1,7 +1,7 @@
 ---
 id: 01MB5JP1FXT2N5DBJSJW0RR7CQ
 created: 2026-12-31T08:15:24.157962Z
-updated: 2026-12-31T10:40:05.763218Z
+updated: 2027-01-01T10:06:31.113395Z
 type: task
 title: Checking Linux servers for missing fixes reads a whole 1 GB table each time
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ comments:
 assignee: steve
 label: null
 priority: high
-task_status: review
+task_status: done
 ---
 Found 31 Dec on production (0.71.0), read-only, while looking into slow Inventory and Vulnerabilities pages and the Stuck general queue.
 
