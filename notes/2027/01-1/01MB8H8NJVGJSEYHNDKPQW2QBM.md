@@ -1,12 +1,22 @@
 ---
 id: 01MB8H8NJVGJSEYHNDKPQW2QBM
 created: 2027-01-01T11:48:20.699829Z
-updated: 2027-01-01T14:57:04.445673Z
+updated: 2027-01-01T16:12:26.090516Z
 type: task
 title: 'Discovered ▸ Products: a Rules view listing every rule, where one can be edited or withdrawn'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2812
 sprint: svc4rgm
+comments:
+- id: 01MB90C7KAR37B2FXXED7QVFK8
+  author: Steve Vine
+  at: 2027-01-01T16:12:26.090397Z
+  text: |-
+    Built and merged (PR #2786), for staging with the rest of sprint 147. ADR 0209.
+
+    Products has a Rules view listing every rule, opening on the approved ones, with filters for kind and state, search and sorting. Each rule has its own address and every wording it has had, and a product's window names the rule behind each title. Edit keeps the rule's number: the change waits for approval while the rule works as it was, or someone who can approve saves and approves in one go. A rule can be withdrawn with a reason after a preview, and a proposal can be corrected before it's decided. Polaris can read and edit a rule too.
+
+    Checked: full unit suite (6,713) and 74 screen tests passed. It has a database change (1082).
 assignee: steve
 label:
 - improvement
