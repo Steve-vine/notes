@@ -1,7 +1,7 @@
 ---
 id: 01MB8EGGEQ0NQ12WFHPB8R3H63
 created: 2027-01-01T11:00:11.863197Z
-updated: 2027-01-01T16:33:29.152207Z
+updated: 2027-01-01T16:35:00.71734Z
 type: task
 title: 'Inventory ▸ Technology assets: show the Serial number column by default'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     Technology assets shows Serial number from the start, for anyone who hasn't chosen their own columns. Saved choices are unchanged.
 
     Checked: 117 Inventory screen tests passed, full suite green.
+- id: 01MB91NJFDP5QHRJSXMV2MV5Z8
+  author: Steve Vine
+  at: 2027-01-01T16:35:00.71718Z
+  text: 'Correction to the comment above: people who have saved their own columns get Serial number too, as the task asks, and keep everything else they chose. They can hide it from then on.'
 assignee: steve
 label:
 - improvement
