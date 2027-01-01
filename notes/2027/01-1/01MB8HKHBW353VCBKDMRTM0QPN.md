@@ -1,17 +1,33 @@
 ---
 id: 01MB8HKHBW353VCBKDMRTM0QPN
 created: 2027-01-01T11:54:16.828142Z
-updated: 2027-01-01T12:57:39.006209Z
+updated: 2027-01-01T13:32:20.357167Z
 type: task
 title: 'Known exploited judges each Windows server by its own release only: a fully patched Windows Server 2022 is told to install Windows Server 2025 builds'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2813
 sprint: svc4rgm
+comments:
+- id: 01MB8Q72TWMPVJHVS6JJXHWEP5
+  author: Steve Vine
+  at: 2027-01-01T13:32:20.188314Z
+  text: |-
+    Merged in #2773.
+
+    What changed
+    - A server's Windows Server is checked only against its own release's security advisories. A fully patched 2022 server is no longer told it lacks 2025's patch.
+    - Entries raised this way close by themselves on the next read as Compass's own False positive ("Closed: Windows Server 10.0.20348.x isn't affected"). They count in no fixed figure.
+    - Entries that had really been fixed in December and were then reopened by this (VUL-45777, VUL-45850, VUL-46817) go back to Fixed on their original date.
+    - A server whose version names no release gets nothing definite, rather than a guess.
+
+    Tested: 2016, 2019, 2022 and 2025, patched and behind; a version naming no release; both ways of closing; a wrongly reopened one.
+
+    Still owed before a release: the Known exploited counts on production, before and after.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 Found by Steve on production (v0.73.0), 1 Jan 2027, on AST-2 MPATLHVHOST2. **Independent** (no migration or API change expected).
 
