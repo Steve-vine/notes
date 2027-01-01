@@ -1,17 +1,22 @@
 ---
 id: 01MB8F206X5X1G4RS1AVAH4D1K
 created: 2027-01-01T11:09:45.053625Z
-updated: 2027-01-01T16:01:52.554102Z
+updated: 2027-01-01T17:29:51.547441Z
 type: task
 title: 'Inventory lists: one standard column order across Technology assets, Devices, Code and images, Data assets and Software assets; Software''s "Title" is called Name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2806
 sprint: svc4rgm
+comments:
+- id: 01MB94SZB1EDQW0X5AGY2KXTD1
+  author: Steve Vine
+  at: 2027-01-01T17:29:50.689387Z
+  text: 'Done (PR #2793, merged). The five Inventory lists put their columns in one order, held by a test so a new column can''t break it. Software''s Title column is now headed Name. Anyone''s saved column choices are unaffected. Tested: 209 screen tests. Not yet on staging.'
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Suggest a standard order for Technology assets, Devices, Code and images, Data assets and software assets so that columns that appear on more than one screen are always in the same order." Shown the order below and the rename: "Yes, log that as one task in sprint 147".
 
