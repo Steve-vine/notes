@@ -1,7 +1,7 @@
 ---
 id: 01MB8G7TEK6DZDXJHZ9EZFFPTM
 created: 2027-01-01T11:30:24.33959Z
-updated: 2027-01-01T12:50:06.695887Z
+updated: 2027-01-01T14:13:13.681794Z
 type: task
 title: 'Products still count the software on decommissioned servers: leave it out of product counts, machine lists and Versions to read'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** told that three servers on Products ▸ Versions to read look retired: "MPWXInjixo, MPWXVeeamBR and MPWXVEEAMENT are already decomissioned in Compass."
 
