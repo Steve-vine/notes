@@ -1,12 +1,22 @@
 ---
 id: 01MB8CB4ATHHDCQ16S9XFBJ0M0
 created: 2027-01-01T10:22:18.45817Z
-updated: 2027-01-01T15:19:55.305133Z
+updated: 2027-01-01T16:27:06.85032Z
 type: task
 title: 'Inventory ▸ Technology assets: Vulnerabilities becomes "Open vulnerabilities", and it and Missing patches show a pill for each severity, as on Code and images'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2799
 sprint: svc4rgm
+comments:
+- id: 01MB9173Q2WW8P5A7PTC1W9TGE
+  author: Steve Vine
+  at: 2027-01-01T16:27:06.850154Z
+  text: |-
+    Built and merged (PR #2787), for staging with the rest of sprint 147.
+
+    Technology assets shows a pill for each severity under Open vulnerabilities and Missing patches, each with its count, and the overdue number on hover. Sorting puts the worst first.
+
+    Checked: 117 Inventory screen tests passed, full suite green.
 assignee: steve
 label:
 - improvement
