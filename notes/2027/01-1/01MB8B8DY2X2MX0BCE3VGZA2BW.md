@@ -1,7 +1,7 @@
 ---
 id: 01MB8B8DY2X2MX0BCE3VGZA2BW
 created: 2027-01-01T10:03:21.410371Z
-updated: 2027-01-01T10:03:24.514698Z
+updated: 2027-01-01T10:09:03.96515Z
 type: task
 title: A request still works when the account or group has been moved or renamed in Active Directory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 ## Why
 
