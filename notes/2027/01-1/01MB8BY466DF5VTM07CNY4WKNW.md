@@ -1,0 +1,41 @@
+---
+id: 01MB8BY466DF5VTM07CNY4WKNW
+created: 2027-01-01T10:15:12.326339Z
+updated: 2027-01-01T10:15:14.45988Z
+type: task
+title: 'Production: recount past days'' server patches, so Missing patches over time and Patching SLA by month read on one scale'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2797
+sprint: svc4rgm
+assignee: steve
+label:
+- bug
+priority: high
+task_status: backlog
+---
+**Steve, 1 Jan 2027 (testing production on v0.73.0):** "The missing patches over time graph now shows much lower values but the historic numbers are very high so all new values not visible due to the scale, was it not possible to get the historic values?"
+
+## What's wrong
+It is possible, and built (COM-2782, COM-2783), but it hasn't been run on production. Until then:
+- **Missing patches over time, servers:** 17 to 31 December count one per vulnerability (30,514 on 30 December); from the upgrade one per patch (47 on 1 January). Devices were always counted by patch.
+- **Patching against targets and Patching SLA by month, servers:** January reads 1,486 patched, all on time (Critical 84, High 1,359, Medium 43), and December 6,440. Production was upgraded at about 09:00 GMT on 1 January, so closures before then were recorded the old way. That is the likely cause; the dry run must confirm it, and anything recorded after the upgrade that still counts per vulnerability is a new bug.
+
+## To do
+An operator job, no code expected. It changes production's past records, so **Steve sees the before and after figures first, then says go**.
+1. Restore production's early-morning backups of 1 January (holds 31 December's evening) and 2 January (holds 1 January's, needed for closures on 1 January) the way the earlier ones were done: to scratch, one at a time, deleted after. Add their files to ~/compass-patch-history/, which already holds 17 to 30 December.
+2. Dry run: `python -m compass_api.cli recount-patch-history <folder>`. Show Steve each day, and December's and January's closed patches, before and after.
+3. On Steve's go, the same with `--apply`. Originals are kept beside the new figures.
+4. Steve checks the graphs; then delete ~/compass-patch-history/.
+
+## Know before
+- Earlier preview: 30 December goes from 30,514 to 39 patches; 6,440 closed records become 102 patches.
+- Past days count what Compass's own checks found. Patches only Automox or Azure report count from the upgrade on (ADR 0205), so expect a small step up there.
+- A day whose backup doesn't match that night's record is left alone and named, never estimated.
+- **Deadline:** read the backups by about 17 January 2027, before they expire.
+
+## Done when
+- On production, the servers' graph from 17 December reads in the same range as today's figure.
+- December's and January's server figures in Patching against targets and Patching SLA by month count patches.
+- Originals are kept, the scratch copies are gone, and Steve has checked it.
+
+Independent. Not started: waiting for Steve. Best from 2 January, once that morning's backup exists, so it is done in one go.
