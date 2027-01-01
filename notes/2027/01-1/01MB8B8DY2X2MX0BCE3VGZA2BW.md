@@ -1,17 +1,29 @@
 ---
 id: 01MB8B8DY2X2MX0BCE3VGZA2BW
 created: 2027-01-01T10:03:21.410371Z
-updated: 2027-01-01T10:09:03.96515Z
+updated: 2027-01-01T11:34:48.946468Z
 type: task
 title: A request still works when the account or group has been moved or renamed in Active Directory
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2796
 sprint: st5307n
+comments:
+- id: 01MB8GFSNC3B70TC7TGRJWECQN
+  author: Steve Vine
+  at: 2027-01-01T11:34:45.676572Z
+  text: |-
+    Pre-UAT on staging (464fbe4c5), 1 Jan 2027.
+
+    Couldn't check in the browser: it needs a real account moved between OUs just before a request runs. Covered by tests, including ones against a real domain controller in CI: accounts and groups moved after Compass last read them are still found, by their permanent ID.
+
+    For Steve to look at: move a test account to another OU, then run a request for it before the next directory sync. It should go through.
+
+    PR #2770. Not released.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 ## Why
 

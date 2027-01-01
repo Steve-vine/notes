@@ -1,17 +1,36 @@
 ---
 id: 01MB8B1N04KXPRC71SF47WD8E5
 created: 2027-01-01T09:59:39.268331Z
-updated: 2027-01-01T10:19:20.910267Z
+updated: 2027-01-01T11:34:47.371982Z
 type: task
 title: 'A leaver loses all their access: every group, mailbox and list, not only what a role or rule gave them'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2795
 sprint: st5307n
+comments:
+- id: 01MB8GFP7JK5DF4NCZSPX9HG2S
+  author: Steve Vine
+  at: 2027-01-01T11:34:42.162876Z
+  text: |-
+    Pre-UAT on staging (464fbe4c5), 1 Jan 2027, E2E Test Company.
+
+    Passed: the Leaver form and the request page.
+    - As the access manager: Access > Requests > New request > Leaver, and chose someone with a lot of access. "What this removes" listed 122 groups, 11 shared mailbox rights (including "can send as" and "can send on behalf of") and 8 groups they own. "Stays after this (54)" opened to each item with its reason. The counts in the side panel matched. Cancelled without submitting.
+    - Read the same preview for 80 people: all answered, 36 ms on average.
+    - Raised a leaver for the Compass Test person (ACR-405). The request page showed "Losing access" and "Stays after this (7)". Withdrew it; nothing ran.
+
+    Couldn't check: the removals themselves. They need a real leaver, and staging's directory holds real accounts. They are covered by tests only.
+
+    For Steve to look at: run a leaver for a throwaway account that holds a hand-given mailbox "send as", a list right and a group shared with another owner. All should go, and anything Compass can't change should be an urgent to-do.
+
+    To confirm in ADR 0206: (1) ownership goes unless they're the only active owner; (2) no group is exempt, including licensing groups; (3) people who already left keep their leftovers until another leaver is raised for them.
+
+    Screenshots: ~/compass-uat/sprint-146/COM-2795/. PR #2772. Not released.
 assignee: steve
 label:
 - feature
 priority: high
-task_status: active
+task_status: review
 ---
 ## Why
 
