@@ -1,7 +1,7 @@
 ---
 id: 01MB8W1DRS9KJZS1DSHBSAFS5Y
 created: 2027-01-01T14:56:37.657886Z
-updated: 2027-01-01T14:56:40.197551Z
+updated: 2027-01-01T17:26:58.531411Z
 type: task
 title: 'Vulnerabilities: one that comes back keeps its original clock, unless it comes back on a new machine in the asset'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Steve, 1 Jan 2027:** "I don't think the clock should restart when a vulnerability comes back, with one exception, it's on a new device assigned to an asset, e.g. new karpenter nodes."
 
