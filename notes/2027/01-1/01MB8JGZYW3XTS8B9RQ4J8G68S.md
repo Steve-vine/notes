@@ -1,7 +1,7 @@
 ---
 id: 01MB8JGZYW3XTS8B9RQ4J8G68S
 created: 2027-01-01T12:10:22.044551Z
-updated: 2027-01-01T18:32:53.198011Z
+updated: 2027-01-01T20:04:34.208502Z
 type: task
 title: 'Technology assets: sources and "Not checked" say what is true (no "checked exactly" on unchecked servers, the right reason, the right source credited)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,10 @@ comments:
     7. Polaris says Not assessed for an asset with nothing open that nothing checks, instead of None open.
 
     Two existing tests still expected "None open" and were updated to match point 7.
+- id: 01MB9DN9905KNEWX347M1274GE
+  author: Steve Vine
+  at: 2027-01-01T20:04:34.208282Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed on AST-69: the server agent is credited, and the operating system reads checked exactly because it was. Couldn''t check a switched-off server or one whose software was never read; look at one on production.'
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01MB8F9ZKHE2GQZQ308WEZ43MA
 created: 2027-01-01T11:14:06.577891Z
-updated: 2027-01-01T16:04:06.699323Z
+updated: 2027-01-01T20:04:14.775559Z
 type: task
 title: 'Inventory ▸ Discovered: the tab and its Products button count what''s waiting in Products, not only resources'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     The Discovered tab and its Products button now count what waits in Products: products to map, versions to read and rules to approve, with the detail on hover. The count is kept for 15 minutes and refreshed as soon as anything in Products changes (it takes about 3 seconds to work out on staging's 67,727 installs).
 
     Checked: 78 screen tests, map and version-rule tests, full suite green.
+- id: 01MB9DMP9Q1V06VRF1YVQMYE5X
+  author: Steve Vine
+  at: 2027-01-01T20:04:14.775327Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. The tab reads 48: 2 resources awaiting a decision and 46 in Products (38 to map, 8 waiting for approval).'
 assignee: steve
 label:
 - bug

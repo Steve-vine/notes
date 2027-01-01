@@ -1,7 +1,7 @@
 ---
 id: 01MB8F206X5X1G4RS1AVAH4D1K
 created: 2027-01-01T11:09:45.053625Z
-updated: 2027-01-01T17:29:51.547441Z
+updated: 2027-01-01T20:04:13.712817Z
 type: task
 title: 'Inventory lists: one standard column order across Technology assets, Devices, Code and images, Data assets and Software assets; Software''s "Title" is called Name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,10 @@ comments:
   author: Steve Vine
   at: 2027-01-01T17:29:50.689387Z
   text: 'Done (PR #2793, merged). The five Inventory lists put their columns in one order, held by a test so a new column can''t break it. Software''s Title column is now headed Name. Anyone''s saved column choices are unaffected. Tested: 209 screen tests. Not yet on staging.'
+- id: 01MB9DMN8GH7JXDM2P30ZMDJDK
+  author: Steve Vine
+  at: 2027-01-01T20:04:13.712563Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. All five lists run Ref, Name, Kind, Status, Owner… in one order, and Software''s Title is Name.'
 assignee: steve
 label:
 - improvement

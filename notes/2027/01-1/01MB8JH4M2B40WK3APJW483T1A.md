@@ -1,7 +1,7 @@
 ---
 id: 01MB8JH4M2B40WK3APJW483T1A
 created: 2027-01-01T12:10:26.818837Z
-updated: 2027-01-01T18:57:50.548241Z
+updated: 2027-01-01T20:04:34.516016Z
 type: task
 title: 'Devices: no "last seen 739981 days ago", no Up to date for a device that never reported, and a decommissioned server isn''t shown as a Windows 10 workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,10 @@ comments:
     3. Builds only Windows Server has are never read as Windows 10, and a decommissioned server's device stays off Devices.
     4. A device that says it runs something that isn't a system Compass knows (a printer's firmware) isn't expected to have EDR or MDM: it reads Unknown.
     5. "10.0.19045.2846" on its own is Windows 10, a workstation.
+- id: 01MB9DN9JM9NFXPRV34K62SY5D
+  author: Steve Vine
+  at: 2027-01-01T20:04:34.515731Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check. No test device has never reported and none is a printer; covered by tests. Look for them on production''s Devices after the upgrade.'
 assignee: steve
 label:
 - bug

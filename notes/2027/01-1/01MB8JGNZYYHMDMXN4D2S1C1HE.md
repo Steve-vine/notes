@@ -1,7 +1,7 @@
 ---
 id: 01MB8JGNZYYHMDMXN4D2S1C1HE
 created: 2027-01-01T12:10:11.838524Z
-updated: 2027-01-01T17:40:43.507215Z
+updated: 2027-01-01T20:04:19.865409Z
 type: task
 title: 'Inventory ▸ Overview: every number matches the list it opens (never confirmed accurate, not checked yet, waiting for a patch, out-of-support software, awaiting a decision)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,6 +15,10 @@ comments:
     Done (PR #2794, merged). Every number on Inventory ▸ Overview now counts what the list it opens lists: unverified code and images have their own line, "Not checked yet" opens exactly those devices or servers, "Waiting for a patch" and "Carrying out-of-support software" match their lists, and "Discovered, by where found" opens its own source's items.
 
     After the release, on production: the seven Intune compliance settings in Discovered come from the Inventory feed on the Intune integration, not from code. To leave them out as agreed (64 to 57), discard the seven and/or switch that feed off. I haven't done either. Not yet on staging.
+- id: 01MB9DMV8S2D2GAYHYNGDH9P8V
+  author: Steve Vine
+  at: 2027-01-01T20:04:19.865204Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. Clicked every number on Inventory ▸ Overview: each opens a list with that many rows. The exception is by design: "Available patches" and "Overdue patches" count patches and open the servers missing them (5 patches, 3 servers). The change-log line now says so (COM-2839''s PR).'
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01MB8T670ZYY88FDYMNXEET9V1
 created: 2027-01-01T14:24:17.439098Z
-updated: 2027-01-01T15:47:47.912069Z
+updated: 2027-01-01T20:04:20.922579Z
 type: task
 title: 'Discovered ▸ Products: products with nothing installed can''t be found or opened'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     Discovered ▸ Products has a switch, "Include products with nothing installed". The count follows it. A search that matches only hidden products says so, with "Show it". The product's window says "Installed on nothing."
 
     Checked: 48 screen tests, 5 catalogue tests, full suite green.
+- id: 01MB9DMW9TY7ZTMQKEFS79ZT98
+  author: Steve Vine
+  at: 2027-01-01T20:04:20.922397Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. The switch takes the list from 18 products to 44; one with nothing installed opens, with its catalogue entry and "Installed on nothing".'
 assignee: steve
 label:
 - improvement

@@ -1,7 +1,7 @@
 ---
 id: 01MB8EGDBZ6TDV2GYNYZ0RM2J5
 created: 2027-01-01T11:00:08.703114Z
-updated: 2027-01-01T16:58:22.919815Z
+updated: 2027-01-01T20:04:10.875351Z
 type: task
 title: 'Inventory ▸ Devices: a Status column (Live, Missing, Gone), and the "Device" column is called Name'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     Inventory ▸ Devices has a Status column and filter: Live, Missing or Gone. The "Device" column is now headed "Name". Polaris can filter by the same status.
 
     Checked: 69 backend and 168 screen tests pass.
+- id: 01MB9DMJFVXY3345ATHP5P8F62
+  author: Steve Vine
+  at: 2027-01-01T20:04:10.875183Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. Status filters to 35 Live and 1 Missing, 36 in all; the first column is called Name. None is Gone on staging.'
 assignee: steve
 label:
 - improvement

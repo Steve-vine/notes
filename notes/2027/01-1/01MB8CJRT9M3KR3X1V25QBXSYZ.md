@@ -1,7 +1,7 @@
 ---
 id: 01MB8CJRT9M3KR3X1V25QBXSYZ
 created: 2027-01-01T10:26:28.809166Z
-updated: 2027-01-01T16:51:05.108238Z
+updated: 2027-01-01T20:04:06.80074Z
 type: task
 title: 'Inventory ▸ Devices: an "Open vulnerabilities" column, and Missing patches as a pill for each severity, as on Technology assets; a device''s window leaves missing patches out of its vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,10 @@ comments:
     Checked: 12 backend and 159 screen tests pass.
 
     Before a release I'll count on production the patch entries in Vulnerabilities on devices that aren't in the device's own patch list, as those would leave both counts.
+- id: 01MB9DMEGGMR6ZDQQTSTGWK426
+  author: Steve Vine
+  at: 2027-01-01T20:04:06.800545Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed for the columns, and a device''s window counts its missing patches on their own line (E2E-LT-20: 8). To look at on production: staging has few devices with real vulnerabilities, so check one laptop''s Open vulnerabilities against its window.'
 assignee: steve
 label:
 - improvement

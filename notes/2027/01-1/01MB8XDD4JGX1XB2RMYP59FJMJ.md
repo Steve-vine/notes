@@ -1,7 +1,7 @@
 ---
 id: 01MB8XDD4JGX1XB2RMYP59FJMJ
 created: 2027-01-01T15:20:38.802544Z
-updated: 2027-01-01T19:46:08.163405Z
+updated: 2027-01-01T20:04:26.759956Z
 type: task
 title: 'Vulnerabilities ▸ Overview: a "Vulnerability SLA by month" bar graph, one bar per SLA each month, like Inventory''s Patching SLA by month'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,13 @@ comments:
     Left out: no fix-by date, Informational, Out of support, and those closed only because their server was excluded from a check. Missing updates count here as well as in Inventory's graph.
 
     The past isn't filled in by the release. A job does that, and needs Steve's go. On a copy of production from this morning it would record 28,604 fixes. December would read: Critical, known exploited and internet-facing 50% (1 of 2), Critical 59% (935 of 1,590), High 70% (11,188 of 15,870), Medium 53% (2,898 of 5,430), Low 67% (3,775 of 5,648). Fixes reopened since are missing from it, and it uses today's severity.
+- id: 01MB9DN207A9TCTV3N6R3WZEE1
+  author: Steve Vine
+  at: 2027-01-01T20:04:26.759783Z
+  text: |-
+    Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. Recorded and fixed two test vulnerabilities: High on time reads 100% (1 of 1), Critical late reads 0% (0 of 1). Reopening the late one left the month unchanged. Looked at in light and dark. Staging has one month only; three and twelve months are covered by tests.
+
+    On production the graph starts with January until past months are filled in, which waits for your go. Dry-run figures for December: Critical, exploited, internet-facing 50% (1 of 2), Critical 59%, High 70%, Medium 53%, Low 67%.
 assignee: steve
 label:
 - feature

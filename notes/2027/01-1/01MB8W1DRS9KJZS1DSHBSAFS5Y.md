@@ -1,7 +1,7 @@
 ---
 id: 01MB8W1DRS9KJZS1DSHBSAFS5Y
 created: 2027-01-01T14:56:37.657886Z
-updated: 2027-01-01T19:46:08.095165Z
+updated: 2027-01-01T20:04:33.919101Z
 type: task
 title: 'Vulnerabilities: one that comes back keeps its original clock, unless it comes back on a new machine in the asset'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,10 @@ comments:
     Existing ones aren't changed by the release. A job lists them first: on a copy of production from this morning, 7 would move, all on the US production Deepgram node pool (VUL-4441, 4445, 4460, 4466, 4479, 4493, 4498). All 7 are overdue today and none would be. It needs Steve's go before it changes them.
 
     Limit: a machine that joined just before the earlier one's fix was noticed counts as already there, so it keeps the original clock.
+- id: 01MB9DN8ZZ1K2PHJSREQ53RTKP
+  author: Steve Vine
+  at: 2027-01-01T20:04:33.918873Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed for the ordinary case: one fixed and reopened kept its first-seen date (10 Dec) and fix-by date (17 Dec). Couldn''t check a comeback on a new machine, which needs a real cluster; the five cases are covered by tests. The 7 already on production wait for your go.'
 assignee: steve
 label:
 - improvement

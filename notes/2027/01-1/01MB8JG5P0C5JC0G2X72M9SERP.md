@@ -1,7 +1,7 @@
 ---
 id: 01MB8JG5P0C5JC0G2X72M9SERP
 created: 2027-01-01T12:09:55.136535Z
-updated: 2027-01-01T19:46:09.975138Z
+updated: 2027-01-01T20:04:34.1698Z
 type: task
 title: 'Software register: an entry lists only the machines that have that product, and its Advisories count machines, not copies'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,6 +41,10 @@ comments:
     To know: several entries named after one version are linked to the whole product, so they now list every version of it. SFT-1 "Windows Server Datacenter 2019", SFT-85 "SQL Server 2017", SFT-91 "Python 3.6" and SFT-6 "Ubuntu 18.04 LTS" are examples. Rename them, or link an entry meant for the whole product.
 
     Known gap: 114 installs of 40 minor titles (Visual Studio and SQL Server parts, updaters, ASP.NET Core shared framework) sat under the wrong entry and now show nowhere on an asset's Software tab. Products still lists them and advisories still cover them.
+- id: 01MB9DN97SY84WPDN0787451JJ
+  author: Steve Vine
+  at: 2027-01-01T20:04:34.169577Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed for 7-Zip: SFT-54 lists 4 devices, the same 4 as Products. On a copy of production 48 of 347 entries change, and SFT-76 drops to none. To look at after the upgrade: SFT-38, 46, 73, 76 and 85. Left over: 114 minor installs that show under no entry (COM-2838, backlog).'
 assignee: steve
 label:
 - bug

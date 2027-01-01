@@ -1,7 +1,7 @@
 ---
 id: 01MB8EG6MT2K812B5AXJSJDF2P
 created: 2027-01-01T11:00:01.818002Z
-updated: 2027-01-01T17:29:50.663007Z
+updated: 2027-01-01T20:04:10.836538Z
 type: task
 title: 'Inventory ▸ Technology assets and Data assets: a Business service column and filter, as on Code and images'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,10 @@ comments:
   author: Steve Vine
   at: 2027-01-01T17:29:49.503503Z
   text: 'Done (PR #2792, merged). Technology assets and Data assets have a Business service column: each service on its own line, a retired one dimmed. Both lists filter by business service, including "No business service", and Polaris can ask the same. Tested: backend lists and filters, and the Inventory screens. Not yet on staging.'
+- id: 01MB9DMJEMBN7AZS53HYKDS29P
+  author: Steve Vine
+  at: 2027-01-01T20:04:10.836371Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed: the column and the filter are on Technology assets and the column on Data assets; "none" lists the assets with no service. No test asset has a business service, so check a filled-in column on production.'
 assignee: steve
 label:
 - improvement

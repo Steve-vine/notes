@@ -1,7 +1,7 @@
 ---
 id: 01MB8HYP2G67HX8QHJ5HS003BJ
 created: 2027-01-01T12:00:22.096782Z
-updated: 2027-01-01T19:46:03.643933Z
+updated: 2027-01-01T20:04:17.336838Z
 type: task
 title: 'Technology asset: show open vulnerabilities as Software flaws and Configuration separately'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     A technology asset shows its open vulnerabilities as Software flaws and Configuration, each with its worst severity and count, in the facts row and in Security health. "Other" shows only where there is another kind, so the figures always add up to the total. Each opens the Vulnerabilities tab on exactly its own entries.
 
     Two things to know: software Compass finds out of support counts under Configuration, and the figure says so on hover. The Vulnerabilities tab's own count stays the total.
+- id: 01MB9DMRSR9PEHVMVJTQAE8JPW
+  author: Steve Vine
+  at: 2027-01-01T20:04:17.336642Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed on three assets. Software flaws and Configuration read 654 and 5, 90 and 4, 41 and 1; each opens exactly that many and they add up to the tab''s total.'
 assignee: steve
 label:
 - improvement

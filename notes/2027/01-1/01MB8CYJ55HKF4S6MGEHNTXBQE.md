@@ -1,7 +1,7 @@
 ---
 id: 01MB8CYJ55HKF4S6MGEHNTXBQE
 created: 2027-01-01T10:32:55.205631Z
-updated: 2027-01-01T16:53:47.241518Z
+updated: 2027-01-01T20:04:08.37664Z
 type: task
 title: 'Inventory ▸ Code and images and Devices: the Sources column looks like Technology assets'''
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     Devices and Code and images now show their Sources the way Technology assets do: a pill for each source, and one that no longer has the item dimmed with "No longer there".
 
     Checked: 15 backend and 160 screen tests pass.
+- id: 01MB9DMG1RCYSWX6AP85DPWESZ
+  author: Steve Vine
+  at: 2027-01-01T20:04:08.376449Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed on Devices: one pill for each integration, coloured by how current it is. Couldn''t check: Code and images (the test company has none) and the dimmed pill for a source that dropped the device; both are covered by automated tests.'
 assignee: steve
 label:
 - improvement

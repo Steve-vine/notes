@@ -1,7 +1,7 @@
 ---
 id: 01MB8GWM2HZNBAFMP709HXFK7P
 created: 2027-01-01T11:41:45.937117Z
-updated: 2027-01-01T15:40:04.061388Z
+updated: 2027-01-01T20:04:14.811585Z
 type: task
 title: 'Products ▸ Versions to read and To map: open the number of machines to see which ones they are'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,10 @@ comments:
     In Discovered ▸ Products, each entry's number of servers and devices now opens the list of them: the machine, the version it gives, which source said so, when it was last seen and who uses it. Where advisories wait on a version, they are named too. Polaris gives the same lists.
 
     Checked: version rules, map and assistant tests, 47 screen tests; full test suite green.
+- id: 01MB9DMPAVD1HVJR8SQDHBFXJM
+  author: Steve Vine
+  at: 2027-01-01T20:04:14.811386Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed on To map: osquery''s "2 servers" opens the two, with version, source, last seen and owner. Versions to read is empty on staging, so look at that one on production.'
 assignee: steve
 label:
 - improvement

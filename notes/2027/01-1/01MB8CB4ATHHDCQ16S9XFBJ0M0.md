@@ -1,7 +1,7 @@
 ---
 id: 01MB8CB4ATHHDCQ16S9XFBJ0M0
 created: 2027-01-01T10:22:18.45817Z
-updated: 2027-01-01T16:27:08.414501Z
+updated: 2027-01-01T20:04:05.614454Z
 type: task
 title: 'Inventory ▸ Technology assets: Vulnerabilities becomes "Open vulnerabilities", and it and Missing patches show a pill for each severity, as on Code and images'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     Technology assets shows a pill for each severity under Open vulnerabilities and Missing patches, each with its count, and the overdue number on hover. Sorting puts the worst first.
 
     Checked: 117 Inventory screen tests passed, full suite green.
+- id: 01MB9DMDBE6FDYP326A74V83Q1
+  author: Steve Vine
+  at: 2027-01-01T20:04:05.614278Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. Open vulnerabilities and Missing patches show a pill for each severity; AST-71 shows Critical 62, High 595, Medium 2. Screenshot: ~/compass-uat/sprint-147/COM-2799/.'
 assignee: steve
 label:
 - improvement

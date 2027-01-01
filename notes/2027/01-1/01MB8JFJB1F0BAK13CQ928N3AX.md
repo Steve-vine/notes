@@ -1,7 +1,7 @@
 ---
 id: 01MB8JFJB1F0BAK13CQ928N3AX
 created: 2027-01-01T12:09:35.329474Z
-updated: 2027-01-01T13:44:18.148293Z
+updated: 2027-01-01T20:04:18.340539Z
 type: task
 title: 'Patching tab names the wrong Windows update: a server''s patch must be named by the newest build it needs, so installing it closes everything listed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,10 @@ comments:
     - The same name shows on the Missing patches window and the asset's Patching tab. Entries a source reports for the same patch still count once.
 
     Tested: the patch and server patching tests, and the Inventory figures.
+- id: 01MB9DMSS40TDKGMDQXETFFECY
+  author: Steve Vine
+  at: 2027-01-01T20:04:18.340331Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. AST-71''s Patching tab shows one Windows patch, KB5143582, closing 654 vulnerabilities.'
 assignee: steve
 label:
 - bug

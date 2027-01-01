@@ -1,7 +1,7 @@
 ---
 id: 01MB8WNSY0TXEBDX94KZXP5N30
 created: 2027-01-01T15:07:45.472288Z
-updated: 2027-01-01T19:46:06.658152Z
+updated: 2027-01-01T20:04:24.667183Z
 type: task
 title: 'Vulnerabilities ▸ Overview: remove the endpoints and unmatched notes above the figures'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,6 +15,10 @@ comments:
     Merged to main (#2801). Not on staging yet.
 
     The endpoints note and the unmatched findings note are gone from Vulnerabilities ▸ Overview, in every state. No figure changes, and the Possible note stays.
+- id: 01MB9DMZYVVA6WC2SH07Q6FBSX
+  author: Steve Vine
+  at: 2027-01-01T20:04:24.667046Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. Neither note shows, with no filter or with Kind set.'
 assignee: steve
 label:
 - improvement

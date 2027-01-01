@@ -1,7 +1,7 @@
 ---
 id: 01MB8VDBDMWDHZVPGJPH8KV8FG
 created: 2027-01-01T14:45:39.892666Z
-updated: 2027-01-01T19:46:06.764882Z
+updated: 2027-01-01T20:04:24.558575Z
 type: task
 title: 'Vulnerabilities ▸ Register by fix: name the newest update that closes everything, and show one upgrade as one row'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,10 @@ comments:
     Links kept from the old wording still open the whole row. On staging's wordings, 828 separate lines become 458 upgrades.
 
     After the release, check MPWXHVHOST4 and PHP 8.3.36.
+- id: 01MB9DMZVESPQ48TB37X447FD9
+  author: Steve Vine
+  at: 2027-01-01T20:04:24.558407Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed for Windows: one row, "Install KB5143582", closing 692 on 2 systems. Staging has no PHP with several advisories, so check MPWXHVHOST4 and PHP 8.3.36 after production is upgraded.'
 assignee: steve
 label:
 - bug

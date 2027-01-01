@@ -1,7 +1,7 @@
 ---
 id: 01MB8H8NJVGJSEYHNDKPQW2QBM
 created: 2027-01-01T11:48:20.699829Z
-updated: 2027-01-01T16:12:31.109886Z
+updated: 2027-01-01T20:04:16.190452Z
 type: task
 title: 'Discovered ▸ Products: a Rules view listing every rule, where one can be edited or withdrawn'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     Products has a Rules view listing every rule, opening on the approved ones, with filters for kind and state, search and sorting. Each rule has its own address and every wording it has had, and a product's window names the rule behind each title. Edit keeps the rule's number: the change waits for approval while the rule works as it was, or someone who can approve saves and approves in one go. A rule can be withdrawn with a reason after a preview, and a proposal can be corrected before it's decided. Polaris can read and edit a rule too.
 
     Checked: full unit suite (6,713) and 74 screen tests passed. It has a database change (1082).
+- id: 01MB9DMQNYAKMHWZ7JW0S53KTB
+  author: Steve Vine
+  at: 2027-01-01T20:04:16.190226Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. Edited SMR-2 as one admin: it kept its number and stayed Approved with the edit waiting. A second admin rejected it with a reason; the rule was unchanged and its history shows both. Screenshots: ~/compass-uat/sprint-147/COM-2812/.'
 assignee: steve
 label:
 - improvement

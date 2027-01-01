@@ -1,7 +1,7 @@
 ---
 id: 01MB8VDJVNGJ9ST2JRQGJNTVZ4
 created: 2027-01-01T14:45:47.5092Z
-updated: 2027-01-01T19:46:06.735021Z
+updated: 2027-01-01T20:04:22.39918Z
 type: task
 title: 'Vulnerabilities ▸ Overview: every figure counts what it says and opens the same list (Open by source, Average days to fix, Coverage, Fix-by targets)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,6 +21,10 @@ comments:
     - Fix-by targets: a Critical on the shorter target counts there only.
 
     On a copy of production from this morning, AWS goes from 9,956 to 9,419 and Version match from 13,942 to 13,898, because of the first point.
+- id: 01MB9DMXQZXH03Q5PS7FSXWV4B
+  author: Steve Vine
+  at: 2027-01-01T20:04:22.399017Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. Every number on the Overview opens a list of that size: the cards, Open by age, all eight sources and Coverage, whose new line reads "Other assets and company-wide: 5 open". Average days to fix opens those fixed in the last 90 days.'
 assignee: steve
 label:
 - bug

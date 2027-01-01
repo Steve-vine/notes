@@ -1,7 +1,7 @@
 ---
 id: 01MB8YF1G46TBV5DE0HQ6KEHPV
 created: 2027-01-01T15:39:00.996365Z
-updated: 2027-01-01T19:46:09.349275Z
+updated: 2027-01-01T20:04:29.058444Z
 type: task
 title: 'Vulnerabilities ▸ Register, Unmatched, Matches and imports: every column but the main one stays on one line'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,6 +15,10 @@ comments:
     Merged to main (#2808). Not on staging yet.
 
     In the Register (each one, by issue, by fix), Unmatched and its window, Matches, Imports, and the Vulnerabilities tabs of a technology asset and a Software entry, every column but the main one stays on one line. The main column never gets narrower than 300px, and a list too wide for the window scrolls sideways. Several sources show one to a line.
+- id: 01MB9DN482V275GERMBJ94Z84Z
+  author: Steve Vine
+  at: 2027-01-01T20:04:29.058287Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed at 1280 wide. In Each one, By issue and By fix only the title, issue or fix wraps; Unmatched, Matches and Imports were looked at too. Screenshots: ~/compass-uat/sprint-147/COM-2837/.'
 assignee: steve
 label:
 - improvement
