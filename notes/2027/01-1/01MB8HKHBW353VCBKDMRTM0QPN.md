@@ -1,7 +1,7 @@
 ---
 id: 01MB8HKHBW353VCBKDMRTM0QPN
 created: 2027-01-01T11:54:16.828142Z
-updated: 2027-01-01T12:50:06.726082Z
+updated: 2027-01-01T12:57:39.006209Z
 type: task
 title: 'Known exploited judges each Windows server by its own release only: a fully patched Windows Server 2022 is told to install Windows Server 2025 builds'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 Found by Steve on production (v0.73.0), 1 Jan 2027, on AST-2 MPATLHVHOST2. **Independent** (no migration or API change expected).
 
