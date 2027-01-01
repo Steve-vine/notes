@@ -1,7 +1,7 @@
 ---
 id: 01MB8XDD4JGX1XB2RMYP59FJMJ
 created: 2027-01-01T15:20:38.802544Z
-updated: 2027-01-01T15:20:44.774907Z
+updated: 2027-01-01T17:40:45.740605Z
 type: task
 title: 'Vulnerabilities ▸ Overview: a "Vulnerability SLA by month" bar graph, one bar per SLA each month, like Inventory''s Patching SLA by month'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Steve, 1 Jan 2027:** "Create a new 'Vulnerability SLA by month' based on the Inventorys 'Patching SLA by month' but for Vulnerabilities."
 

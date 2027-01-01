@@ -1,17 +1,22 @@
 ---
 id: 01MB8JGSK7GCW1NGAYF7R4THYB
 created: 2027-01-01T12:10:15.527493Z
-updated: 2027-01-01T16:26:12.471627Z
+updated: 2027-01-01T17:40:45.564915Z
 type: task
 title: 'Vulnerabilities ▸ Coverage: Workstations counts workstations only, not phones, tablets and printers'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2822
 sprint: svc4rgm
+comments:
+- id: 01MB95DXXYWA0J6RWRPY78QQYH
+  author: Steve Vine
+  at: 2027-01-01T17:40:44.606038Z
+  text: 'Done (PR #2795, merged). Coverage''s Workstations counts desktops and laptops only. Points already on the graph can''t be corrected, because which machines they counted wasn''t kept. Not yet on staging.'
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 
