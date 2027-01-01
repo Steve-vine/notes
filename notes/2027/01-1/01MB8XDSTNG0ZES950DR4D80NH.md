@@ -1,0 +1,32 @@
+---
+id: 01MB8XDSTNG0ZES950DR4D80NH
+created: 2027-01-01T15:20:51.797291Z
+updated: 2027-01-01T15:20:54.059272Z
+type: task
+title: 'Vulnerabilities ▸ Overview: "Known vulnerabilities over time" full width, with "Found and fixed, by week" and "Open by age" side by side beneath it'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2836
+sprint: svc4rgm
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: backlog
+---
+**Steve, 1 Jan 2027:** "Rename the 'Open over time' graph to 'Known vulnerabilities over time', then make it full width. Put 'Found and fixed, by week' on the next line down and move 'Open by age' up next to it."
+
+**Independent** (screen only: `app/frontend/src/vulnerabilities/OverviewTab.tsx`).
+
+## The new order, under the cards
+1. **Known vulnerabilities over time** (was Open over time): full width. It still shows what was open each day; only the name changes.
+2. **Found and fixed, by week** | **Open by age**, side by side, equal width.
+3. Vulnerability SLA by month, full width, when its own task (COM-2835) lands.
+4. **Systems with the most critical and high**, **Open by source** and the overdue by owner card. Moving Open by age leaves three here: three across on a wide screen, with no empty space (assumption, told to Steve).
+5. Coverage, as now.
+
+On a narrow screen everything stacks in this order.
+
+## Done when
+- The order and widths are as above, with no gap left where Open by age was, at laptop and wide sizes.
+- Open by age's columns all fit in half the width without the numbers wrapping.
+- The new name is used wherever the graph is named (Help, tests).
