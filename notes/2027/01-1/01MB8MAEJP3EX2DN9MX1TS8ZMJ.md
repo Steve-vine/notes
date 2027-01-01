@@ -1,17 +1,40 @@
 ---
 id: 01MB8MAEJP3EX2DN9MX1TS8ZMJ
 created: 2027-01-01T12:41:44.79016Z
-updated: 2027-01-01T13:44:13.759562Z
+updated: 2027-01-01T14:26:01.384264Z
 type: task
 title: 'Devices: a workstation on an old Windows build reads "Up to date" when its patching tool stops listing the Windows update'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2826
 sprint: svc4rgm
+comments:
+- id: 01MB8T97MD9BAAEE94E68WEHVY
+  author: Steve Vine
+  at: 2027-01-01T14:25:56.365502Z
+  text: |-
+    Merged in #2778 (ADR 0207).
+
+    What changes:
+    - Each Windows workstation's own build is compared with Microsoft's fixed builds. Everything it lacks is one patch, named by the newest update, due from its release date, with the source "Windows build". It counts in Patch status, the device's Missing patches, the Devices list, the Overview and Vulnerabilities.
+    - If the patch tool lists the same Windows update too, it is counted once.
+    - A device whose sources give no update number (DEV-58, DEV-1125) reads "Build not known", never Up to date.
+    - The month's update without a restart counts as patched.
+
+    One thing found while building: Microsoft leaves a few fixes out of the no-restart update and ships them separately, without changing the build (December: KB5141820, four PowerShell fixes). The build can't show whether that one is installed, so Compass doesn't judge a device by it. The patch tool still lists it where it's missing.
+
+    To know before a release:
+    - Overdue will rise: in the 1 January review, 33 workstations read Up to date while below December's build. The before and after figures from production are still owed to Steve.
+    - Windows 10 devices will show missing patches too. They already read Out of support.
+    - It takes effect within an hour of the upgrade, when the hourly task first puts Microsoft's builds together.
+
+    On the chain: migration 1080.
+
+    Tests: full CI green.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 ## What's wrong
 A device's patch status comes only from what its patching tool lists as missing. When the tool doesn't list the Windows update at all, the device reads **Up to date**, even though Compass already shows its Windows build and already knows from Microsoft that the build lacks a security patch.
