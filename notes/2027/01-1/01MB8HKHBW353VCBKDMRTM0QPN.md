@@ -1,0 +1,40 @@
+---
+id: 01MB8HKHBW353VCBKDMRTM0QPN
+created: 2027-01-01T11:54:16.828142Z
+updated: 2027-01-01T11:54:18.781084Z
+type: task
+title: 'Known exploited judges each Windows server by its own release only: a fully patched Windows Server 2022 is told to install Windows Server 2025 builds'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2813
+sprint: svc4rgm
+assignee: steve
+label:
+- bug
+priority: high
+task_status: backlog
+---
+Found by Steve on production (v0.73.0), 1 Jan 2027, on AST-2 MPATLHVHOST2. **Independent** (no migration or API change expected).
+
+## What's wrong
+AST-2 runs Windows Server 2022 at build 10.0.20348.6019. Its Patching tab correctly says no patches are missing, but its Vulnerabilities tab has 42 open "Windows Server … has a known flaw" entries from **Known exploited**, 4 of them Critical. Each compares the server with Windows **Server 2025**'s builds, for example VUL-115721: "Windows Server 10.0.20348.6019; fixed in 10.0.26100.6905". The same advisory says Windows Server 2022 is fixed in 10.0.20348.4297, which this server is past.
+
+- 39 were first raised on 28 Dec 2026 at 10:48.
+- 3 (VUL-45777, VUL-45850, VUL-46817) had been closed as fixed on 21 Dec when the server was patched, were reopened on 28 Dec, and now read overdue.
+
+It isn't one server. 39 servers carry the same CVE-2025-59287 entry, and Windows Server 2016 and 2019 machines are compared with 2022's and 2025's builds too. 3,307 open Known exploited entries on production match "Windows Server 10.0". Some will be genuine, on servers that really are behind, so the number that should close isn't known yet.
+
+## Cause (from reading the code; not reproduced in a test yet)
+COM-2745 (merged 28 Dec) judges software the server reports whether or not a linked entry covers it. `installed_links` in `core/security_feed/advisory_match.py` makes one link per Security Feed name of the product, and Windows Server has one name per release (2012 R2, 2016, 2019, 2022, 2025). `raise_for_company` passes those links to `judge`, which compares versions only and doesn't know release lines. So every server is judged against every release, and any build is "before" a later release's fix.
+
+Inference already handles this (COM-2737: `_by_line` / `_for_line`, using the `feed name` rules in `data/software_versions.toml`), and so does `judge_entries`. Only this path misses it.
+
+## Done when
+- A server is judged only against the advisory rows for its own release, for any product whose feed names mean a release line. Nothing names Windows in code.
+- A fully patched Windows Server 2022 has no open Known exploited entry for Windows; one that is behind still has it, naming its own release's build.
+- A server whose release can't be read never gets a definite finding from another release's row.
+- Wrong entries close by themselves on the next run. Check what reason the timeline gives: they were never true, so they shouldn't count as patched or vulnerabilities fixed in the figures, nor the three reopened ones as late.
+- Tests cover 2016, 2019, 2022 and 2025, patched and behind, and a product with one feed name is judged as before.
+- After release, on production: AST-2 has none of the 42, and the before and after counts for Known exploited are given to Steve.
+
+## Affects until then
+The Open vulnerabilities counts and severities for these servers, the known-exploited figures, overdue, and the By fix view.
