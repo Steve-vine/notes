@@ -1,15 +1,17 @@
 ---
 id: 01MB8JG9YEA9G1YX9EFPVS2320
 created: 2027-01-01T12:09:59.502149Z
-updated: 2027-01-01T12:09:59.502149Z
+updated: 2027-01-01T12:10:37.093277Z
 type: task
 title: 'Devices: a patch replaced by a newer one isn''t counted as patched'
-priority: high
-task_status: backlog
-label: bug
-assignee: steve
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2819
+sprint: svc4rgm
+assignee: steve
+label:
+- bug
+priority: high
+task_status: backlog
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent. Affects Patching against targets and Patching SLA by month, for devices.
 

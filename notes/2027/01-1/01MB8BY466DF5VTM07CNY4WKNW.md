@@ -1,12 +1,17 @@
 ---
 id: 01MB8BY466DF5VTM07CNY4WKNW
 created: 2027-01-01T10:15:12.326339Z
-updated: 2027-01-01T10:15:14.45988Z
+updated: 2027-01-01T12:10:42.085731Z
 type: task
 title: 'Production: recount past days'' server patches, so Missing patches over time and Patching SLA by month read on one scale'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2797
 sprint: svc4rgm
+comments:
+- id: 01MB8JHKH5972QJD26GREEZ972
+  author: Steve Vine
+  at: 2027-01-01T12:10:42.085546Z
+  text: 'Inventory review, 1 Jan 2027: January needs recounting too. Production already shows 1,486 server patches closed on 1 January (Critical 84, High 1,359, Medium 43), all 100% on time and with no average days for Critical and High, while only 47 are missing now. Likely cause, not proved: rows written one per vulnerability, with no release date, before v0.73.0 was installed that morning. Check that the recount covers 1 January, and that a closed patch with no release date isn''t counted as on time (`on_time` in core/fixed_patches.py does that today).'
 assignee: steve
 label:
 - bug

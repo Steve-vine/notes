@@ -1,15 +1,17 @@
 ---
 id: 01MB8JFR1HF3A9H6077YBJ3MJS
 created: 2027-01-01T12:09:41.169538Z
-updated: 2027-01-01T12:09:41.169538Z
+updated: 2027-01-01T12:10:34.785593Z
 type: task
 title: 'Exchange servers: a patched server isn''t judged on its old version, and Subscription Edition isn''t given Exchange 2019''s flaws'
-task_status: backlog
-assignee: steve
-priority: high
-label: bug
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2816
+sprint: svc4rgm
+assignee: steve
+label:
+- bug
+priority: high
+task_status: backlog
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Related to COM-2813 (same matching code); do them together or one after the other.
 

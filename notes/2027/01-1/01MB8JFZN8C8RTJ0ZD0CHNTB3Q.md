@@ -1,15 +1,17 @@
 ---
 id: 01MB8JFZN8C8RTJ0ZD0CHNTB3Q
 created: 2027-01-01T12:09:48.968286Z
-updated: 2027-01-01T12:09:48.968286Z
+updated: 2027-01-01T12:10:36.746695Z
 type: task
 title: 'Support dates: a release Compass has no dates for reads Support unknown, SQL Server service packs read their own release, and the out-of-support reason names the release that ended'
-task_status: backlog
-assignee: steve
-label: bug
-priority: high
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2817
+sprint: svc4rgm
+assignee: steve
+label:
+- bug
+priority: high
+task_status: backlog
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 
