@@ -1,7 +1,7 @@
 ---
 id: 01MB8HKHBW353VCBKDMRTM0QPN
 created: 2027-01-01T11:54:16.828142Z
-updated: 2027-01-01T13:32:20.357167Z
+updated: 2027-01-01T14:45:54.978572Z
 type: task
 title: 'Known exploited judges each Windows server by its own release only: a fully patched Windows Server 2022 is told to install Windows Server 2025 builds'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,14 @@ comments:
     Tested: 2016, 2019, 2022 and 2025, patched and behind; a version naming no release; both ways of closing; a wrongly reopened one.
 
     Still owed before a release: the Known exploited counts on production, before and after.
+- id: 01MB8VDT52M42B6BBNTREXZFTC
+  author: Steve Vine
+  at: 2027-01-01T14:45:54.978369Z
+  text: |-
+    From the Vulnerabilities review (production, 1 Jan 2027), two more test cases for after release:
+    - MPWXHVHOST4 runs Windows Server 2019 and is told to install Server 2022 and 2025 builds ("Update Windows Server to 10.0.20348.5020 or later. Update Windows Server to 10.0.26100.32690 or later."). These fill most of its By fix list.
+    - VUL-37186 (mpazdocshare): Azure and Version match both say it is fixed, and Known exploited reopened it on 28 Dec.
+    Known exploited had 3,377 open on 1 Jan. Compare after release: Open, Overdue and the Critical count should all fall.
 assignee: steve
 label:
 - bug
