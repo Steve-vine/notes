@@ -1,17 +1,29 @@
 ---
 id: 01MB8JH4M2B40WK3APJW483T1A
 created: 2027-01-01T12:10:26.818837Z
-updated: 2027-01-01T16:33:28.921278Z
+updated: 2027-01-01T18:57:50.548241Z
 type: task
 title: 'Devices: no "last seen 739981 days ago", no Up to date for a device that never reported, and a decommissioned server isn''t shown as a Windows 10 workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2824
 sprint: svc4rgm
+comments:
+- id: 01MB99V2RQKDM5YRZX10M8P6AE
+  author: Steve Vine
+  at: 2027-01-01T18:57:49.847746Z
+  text: |-
+    Merged to main (#2797). Not on staging yet.
+
+    1. A source's "never" (year 1) is read as no date, so nothing is "last seen 739981 days ago". Each feed puts its dates right on its next read.
+    2. A device its source has never seen, with no patches listed, reads Patch status Unknown instead of Up to date.
+    3. Builds only Windows Server has are never read as Windows 10, and a decommissioned server's device stays off Devices.
+    4. A device that says it runs something that isn't a system Compass knows (a printer's firmware) isn't expected to have EDR or MDM: it reads Unknown.
+    5. "10.0.19045.2846" on its own is Windows 10, a workstation.
 assignee: steve
 label:
 - bug
 priority: low
-task_status: active
+task_status: review
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent. Few devices each.
 
