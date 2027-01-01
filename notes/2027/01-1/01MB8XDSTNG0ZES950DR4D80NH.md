@@ -1,7 +1,7 @@
 ---
 id: 01MB8XDSTNG0ZES950DR4D80NH
 created: 2027-01-01T15:20:51.797291Z
-updated: 2027-01-01T15:20:54.059272Z
+updated: 2027-01-01T17:51:16.655524Z
 type: task
 title: 'Vulnerabilities ▸ Overview: "Known vulnerabilities over time" full width, with "Found and fixed, by week" and "Open by age" side by side beneath it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Steve, 1 Jan 2027:** "Rename the 'Open over time' graph to 'Known vulnerabilities over time', then make it full width. Put 'Found and fixed, by week' on the next line down and move 'Open by age' up next to it."
 
