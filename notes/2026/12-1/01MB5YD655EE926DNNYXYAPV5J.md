@@ -1,7 +1,7 @@
 ---
 id: 01MB5YD655EE926DNNYXYAPV5J
 created: 2026-12-31T11:40:16.933988Z
-updated: 2026-12-31T14:32:46.872019Z
+updated: 2027-01-01T10:06:52.190432Z
 type: task
 title: 'Internet-facing is Yes, No or Unknown: Compass sets it when it can tell, and a public address typed in by a person counts'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Steve, 31 Dec 2026 (testing production):** "Is the fact that 'Critical, known exploited, internet-facing (2 days)' shows nothing due to the current way it's calculated? Seeing as we know there are known exploits." Then: "AST-177's internet facing setting says 'As discovery finds' - what does that mean?" Then: "Yes, log that task in sprint 147. I'll change the setting manually."
 

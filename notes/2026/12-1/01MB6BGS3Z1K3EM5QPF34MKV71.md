@@ -1,7 +1,7 @@
 ---
 id: 01MB6BGS3Z1K3EM5QPF34MKV71
 created: 2026-12-31T15:29:26.143953Z
-updated: 2026-12-31T15:53:48.816991Z
+updated: 2027-01-01T10:06:52.318644Z
 type: task
 title: A Linux server (SSH) test fails at random, blocking pull requests
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found 31 Dec 2026: it failed PR #2763 once, one test of 7,181, and passed in every other run that day.
 

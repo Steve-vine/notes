@@ -1,7 +1,7 @@
 ---
 id: 01MB606WRMA3ED52H05DCCBEGB
 created: 2026-12-31T12:11:47.860883Z
-updated: 2026-12-31T14:32:50.476458Z
+updated: 2027-01-01T10:06:52.223753Z
 type: task
 title: 'Inventory ▸ Overview: a "Patching SLA by month" bar graph under Patching against targets, one bar per SLA each month'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,7 +30,7 @@ assignee: steve
 label:
 - feature
 priority: medium
-task_status: review
+task_status: done
 ---
 **Steve, 31 Dec 2026 (testing production):** "Next add a new graph directly below called "Patching SLA by month". Show a bar graph with the historic figures for each month. Each month has a bar for each SLA category showing the percentage, with a gap between months."
 

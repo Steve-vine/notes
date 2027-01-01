@@ -1,7 +1,7 @@
 ---
 id: 01MB6NR03GAND772KAH1B3B8FT
 created: 2026-12-31T18:28:08.43295Z
-updated: 2026-12-31T19:06:17.760952Z
+updated: 2027-01-01T10:06:52.330491Z
 type: task
 title: 'Patching tab: the window of what a patch closes is wide enough to read, without wrapping package names'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,7 +19,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found in the pre-UAT pass of COM-2790 on staging (31 Dec). On an asset's Patching tab, a patch's "26 vulnerabilities" opens a window whose Patch column is so narrow that "libxml2 2.9.14+dfsg-1.3ubuntu3 → libxml2 2.9.14+dfsg-1.3ubuntu3.4 (UBUNTU-CVE-2025-49794)" takes nine lines, and Released takes two.
 

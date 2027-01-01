@@ -1,7 +1,7 @@
 ---
 id: 01MB696DYRTH125EQFRHHNGBEJ
 created: 2026-12-31T14:48:49.880761Z
-updated: 2026-12-31T18:30:34.622849Z
+updated: 2027-01-01T10:06:52.302531Z
 type: task
 title: 'Inventory lists: columns other than the name don''t wrap (Technology, Code and images, Discovered)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,7 +23,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: review
+task_status: done
 ---
 **Steve, 31 Dec 2026 (testing production, Inventory):** "The Location column is currently wrapping, can you make that non-wrapping." Then: "Check for any other wrapping columns." Then: "Check the other Inventory tabs for wrapping columns".
 

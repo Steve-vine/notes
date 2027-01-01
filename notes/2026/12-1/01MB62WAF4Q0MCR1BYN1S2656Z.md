@@ -1,7 +1,7 @@
 ---
 id: 01MB62WAF4Q0MCR1BYN1S2656Z
 created: 2026-12-31T12:58:27.172662Z
-updated: 2026-12-31T13:16:21.615615Z
+updated: 2027-01-01T10:06:52.238514Z
 type: task
 title: A SAP timeline test fails on the last day of a quarter, blocking every pull request
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 Found 31 Dec 2026 while working through sprint 147.
 

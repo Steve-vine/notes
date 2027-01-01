@@ -1,7 +1,7 @@
 ---
 id: 01MB67P9EAY2W51TN1Z33ZR4JR
 created: 2026-12-31T14:22:32.394419Z
-updated: 2026-12-31T15:58:12.816363Z
+updated: 2027-01-01T10:06:52.270659Z
 type: task
 title: 'Inventory ▸ Overview: Overdue patches'' "on x devices" leaves out a device whose Patch status says something else'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,7 +20,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found 31 Dec 2026 on staging, checking COM-2782 and COM-2783 in E2E Test Company.
 
