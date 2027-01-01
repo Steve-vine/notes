@@ -1,17 +1,30 @@
 ---
 id: 01MB8JFJB1F0BAK13CQ928N3AX
 created: 2027-01-01T12:09:35.329474Z
-updated: 2027-01-01T13:19:08.487846Z
+updated: 2027-01-01T13:44:18.148293Z
 type: task
 title: 'Patching tab names the wrong Windows update: a server''s patch must be named by the newest build it needs, so installing it closes everything listed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2815
 sprint: svc4rgm
+comments:
+- id: 01MB8QWZFBEQ52BJN6S8KXRBMB
+  author: Steve Vine
+  at: 2027-01-01T13:44:17.642991Z
+  text: |-
+    Merged in #2775.
+
+    What changed
+    - A missing patch is named by the newest build or version it needs, not by whichever vulnerability came first.
+    - Newest is judged by each platform's own version rules, so Linux packages order correctly too.
+    - The same name shows on the Missing patches window and the asset's Patching tab. Entries a source reports for the same patch still count once.
+
+    Tested: the patch and server patching tests, and the Inventory figures.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 
