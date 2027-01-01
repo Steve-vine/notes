@@ -1,12 +1,17 @@
 ---
 id: 01MB8GWM2HZNBAFMP709HXFK7P
 created: 2027-01-01T11:41:45.937117Z
-updated: 2027-01-01T11:41:48.103908Z
+updated: 2027-01-01T11:45:36.190302Z
 type: task
 title: 'Products ▸ Versions to read and To map: open the number of machines to see which ones they are'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2811
 sprint: svc4rgm
+comments:
+- id: 01MB8H3MXY393MVVZ1FRYQ56WM
+  author: Steve Vine
+  at: 2027-01-01T11:45:36.190217Z
+  text: Essential Apps Host was mapped on production on 1 Jan 2027 (SMR-855), so it's no longer in To map. Check the To map part with any unmapped title in E2E Test Company instead.
 assignee: steve
 label:
 - improvement
