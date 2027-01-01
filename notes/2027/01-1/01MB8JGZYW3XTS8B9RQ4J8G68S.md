@@ -1,17 +1,34 @@
 ---
 id: 01MB8JGZYW3XTS8B9RQ4J8G68S
 created: 2027-01-01T12:10:22.044551Z
-updated: 2027-01-01T16:27:08.450807Z
+updated: 2027-01-01T18:32:53.198011Z
 type: task
 title: 'Technology assets: sources and "Not checked" say what is true (no "checked exactly" on unchecked servers, the right reason, the right source credited)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2823
 sprint: svc4rgm
+comments:
+- id: 01MB98DCJNVDRF68AYH4EPAGGG
+  author: Steve Vine
+  at: 2027-01-01T18:32:52.565479Z
+  text: |-
+    Merged to main (#2796). Not on staging yet.
+
+    What changed on technology assets:
+    1. "OS checked exactly" is said only of a server whose missing patches were really worked out.
+    2. A server Compass could judge but holds no software list for says "Its software list hasn't been read", and says so when it is switched off.
+    3. Where the server agent reports for a server, its software, patches and settings are credited to Server agent, with the agent's own date.
+    4. Apps inferred counts a program once, however many of the asset's machines run it.
+    5. A repository or image that a feed read through and found nothing on stays current.
+    6. Operating system not known no longer lists clusters whose node pools name theirs.
+    7. Polaris says Not assessed for an asset with nothing open that nothing checks, instead of None open.
+
+    Two existing tests still expected "None open" and were updated to match point 7.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 
