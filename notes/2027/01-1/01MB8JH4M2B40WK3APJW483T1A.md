@@ -1,7 +1,7 @@
 ---
 id: 01MB8JH4M2B40WK3APJW483T1A
 created: 2027-01-01T12:10:26.818837Z
-updated: 2027-01-01T12:10:39.532365Z
+updated: 2027-01-01T12:50:06.800163Z
 type: task
 title: 'Devices: no "last seen 739981 days ago", no Up to date for a device that never reported, and a decommissioned server isn''t shown as a Windows 10 workstation'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: backlog
+task_status: todo
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent. Few devices each.
 

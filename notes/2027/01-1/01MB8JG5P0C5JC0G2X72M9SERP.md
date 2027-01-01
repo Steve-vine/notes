@@ -1,7 +1,7 @@
 ---
 id: 01MB8JG5P0C5JC0G2X72M9SERP
 created: 2027-01-01T12:09:55.136535Z
-updated: 2027-01-01T12:10:37.005547Z
+updated: 2027-01-01T12:50:06.760644Z
 type: task
 title: 'Software register: an entry lists only the machines that have that product, and its Advisories count machines, not copies'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: backlog
+task_status: todo
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 

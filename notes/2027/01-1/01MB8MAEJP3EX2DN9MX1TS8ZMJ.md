@@ -1,7 +1,7 @@
 ---
 id: 01MB8MAEJP3EX2DN9MX1TS8ZMJ
 created: 2027-01-01T12:41:44.79016Z
-updated: 2027-01-01T12:41:47.479426Z
+updated: 2027-01-01T12:50:06.812685Z
 type: task
 title: 'Devices: a workstation on an old Windows build reads "Up to date" when its patching tool stops listing the Windows update'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: backlog
+task_status: todo
 ---
 ## What's wrong
 A device's patch status comes only from what its patching tool lists as missing. When the tool doesn't list the Windows update at all, the device reads **Up to date**, even though Compass already shows its Windows build and already knows from Microsoft that the build lacks a security patch.

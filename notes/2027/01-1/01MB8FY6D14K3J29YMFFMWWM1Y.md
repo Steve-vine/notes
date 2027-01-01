@@ -1,7 +1,7 @@
 ---
 id: 01MB8FY6D14K3J29YMFFMWWM1Y
 created: 2027-01-01T11:25:08.89701Z
-updated: 2027-01-01T11:25:17.366592Z
+updated: 2027-01-01T12:50:06.689495Z
 type: task
 title: 'Products ▸ Versions to read: leave out a version when the same machine already reports a readable one for that product'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** going through Discovered ▸ Products ▸ Versions to read, shown the suggestion below: "Yes, make the Python changes and log the task".
 

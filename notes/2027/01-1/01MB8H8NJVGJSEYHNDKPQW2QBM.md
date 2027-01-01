@@ -1,7 +1,7 @@
 ---
 id: 01MB8H8NJVGJSEYHNDKPQW2QBM
 created: 2027-01-01T11:48:20.699829Z
-updated: 2027-01-01T11:48:22.850962Z
+updated: 2027-01-01T12:50:06.717392Z
 type: task
 title: 'Discovered ▸ Products: a Rules view listing every rule, where one can be edited or withdrawn'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** after Essential Apps Host was mapped and approved (SMR-855): "Where can I view that mapping now?" Told that no screen shows an approved rule, and shown the view below: "Yes, log that as a task in sprint 147. Also add the ability to edit a rule."
 

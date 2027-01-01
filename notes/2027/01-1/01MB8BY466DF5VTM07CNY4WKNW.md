@@ -1,7 +1,7 @@
 ---
 id: 01MB8BY466DF5VTM07CNY4WKNW
 created: 2027-01-01T10:15:12.326339Z
-updated: 2027-01-01T12:10:42.085731Z
+updated: 2027-01-01T12:50:06.614539Z
 type: task
 title: 'Production: recount past days'' server patches, so Missing patches over time and Patching SLA by month read on one scale'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: backlog
+task_status: todo
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "The missing patches over time graph now shows much lower values but the historic numbers are very high so all new values not visible due to the scale, was it not possible to get the historic values?"
 

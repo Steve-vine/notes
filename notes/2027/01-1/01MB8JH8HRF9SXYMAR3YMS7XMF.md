@@ -1,7 +1,7 @@
 ---
 id: 01MB8JH8HRF9SXYMAR3YMS7XMF
 created: 2027-01-01T12:10:30.840564Z
-updated: 2027-01-01T12:10:41.397404Z
+updated: 2027-01-01T12:50:06.806385Z
 type: task
 title: 'Clusters: the IP addresses of machines that no longer exist come off the asset'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 

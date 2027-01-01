@@ -1,7 +1,7 @@
 ---
 id: 01MB8GWM2HZNBAFMP709HXFK7P
 created: 2027-01-01T11:41:45.937117Z
-updated: 2027-01-01T11:45:36.190302Z
+updated: 2027-01-01T12:50:06.710596Z
 type: task
 title: 'Products ▸ Versions to read and To map: open the number of machines to see which ones they are'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** on the Windows Server entry in Discovered ▸ Products ▸ Versions to read: "Another thing that's missing here is what is actually affected, it just says 9 machines with no indication of what to look at."
 

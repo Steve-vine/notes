@@ -1,7 +1,7 @@
 ---
 id: 01MB8EGGEQ0NQ12WFHPB8R3H63
 created: 2027-01-01T11:00:11.863197Z
-updated: 2027-01-01T11:00:14.929423Z
+updated: 2027-01-01T12:50:06.669545Z
 type: task
 title: 'Inventory ▸ Technology assets: show the Serial number column by default'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: backlog
+task_status: todo
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Show serial number on technology assets".
 
