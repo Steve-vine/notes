@@ -1,7 +1,7 @@
 ---
 id: 01MB8VDR2TAPNC6NZTMBZQ5VM4
 created: 2027-01-01T14:45:52.858322Z
-updated: 2027-01-01T14:45:58.930341Z
+updated: 2027-01-01T17:15:20.915069Z
 type: task
 title: 'Vulnerabilities ▸ latest reads: a cloud read that couldn''t see everything says so, instead of "done, 0 findings"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Found in the Vulnerabilities review, 1 Jan 2027 (production, v0.73.0).** Independent (no migration expected).
 
