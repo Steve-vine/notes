@@ -1,17 +1,33 @@
 ---
 id: 01MB8JGG55JTKRDDMC3HSC61GM
 created: 2027-01-01T12:10:05.861147Z
-updated: 2027-01-01T13:24:28.150811Z
+updated: 2027-01-01T13:54:06.330881Z
 type: task
 title: 'Linux: kernel vulnerabilities aren''t pinned on small tools built from the kernel''s source (linux-tools-common, bpftool)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2820
 sprint: svc4rgm
+comments:
+- id: 01MB8REXXKS3DMY84R8D9H19EY
+  author: Steve Vine
+  at: 2027-01-01T13:54:05.874989Z
+  text: |-
+    Merged in #2776.
+
+    What changed: kernel tools (linux-tools-common, bpftool and the like) no longer stand in for the kernel. A server's kernel patches are judged by the kernel it runs or has installed, so a patch for the tools is the tools' own.
+
+    Checked on production, read-only, 1 January 2027: the "linux-tools-common" and "bpftool" patches are no longer listed, because the servers have since been updated.
+    - AST-178 (bstr-production, Ubuntu 24.04): 1 low patch missing (gnupg). Its newest installed kernel is 7.0.0-1021.22~24.04.1, with 14 older kernels beside it. It has no agent, so nothing says which kernel it is running, and it was launched on 7 April 2026. Worth checking, or restarting it.
+    - AST-183 (AWS connectors, Ubuntu 26.04; the five that were read): 12 medium patches missing (libtirpc, coreutils, libglib). Only kernel 7.0.0-1021.22 is installed.
+    - Nothing newer than those kernels is published. On the earlier 1018 kernel, 65 fixes would have been missing and not reported.
+    - Not read: the two connectors in us-east-1 and the Azure ones.
+
+    Tests: full CI green.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 
