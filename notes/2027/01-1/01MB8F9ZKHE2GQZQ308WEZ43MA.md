@@ -1,7 +1,7 @@
 ---
 id: 01MB8F9ZKHE2GQZQ308WEZ43MA
 created: 2027-01-01T11:14:06.577891Z
-updated: 2027-01-01T12:50:06.682639Z
+updated: 2027-01-01T14:49:11.661934Z
 type: task
 title: 'Inventory ▸ Discovered: the tab and its Products button count what''s waiting in Products, not only resources'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Under discovered, there are 64 resources shown on the tab pill but no products, in the products tab there is 1 to map and 11 versions to read."
 

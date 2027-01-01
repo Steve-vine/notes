@@ -1,17 +1,32 @@
 ---
 id: 01MB8JG9YEA9G1YX9EFPVS2320
 created: 2027-01-01T12:09:59.502149Z
-updated: 2027-01-01T14:02:54.94133Z
+updated: 2027-01-01T14:49:10.998302Z
 type: task
 title: 'Devices: a patch replaced by a newer one isn''t counted as patched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2819
 sprint: svc4rgm
+comments:
+- id: 01MB8VKSGVJYJ5ZB6NXJQKZ6S6
+  author: Steve Vine
+  at: 2027-01-01T14:49:10.939705Z
+  text: |-
+    Built and merged (PR #2779), for staging with the rest of sprint 147.
+
+    What changed:
+    - When a device's patch tool swaps one Windows or app update for a newer one, the old one is no longer recorded as patched: the device was never patched, only the name changed.
+    - A device's Windows patch is recorded as patched when its own build rises past what it lacked. A Windows update its tool simply stops listing records nothing where the build can judge it.
+    - Past device figures can be recounted by an operator with "recount-device-patches". By default it only says what it would change; nothing has been run on production.
+
+    Checked: 12 unit and 3 integration tests for replaced, dropped and installed patches; device feeds, figures and missing patches; full test suite green.
+
+    Still owed to you before any release: the recount's figures for production, from a temporary copy of a backup. December reads now: Critical 2,746 patched, 33% on time; High 93, 72% on time.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent. Affects Patching against targets and Patching SLA by month, for devices.
 
