@@ -1,0 +1,42 @@
+---
+id: 01MB8H8NJVGJSEYHNDKPQW2QBM
+created: 2027-01-01T11:48:20.699829Z
+updated: 2027-01-01T11:48:22.850962Z
+type: task
+title: 'Discovered ▸ Products: a Rules view listing every rule, where one can be edited or withdrawn'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2812
+sprint: svc4rgm
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: backlog
+---
+**Steve, 1 Jan 2027 (testing production on v0.73.0):** after Essential Apps Host was mapped and approved (SMR-855): "Where can I view that mapping now?" Told that no screen shows an approved rule, and shown the view below: "Yes, log that as a task in sprint 147. Also add the ability to edit a rule."
+
+## What's wrong
+An approved rule leaves Waiting for approval and isn't shown anywhere else. Nobody can see on screen which rule mapped a title, who approved it or why, and it can only be changed or withdrawn through Polaris.
+
+## Fix
+1. **A Rules view** in Products, after Waiting for approval: every rule the company has, as a standard list with search, sort and pages.
+   - Columns: Rule (SMR-n), Kind, What it matches, What it gives (a product, how a version reads, a decision), State, Proposed by, Decided by, Decided on.
+   - Filters: Kind (title, version, catalogue decision, advisory decision) and State (approved, waiting, rejected, withdrawn). It opens on approved.
+2. **A rule's own window:** all of that, its evidence, its reason if rejected or withdrawn, how many machines it covers now, and its history. It has its own address, so it can be linked to.
+3. **Edit**, on an approved rule:
+   - Opens the same form as Propose, filled in, for every kind of rule. A rule with more steps than the form can show says so, and its steps are never lost by saving.
+   - Shows a preview of what would change before saving, and asks why.
+   - Someone who can approve rules can save and approve in one go. Anyone else who can propose sends it to Waiting for approval, and the rule keeps working as it was until it's approved.
+   - The rule keeps its number. Its history shows each earlier wording, who changed it, when and why.
+   - An edit that breaks a benchmark case can't be approved, as now.
+4. **Edit a waiting proposal:** the person who proposed it, or someone who can approve, can correct it before it's decided.
+5. **Withdraw**, on an approved rule, with a reason, after a preview. Withdrawn and rejected rules are kept and can't be edited.
+6. **In a product's window**, each title shows the rule that maps it, linked to the rule. One from Compass's own map says "Compass's map" and can't be edited here.
+7. Polaris can edit a rule too, with the same preview and approval. Everything is in the activity log.
+
+## Done when
+- From Essential Apps Host in Phone system apps, one click opens SMR-855 and shows who approved it and why.
+- Changing a rule and approving it changes what it maps, under the same number, with the earlier wording in its history.
+- Withdrawing a rule on screen does what it does through Polaris today.
+
+On the chain: a migration (the earlier wordings) and an API change. Check when building whether it needs an ADR (it extends ADR 0203 §5, §6, §11). Not started: waiting for Steve.
