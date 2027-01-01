@@ -1,7 +1,7 @@
 ---
 id: 01MB8VDJVNGJ9ST2JRQGJNTVZ4
 created: 2027-01-01T14:45:47.5092Z
-updated: 2027-01-01T14:45:58.357838Z
+updated: 2027-01-01T16:58:01.277011Z
 type: task
 title: 'Vulnerabilities ▸ Overview: every figure counts what it says and opens the same list (Open by source, Average days to fix, Coverage, Fix-by targets)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: active
 ---
 **Found in the Vulnerabilities review, 1 Jan 2027 (production, v0.73.0).** Independent, unless the Coverage change alters the API (then it joins the chain).
 
