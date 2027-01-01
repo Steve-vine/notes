@@ -1,17 +1,27 @@
 ---
 id: 01MB8T670ZYY88FDYMNXEET9V1
 created: 2027-01-01T14:24:17.439098Z
-updated: 2027-01-01T14:34:23.706003Z
+updated: 2027-01-01T15:47:47.912069Z
 type: task
 title: 'Discovered ▸ Products: products with nothing installed can''t be found or opened'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2827
 sprint: svc4rgm
+comments:
+- id: 01MB8YZ3GN0CYSR59N4JDCKYEE
+  author: Steve Vine
+  at: 2027-01-01T15:47:47.34917Z
+  text: |-
+    Built and merged (PR #2783), for staging with the rest of sprint 147.
+
+    Discovered ▸ Products has a switch, "Include products with nothing installed". The count follows it. A search that matches only hidden products says so, with "Show it". The product's window says "Installed on nothing."
+
+    Checked: 48 screen tests, 5 catalogue tests, full suite green.
 assignee: steve
 label:
 - improvement
 priority: low
-task_status: active
+task_status: review
 ---
 ## What's wrong
 Inventory ▸ Discovered ▸ Products lists only products with something installed under them. A product in the map with nothing installed isn't listed or found by search, and nothing says so. Its window can't be opened, so its catalogue entry, support dates and Security Feed names can't be seen or changed on screen.
