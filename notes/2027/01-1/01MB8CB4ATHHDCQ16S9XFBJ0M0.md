@@ -1,7 +1,7 @@
 ---
 id: 01MB8CB4ATHHDCQ16S9XFBJ0M0
 created: 2027-01-01T10:22:18.45817Z
-updated: 2027-01-01T16:27:06.85032Z
+updated: 2027-01-01T16:27:08.414501Z
 type: task
 title: 'Inventory ▸ Technology assets: Vulnerabilities becomes "Open vulnerabilities", and it and Missing patches show a pill for each severity, as on Code and images'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -21,7 +21,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Change the vulnerabilities column on technology assets to look like the Open Vulnerabilities one on Code and Images, rename it the same." Then, asked about the column beside it: "Yes, change Missing patches to match as well".
 
