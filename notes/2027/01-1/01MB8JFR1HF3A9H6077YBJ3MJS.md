@@ -1,7 +1,7 @@
 ---
 id: 01MB8JFR1HF3A9H6077YBJ3MJS
 created: 2027-01-01T12:09:41.169538Z
-updated: 2027-01-01T14:02:43.518246Z
+updated: 2027-01-01T20:04:40.924272Z
 type: task
 title: 'Exchange servers: a patched server isn''t judged on its old version, and Subscription Edition isn''t given Exchange 2019''s flaws'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,10 @@ comments:
     After the release, the three patched servers' entries should close within the hour. No migration.
 
     Tests: full CI green (patched, behind, updated, wrongly raised and linked-entry cases).
+- id: 01MB9DNFTW1RTPA49XKDH3NVN3
+  author: Steve Vine
+  at: 2027-01-01T20:04:40.924107Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: no Exchange server on staging. Covered by tests. Look at the Exchange servers after production is upgraded.'
 assignee: steve
 label:
 - bug

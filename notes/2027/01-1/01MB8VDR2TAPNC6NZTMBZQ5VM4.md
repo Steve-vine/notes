@@ -1,7 +1,7 @@
 ---
 id: 01MB8VDR2TAPNC6NZTMBZQ5VM4
 created: 2027-01-01T14:45:52.858322Z
-updated: 2027-01-01T19:46:07.002258Z
+updated: 2027-01-01T20:04:38.90896Z
 type: task
 title: 'Vulnerabilities ▸ latest reads: a cloud read that couldn''t see everything says so, instead of "done, 0 findings"'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,6 +20,10 @@ comments:
     - An account that usually has findings and returns nothing, without an error, reads "Returned nothing, usually 35" and closes nothing. My choice: if it says the same three reads running, it is believed, so an account that really is clear doesn't stay open for ever.
 
     Reads from before the release can't be marked.
+- id: 01MB9DNDVW9AFK5KJM74111EZ9
+  author: Steve Vine
+  at: 2027-01-01T20:04:38.908745Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: needs a real cloud account answering in part. Covered by tests. It shows through Polaris''s latest reads, next time one happens.'
 assignee: steve
 label:
 - bug

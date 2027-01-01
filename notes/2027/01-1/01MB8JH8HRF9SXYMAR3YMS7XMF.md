@@ -1,7 +1,7 @@
 ---
 id: 01MB8JH8HRF9SXYMAR3YMS7XMF
 created: 2027-01-01T12:10:30.840564Z
-updated: 2027-01-01T19:46:03.074764Z
+updated: 2027-01-01T20:04:36.758453Z
 type: task
 title: 'Clusters: the IP addresses of machines that no longer exist come off the asset'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     When a cluster's short-lived machine goes, the IP addresses it gave the asset go with it, unless something still running on the same asset reports them too. An address a person entered stays. Addresses left behind before this come off on the next read.
 
     After the release, look at AST-179, AST-180 and AST-181 once their accounts have been read.
+- id: 01MB9DNBRP36QRQ03STQK8FPM1
+  author: Steve Vine
+  at: 2027-01-01T20:04:36.758272Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: needs a real cluster. Covered by tests. I''ll check AST-179, AST-180 and AST-181 after production is upgraded and has read AWS.'
 assignee: steve
 label:
 - bug

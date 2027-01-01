@@ -1,7 +1,7 @@
 ---
 id: 01MB8MAEJP3EX2DN9MX1TS8ZMJ
 created: 2027-01-01T12:41:44.79016Z
-updated: 2027-01-01T14:26:01.384264Z
+updated: 2027-01-01T20:04:45.901448Z
 type: task
 title: 'Devices: a workstation on an old Windows build reads "Up to date" when its patching tool stops listing the Windows update'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,6 +30,10 @@ comments:
     On the chain: migration 1080.
 
     Tests: full CI green.
+- id: 01MB9DNMPDCF1GBAWS20ABQ1CN
+  author: Steve Vine
+  at: 2027-01-01T20:04:45.901282Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: the fake devices don''t report a full Windows build. Covered by tests. Expect missing and overdue patches on workstations to rise once production is upgraded, as builds behind Microsoft''s are now counted.'
 assignee: steve
 label:
 - bug

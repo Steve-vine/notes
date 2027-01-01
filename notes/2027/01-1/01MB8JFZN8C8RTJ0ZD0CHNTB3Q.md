@@ -1,7 +1,7 @@
 ---
 id: 01MB8JFZN8C8RTJ0ZD0CHNTB3Q
 created: 2027-01-01T12:09:48.968286Z
-updated: 2027-01-01T15:19:28.478979Z
+updated: 2027-01-01T20:04:43.270174Z
 type: task
 title: 'Support dates: a release Compass has no dates for reads Support unknown, SQL Server service packs read their own release, and the out-of-support reason names the release that ended'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,6 +27,10 @@ comments:
     Checked: 252 version and benchmark tests, 7 catalogue tests, full test suite green.
 
     Still owed to you before any release: how many Out of support vulnerabilities it would open. Production has none now.
+- id: 01MB9DNJ46YES9JA4WQ6RPH351
+  author: Steve Vine
+  at: 2027-01-01T20:04:43.26998Z
+  text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed in part: a release with no dates reads Not recorded and the reason names it ("osquery 5 has no support dates recorded"). Couldn''t check SQL Server service packs; look at them after production is upgraded.'
 assignee: steve
 label:
 - bug

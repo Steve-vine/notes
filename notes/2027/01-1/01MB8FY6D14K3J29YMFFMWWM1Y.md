@@ -1,7 +1,7 @@
 ---
 id: 01MB8FY6D14K3J29YMFFMWWM1Y
 created: 2027-01-01T11:25:08.89701Z
-updated: 2027-01-01T15:15:43.953207Z
+updated: 2027-01-01T20:04:48.920562Z
 type: task
 title: 'Products ▸ Versions to read: leave out a version when the same machine already reports a readable one for that product'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,10 @@ comments:
     One thing to know: where a single source lists two different titles of one product (Python 3.9 beside Python 3.12), Compass takes them as two copies, so an unreadable one of the two is still listed.
 
     Checked: 6 new tests for which machines are left out and which stay; version rules, map and decommissioned tests; full test suite green.
+- id: 01MB9DNQMRT270S7G6W3DJE3E6
+  author: Steve Vine
+  at: 2027-01-01T20:04:48.920384Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: Versions to read is empty on staging. Covered by tests. The list on production should be shorter after the upgrade.'
 assignee: steve
 label:
 - improvement

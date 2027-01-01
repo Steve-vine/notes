@@ -1,7 +1,7 @@
 ---
 id: 01MB8JGSK7GCW1NGAYF7R4THYB
 created: 2027-01-01T12:10:15.527493Z
-updated: 2027-01-01T17:40:45.564915Z
+updated: 2027-01-01T20:04:35.656616Z
 type: task
 title: 'Vulnerabilities ▸ Coverage: Workstations counts workstations only, not phones, tablets and printers'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,10 @@ comments:
   author: Steve Vine
   at: 2027-01-01T17:40:44.606038Z
   text: 'Done (PR #2795, merged). Coverage''s Workstations counts desktops and laptops only. Points already on the graph can''t be corrected, because which machines they counted wasn''t kept. Not yet on staging.'
+- id: 01MB9DNAP8J2KHWPGZSW3DMCVX
+  author: Steve Vine
+  at: 2027-01-01T20:04:35.656432Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t fully check. The line shows and its links match (9 with no detecting source, 4 stale), but every test device is a workstation. Look at the Workstations line on production.'
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01MB8HKHBW353VCBKDMRTM0QPN
 created: 2027-01-01T11:54:16.828142Z
-updated: 2027-01-01T14:45:54.978572Z
+updated: 2027-01-01T20:04:40.01564Z
 type: task
 title: 'Known exploited judges each Windows server by its own release only: a fully patched Windows Server 2022 is told to install Windows Server 2025 builds'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,10 @@ comments:
     - MPWXHVHOST4 runs Windows Server 2019 and is told to install Server 2022 and 2025 builds ("Update Windows Server to 10.0.20348.5020 or later. Update Windows Server to 10.0.26100.32690 or later."). These fill most of its By fix list.
     - VUL-37186 (mpazdocshare): Azure and Version match both say it is fixed, and Known exploited reopened it on 28 Dec.
     Known exploited had 3,377 open on 1 Jan. Compare after release: Open, Overdue and the Critical count should all fall.
+- id: 01MB9DNEYF9DKK93NZA8AYKF4S
+  author: Steve Vine
+  at: 2027-01-01T20:04:40.015401Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: no Windows Server 2022 in the test company. Covered by tests. Look at AST-2 after production is upgraded: its 42 false entries should close without counting as fixed.'
 assignee: steve
 label:
 - bug

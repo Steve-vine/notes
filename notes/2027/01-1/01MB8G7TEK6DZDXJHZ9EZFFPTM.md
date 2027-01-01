@@ -1,7 +1,7 @@
 ---
 id: 01MB8G7TEK6DZDXJHZ9EZFFPTM
 created: 2027-01-01T11:30:24.33959Z
-updated: 2027-01-01T14:43:21.49645Z
+updated: 2027-01-01T20:04:46.905933Z
 type: task
 title: 'Products still count the software on decommissioned servers: leave it out of product counts, machine lists and Versions to read'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,10 @@ comments:
     Checked: new integration tests for the counts, lists and findings, including a second read and a reopened asset; the map, inference, catalogue, support and Exchange/SQL tests; full test suite green.
 
     Not changed: the number of assets on a Software register entry, which is worked out separately (COM-2818 deals with that list).
+- id: 01MB9DNNNSC4M23GKXH523DP3C
+  author: Steve Vine
+  at: 2027-01-01T20:04:46.905688Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: no decommissioned test server has software. Covered by tests. Look at Products ▸ Versions to read on production for MPWXInjixo.'
 assignee: steve
 label:
 - bug

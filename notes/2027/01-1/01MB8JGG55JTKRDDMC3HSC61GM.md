@@ -1,7 +1,7 @@
 ---
 id: 01MB8JGG55JTKRDDMC3HSC61GM
 created: 2027-01-01T12:10:05.861147Z
-updated: 2027-01-01T13:54:06.330881Z
+updated: 2027-01-01T20:04:42.778322Z
 type: task
 title: 'Linux: kernel vulnerabilities aren''t pinned on small tools built from the kernel''s source (linux-tools-common, bpftool)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,10 @@ comments:
     - Not read: the two connectors in us-east-1 and the Azure ones.
 
     Tests: full CI green.
+- id: 01MB9DNHMTW4SE1MS8DYQ1EHHM
+  author: Steve Vine
+  at: 2027-01-01T20:04:42.778157Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: the Linux test servers are containers with no kernel of their own; their 13 missing patches name no kernel tool. Covered by tests. Look at AST-178 after production is upgraded.'
 assignee: steve
 label:
 - bug

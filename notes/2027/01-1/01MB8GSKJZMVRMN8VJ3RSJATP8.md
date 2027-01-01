@@ -1,7 +1,7 @@
 ---
 id: 01MB8GSKJZMVRMN8VJ3RSJATP8
 created: 2027-01-01T11:40:07.135853Z
-updated: 2027-01-01T15:54:54.213132Z
+updated: 2027-01-01T20:04:47.958135Z
 type: task
 title: 'Products ▸ Versions to read: "Accept as not known" with a reason, kept in an Accepted view and undone there'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,10 @@ comments:
     The people who approve rules can do it; each one is in the activity log; Polaris can too.
 
     Checked: full unit suite (6,697 passed) and the full run on the PR.
+- id: 01MB9DNPPPTG67KF7MFPQT7Z9P
+  author: Steve Vine
+  at: 2027-01-01T20:04:47.95795Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check in full: the Accepted view opens, but staging has no unreadable version to accept. Covered by tests. Try it on the Windows Server entry on production.'
 assignee: steve
 label:
 - improvement

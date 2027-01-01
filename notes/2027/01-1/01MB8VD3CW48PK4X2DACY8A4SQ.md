@@ -1,7 +1,7 @@
 ---
 id: 01MB8VD3CW48PK4X2DACY8A4SQ
 created: 2027-01-01T14:45:31.676616Z
-updated: 2027-01-01T19:46:06.614467Z
+updated: 2027-01-01T20:04:37.860384Z
 type: task
 title: 'Vulnerabilities: the title, description and "how to fix it" come from a source that still sees it, not one that says it''s fixed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,10 @@ comments:
     Where one source stops seeing a vulnerability and another still does, its title, description, how to fix it and CVSS come from the one that still does. Advice only the departed source gave is taken off. "Fix pending since" is the day those still seeing it first did. Anything a person edited is left alone. The hourly and nightly catch-ups correct existing entries.
 
     After the release, check VUL-11166 and VUL-13683.
+- id: 01MB9DNCV4FPPKSK3FNZGRSZZ4
+  author: Steve Vine
+  at: 2027-01-01T20:04:37.860221Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: needs two real sources where one has stopped. Covered by tests. I''ll check VUL-11166 and VUL-13683 after production is upgraded.'
 assignee: steve
 label:
 - bug

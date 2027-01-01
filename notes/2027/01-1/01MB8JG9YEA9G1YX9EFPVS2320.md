@@ -1,7 +1,7 @@
 ---
 id: 01MB8JG9YEA9G1YX9EFPVS2320
 created: 2027-01-01T12:09:59.502149Z
-updated: 2027-01-01T14:49:10.998302Z
+updated: 2027-01-01T20:04:44.597857Z
 type: task
 title: 'Devices: a patch replaced by a newer one isn''t counted as patched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,10 @@ comments:
     Checked: 12 unit and 3 integration tests for replaced, dropped and installed patches; device feeds, figures and missing patches; full test suite green.
 
     Still owed to you before any release: the recount's figures for production, from a temporary copy of a backup. December reads now: Critical 2,746 patched, 33% on time; High 93, 72% on time.
+- id: 01MB9DNKDNAR4VE9QKAPS0M28W
+  author: Steve Vine
+  at: 2027-01-01T20:04:44.597686Z
+  text: 'Pre-UAT on staging (1 Jan): Couldn''t check: needs a month''s update to replace another on real devices. Covered by tests. Dry run on a copy of production: 359 records were replaced, not patched, taking December''s Critical from 2,746 to 2,390. Correcting production''s past records waits for your go.'
 assignee: steve
 label:
 - bug
