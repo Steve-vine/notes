@@ -1,7 +1,7 @@
 ---
 id: 01MB8CJRT9M3KR3X1V25QBXSYZ
 created: 2027-01-01T10:26:28.809166Z
-updated: 2027-01-01T12:50:06.639515Z
+updated: 2027-01-01T15:26:55.829471Z
 type: task
 title: 'Inventory ▸ Devices: an "Open vulnerabilities" column, and Missing patches as a pill for each severity, as on Technology assets; a device''s window leaves missing patches out of its vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Devices doesn't have the open vulnerabilities column, could it have one easily?" Told what it would hold today, and offered the three parts below as one task: "Yes, log that as one task in sprint 147".
 
