@@ -1,0 +1,35 @@
+---
+id: 01MB8EG6MT2K812B5AXJSJDF2P
+created: 2027-01-01T11:00:01.818002Z
+updated: 2027-01-01T11:00:14.120328Z
+type: task
+title: 'Inventory ▸ Technology assets and Data assets: a Business service column and filter, as on Code and images'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2803
+sprint: svc4rgm
+assignee: steve
+label:
+- improvement
+priority: medium
+task_status: backlog
+---
+**Steve, 1 Jan 2027 (testing production on v0.73.0):** "Add Business service to Technology assets and also Data assets".
+
+## Today
+Code and images lists the services each item supports (COM-2694). Technology assets and data assets can be linked to services in the same ways, but their lists don't show it.
+
+## Fix
+1. **Technology assets and Data assets:** a **Business service** column straight after Owner, drawn as on Code and images: "SVC-2 · Live Chat", one per line, each on one line, retired ones dimmed and marked. Nothing linked is an empty cell.
+2. Directly linked services only, as on Code and images. One reached through another asset still shows on the asset's own page.
+3. A **Business service** filter on both, with each service and "No business service", as Code and images has. (Assumption: the column is most use with it.)
+4. Not sortable, as on Code and images. On Technology assets it is shown by default and can be hidden in Columns. Data assets has no Columns picker and doesn't get one here.
+5. Polaris's technology and data asset lists give the services too.
+
+One shared cell and one shared read (`ServicesCell`, `inventory_code.services_of`, which needs to take data assets).
+
+## Done when
+- An asset linked to two services shows both in its row, and appears under either in the filter.
+- "No business service" gives exactly the assets with an empty cell.
+- The three tabs look the same, and the lists open as quickly as now (one read per page).
+
+On the chain: an API change, no migration. Not started: waiting for Steve.
