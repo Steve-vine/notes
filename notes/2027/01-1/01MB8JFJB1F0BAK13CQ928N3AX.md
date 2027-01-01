@@ -1,7 +1,7 @@
 ---
 id: 01MB8JFJB1F0BAK13CQ928N3AX
 created: 2027-01-01T12:09:35.329474Z
-updated: 2027-01-01T12:50:06.739275Z
+updated: 2027-01-01T13:19:08.487846Z
 type: task
 title: 'Patching tab names the wrong Windows update: a server''s patch must be named by the newest build it needs, so installing it closes everything listed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: todo
+task_status: active
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 
