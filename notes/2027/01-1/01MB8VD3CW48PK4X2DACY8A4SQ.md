@@ -1,7 +1,7 @@
 ---
 id: 01MB8VD3CW48PK4X2DACY8A4SQ
 created: 2027-01-01T14:45:31.676616Z
-updated: 2027-01-01T14:45:57.455952Z
+updated: 2027-01-01T16:51:05.769939Z
 type: task
 title: 'Vulnerabilities: the title, description and "how to fix it" come from a source that still sees it, not one that says it''s fixed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: backlog
+task_status: active
 ---
 **Found in the Vulnerabilities review, 1 Jan 2027 (production, v0.73.0).** Independent (no migration or API change expected).
 

@@ -1,17 +1,33 @@
 ---
 id: 01MB8CJRT9M3KR3X1V25QBXSYZ
 created: 2027-01-01T10:26:28.809166Z
-updated: 2027-01-01T15:26:55.829471Z
+updated: 2027-01-01T16:51:05.108238Z
 type: task
 title: 'Inventory ▸ Devices: an "Open vulnerabilities" column, and Missing patches as a pill for each severity, as on Technology assets; a device''s window leaves missing patches out of its vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2800
 sprint: svc4rgm
+comments:
+- id: 01MB92JZ7CTZGB21HAR3CQ4TFM
+  author: Steve Vine
+  at: 2027-01-01T16:51:04.044213Z
+  text: |-
+    Built and merged (PR #2789). Independent.
+
+    Inventory ▸ Devices: Open vulnerabilities and Missing patches now show a pill for each severity, as Technology assets do, each opening what it counts.
+
+    - A patch reported on a device is recognised as a patch there too, so nothing is counted in both columns.
+    - A device joined to a technology asset says "On AST-n" and its vulnerabilities are counted there.
+    - Polaris gives the same figures.
+
+    Checked: 12 backend and 159 screen tests pass.
+
+    Before a release I'll count on production the patch entries in Vulnerabilities on devices that aren't in the device's own patch list, as those would leave both counts.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Devices doesn't have the open vulnerabilities column, could it have one easily?" Told what it would hold today, and offered the three parts below as one task: "Yes, log that as one task in sprint 147".
 
