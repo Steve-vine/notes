@@ -1,7 +1,7 @@
 ---
 id: 01MB8XDD4JGX1XB2RMYP59FJMJ
 created: 2027-01-01T15:20:38.802544Z
-updated: 2027-01-01T20:04:26.759956Z
+updated: 2027-01-02T08:36:02.170792Z
 type: task
 title: 'Vulnerabilities ▸ Overview: a "Vulnerability SLA by month" bar graph, one bar per SLA each month, like Inventory''s Patching SLA by month'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,14 @@ comments:
     Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. Recorded and fixed two test vulnerabilities: High on time reads 100% (1 of 1), Critical late reads 0% (0 of 1). Reopening the late one left the month unchanged. Looked at in light and dark. Staging has one month only; three and twelve months are covered by tests.
 
     On production the graph starts with January until past months are filled in, which waits for your go. Dry-run figures for December: Critical, exploited, internet-facing 50% (1 of 2), Critical 59%, High 70%, Medium 53%, Low 67%.
+- id: 01MBARMJDGGR9E5ENKXJ98HCG4
+  author: Steve Vine
+  at: 2027-01-02T08:35:39.568429Z
+  text: |-
+    Past fixes filled in on production, 2 Jan 2027, with Steve's go: 35,142. That is more than the 28,604 quoted because the kernel and kernel tools on two assets, bstr-production and the Twingate Connectors, were updated around 12:30 on 1 January, after that backup, closing 6,222 at once; updates on devices closed about 250 more.
+
+    December: Critical, known exploited, internet-facing 50% (1 of 2), Critical 59% (935 of 1,590), High 70% (11,187 of 15,869), Medium 54% (2,898 of 5,387), Low 67% (3,775 of 5,648).
+    January so far: Critical 1% (4 of 315), High 30% (301 of 994), Medium 98% (5,114 of 5,244), Low 100% (93 of 93).
 assignee: steve
 label:
 - feature

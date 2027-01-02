@@ -1,7 +1,7 @@
 ---
 id: 01MB8JGNZYYHMDMXN4D2S1C1HE
 created: 2027-01-01T12:10:11.838524Z
-updated: 2027-01-01T20:04:19.865409Z
+updated: 2027-01-02T08:35:40.625653Z
 type: task
 title: 'Inventory ▸ Overview: every number matches the list it opens (never confirmed accurate, not checked yet, waiting for a patch, out-of-support software, awaiting a decision)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,10 @@ comments:
   author: Steve Vine
   at: 2027-01-01T20:04:19.865204Z
   text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed. Clicked every number on Inventory ▸ Overview: each opens a list with that many rows. The exception is by design: "Available patches" and "Overdue patches" count patches and open the servers missing them (5 patches, 3 servers). The change-log line now says so (COM-2839''s PR).'
+- id: 01MBARMKEHT2FD1430HSX69745
+  author: Steve Vine
+  at: 2027-01-02T08:35:40.625476Z
+  text: 'The seven Intune compliance settings are discarded on production (2 Jan 2027, with Steve''s go): Discovered awaiting a decision went from 64 to 57. They can be restored from the Discarded list.'
 assignee: steve
 label:
 - bug
