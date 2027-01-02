@@ -1,7 +1,7 @@
 ---
 id: 01MBB2Q4TTHPMAW43QTM9JHDC6
 created: 2027-01-02T11:31:49.722969Z
-updated: 2027-01-02T11:32:32.026694Z
+updated: 2027-01-02T14:14:48.818087Z
 type: task
 title: Applications and Datastores made of several things show a panel for each one
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 ## What's wrong
 

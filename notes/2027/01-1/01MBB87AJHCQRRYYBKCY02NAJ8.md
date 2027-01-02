@@ -1,7 +1,7 @@
 ---
 id: 01MBB87AJHCQRRYYBKCY02NAJ8
 created: 2027-01-02T13:08:02.769999Z
-updated: 2027-01-02T13:08:04.862571Z
+updated: 2027-01-02T14:14:48.829178Z
 type: task
 title: A cloud account's page says which account it is, whether Compass is connected to it, and what was found in it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 ## What's wrong
 
