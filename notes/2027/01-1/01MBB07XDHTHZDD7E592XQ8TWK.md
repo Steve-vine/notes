@@ -1,7 +1,7 @@
 ---
 id: 01MBB07XDHTHZDD7E592XQ8TWK
 created: 2027-01-02T10:48:33.457358Z
-updated: 2027-01-02T11:29:14.747176Z
+updated: 2027-01-02T12:39:46.730596Z
 type: task
 title: 'Vulnerabilities: a record the device register has replaced brings in no missing patches or vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -24,6 +24,15 @@ comments:
     **Known limit:** two current devices that share one name still report as one target.
 
     **Checked:** ruff, mypy, type-check and lint clean; 61 frontend tests, the device, feed and vulnerability integration tests, and the full CI run on the PR.
+- id: 01MBB6KJ9AWRDB5H2F7F8SQXZ3
+  author: Steve Vine
+  at: 2027-01-02T12:39:46.730424Z
+  text: |-
+    Pre-UAT on staging (cbef9d0a4): **Couldn't check yet**
+
+    It shows only after a real daily read of the devices' missing updates, and staging's last one (2 Jan, 10:24) was before this deploy. The feed's preview reads only a sample (4 of 18 groups) and reached none of the old records. The automated tests cover it.
+
+    **For Steve, after the next daily read (due about 10:24 on 3 Jan):** in staging's Test Company, Vulnerabilities ▸ Unmatched should no longer list these old names, which are there today: MP-47641, MP-69489, MP-58622, MP-73065, MPB-13567 and MP-29557. The feed's last run should say how many findings were left out because their record was replaced.
 assignee: steve
 label:
 - bug
