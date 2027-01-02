@@ -1,17 +1,27 @@
 ---
 id: 01MBATN03JQMG8J89GSVBBZKXW
 created: 2027-01-02T09:10:50.738145Z
-updated: 2027-01-02T09:29:43.393895Z
+updated: 2027-01-02T10:24:29.846629Z
 type: task
 title: Call "Critical, known exploited, internet-facing" Emergency, with the full description as a tooltip
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2846
 sprint: svc4rgm
+comments:
+- id: 01MBAYVV36QJAB6EB69NFGR8HC
+  author: Steve Vine
+  at: 2027-01-02T10:24:29.286432Z
+  text: |-
+    Done in PR #2815, merged to main 2 Jan 2027 (not yet on staging).
+
+    The target "Critical, known exploited, internet-facing" is now called Emergency everywhere it is named: Patching against targets, Patching SLA by month, the Patching filters, the fix-by targets in Admin, the activity log and Polaris. Pointing at the name, or reaching it with the keyboard, shows what it stands for: "Critical, known exploited, on an internet-facing system".
+
+    The name only: its days, what falls under it and every figure are unchanged.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 **Steve, 2 Jan 2027:** change the label for "Critical, known exploited, internet-facing" vulnerabilities to "Emergency", with the full description as a tooltip.
 
