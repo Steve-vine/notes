@@ -1,7 +1,7 @@
 ---
 id: 01MB8JGSK7GCW1NGAYF7R4THYB
 created: 2027-01-01T12:10:15.527493Z
-updated: 2027-01-01T20:04:35.656616Z
+updated: 2027-01-02T08:49:50.582758Z
 type: task
 title: 'Vulnerabilities ▸ Coverage: Workstations counts workstations only, not phones, tablets and printers'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -20,7 +20,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 

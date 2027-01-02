@@ -1,7 +1,7 @@
 ---
 id: 01MB8VDBDMWDHZVPGJPH8KV8FG
 created: 2027-01-01T14:45:39.892666Z
-updated: 2027-01-01T20:04:24.558575Z
+updated: 2027-01-02T08:49:50.684356Z
 type: task
 title: 'Vulnerabilities ▸ Register by fix: name the newest update that closes everything, and show one upgrade as one row'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Found in the Vulnerabilities review, 1 Jan 2027 (production, v0.73.0).** Related to COM-2815, which fixes the same mistake on an asset's Patching tab. Reuse its rule for the newest build.
 

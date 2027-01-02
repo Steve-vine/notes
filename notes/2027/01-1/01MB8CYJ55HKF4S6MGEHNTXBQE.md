@@ -1,7 +1,7 @@
 ---
 id: 01MB8CYJ55HKF4S6MGEHNTXBQE
 created: 2027-01-01T10:32:55.205631Z
-updated: 2027-01-01T20:04:08.37664Z
+updated: 2027-01-02T08:49:50.319422Z
 type: task
 title: 'Inventory ▸ Code and images and Devices: the Sources column looks like Technology assets'''
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,7 +25,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "Change the Code and images and Devices soures columns to look like technology assets."
 

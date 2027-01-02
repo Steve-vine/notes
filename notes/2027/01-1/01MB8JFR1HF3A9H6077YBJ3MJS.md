@@ -1,7 +1,7 @@
 ---
 id: 01MB8JFR1HF3A9H6077YBJ3MJS
 created: 2027-01-01T12:09:41.169538Z
-updated: 2027-01-01T20:04:40.924272Z
+updated: 2027-01-02T08:49:50.497741Z
 type: task
 title: 'Exchange servers: a patched server isn''t judged on its old version, and Subscription Edition isn''t given Exchange 2019''s flaws'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,7 +33,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Related to COM-2813 (same matching code); do them together or one after the other.
 

@@ -1,7 +1,7 @@
 ---
 id: 01MB8JGG55JTKRDDMC3HSC61GM
 created: 2027-01-01T12:10:05.861147Z
-updated: 2027-01-01T20:04:42.778322Z
+updated: 2027-01-02T08:49:50.558437Z
 type: task
 title: 'Linux: kernel vulnerabilities aren''t pinned on small tools built from the kernel''s source (linux-tools-common, bpftool)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 

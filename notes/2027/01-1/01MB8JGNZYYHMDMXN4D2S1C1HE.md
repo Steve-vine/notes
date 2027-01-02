@@ -1,7 +1,7 @@
 ---
 id: 01MB8JGNZYYHMDMXN4D2S1C1HE
 created: 2027-01-01T12:10:11.838524Z
-updated: 2027-01-02T08:35:40.625653Z
+updated: 2027-01-02T08:49:50.569675Z
 type: task
 title: 'Inventory ▸ Overview: every number matches the list it opens (never confirmed accurate, not checked yet, waiting for a patch, out-of-support software, awaiting a decision)'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -27,7 +27,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 

@@ -1,7 +1,7 @@
 ---
 id: 01MB8YF1G46TBV5DE0HQ6KEHPV
 created: 2027-01-01T15:39:00.996365Z
-updated: 2027-01-01T20:04:29.058444Z
+updated: 2027-01-02T08:49:50.811403Z
 type: task
 title: 'Vulnerabilities ▸ Register, Unmatched, Matches and imports: every column but the main one stays on one line'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,7 +23,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "On the Register screen can you stop the column contents from wrapping, Ref, First seen and fix by were all wrapped." Then yes to including the Unmatched, Matches and imports lists.
 

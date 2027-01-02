@@ -1,7 +1,7 @@
 ---
 id: 01MB8T670ZYY88FDYMNXEET9V1
 created: 2027-01-01T14:24:17.439098Z
-updated: 2027-01-01T20:04:20.922579Z
+updated: 2027-01-02T08:49:50.654656Z
 type: task
 title: 'Discovered ▸ Products: products with nothing installed can''t be found or opened'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,7 +25,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: review
+task_status: done
 ---
 ## What's wrong
 Inventory ▸ Discovered ▸ Products lists only products with something installed under them. A product in the map with nothing installed isn't listed or found by search, and nothing says so. Its window can't be opened, so its catalogue entry, support dates and Security Feed names can't be seen or changed on screen.

@@ -1,7 +1,7 @@
 ---
 id: 01MB8JFZN8C8RTJ0ZD0CHNTB3Q
 created: 2027-01-01T12:09:48.968286Z
-updated: 2027-01-01T20:04:43.270174Z
+updated: 2027-01-02T08:49:50.512394Z
 type: task
 title: 'Support dates: a release Compass has no dates for reads Support unknown, SQL Server service packs read their own release, and the out-of-support reason names the release that ended'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,7 +35,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 **Found in the Inventory review, 1 Jan 2027 (production, v0.73.0).** Independent.
 
