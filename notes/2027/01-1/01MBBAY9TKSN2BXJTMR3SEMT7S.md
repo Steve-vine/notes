@@ -1,7 +1,7 @@
 ---
 id: 01MBBAY9TKSN2BXJTMR3SEMT7S
 created: 2027-01-02T13:55:32.819413Z
-updated: 2027-01-02T14:14:48.840036Z
+updated: 2027-01-02T14:48:35.314742Z
 type: task
 title: Every list shows it's working while it opens or a filter is being applied
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 ## What's wrong
 
