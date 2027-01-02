@@ -1,0 +1,30 @@
+---
+id: 01MBAVJM0F762W1A6XBPCJVAD6
+created: 2027-01-02T09:27:01.391429Z
+updated: 2027-01-02T09:27:05.501821Z
+type: task
+title: Unmatched counts targets that have nothing open
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2849
+sprint: svc4rgm
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: backlog
+---
+**Found on production, 1–2 Jan 2027.** Unmatched's number includes targets whose findings have all gone at source, so it asks for work that isn't there. It read 781 before the first matching rules and 666 after. Examples: 20 AWS targets named 826764636751… had no open findings at all, and 30 EBS volumes had 8 open findings between them.
+
+**What should happen**
+- A target with nothing open doesn't wait on Unmatched: it isn't in the list, the tab's count, the Overview, or the Security Dashboard's Unmatched findings card and its history. All give the same number.
+- If one of its findings comes back, or a new one is found, the target returns to Unmatched by itself.
+- Nothing is deleted. Matching rules and suggestions still apply to it, so it is placed correctly if it returns.
+- Ignored targets stay listed under Ignored as now.
+
+**Done when**
+- The list, tab count, Overview and Security Dashboard card agree, and no target in the list shows 0 findings.
+- A target leaves when its last finding goes, and returns when one is seen again.
+- Previews of matching, ignore and asset rules say how many targets with something open they cover, so their counts agree with the tab.
+- Past history points are left as they were; the drop on release day is mentioned in the change log.
+
+**Technical:** `unmatched()` in `core/vulnerabilities/unmatched.py` counts targets by state alone, while its findings count already leaves out gone ones. The list and its view counts in `api/v1/vulnerability_targets.py` also filter by state alone. Check the query plan against real data: the list was tuned in COM-2443 and COM-2446. Independent: no migration expected.

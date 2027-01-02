@@ -1,0 +1,32 @@
+---
+id: 01MBAVJES1HXMNY7FD6F8JBFK5
+created: 2027-01-02T09:26:56.033673Z
+updated: 2027-01-02T09:27:05.331133Z
+type: task
+title: A vulnerability reopened because a second source sees it wrongly says "no longer ignored" in the first
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2848
+sprint: svc4rgm
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: backlog
+---
+**Found on production (v0.74.0), 2 Jan 2027.** Matching rules put Azure's findings on container images Aikido already covers. 12 vulnerabilities accepted because Aikido ignores them reopened, as Azure still reports them open. Those checked say "Reopened: no longer ignored in Aikido · Issues in containers", on the record and in the timeline. That's untrue: Aikido still ignores them.
+
+**Examples:** VUL-86659, VUL-86628 (ritatwilio/api-client-orchestration). The Aikido sighting on each still reads Ignored.
+
+**What should happen**
+- The reason says what really happened, for example: "Reopened: Azure also reports it, and it isn't ignored there. Still ignored in Aikido · Issues in containers."
+- "No longer ignored in …" appears only when that source really has stopped ignoring it.
+- The same for suppressed and snoozed wording, for any source.
+- Whether it reopens does not change; only the words do.
+
+**Done when**
+- A vulnerability ignored in one source and then reported open by another names the second source, and says it is still ignored in the first.
+- One whose only source stops ignoring it still reads "no longer ignored in …".
+- If the first source stops ignoring it while a second also reports it, the reason is still true.
+- The existing wrong reasons (the 12 above, and any others) are corrected, or the task says why they are left. Show Steve the count before changing production.
+
+**Technical:** `_accepted_in_source` in `core/vulnerabilities/sources.py`. The last branch runs whenever not every open finding is set aside, and always uses `set_aside_words(accepted_by_source)[1]`. It needs to tell "the accepting source has an open finding not set aside" from "another source has one". No per-service logic. Independent: no migration or API change expected.
