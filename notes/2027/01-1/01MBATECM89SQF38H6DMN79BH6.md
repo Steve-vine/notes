@@ -1,17 +1,35 @@
 ---
 id: 01MBATECM89SQF38H6DMN79BH6
 created: 2027-01-02T09:07:14.184037Z
-updated: 2027-01-02T09:57:16.842806Z
+updated: 2027-01-02T10:54:41.372572Z
 type: task
 title: 'Inventory ▸ Overview: show the live systems nothing checks for missing patches'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2843
 sprint: svc4rgm
+comments:
+- id: 01MBB0K4HHNG1EKHAKGJ0QGS55
+  author: Steve Vine
+  at: 2027-01-02T10:54:41.201084Z
+  text: |-
+    Done in PR #2818, merged to main 2 Jan 2027 (not yet on staging).
+
+    Under the tiles, Inventory ▸ Overview says how much of the estate the servers' patch figures speak for: "Of N live systems, for missing patches: … checked · … not checked yet · … nothing checks", and how many are left out. Each number opens its own list. It doesn't show for Devices alone.
+
+    Every live system is in exactly one of these:
+    - Checked: something reads its patches, or a source reports them.
+    - Not checked yet: a source is there but can't be judged yet, as before.
+    - Nothing checks: no source at all, or only Active Directory or Entra ID knows it.
+    - Left out, with the reason: recorded as a vendor appliance, or a cloud service with no server of its own. If Compass does check a server on one, it counts by that server.
+
+    The Patching filter on Technology assets has the same choices, and Polaris gives the same figures. ADR 0205 is amended.
+
+    To take one of the 111 entered by hand out of "nothing checks", record it as a vendor appliance on the asset.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found checking production's Inventory ▸ Overview, 2 Jan 2027 (v0.74.0).
 
