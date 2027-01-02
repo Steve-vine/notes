@@ -1,0 +1,41 @@
+---
+id: 01MBB07XDHTHZDD7E592XQ8TWK
+created: 2027-01-02T10:48:33.457358Z
+updated: 2027-01-02T10:48:33.457358Z
+type: task
+title: 'Vulnerabilities: a record the device register has replaced brings in no missing patches or vulnerabilities'
+task_status: backlog
+assignee: steve
+label: bug
+priority: high
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2851
+---
+## Why
+When a laptop is rebuilt or renamed, its patch tool makes a new record and keeps the old one. Inventory ▸ Devices handles this: same source, same serial number, so the older record is "Replaced by a newer record" and counts for nothing (COM-2550). Vulnerabilities doesn't follow that decision. Deleting old records in the source by hand only clears it until the next rebuild.
+
+Seen on production, 2 Jan 2027: serial 3HMQ614 (DEV-1883, MP-53774) has three Automox records, one current and two replaced (one under its old name, MP-58622). Both old names wait on Unmatched with 1 critical each.
+
+## What goes wrong
+1. **Unmatched:** an old record's findings have no device to go on, so they wait on Unmatched and come back at every read.
+2. **Could count against the laptop (from reading the code, not yet seen on production):** findings are grouped by the machine's name. Where the old and new records share a name, the old record's missing patches can be added to the current laptop's. A target already on the laptop before the rebuild also stays there, and keeps the old record's findings.
+
+## What people should see
+- A replaced record's findings are left out of the read: not on Unmatched, and not on the laptop.
+- The current record's findings on the same laptop are unchanged, including when both records have the same name.
+- What is already open only because of a replaced record closes at the next complete read, saying the record was replaced by a newer one. It must not read as a patch someone installed.
+- If the source starts seeing the old record again and Devices makes it a device of its own, its findings come back on that device.
+- The feed's last run and its preview say how many findings were left out because their record was replaced.
+- It works for any source that has both a Devices feed and a Vulnerabilities feed naming the device. No service is named in code (ADR 0147 §9).
+
+## Technical
+- `core/feeds/vulnerabilities.py` `devices_of()` filters on `FleetDeviceMember.replaced.is_(False)`, so a replaced record looks the same as an unknown one and falls through to name matching. It needs to tell the two apart, and `apply()` should drop replaced records **before** `reports_of()`, which groups by (kind, name) and takes the first device found.
+- Only drop a record when its ID is a replaced sighting and not also a counted one, through the same integration and account. An ID no Devices feed knows is handled as today.
+- A target with nothing left to report closes through `_quiet_targets` / `_close_all`. Check the closing wording and how the SLA figures treat it: COM-2576 (a server that has gone) is the precedent.
+- An incomplete read, or a feed that doesn't close what is missing, must still close nothing extra.
+- Check the coverage a replaced target gives, and feeds with a scope (`_within_scope`).
+
+## Done when
+- Tests on a real Postgres cover: old record under a different name; old and new records with the same name; a target placed on the laptop before the rebuild; the old record seen again; an unknown device ID still goes to Unmatched.
+- On staging, a read leaves no replaced record's findings on Unmatched.
+- After release, production's Unmatched no longer lists MP-58622, MP-53774 or MP-19768 following the next daily Automox read, with nothing deleted in Automox.
