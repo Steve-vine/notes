@@ -1,0 +1,33 @@
+---
+id: 01MBATE7BBKF8CTBCQQB8SQE16
+created: 2027-01-02T09:07:08.779922Z
+updated: 2027-01-02T09:07:21.07065Z
+type: task
+title: 'Software register: a Windows release with no edition named reads Out of support while some editions are still supported'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2842
+sprint: svc4rgm
+assignee: steve
+label:
+- bug
+priority: medium
+task_status: backlog
+---
+Found checking production's Inventory ▸ Overview, 2 Jan 2027 (v0.74.0).
+
+## What's wrong
+"Windows 11 24H2" (SFT-130, no edition, 70 devices) reads Out of support, dated 13 Oct 2026: Home and Pro's date. Enterprise and Education are supported for longer. Inventory ▸ Devices doesn't guess: where no source names the edition, a device is out of support only once support has ended for every edition but LTSC. So the two screens disagree, and the Overview's Out of support software (75) is one too many.
+
+## To do
+Use the Devices rule on the Software register: a Windows client release with no edition is out of support only once every edition but LTSC is. Until then, say that it depends on the edition, with both dates. The Overview, the register's filter, an asset's support and Polaris all follow.
+
+## Know before
+- The Devices rule is in `core/inventory_device_support.py`. The entry's date is followed from endoflife.date.
+- Windows 11 23H2 with no edition stays Out of support: every edition has ended.
+- Entries that name an edition don't change.
+- Separate data slip, not part of this: AST-177 (the Exchange server) has SFT-130 recorded by hand, but its build, 26100.33822, is judged as Windows Server.
+
+## Done when
+- SFT-130 no longer reads Out of support, and says why.
+- The register and Devices agree for every Windows client release.
+- The Overview's count equals the list it opens.
