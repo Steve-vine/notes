@@ -1,7 +1,7 @@
 ---
 id: 01MBATX47G2ZWZNGKAEJBDTNEG
 created: 2027-01-02T09:15:17.104009Z
-updated: 2027-01-02T13:48:14.240929Z
+updated: 2027-01-02T14:13:32.686831Z
 type: task
 title: Production's API ran out of memory while the Inventory lists were being read
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,15 @@ comments:
     Note: one measurement (the old whole list, eight at once) ran the staging API out of memory at 13:12 on 2 January. It restarted by itself.
 
     To check: ask Polaris which patches a named laptop is missing, and for the laptops that are not compliant; open Inventory > Devices and filter it. Answers should be as before.
+- id: 01MBBBZ8CEG6AFTQV9QKPN0P8J
+  author: Steve Vine
+  at: 2027-01-02T14:13:32.686606Z
+  text: |-
+    On staging (7dc9c3ce2) since 2 January, browser smoke 44 of 44.
+
+    Checked through Polaris on staging, in Test Company: one device by its reference; the unknown-name and unknown-source messages read as they should; a filtered list (not compliant, patches overdue, no EDR) was returned.
+
+    Still for Steve: open Inventory > Devices and try the filters, and ask Polaris about a laptop you know.
 assignee: steve
 label:
 - bug
