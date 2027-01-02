@@ -1,7 +1,7 @@
 ---
 id: 01MBB0BPS0G1RXHF2J33B5PF1M
 created: 2027-01-02T10:50:37.728365Z
-updated: 2027-01-02T12:01:22.663342Z
+updated: 2027-01-02T12:25:34.436556Z
 type: task
 title: 'Devices: searching for a laptop''s old name finds it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,16 @@ comments:
     - Counts and joining are unchanged.
 
     **Checked:** tests for the list, the window and Polaris; type-check and lint clean; full CI run on the PR.
+- id: 01MBB5SHZ4J3VN3BFMRY91ME7X
+  author: Steve Vine
+  at: 2027-01-02T12:25:34.436367Z
+  text: |-
+    Pre-UAT on staging (cbef9d0a4): **Polaris passed; couldn't check on screen**
+
+    - Polaris, in Test Company: searching devices for "mp-31221" finds MP-95107 (DEV-1023) and says MP-31221 is the old name that matched.
+    - On screen: E2E Test Company's only replaced record has the same name as its device, so it can't show a "Was …" line. The automated tests cover the list and the merge window.
+
+    **For Steve:** in Test Company, search Inventory ▸ Devices for MP-31221. It should show MP-95107 with "Was MP-31221". MP-81700 should show MP-73963.
 assignee: steve
 label:
 - improvement

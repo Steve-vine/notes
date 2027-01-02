@@ -1,7 +1,7 @@
 ---
 id: 01MBAVJES1HXMNY7FD6F8JBFK5
 created: 2027-01-02T09:26:56.033673Z
-updated: 2027-01-02T11:36:21.689244Z
+updated: 2027-01-02T12:25:35.701182Z
 type: task
 title: A vulnerability reopened because a second source sees it wrongly says "no longer ignored" in the first
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -22,6 +22,15 @@ comments:
     A one-off correction (`correct-reopened-reasons`) adds the right reason to each one's timeline. By default it only lists them and changes nothing. After the release I'll show Steve production's count before it is run for real.
 
     **Checked:** ruff and mypy clean; 3 new tests, plus the source, cloud, lifecycle and retest tests, and the full CI run on the PR.
+- id: 01MBB5SK6NYZZHRC050T4AEGB7
+  author: Steve Vine
+  at: 2027-01-02T12:25:35.701002Z
+  text: |-
+    Pre-UAT on staging (cbef9d0a4): **Couldn't check**
+
+    It needs two real sources reporting one vulnerability, one of them ignoring it. Staging has none reopened this way: the correction, run there without changing anything, finds 0 to correct. The automated tests cover the wording.
+
+    **For Steve:** after the release I'll run the same list on production and show you the count (about 12 expected) before correcting any.
 assignee: steve
 label:
 - bug

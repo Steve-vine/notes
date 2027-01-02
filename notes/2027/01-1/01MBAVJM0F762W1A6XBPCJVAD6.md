@@ -1,7 +1,7 @@
 ---
 id: 01MBAVJM0F762W1A6XBPCJVAD6
 created: 2027-01-02T09:27:01.391429Z
-updated: 2027-01-02T12:01:18.748433Z
+updated: 2027-01-02T12:25:31.861221Z
 type: task
 title: Unmatched counts targets that have nothing open
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,18 @@ comments:
     **On staging's real data:** 767 waiting becomes 308. The list query took 84 ms there and the counts about 1 ms.
 
     **Checked:** ruff and mypy clean; new tests plus the Unmatched, rules, dashboard, feed and Polaris tests, and the full CI run on the PR.
+- id: 01MBB5SFENCJ7H8QHXP6QRCCVJ
+  author: Steve Vine
+  at: 2027-01-02T12:25:31.861105Z
+  text: |-
+    Pre-UAT on staging (cbef9d0a4), E2E Test Company: **Passed**
+
+    - It had two Unmatched targets with nothing open. Vulnerabilities ▸ Unmatched now shows none: list 0, Waiting 0, and the count the Overview and Security Dashboard use is also 0.
+    - A target leaving with its last finding and coming back with the next is covered by the automated tests; I didn't act it out on staging.
+
+    **For Steve:** Test Company's Unmatched should read about 308 (it was 767).
+
+    Screenshot: ~/compass-uat/svc4rgm/COM-2849/
 assignee: steve
 label:
 - bug

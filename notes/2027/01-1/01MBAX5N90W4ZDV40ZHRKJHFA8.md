@@ -1,7 +1,7 @@
 ---
 id: 01MBAX5N90W4ZDV40ZHRKJHFA8
 created: 2027-01-02T09:54:53.856959Z
-updated: 2027-01-02T12:01:19.981481Z
+updated: 2027-01-02T12:25:31.887188Z
 type: task
 title: 'Matching rules: two saved at the same moment get the same place in the order'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,19 @@ comments:
     - Rules already sharing a place are renumbered when the release is installed, in the order they are tried today. Production's two rules at number 8 are put right this way. Companies with no shared place are untouched.
 
     **Checked:** four rules saved at once take 1 to 4; without the fix all four took 1. Reordering still works. The renumbering is tested both with and without rules that share a place. Full CI run on the PR.
+- id: 01MBB5SFFFDPZSMN9J8458KCWJ
+  author: Steve Vine
+  at: 2027-01-02T12:25:31.887021Z
+  text: |-
+    Pre-UAT on staging (cbef9d0a4), E2E Test Company: **Passed**
+
+    - Four matching rules saved at the same moment took places 1, 2, 3 and 4.
+    - Moving one up on Vulnerabilities ▸ Settings worked, and the order held after reloading. I then removed all four.
+    - The renumbering ran with the deploy. Staging had no rules sharing a place, so nothing changed there.
+
+    **For Steve:** after the release, production's two rules at number 8 should be numbered one after the other.
+
+    Screenshot: ~/compass-uat/svc4rgm/COM-2850/
 assignee: steve
 label:
 - bug
