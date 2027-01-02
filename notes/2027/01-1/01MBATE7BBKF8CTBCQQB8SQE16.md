@@ -1,17 +1,27 @@
 ---
 id: 01MBATE7BBKF8CTBCQQB8SQE16
 created: 2027-01-02T09:07:08.779922Z
-updated: 2027-01-02T09:24:19.600197Z
+updated: 2027-01-02T09:57:42.011823Z
 type: task
 title: 'Software register: a Windows release with no edition named reads Out of support while some editions are still supported'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2842
 sprint: svc4rgm
+comments:
+- id: 01MBAXARR2HG2HZSRFP9M3Q6D9
+  author: Steve Vine
+  at: 2027-01-02T09:57:41.249877Z
+  text: |-
+    Done in PR #2814, merged to main 2 Jan 2027 (not yet on staging).
+
+    A Windows release recorded with no edition (such as "Windows 11 24H2") reads Out of support only once every edition except LTSC is out of support. Between Home and Pro's last day and Enterprise and Education's, it reads Support unknown, with the reason and both dates: "It depends on the edition: support ended 13 Oct 2026 for Home and Pro, and runs to 12 Oct 2027 for Enterprise and Education".
+
+    The same answer is used everywhere support is read: the Software register and its chips, the Overview, an asset's support, checks, workflows, out-of-support findings and Polaris. Entries that name an edition, or whose dates a person typed, are unchanged. ADR 0150 is amended.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found checking production's Inventory ▸ Overview, 2 Jan 2027 (v0.74.0).
 
