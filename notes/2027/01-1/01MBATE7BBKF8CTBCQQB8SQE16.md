@@ -1,7 +1,7 @@
 ---
 id: 01MBATE7BBKF8CTBCQQB8SQE16
 created: 2027-01-02T09:07:08.779922Z
-updated: 2027-01-02T09:09:43.569121Z
+updated: 2027-01-02T09:22:43.156721Z
 type: task
 title: 'Software register: a Windows release with no edition named reads Out of support while some editions are still supported'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 Found checking production's Inventory ▸ Overview, 2 Jan 2027 (v0.74.0).
 

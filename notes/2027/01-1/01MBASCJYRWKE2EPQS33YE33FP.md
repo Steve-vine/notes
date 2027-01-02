@@ -1,7 +1,7 @@
 ---
 id: 01MBASCJYRWKE2EPQS33YE33FP
 created: 2027-01-02T08:48:46.552038Z
-updated: 2027-01-02T08:48:48.945744Z
+updated: 2027-01-02T09:22:43.139767Z
 type: task
 title: 'Inventory ▸ Overview: unrated patches are in the Assets with missing patches tile but not on the Missing patches over time graph'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: backlog
+task_status: todo
 ---
 **Steve, 2 Jan 2027 (production, v0.74.0):** "The Assets with missing patches tile shows 1233 assets, but there are only 674 missing patches on the missing patches over time graph for today."
 
