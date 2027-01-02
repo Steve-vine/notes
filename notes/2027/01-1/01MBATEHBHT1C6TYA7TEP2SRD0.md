@@ -1,17 +1,25 @@
 ---
 id: 01MBATEHBHT1C6TYA7TEP2SRD0
 created: 2027-01-02T09:07:19.025479Z
-updated: 2027-01-02T09:53:13.869086Z
+updated: 2027-01-02T10:47:10.602922Z
 type: task
 title: 'Inventory ▸ Overview: mark on Missing patches over time where the way of counting changed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2844
 sprint: svc4rgm
+comments:
+- id: 01MBB05B8NRGY7GZKVPQABC3NB
+  author: Steve Vine
+  at: 2027-01-02T10:47:09.333364Z
+  text: |-
+    Done in PR #2817, merged to main 2 Jan 2027 (not yet on staging).
+
+    Missing patches over time draws a line at the first day devices' own Windows builds were checked, named "Windows builds checked too", and the note under the graph says that earlier days count fewer. It shows for Devices and for All, not for Servers alone. Each company's day is worked out from its own history, and there is no mark where every kept day was counted the same way. Polaris says the same. Past days' figures are unchanged, and so is Known vulnerabilities over time.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 Found checking production's Inventory ▸ Overview, 2 Jan 2027 (v0.74.0).
 
