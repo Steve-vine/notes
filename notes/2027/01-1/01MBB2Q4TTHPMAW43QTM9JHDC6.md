@@ -1,17 +1,22 @@
 ---
 id: 01MBB2Q4TTHPMAW43QTM9JHDC6
 created: 2027-01-02T11:31:49.722969Z
-updated: 2027-01-02T14:16:08.223671Z
+updated: 2027-01-02T14:55:26.572462Z
 type: task
 title: Applications and Datastores made of several things show a panel for each one
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2853
 sprint: svc4rgm
+comments:
+- id: 01MBBEBYGC9S7ENZ0YD96CHQ5C
+  author: Steve Vine
+  at: 2027-01-02T14:55:25.70858Z
+  text: 'Built and merged to main in PR #2825, with its full checks green. The component panels for Applications and Datastores are in. Not yet looked at in a browser: that happens on staging, once all three of this round''s tasks are deployed.'
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 ## What's wrong
 
