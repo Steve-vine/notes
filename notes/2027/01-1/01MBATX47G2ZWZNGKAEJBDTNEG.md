@@ -1,17 +1,42 @@
 ---
 id: 01MBATX47G2ZWZNGKAEJBDTNEG
 created: 2027-01-02T09:15:17.104009Z
-updated: 2027-01-02T12:56:40.470617Z
+updated: 2027-01-02T13:48:14.240929Z
 type: task
 title: Production's API ran out of memory while the Inventory lists were being read
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2847
 sprint: st5307n
+comments:
+- id: 01MBBAGX6YK8JEPNCPS56M0HEX
+  author: Steve Vine
+  at: 2027-01-02T13:48:13.918062Z
+  text: |-
+    Merged to main in PR #2824. Not on staging or production yet.
+
+    Cause: every heavy read in the minutes before the 1 January stop came from Polaris. To answer about one device it read the whole Devices list (about 2,100 devices, 15 MB), often several at once. The same pattern was seen again on 2 January on 0.74.0.
+
+    Fix: Polaris asks only for the devices it needs, with the same matching rules and wording. The Devices screen still reads the whole list, but each device is written out as it is built instead of all being held twice.
+
+    Extra memory at peak, measured in a separate process on staging (2,115 devices):
+    - Whole list: 173 MB before, 83 MB after
+    - Three whole lists at once: 292 MB before, 118 MB after
+    - One device: 43 MB at most after (before, it was the whole list)
+    - Six one-device questions at once: 160 MB after (no before figure)
+
+    Other lists (technology assets, software, products, figures): about nothing extra, so not the cause. Inventory summary was not measured.
+    Agreement figure on Vulnerabilities: a smaller contributor, 127 to 165 MB a read. Not changed.
+    The malloc setting from COM-1457 is still in place.
+    No higher memory limit is proposed on these figures. Whether production stays well under its limit can only be confirmed once this is released.
+
+    Note: one measurement (the old whole list, eight at once) ran the staging API out of memory at 13:12 on 2 January. It restarted by itself.
+
+    To check: ask Polaris which patches a named laptop is missing, and for the laptops that are not compliant; open Inventory > Devices and filter it. Answers should be as before.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 ## Why
 
