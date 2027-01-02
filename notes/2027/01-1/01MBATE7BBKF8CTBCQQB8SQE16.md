@@ -1,7 +1,7 @@
 ---
 id: 01MBATE7BBKF8CTBCQQB8SQE16
 created: 2027-01-02T09:07:08.779922Z
-updated: 2027-01-02T09:57:42.011823Z
+updated: 2027-01-02T11:41:33.080062Z
 type: task
 title: 'Software register: a Windows release with no edition named reads Out of support while some editions are still supported'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,17 @@ comments:
     A Windows release recorded with no edition (such as "Windows 11 24H2") reads Out of support only once every edition except LTSC is out of support. Between Home and Pro's last day and Enterprise and Education's, it reads Support unknown, with the reason and both dates: "It depends on the edition: support ended 13 Oct 2026 for Home and Pro, and runs to 12 Oct 2027 for Enterprise and Education".
 
     The same answer is used everywhere support is read: the Software register and its chips, the Overview, an asset's support, checks, workflows, out-of-support findings and Polaris. Entries that name an edition, or whose dates a person typed, are unchanged. ADR 0150 is amended.
+- id: 01MBB38YGR8Z61RVWM4E1SW3TJ
+  author: Steve Vine
+  at: 2027-01-02T11:41:33.079916Z
+  text: |-
+    Pre-UAT on staging (28e87d0a5), E2E Test Company: **Couldn't check**
+
+    The rule applies to a Windows 10 or 11 release that discovery found without an edition. Staging has none: its four matched Windows releases all name theirs (Windows 11 Pro 24H2 still reads Out of support, ended 13 Oct 2026, which is right).
+
+    I tried clearing that entry's edition by hand. It keeps Pro's date, because discovery itself named it Pro. I put the edition back, and deleted two entries I had added to try it.
+
+    **For Steve:** on production after the release, a "Windows 11 24H2" software asset with no edition should read Support unknown and say it depends on the edition, with both dates. The automated tests cover it.
 assignee: steve
 label:
 - bug

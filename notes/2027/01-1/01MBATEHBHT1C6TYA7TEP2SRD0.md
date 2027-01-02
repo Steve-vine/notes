@@ -1,7 +1,7 @@
 ---
 id: 01MBATEHBHT1C6TYA7TEP2SRD0
 created: 2027-01-02T09:07:19.025479Z
-updated: 2027-01-02T10:47:10.602922Z
+updated: 2027-01-02T11:41:35.987906Z
 type: task
 title: 'Inventory ▸ Overview: mark on Missing patches over time where the way of counting changed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -15,6 +15,16 @@ comments:
     Done in PR #2817, merged to main 2 Jan 2027 (not yet on staging).
 
     Missing patches over time draws a line at the first day devices' own Windows builds were checked, named "Windows builds checked too", and the note under the graph says that earlier days count fewer. It shows for Devices and for All, not for Servers alone. Each company's day is worked out from its own history, and there is no mark where every kept day was counted the same way. Polaris says the same. Past days' figures are unchanged, and so is Known vulnerabilities over time.
+- id: 01MBB391BKSBZB66K0VAXMEM7Z
+  author: Steve Vine
+  at: 2027-01-02T11:41:35.987732Z
+  text: |-
+    Pre-UAT on staging (28e87d0a5), E2E Test Company: **Passed**
+
+    - Missing patches over time has a line marked "Windows builds checked too" at 1 Jan 2027, and the note under the graph says earlier days count fewer.
+    - The mark shows for All and for Devices, and not for Servers alone. Its label is clear of the lines.
+
+    Screenshot: ~/compass-uat/svc4rgm/COM-2844/
 assignee: steve
 label:
 - improvement

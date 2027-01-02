@@ -1,7 +1,7 @@
 ---
 id: 01MBATECM89SQF38H6DMN79BH6
 created: 2027-01-02T09:07:14.184037Z
-updated: 2027-01-02T10:54:41.372572Z
+updated: 2027-01-02T11:41:34.780843Z
 type: task
 title: 'Inventory ▸ Overview: show the live systems nothing checks for missing patches'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,6 +25,16 @@ comments:
     The Patching filter on Technology assets has the same choices, and Polaris gives the same figures. ADR 0205 is amended.
 
     To take one of the 111 entered by hand out of "nothing checks", record it as a vendor appliance on the asset.
+- id: 01MBB3905W3NHBECY18QW5R6XX
+  author: Steve Vine
+  at: 2027-01-02T11:41:34.780675Z
+  text: |-
+    Pre-UAT on staging (28e87d0a5), E2E Test Company: **Passed**
+
+    - Inventory ▸ Overview says "Of 43 live systems, for missing patches: 5 checked · 37 nothing checks · 1 vendor appliance left out", and 5 + 37 + 1 = 43.
+    - Each opens its own list on Technology assets, of the same size (5, 37, 1).
+
+    Screenshots: ~/compass-uat/svc4rgm/COM-2843/
 assignee: steve
 label:
 - bug

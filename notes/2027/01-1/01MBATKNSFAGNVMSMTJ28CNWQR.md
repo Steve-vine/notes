@@ -1,7 +1,7 @@
 ---
 id: 01MBATKNSFAGNVMSMTJ28CNWQR
 created: 2027-01-02T09:10:07.40714Z
-updated: 2027-01-02T09:53:13.833414Z
+updated: 2027-01-02T11:41:37.610118Z
 type: task
 title: 'Technology assets: a server linked to its Entra ID device is recorded as running Windows 10 or 11'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,15 @@ comments:
     A server joined to an Entra ID device no longer takes that device's word for its operating system. Where the machines on the asset say Windows Server, the device's "Windows 10/11", edition and related suggestion are ignored, and anything recorded that way before is cleared on the next read. Servers never show as "differing" from their device for this reason.
 
     The same PR fixes a software import test whose support date (1 Jan 2027) had passed: it had begun failing for every PR.
+- id: 01MBB392YAPV9XKMYZG118NKXM
+  author: Steve Vine
+  at: 2027-01-02T11:41:37.609926Z
+  text: |-
+    Pre-UAT on staging (28e87d0a5): **Couldn't check**
+
+    It needs a real server linked to its Entra ID device, with the device saying Windows 10 or 11. E2E Test Company has no directory devices of its own.
+
+    **For Steve:** on production after the release and the next device read, a server that had both Windows Server and Windows 10 or 11 recorded should keep only Windows Server, and stay linked to its device. The automated tests cover it.
 assignee: steve
 label:
 - bug
