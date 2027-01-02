@@ -1,7 +1,7 @@
 ---
 id: 01MBB2Q4TTHPMAW43QTM9JHDC6
 created: 2027-01-02T11:31:49.722969Z
-updated: 2027-01-02T14:55:26.572462Z
+updated: 2027-01-02T15:49:22.240876Z
 type: task
 title: Applications and Datastores made of several things show a panel for each one
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -12,6 +12,19 @@ comments:
   author: Steve Vine
   at: 2027-01-02T14:55:25.70858Z
   text: 'Built and merged to main in PR #2825, with its full checks green. The component panels for Applications and Datastores are in. Not yet looked at in a browser: that happens on staging, once all three of this round''s tasks are deployed.'
+- id: 01MBBHEQ60DD3BR4J8YV1PFS2X
+  author: Steve Vine
+  at: 2027-01-02T15:49:22.240707Z
+  text: |-
+    Pre-UAT on staging (affb9f40c): Passed for what the test company can show.
+
+    - As E2E Admin A, opened AST-257, an Application made for this from two discovered CRM accounts: Components (2), a panel each with type, source, where and last seen. Specification says "2 components" and gives shared values once ("all 2"). The word Instances isn't on the page.
+    - A one-component System (AST-70) has no Components panel.
+    - Read through Polaris only, not seen on screen: Test Company's bstr-staging (AST-5) gives two servers as components, each with its own operating system, size and state.
+
+    Couldn't check: web and function apps, databases, storage accounts and mixed types with real values, and the line that counts gone components. The test company has no cloud data. Steve: please look at an Application of several Azure apps in a company that has one.
+
+    Screenshots: ~/compass-uat/svc4rgm/COM-2853/. AST-257 is left in E2E Test Company.
 assignee: steve
 label:
 - improvement

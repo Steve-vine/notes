@@ -1,7 +1,7 @@
 ---
 id: 01MBBAY9TKSN2BXJTMR3SEMT7S
 created: 2027-01-02T13:55:32.819413Z
-updated: 2027-01-02T15:24:40.101359Z
+updated: 2027-01-02T15:49:28.478764Z
 type: task
 title: Every list shows it's working while it opens or a filter is being applied
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,6 +19,24 @@ comments:
     - Nothing shows for a change quicker than about a third of a second, or for a refresh nobody asked for.
     - A list that can't be read says so and offers Try again. Many used to look empty instead.
     - Every list on the standard frame does this, and a check fails any new one that doesn't.
+- id: 01MBBHEX8YR5CVWE5BMF1PC412
+  author: Steve Vine
+  at: 2027-01-02T15:49:28.478585Z
+  text: |-
+    Pre-UAT on staging (affb9f40c): Passed. As E2E Admin A in E2E Test Company, with answers held back 1.5 seconds.
+
+    - Opening Technology assets, Devices, the Vulnerabilities Register, Discovered and the Security feed: the wheel with "Loading…" on all five.
+    - Search and sort on all but Devices: the wheel with "Updating…", no count, faded rows, then the new rows. Devices searches and sorts in the browser, so it needs no wheel.
+    - Changing page on the Register and the Security feed: the same, and clicking an old row did nothing.
+    - Coming back to the window: nothing faded.
+    - A failed search (all but Devices): "The list couldn't be updated", and Try again brought it back.
+    - At normal speed a search showed no wheel on four of the five. Technology assets took about a third of a second, so it showed briefly.
+
+    Not tried in the browser: a screen reader, reduced motion, and filter menus or switches (they use the same path as search).
+
+    Slowest lists: in the small test company the slowest were the Security feed and Technology assets, about a third of a second each. Compass doesn't record how long reads take on production, so I couldn't rank the slow ones there and have logged no tasks for them.
+
+    Screenshots: ~/compass-uat/svc4rgm/COM-2855/.
 assignee: steve
 label:
 - improvement

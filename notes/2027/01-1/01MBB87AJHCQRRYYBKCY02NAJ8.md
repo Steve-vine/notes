@@ -1,7 +1,7 @@
 ---
 id: 01MBB87AJHCQRRYYBKCY02NAJ8
 created: 2027-01-02T13:08:02.769999Z
-updated: 2027-01-02T15:24:36.952938Z
+updated: 2027-01-02T15:49:24.604884Z
 type: task
 title: A cloud account's page says which account it is, whether Compass is connected to it, and what was found in it
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -17,6 +17,20 @@ comments:
     A cloud account's page now says which account it is (provider and account number), whether it's connected to Compass, and what's in it. Asset rules can place an account by its number.
 
     Still to do, in configuration only: the "Issues in clouds" feed doesn't yet send the provider and account number. From the service's public documentation (no live answer seen), it could read each cloud's details and take them from there; that the external ID is the account number is my inference. The changed feed would need approving, and production needs Steve's go.
+- id: 01MBBHESFW7K2Z82AE5YNQ569F
+  author: Steve Vine
+  at: 2027-01-02T15:49:24.604672Z
+  text: |-
+    Pre-UAT on staging (affb9f40c): Couldn't check on screen. E2E Test Company has no cloud account and must not be connected to one.
+
+    Read through Polaris, changing nothing: Test Company's AST-253 "Staging" answers Provider: Not known, Account number: Not known, and "Not connected: Compass can't see what's in it". That is right until a number is known, as nothing is tied by name.
+
+    Steve, please try on staging, in Test Company:
+    1. Open AST-253, choose Edit, and enter AWS and the account number of the connected AWS account called Staging.
+    2. It should then show that connection, when it was last read, and what's in it by type. Each count should open Discovered showing just those.
+    3. The provider and number should show as entered.
+
+    Until the "Issues in clouds" feed is changed to send the provider and number (see the earlier comment), most cloud accounts will read Not known.
 assignee: steve
 label:
 - improvement
