@@ -1,7 +1,7 @@
 ---
 id: 01MAYHKJSQDV8ARH9253JG793W
 created: 2026-12-28T14:41:53.975301Z
-updated: 2026-12-29T16:07:26.058188Z
+updated: 2027-01-02T11:38:32.048934Z
 type: task
 title: The worker stops running out of memory, and a run lost to a restart says so
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -76,6 +76,13 @@ comments:
     - The 26 Dec point has been rebuilt (rebuilt_days 1).
 
     The 48-hour watch continues. A follow-up to bound software matching's memory is suggested; it waits for Steve.
+- id: 01MBB33DQG4JA7T20X9DX8FGSJ
+  author: Steve Vine
+  at: 2027-01-02T11:38:32.048671Z
+  text: |-
+    **Production watch result (COM-2768): passed.** From 31 Dec 11:26 to 2 Jan 11:26 GMT, on 0.72.0 to 0.74.0, the main worker had no restarts and no out-of-memory kills. Its highest use was 1,870 of 2,048 MiB (91%), once, while the Devices feed overlapped another feed; later releases peaked at about 1,430 MiB. The first 48-hour attempt, on 0.70.0 and 0.71.0, failed with three kills; COM-2773 followed from that.
+
+    The API's own out-of-memory restart on 1 Jan is separate: COM-2847.
 assignee: steve
 label:
 - bug

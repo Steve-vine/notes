@@ -1,7 +1,7 @@
 ---
 id: 01MB31V8J0V5M9TJWKPF8Y1A1C
 created: 2026-12-30T08:42:40.576532Z
-updated: 2026-12-30T17:32:19.771026Z
+updated: 2027-01-02T11:38:34.70041Z
 type: task
 title: Software matching stops running the worker out of memory
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,10 @@ comments:
     **After release (production):**
     - Expect the same one-off: jobs already queued on the general lane run there once.
     - Watch for 48 h with no worker OOM kills, and for the general lane never showing Stuck while matching runs.
+- id: 01MBB33GACXCAJWEBAZYV6HC6C
+  author: Steve Vine
+  at: 2027-01-02T11:38:34.700209Z
+  text: '**Production watch result (COM-2768): passed.** From 31 Dec 11:26 to 2 Jan 11:26 GMT, on 0.72.0 to 0.74.0, software matching had no restarts and peaked at 754 of 1,536 MiB (49%), down from 1.35 GB (84%) on 0.70.0 and 0.71.0. It is well clear of the 10% margin that would call for a follow-up. The main worker had no restarts either.'
 assignee: steve
 label: null
 priority: medium
