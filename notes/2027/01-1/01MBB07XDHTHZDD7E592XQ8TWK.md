@@ -1,7 +1,7 @@
 ---
 id: 01MBB07XDHTHZDD7E592XQ8TWK
 created: 2027-01-02T10:48:33.457358Z
-updated: 2027-01-02T13:43:59.138344Z
+updated: 2027-01-02T14:06:11.629487Z
 type: task
 title: 'Vulnerabilities: a record the device register has replaced brings in no missing patches or vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -37,6 +37,10 @@ comments:
   author: Steve Vine
   at: 2027-01-02T13:42:11.707633Z
   text: 'Production on v0.75.0, 2 Jan: **not provable yet.** Automox''s last daily read (12:39) was before the upgrade (13:12). MP-58622 and MP-53774 are still on Unmatched with one finding each; MP-19768 has nothing open and has gone. Check after the next read, due about 12:39 on 3 Jan.'
+- id: 01MBBBHSNDNRXY41GQE5CJNFSP
+  author: Steve Vine
+  at: 2027-01-02T14:06:11.629304Z
+  text: 'Production on v0.75.0, 2 Jan: **Passed.** Steve asked for the Automox read to be run now (started 13:45). Its last run says "433 vulnerabilities updated, 19 findings closed, 19 findings left out (a newer record replaced their device''s)", and none counted as fixed. MP-58622, MP-53774, MP-47641, MP-69489, MP-29557, MP-73065 and MPB-13567 have all left Unmatched, which went from 9 targets to 2.'
 assignee: steve
 label:
 - bug
