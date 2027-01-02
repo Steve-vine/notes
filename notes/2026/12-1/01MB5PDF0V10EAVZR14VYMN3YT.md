@@ -1,7 +1,7 @@
 ---
 id: 01MB5PDF0V10EAVZR14VYMN3YT
 created: 2026-12-31T09:20:37.403073Z
-updated: 2027-01-02T11:38:35.80416Z
+updated: 2027-01-02T13:44:27.387178Z
 type: task
 title: Find what ran the main worker out of memory at 00:37 on 31 December
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,7 +25,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 ## Why
 

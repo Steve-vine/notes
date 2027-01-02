@@ -1,7 +1,7 @@
 ---
 id: 01MB8B1N04KXPRC71SF47WD8E5
 created: 2027-01-01T09:59:39.268331Z
-updated: 2027-01-01T11:34:47.371982Z
+updated: 2027-01-02T13:44:27.419695Z
 type: task
 title: 'A leaver loses all their access: every group, mailbox and list, not only what a role or rule gave them'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,7 +30,7 @@ assignee: steve
 label:
 - feature
 priority: high
-task_status: review
+task_status: done
 ---
 ## Why
 

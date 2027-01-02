@@ -1,7 +1,7 @@
 ---
 id: 01MB8D116AM023H4R4GGWFS2SP
 created: 2027-01-01T10:34:16.138834Z
-updated: 2027-01-01T11:34:49.510399Z
+updated: 2027-01-02T13:44:27.450976Z
 type: task
 title: Four tests fail at the turn of a year or quarter, blocking every PR
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -16,7 +16,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 ## Why
 
