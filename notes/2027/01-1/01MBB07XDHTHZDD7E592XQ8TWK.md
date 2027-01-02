@@ -1,17 +1,34 @@
 ---
 id: 01MBB07XDHTHZDD7E592XQ8TWK
 created: 2027-01-02T10:48:33.457358Z
-updated: 2027-01-02T10:58:40.162683Z
+updated: 2027-01-02T11:29:14.747176Z
 type: task
 title: 'Vulnerabilities: a record the device register has replaced brings in no missing patches or vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2851
 sprint: svc4rgm
+comments:
+- id: 01MBB2JDEHX4F9VA81KNYBMYJN
+  author: Steve Vine
+  at: 2027-01-02T11:29:14.705507Z
+  text: |-
+    Merged: PR #2819.
+
+    **What changed**
+    - A laptop's old record that a newer one replaced no longer reports to Vulnerabilities: nothing new comes from it, and it doesn't wait on Unmatched under its old name.
+    - Vulnerabilities that only an old record reported close by themselves, saying why. They don't count as fixed, or towards fix times.
+    - The feed's preview says how many findings were left out for this reason.
+
+    **On production, after the next release:** MP-58622, MP-53774 and MP-19768's old records should leave Unmatched at the next daily read.
+
+    **Known limit:** two current devices that share one name still report as one target.
+
+    **Checked:** ruff, mypy, type-check and lint clean; 61 frontend tests, the device, feed and vulnerability integration tests, and the full CI run on the PR.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 ## Why
 When a laptop is rebuilt or renamed, its patch tool makes a new record and keeps the old one. Inventory ▸ Devices handles this: same source, same serial number, so the older record is "Replaced by a newer record" and counts for nothing (COM-2550). Vulnerabilities doesn't follow that decision. Deleting old records in the source by hand only clears it until the next rebuild.

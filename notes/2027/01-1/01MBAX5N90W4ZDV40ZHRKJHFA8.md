@@ -1,7 +1,7 @@
 ---
 id: 01MBAX5N90W4ZDV40ZHRKJHFA8
 created: 2027-01-02T09:54:53.856959Z
-updated: 2027-01-02T10:57:50.933163Z
+updated: 2027-01-02T11:29:14.681515Z
 type: task
 title: 'Matching rules: two saved at the same moment get the same place in the order'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: low
-task_status: todo
+task_status: active
 ---
 **Found on production, 2 Jan 2027 (v0.74.0).** Two matching rules were saved at the same time (through Polaris). Both were saved as number 8 on Vulnerabilities ▸ Settings. Rules are tried in order and the first match wins, so no two should share a number.
 
