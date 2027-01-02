@@ -1,7 +1,7 @@
 ---
 id: 01MBATEHBHT1C6TYA7TEP2SRD0
 created: 2027-01-02T09:07:19.025479Z
-updated: 2027-01-02T09:22:43.184801Z
+updated: 2027-01-02T09:53:13.869086Z
 type: task
 title: 'Inventory ▸ Overview: mark on Missing patches over time where the way of counting changed'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: todo
+task_status: active
 ---
 Found checking production's Inventory ▸ Overview, 2 Jan 2027 (v0.74.0).
 

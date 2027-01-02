@@ -1,17 +1,27 @@
 ---
 id: 01MBATKNSFAGNVMSMTJ28CNWQR
 created: 2027-01-02T09:10:07.40714Z
-updated: 2027-01-02T09:18:32.149733Z
+updated: 2027-01-02T09:53:13.833414Z
 type: task
 title: 'Technology assets: a server linked to its Entra ID device is recorded as running Windows 10 or 11'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2845
 sprint: svc4rgm
+comments:
+- id: 01MBAX2KJ6A7MR7DRE9JEV4G82
+  author: Steve Vine
+  at: 2027-01-02T09:53:13.798683Z
+  text: |-
+    Done in PR #2813, merged to main 2 Jan 2027 (not yet on staging).
+
+    A server joined to an Entra ID device no longer takes that device's word for its operating system. Where the machines on the asset say Windows Server, the device's "Windows 10/11", edition and related suggestion are ignored, and anything recorded that way before is cleared on the next read. Servers never show as "differing" from their device for this reason.
+
+    The same PR fixes a software import test whose support date (1 Jan 2027) had passed: it had begun failing for every PR.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 Found on production, 2 Jan 2027 (v0.74.0), trying to remove Windows 11 24H2 from the Exchange server.
 
