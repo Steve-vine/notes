@@ -1,7 +1,7 @@
 ---
 id: 01MBASCJYRWKE2EPQS33YE33FP
 created: 2027-01-02T08:48:46.552038Z
-updated: 2027-01-02T10:26:54.210774Z
+updated: 2027-01-02T11:41:30.832403Z
 type: task
 title: 'Inventory ▸ Overview: unrated patches are in the Assets with missing patches tile but not on the Missing patches over time graph'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -18,6 +18,17 @@ comments:
     - Each name under the graph switches its line on or off, so the smaller lines can be read without the large Not rated one. The choice is kept in the page's address.
     - The Assets with missing patches tile splits its count in two: machines missing a rated patch, and machines missing only unrated ones. Each opens its own list, and both are choices in the Patching filters.
     - Polaris gives the same split.
+- id: 01MBB38WAGHZ926DZTFQB9Q439
+  author: Steve Vine
+  at: 2027-01-02T11:41:30.832205Z
+  text: |-
+    Pre-UAT on staging (28e87d0a5), E2E Test Company: **Passed**
+
+    - Inventory ▸ Overview: the graph has a Not rated line; clicking its name switches it off and on.
+    - Assets with missing patches reads 34: 5 servers and 29 devices missing a rated patch, 0 and 0 missing only unrated ones.
+    - Each number opens a list of the same size (5, 29, 0, 0).
+
+    Not seen with real unrated patches: this company has none today. Screenshot: ~/compass-uat/svc4rgm/COM-2841/
 assignee: steve
 label:
 - bug
