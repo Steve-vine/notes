@@ -1,7 +1,7 @@
 ---
 id: 01MBBDMXCC5T04046PJADWE475
 created: 2027-01-02T14:42:50.892718Z
-updated: 2027-01-02T14:42:57.589456Z
+updated: 2027-01-02T14:43:03.362257Z
 type: task
 title: UK Assets
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,3 +11,4 @@ assignee: steve
 priority: medium
 task_status: backlog
 ---
+[UK Assets.xlsx](attachments/2027/01/01MBBDMXCC5T04046PJADWE475/UK-Assets.xlsx)
