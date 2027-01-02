@@ -1,7 +1,7 @@
 ---
 id: 01MBB0BPS0G1RXHF2J33B5PF1M
 created: 2027-01-02T10:50:37.728365Z
-updated: 2027-01-02T13:42:12.416764Z
+updated: 2027-01-02T13:43:59.147532Z
 type: task
 title: 'Devices: searching for a laptop''s old name finds it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -40,7 +40,7 @@ assignee: steve
 label:
 - improvement
 priority: low
-task_status: review
+task_status: done
 ---
 ## Why
 When a laptop is rebuilt under a new name, its old record is kept under the device's Sources as "Replaced by a newer record", with its old name. Searching Inventory ▸ Devices for that old name finds nothing, so the laptop looks as if Compass doesn't have it. Seen on production, 2 Jan 2027: MP-58622 is an old name of MP-53774 (DEV-1883).

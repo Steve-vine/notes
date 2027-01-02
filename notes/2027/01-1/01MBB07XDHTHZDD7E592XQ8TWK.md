@@ -1,7 +1,7 @@
 ---
 id: 01MBB07XDHTHZDD7E592XQ8TWK
 created: 2027-01-02T10:48:33.457358Z
-updated: 2027-01-02T13:42:11.707837Z
+updated: 2027-01-02T13:43:59.138344Z
 type: task
 title: 'Vulnerabilities: a record the device register has replaced brings in no missing patches or vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -41,7 +41,7 @@ assignee: steve
 label:
 - bug
 priority: high
-task_status: review
+task_status: done
 ---
 ## Why
 When a laptop is rebuilt or renamed, its patch tool makes a new record and keeps the old one. Inventory ▸ Devices handles this: same source, same serial number, so the older record is "Replaced by a newer record" and counts for nothing (COM-2550). Vulnerabilities doesn't follow that decision. Deleting old records in the source by hand only clears it until the next rebuild.

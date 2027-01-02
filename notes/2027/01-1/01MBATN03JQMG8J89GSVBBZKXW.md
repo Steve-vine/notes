@@ -1,7 +1,7 @@
 ---
 id: 01MBATN03JQMG8J89GSVBBZKXW
 created: 2027-01-02T09:10:50.738145Z
-updated: 2027-01-02T11:41:39.103323Z
+updated: 2027-01-02T13:43:59.096903Z
 type: task
 title: Call "Critical, known exploited, internet-facing" Emergency, with the full description as a tooltip
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,7 +31,7 @@ assignee: steve
 label:
 - improvement
 priority: medium
-task_status: review
+task_status: done
 ---
 **Steve, 2 Jan 2027:** change the label for "Critical, known exploited, internet-facing" vulnerabilities to "Emergency", with the full description as a tooltip.
 

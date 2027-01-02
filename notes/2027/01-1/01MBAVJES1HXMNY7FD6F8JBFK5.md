@@ -43,7 +43,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 **Found on production (v0.74.0), 2 Jan 2027.** Matching rules put Azure's findings on container images Aikido already covers. 12 vulnerabilities accepted because Aikido ignores them reopened, as Azure still reports them open. Those checked say "Reopened: no longer ignored in Aikido · Issues in containers", on the record and in the timeline. That's untrue: Aikido still ignores them.
 
