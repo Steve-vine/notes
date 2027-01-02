@@ -1,17 +1,27 @@
 ---
 id: 01MBB87AJHCQRRYYBKCY02NAJ8
 created: 2027-01-02T13:08:02.769999Z
-updated: 2027-01-02T14:33:41.295141Z
+updated: 2027-01-02T15:24:36.952938Z
 type: task
 title: A cloud account's page says which account it is, whether Compass is connected to it, and what was found in it
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2854
 sprint: svc4rgm
+comments:
+- id: 01MBBG1AC01Z9S3REF2PKPAF8A
+  author: Steve Vine
+  at: 2027-01-02T15:24:34.560199Z
+  text: |-
+    Built and merged (#2826). Full checks green. Not yet seen in a browser: that follows once it's on staging.
+
+    A cloud account's page now says which account it is (provider and account number), whether it's connected to Compass, and what's in it. Asset rules can place an account by its number.
+
+    Still to do, in configuration only: the "Issues in clouds" feed doesn't yet send the provider and account number. From the service's public documentation (no live answer seen), it could read each cloud's details and take them from there; that the external ID is the account number is my inference. The changed feed would need approving, and production needs Steve's go.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 ## What's wrong
 

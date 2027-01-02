@@ -1,17 +1,29 @@
 ---
 id: 01MBBAY9TKSN2BXJTMR3SEMT7S
 created: 2027-01-02T13:55:32.819413Z
-updated: 2027-01-02T14:48:35.314742Z
+updated: 2027-01-02T15:24:40.101359Z
 type: task
 title: Every list shows it's working while it opens or a filter is being applied
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2855
 sprint: svc4rgm
+comments:
+- id: 01MBBG1EEWP1VFGG0BX6JB0NES
+  author: Steve Vine
+  at: 2027-01-02T15:24:38.747944Z
+  text: |-
+    Built and merged (#2827). Full checks green. Not yet seen in a browser: that follows once it's on staging.
+
+    - While a filter, search, sort or page change loads, a wheel and "Updating…" take the place of the count, and the old rows fade and can't be opened or ticked. Filters, headings and pages still work.
+    - Opening a list shows the same wheel with "Loading…".
+    - Nothing shows for a change quicker than about a third of a second, or for a refresh nobody asked for.
+    - A list that can't be read says so and offers Try again. Many used to look empty instead.
+    - Every list on the standard frame does this, and a check fails any new one that doesn't.
 assignee: steve
 label:
 - improvement
 priority: medium
-task_status: active
+task_status: review
 ---
 ## What's wrong
 
