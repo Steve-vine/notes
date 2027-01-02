@@ -1,0 +1,34 @@
+---
+id: 01MBB0BPS0G1RXHF2J33B5PF1M
+created: 2027-01-02T10:50:37.728365Z
+updated: 2027-01-02T10:50:39.922259Z
+type: task
+title: 'Devices: searching for a laptop''s old name finds it'
+project: 01KXGC5PTGYHV30VM3E78G76S1
+number: 2852
+sprint: svc4rgm
+assignee: steve
+label:
+- improvement
+priority: low
+task_status: backlog
+---
+## Why
+When a laptop is rebuilt under a new name, its old record is kept under the device's Sources as "Replaced by a newer record", with its old name. Searching Inventory ▸ Devices for that old name finds nothing, so the laptop looks as if Compass doesn't have it. Seen on production, 2 Jan 2027: MP-58622 is an old name of MP-53774 (DEV-1883).
+
+## What people should see
+- Searching Devices for an old name finds the laptop under its current name.
+- When only an old name matched, the row says why, such as "Was MP-58622", so the result makes sense.
+- The same search in the window for picking a device (Same device) finds it too.
+- Polaris finds a device by an old name as well, and says which old name matched.
+- An old name changes nothing else: no counts, no joining of devices.
+
+## Technical
+- `app/frontend/src/inventory/devices/DevicesTab.tsx` (~331) matches the device's name, serial number, user and `sources[].name`, but not `replaced[].name`. The search in `FleetParts.tsx` (~316) is the same.
+- `assistant/tools/inventory_technology.py` `inventory_list_devices` matches only the device's own name, not its sources' names. `_fleet_row` lists replaced records without their names: add the name.
+
+## Done when
+- Tests cover the list, the picker and the assistant's tool, each finding a device by a replaced record's name.
+- On staging, searching a replaced record's name shows the laptop with its old name given.
+
+Related: COM-2851 (Vulnerabilities leaves out replaced records), COM-2550.
