@@ -1,7 +1,7 @@
 ---
 id: 01MBAVJM0F762W1A6XBPCJVAD6
 created: 2027-01-02T09:27:01.391429Z
-updated: 2027-01-02T10:57:50.921503Z
+updated: 2027-01-02T11:11:57.037722Z
 type: task
 title: Unmatched counts targets that have nothing open
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -11,7 +11,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: todo
+task_status: active
 ---
 **Found on production, 1–2 Jan 2027.** Unmatched's number includes targets whose findings have all gone at source, so it asks for work that isn't there. It read 781 before the first matching rules and 666 after. Examples: 20 AWS targets named 826764636751… had no open findings at all, and 30 EBS volumes had 8 open findings between them.
 
