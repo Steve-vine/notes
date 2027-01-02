@@ -1,7 +1,7 @@
 ---
 id: 01MB8BY466DF5VTM07CNY4WKNW
 created: 2027-01-01T10:15:12.326339Z
-updated: 2027-01-01T20:04:50.866442Z
+updated: 2027-01-02T08:35:38.753424Z
 type: task
 title: 'Production: recount past days'' server patches, so Missing patches over time and Patching SLA by month read on one scale'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -19,11 +19,22 @@ comments:
     The recount is ready (PR #2810) and on staging. Dry run on a copy of production's 1 Jan 02:00 backup: all 15 days from 17 to 31 December can be recounted. Missing patches go from 30,514 to 39 on 30 December and from 28,427 to 42 on 31 December; 6,440 closed records become 104 patches, 2 of them late.
 
     Stays Active. 1 January also has records kept the old way, from before the upgrade that morning, so it needs the 2 January backup. Once production is on the new release I'll run it, as you agreed on 1 Jan, and post the figures here.
+- id: 01MBARMHJDS0GMH27J1ZETABHW
+  author: Steve Vine
+  at: 2027-01-02T08:35:38.701594Z
+  text: |-
+    Done on production, 2 Jan 2027, with Steve's go (v0.74.0, using the 2 Jan 02:00 backup; the temporary copy is deleted).
+
+    - All 15 days from 17 to 31 December recounted: 17 Dec 8,154 → 33 missing patches, 30 Dec 30,514 → 39, 31 Dec 28,427 → 42. 1 January was already counted the new way (37).
+    - 7,925 closed records became 109 patches, 2 of them late. December now reads Critical 86% on time (12 of 14) and High 100% (43 of 43). January's 1,359 High patches with no release date are gone.
+    - The original figures and records are kept beside the new ones.
+
+    To check: Inventory ▸ Overview, the missing patches graph and Patching SLA by month. The patch data copied to g5 (~/compass-patch-history) is deleted once you say the graphs look right.
 assignee: steve
 label:
 - bug
 priority: high
-task_status: active
+task_status: review
 ---
 **Steve, 1 Jan 2027 (testing production on v0.73.0):** "The missing patches over time graph now shows much lower values but the historic numbers are very high so all new values not visible due to the scale, was it not possible to get the historic values?"
 

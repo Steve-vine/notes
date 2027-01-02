@@ -1,7 +1,7 @@
 ---
 id: 01MB8JG9YEA9G1YX9EFPVS2320
 created: 2027-01-01T12:09:59.502149Z
-updated: 2027-01-01T20:04:44.597857Z
+updated: 2027-01-02T08:35:38.783398Z
 type: task
 title: 'Devices: a patch replaced by a newer one isn''t counted as patched'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -26,6 +26,10 @@ comments:
   author: Steve Vine
   at: 2027-01-01T20:04:44.597686Z
   text: 'Pre-UAT on staging (1 Jan): Couldn''t check: needs a month''s update to replace another on real devices. Covered by tests. Dry run on a copy of production: 359 records were replaced, not patched, taking December''s Critical from 2,746 to 2,390. Correcting production''s past records waits for your go.'
+- id: 01MBARMHMZ7R148EG66EWM330H
+  author: Steve Vine
+  at: 2027-01-02T08:35:38.783206Z
+  text: 'Production''s past device patches corrected, 2 Jan 2027, with Steve''s go: 359 records were replaced by a later update, not patched, and no longer count (they are kept). December now reads Critical 2,390 patched, 38% on time (was 2,746, 33%); High 90, 74% (was 93, 72%); Medium unchanged.'
 assignee: steve
 label:
 - bug

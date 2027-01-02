@@ -1,7 +1,7 @@
 ---
 id: 01MB8W1DRS9KJZS1DSHBSAFS5Y
 created: 2027-01-01T14:56:37.657886Z
-updated: 2027-01-01T20:04:33.919101Z
+updated: 2027-01-02T08:35:38.811193Z
 type: task
 title: 'Vulnerabilities: one that comes back keeps its original clock, unless it comes back on a new machine in the asset'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -23,6 +23,10 @@ comments:
   author: Steve Vine
   at: 2027-01-01T20:04:33.918873Z
   text: 'Pre-UAT on staging (E2E Test Company, 1 Jan): Passed for the ordinary case: one fixed and reopened kept its first-seen date (10 Dec) and fix-by date (17 Dec). Couldn''t check a comeback on a new machine, which needs a real cluster; the five cases are covered by tests. The 7 already on production wait for your go.'
+- id: 01MBARMHNVGV57FA23D916NMB2
+  author: Steve Vine
+  at: 2027-01-02T08:35:38.811033Z
+  text: 'Done on production, 2 Jan 2027, with Steve''s go: the 7 that came back on new machines (VUL-4441, 4445, 4460, 4466, 4479, 4493, 4498) now start from 29 December. Fix by 12 January (High) or 28 January (Medium); none is overdue. Each one''s timeline says why.'
 assignee: steve
 label:
 - improvement
