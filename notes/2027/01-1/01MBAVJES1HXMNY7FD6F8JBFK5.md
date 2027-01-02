@@ -1,17 +1,32 @@
 ---
 id: 01MBAVJES1HXMNY7FD6F8JBFK5
 created: 2027-01-02T09:26:56.033673Z
-updated: 2027-01-02T11:03:04.143173Z
+updated: 2027-01-02T11:36:21.689244Z
 type: task
 title: A vulnerability reopened because a second source sees it wrongly says "no longer ignored" in the first
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2848
 sprint: svc4rgm
+comments:
+- id: 01MBB2ZD08W31G4JHV5HMNR16G
+  author: Steve Vine
+  at: 2027-01-02T11:36:20.232793Z
+  text: |-
+    Merged: PR #2820.
+
+    **What changed**
+    - When a vulnerability one source ignores is reported by another source, it still reopens, but the reason is now true: "Azure also reports it, and it isn't ignored there. Still ignored in …".
+    - "No longer ignored in …" is only said when that source really did stop ignoring it. The source's own word is kept (snoozed, suppressed, exempt, muted).
+
+    **Those already wrong**
+    A one-off correction (`correct-reopened-reasons`) adds the right reason to each one's timeline. By default it only lists them and changes nothing. After the release I'll show Steve production's count before it is run for real.
+
+    **Checked:** ruff and mypy clean; 3 new tests, plus the source, cloud, lifecycle and retest tests, and the full CI run on the PR.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found on production (v0.74.0), 2 Jan 2027.** Matching rules put Azure's findings on container images Aikido already covers. 12 vulnerabilities accepted because Aikido ignores them reopened, as Azure still reports them open. Those checked say "Reopened: no longer ignored in Aikido · Issues in containers", on the record and in the timeline. That's untrue: Aikido still ignores them.
 
