@@ -1,17 +1,32 @@
 ---
 id: 01MBB0BPS0G1RXHF2J33B5PF1M
 created: 2027-01-02T10:50:37.728365Z
-updated: 2027-01-02T11:31:29.607449Z
+updated: 2027-01-02T12:01:22.663342Z
 type: task
 title: 'Devices: searching for a laptop''s old name finds it'
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2852
 sprint: svc4rgm
+comments:
+- id: 01MBB4D7K79W70286X2WVYEXWX
+  author: Steve Vine
+  at: 2027-01-02T12:01:22.023301Z
+  text: |-
+    Merged: PR #2823.
+
+    **What changed**
+    - Searching Inventory ▸ Devices for a laptop's old name finds it. When only an old name matched, the row says "Was MP-58622".
+    - Merge with another device finds it the same way.
+    - Polaris finds it too, and says which old name matched. It now also searches the names a device's sources give it, as the screen does.
+    - If Polaris is asked to merge or split by an old name, it changes nothing and says which device had that name.
+    - Counts and joining are unchanged.
+
+    **Checked:** tests for the list, the window and Polaris; type-check and lint clean; full CI run on the PR.
 assignee: steve
 label:
 - improvement
 priority: low
-task_status: active
+task_status: review
 ---
 ## Why
 When a laptop is rebuilt under a new name, its old record is kept under the device's Sources as "Replaced by a newer record", with its old name. Searching Inventory ▸ Devices for that old name finds nothing, so the laptop looks as if Compass doesn't have it. Seen on production, 2 Jan 2027: MP-58622 is an old name of MP-53774 (DEV-1883).

@@ -1,17 +1,33 @@
 ---
 id: 01MBAVJM0F762W1A6XBPCJVAD6
 created: 2027-01-02T09:27:01.391429Z
-updated: 2027-01-02T11:11:57.037722Z
+updated: 2027-01-02T12:01:18.748433Z
 type: task
 title: Unmatched counts targets that have nothing open
 project: 01KXGC5PTGYHV30VM3E78G76S1
 number: 2849
 sprint: svc4rgm
+comments:
+- id: 01MBB4D2F6RP2YGWDDNJP6JJVX
+  author: Steve Vine
+  at: 2027-01-02T12:01:16.774463Z
+  text: |-
+    Merged: PR #2821.
+
+    **What changed**
+    - A target waits on Unmatched only while something is open on it. The list, tab count, Overview, Security Dashboard, its history and Actions all give the same number.
+    - It comes back by itself when something is found on it again. Matching rules and suggestions still apply to it meanwhile.
+    - Previews of matching, ignore and asset rules, and what saving one reports, count the same way.
+    - Ignored is unchanged, and past history points are left. The change log mentions the drop.
+
+    **On staging's real data:** 767 waiting becomes 308. The list query took 84 ms there and the counts about 1 ms.
+
+    **Checked:** ruff and mypy clean; new tests plus the Unmatched, rules, dashboard, feed and Polaris tests, and the full CI run on the PR.
 assignee: steve
 label:
 - bug
 priority: medium
-task_status: active
+task_status: review
 ---
 **Found on production, 1–2 Jan 2027.** Unmatched's number includes targets whose findings have all gone at source, so it asks for work that isn't there. It read 781 before the first matching rules and 666 after. Examples: 20 AWS targets named 826764636751… had no open findings at all, and 30 EBS volumes had 8 open findings between them.
 
