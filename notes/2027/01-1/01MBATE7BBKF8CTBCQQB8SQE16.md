@@ -1,7 +1,7 @@
 ---
 id: 01MBATE7BBKF8CTBCQQB8SQE16
 created: 2027-01-02T09:07:08.779922Z
-updated: 2027-01-02T09:07:21.07065Z
+updated: 2027-01-02T09:09:43.569121Z
 type: task
 title: 'Software register: a Windows release with no edition named reads Out of support while some editions are still supported'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -25,7 +25,7 @@ Use the Devices rule on the Software register: a Windows client release with no 
 - The Devices rule is in `core/inventory_device_support.py`. The entry's date is followed from endoflife.date.
 - Windows 11 23H2 with no edition stays Out of support: every edition has ended.
 - Entries that name an edition don't change.
-- Separate data slip, not part of this: AST-177 (the Exchange server) has SFT-130 recorded by hand, but its build, 26100.33822, is judged as Windows Server.
+- Separate fault, not part of this: AST-177 (the Exchange server, Windows Server 2025) has SFT-130 on it because Compass keeps an operating system from its linked Entra ID device (DEV-1880), which is read as Windows 11.
 
 ## Done when
 - SFT-130 no longer reads Out of support, and says why.
