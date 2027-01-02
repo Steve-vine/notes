@@ -1,7 +1,7 @@
 ---
 id: 01MBAVJES1HXMNY7FD6F8JBFK5
 created: 2027-01-02T09:26:56.033673Z
-updated: 2027-01-02T12:25:35.701182Z
+updated: 2027-01-02T13:42:08.357062Z
 type: task
 title: A vulnerability reopened because a second source sees it wrongly says "no longer ignored" in the first
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -31,6 +31,10 @@ comments:
     It needs two real sources reporting one vulnerability, one of them ignoring it. Staging has none reopened this way: the correction, run there without changing anything, finds 0 to correct. The automated tests cover the wording.
 
     **For Steve:** after the release I'll run the same list on production and show you the count (about 12 expected) before correcting any.
+- id: 01MBBA5R75WKGGJ5DJY44ACP7C
+  author: Steve Vine
+  at: 2027-01-02T13:42:08.35688Z
+  text: 'Production on v0.75.0, 2 Jan: the correction was run as a list only and would correct 12 (VUL-74562, 74567, 74636, 81458, 81607, 85199, 86628, 86640, 86659, 86864, 86945, 86978). Each would read "Azure also reports it, and it isn''t ignored there. Still ignored in Aikido · Issues in containers." Nothing changed; waiting for Steve''s go.'
 assignee: steve
 label:
 - bug

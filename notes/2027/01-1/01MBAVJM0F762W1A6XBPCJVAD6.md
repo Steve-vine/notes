@@ -1,7 +1,7 @@
 ---
 id: 01MBAVJM0F762W1A6XBPCJVAD6
 created: 2027-01-02T09:27:01.391429Z
-updated: 2027-01-02T12:25:31.861221Z
+updated: 2027-01-02T13:42:09.068541Z
 type: task
 title: Unmatched counts targets that have nothing open
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -35,6 +35,10 @@ comments:
     **For Steve:** Test Company's Unmatched should read about 308 (it was 767).
 
     Screenshot: ~/compass-uat/svc4rgm/COM-2849/
+- id: 01MBBA5RXC9J7ZZYEM6STW4DV9
+  author: Steve Vine
+  at: 2027-01-02T13:42:09.068298Z
+  text: 'Production on v0.75.0, 2 Jan: **Passed.** Unmatched lists 9 targets with 17 findings; the 3 others with nothing open are no longer listed.'
 assignee: steve
 label:
 - bug

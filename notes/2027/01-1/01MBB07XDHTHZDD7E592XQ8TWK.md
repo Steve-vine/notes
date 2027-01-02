@@ -1,7 +1,7 @@
 ---
 id: 01MBB07XDHTHZDD7E592XQ8TWK
 created: 2027-01-02T10:48:33.457358Z
-updated: 2027-01-02T12:39:46.730596Z
+updated: 2027-01-02T13:42:11.707837Z
 type: task
 title: 'Vulnerabilities: a record the device register has replaced brings in no missing patches or vulnerabilities'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -33,6 +33,10 @@ comments:
     It shows only after a real daily read of the devices' missing updates, and staging's last one (2 Jan, 10:24) was before this deploy. The feed's preview reads only a sample (4 of 18 groups) and reached none of the old records. The automated tests cover it.
 
     **For Steve, after the next daily read (due about 10:24 on 3 Jan):** in staging's Test Company, Vulnerabilities ▸ Unmatched should no longer list these old names, which are there today: MP-47641, MP-69489, MP-58622, MP-73065, MPB-13567 and MP-29557. The feed's last run should say how many findings were left out because their record was replaced.
+- id: 01MBBA5VFV2YMMHVV5N4RY9WHX
+  author: Steve Vine
+  at: 2027-01-02T13:42:11.707633Z
+  text: 'Production on v0.75.0, 2 Jan: **not provable yet.** Automox''s last daily read (12:39) was before the upgrade (13:12). MP-58622 and MP-53774 are still on Unmatched with one finding each; MP-19768 has nothing open and has gone. Check after the next read, due about 12:39 on 3 Jan.'
 assignee: steve
 label:
 - bug

@@ -1,7 +1,7 @@
 ---
 id: 01MBAX5N90W4ZDV40ZHRKJHFA8
 created: 2027-01-02T09:54:53.856959Z
-updated: 2027-01-02T12:25:31.887188Z
+updated: 2027-01-02T13:42:10.073819Z
 type: task
 title: 'Matching rules: two saved at the same moment get the same place in the order'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -32,6 +32,10 @@ comments:
     **For Steve:** after the release, production's two rules at number 8 should be numbered one after the other.
 
     Screenshot: ~/compass-uat/svc4rgm/COM-2850/
+- id: 01MBBA5SWS2T20TVXE7KTZFZCV
+  author: Steve Vine
+  at: 2027-01-02T13:42:10.073588Z
+  text: 'Production on v0.75.0, 2 Jan: **Passed.** The 11 matching rules are numbered 1 to 11 and the 7 asset rules 1 to 7, with none sharing a place.'
 assignee: steve
 label:
 - bug
