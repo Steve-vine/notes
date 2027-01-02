@@ -1,7 +1,7 @@
 ---
 id: 01MBATECM89SQF38H6DMN79BH6
 created: 2027-01-02T09:07:14.184037Z
-updated: 2027-01-02T11:41:34.780843Z
+updated: 2027-01-02T13:43:59.057702Z
 type: task
 title: 'Inventory ▸ Overview: show the live systems nothing checks for missing patches'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -39,7 +39,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found checking production's Inventory ▸ Overview, 2 Jan 2027 (v0.74.0).
 

@@ -1,7 +1,7 @@
 ---
 id: 01MBATKNSFAGNVMSMTJ28CNWQR
 created: 2027-01-02T09:10:07.40714Z
-updated: 2027-01-02T11:41:37.610118Z
+updated: 2027-01-02T13:43:59.085457Z
 type: task
 title: 'Technology assets: a server linked to its Entra ID device is recorded as running Windows 10 or 11'
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -30,7 +30,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 Found on production, 2 Jan 2027 (v0.74.0), trying to remove Windows 11 24H2 from the Exchange server.
 
