@@ -1,7 +1,7 @@
 ---
 id: 01MBATX47G2ZWZNGKAEJBDTNEG
 created: 2027-01-02T09:15:17.104009Z
-updated: 2027-01-02T14:13:32.686831Z
+updated: 2027-01-02T14:23:46.240423Z
 type: task
 title: Production's API ran out of memory while the Inventory lists were being read
 project: 01KXGC5PTGYHV30VM3E78G76S1
@@ -45,7 +45,7 @@ assignee: steve
 label:
 - bug
 priority: medium
-task_status: review
+task_status: done
 ---
 ## Why
 
